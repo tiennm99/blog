@@ -45,11 +45,11 @@ Dùng cột Liên kết để mở website, ứng dụng hoặc bot.
 
 | Tên | Mô tả | Liên kết |
 | --- | --- | --- |
-| [blog](https://github.com/tiennm99/blog) | Source of miti99.com, a Vietnamese and English personal blog built with Hugo and the nocturne theme | [miti99.com](https://miti99.com) |
-| [nocturne](https://github.com/tiennm99/nocturne) | Hugo blog and portfolio theme with Vietnamese-first typography, dark mode, Pagefind search and Giscus comments | [tiennm99.github.io/nocturne](https://tiennm99.github.io/nocturne/) |
+| [mitiapps/laisaochodung](https://github.com/mitiapps/laisaochodung) | Browser driving game on Vietnamese traffic law: drive a car or scooter, get scored on real rules with the real fines and licence points | [laisaochodung.pages.dev](https://laisaochodung.pages.dev) |
 | [awesome-ai-dev-tools](https://github.com/tiennm99/awesome-ai-dev-tools) | Top 100 open-source AI coding agents and developer tools, ranked by GitHub stars and refreshed daily, with a star-history dashboard | [awesome-ai-dev-tools.pages.dev](https://awesome-ai-dev-tools.pages.dev/) |
+| [blog](https://github.com/tiennm99/blog) | Source of miti99.com, a Vietnamese and English personal blog built with Hugo and the nocturne theme | [miti99.com](https://miti99.com) |
 | [tiennm99](https://github.com/tiennm99/tiennm99) | Config files for my GitHub profile. | [github.com/tiennm99](https://github.com/tiennm99) |
-| [mitiapps/laisaochodung](https://github.com/mitiapps/laisaochodung) | Browser driving game on Vietnamese traffic law: drive a car or scooter, get scored on real rules with the real fines and licence points | [laisaochodung.tiennm99.workers.dev](https://laisaochodung.tiennm99.workers.dev) |
+| [nocturne](https://github.com/tiennm99/nocturne) | Hugo blog and portfolio theme with Vietnamese-first typography, dark mode, Pagefind search and Giscus comments | [tiennm99.github.io/nocturne](https://tiennm99.github.io/nocturne/) |
 | [chonthenao](https://github.com/tiennm99/chonthenao) | Gợi ý thẻ tín dụng và ngân hàng tại Việt Nam theo nhu cầu chi tiêu (thông tin chỉ mang tính tham khảo) | [tiennm99.github.io/chonthenao](https://tiennm99.github.io/chonthenao/) |
 | [tiennm99bot](https://github.com/tiennm99/tiennm99bot) | Plug-n-play Telegram bot framework in Go, self-hosted on Coolify with MongoDB Atlas: games, schedules, paper trading | [t.me/tiennm99bot](https://t.me/tiennm99bot) |
 | [cv](https://github.com/tiennm99/cv) | My CV as one YAML file, rendered to a Svelte landing site and a Typst PDF | [tiennm99.github.io/cv](https://tiennm99.github.io/cv/) |
@@ -99,28 +99,29 @@ Các dự án của người khác đã chấp nhận pull request của mình.
 
 | Tên | Mô tả | PR đã hợp nhất | Lượt sao |
 | --- | --- | --- | --- |
-| [zfoo-project/zfoo](https://github.com/zfoo-project/zfoo) | 💡Extremely fast enterprise server framework, can be used in RPC,  game server,  web server. | 12 | 2005 |
-| [datafaker-net/datafaker](https://github.com/datafaker-net/datafaker) | Generating fake data for the JVM (Java, Kotlin, Groovy) has never been easier! | 6 | 1809 |
+| [zfoo-project/zfoo](https://github.com/zfoo-project/zfoo) | 💡Extremely fast enterprise server framework, can be used in RPC,  game server,  web server. | 12 | 2006 |
+| [datafaker-net/datafaker](https://github.com/datafaker-net/datafaker) | Generating fake data for the JVM (Java, Kotlin, Groovy) has never been easier! | 6 | 1813 |
 | [iluwatar/java-design-patterns](https://github.com/iluwatar/java-design-patterns) | Design patterns implemented in Java | 6 | 94912 |
-| [is-a-dev/register](https://github.com/is-a-dev/register) | Grab your own sweet-looking '.is-a.dev' subdomain. | 4 | 11921 |
-| [is-a-good-dev/register](https://github.com/is-a-good-dev/register) | Register for your is-a-good.dev domain! | 4 | 647 |
+| [is-a-dev/register](https://github.com/is-a-dev/register) | Grab your own sweet-looking '.is-a.dev' subdomain. | 4 | 11925 |
+| [is-a-good-dev/register](https://github.com/is-a-good-dev/register) | Register for your is-a-good.dev domain! | 4 | 648 |
 | [open-domains/register](https://github.com/open-domains/register) | Free subdomains for personal sites, open-source projects, and more. | 4 | 2610 |
-| [coollabsio/coolify](https://github.com/coollabsio/coolify) | An open-source, self-hostable PaaS alternative to Vercel, Heroku & Netlify that lets you easily deploy static sites, databases, full-stack applications and 360+ one-click services on your own servers. | 3 | 66824 |
+| [coollabsio/coolify](https://github.com/coollabsio/coolify) | An open-source, self-hostable PaaS alternative to Vercel, Heroku & Netlify that lets you easily deploy static sites, databases, full-stack applications and 360+ one-click services on your own servers. | 3 | 67161 |
 | [tarampampam/domains](https://github.com/tarampampam/domains) |  | 3 | 807 |
-| [RayLabsHQ/gitea-mirror](https://github.com/RayLabsHQ/gitea-mirror) | Gitea Mirror auto-syncs GitHub repos to your self-hosted Gitea/Forgejo, with a sleek Web UI and easy Docker deployment. | 2 | 1551 |
-| [imfing/hextra](https://github.com/imfing/hextra) | 🔯 Modern, batteries-included Hugo theme for creating beautiful doc, blog and static websites | 2 | 2432 |
-| [old-free-domains/register](https://github.com/old-free-domains/register) | Free subdomains for personal sites, open-source projects, and more. | 2 | 604 |
-| [oraios/serena](https://github.com/oraios/serena) | A powerful MCP toolkit for coding, providing semantic retrieval and editing capabilities  - the IDE for your agent | 1 | 31759 |
-| [ripienaar/free-for-dev](https://github.com/ripienaar/free-for-dev) | A list of SaaS, PaaS and IaaS offerings that have free tiers of interest to devops and infradev | 1 | 143902 |
+| [RayLabsHQ/gitea-mirror](https://github.com/RayLabsHQ/gitea-mirror) | Gitea Mirror auto-syncs GitHub repos to your self-hosted Gitea/Forgejo, with a sleek Web UI and easy Docker deployment. | 2 | 1553 |
+| [imfing/hextra](https://github.com/imfing/hextra) | 🔯 Modern, batteries-included Hugo theme for creating beautiful doc, blog and static websites | 2 | 2434 |
+| [old-free-domains/register](https://github.com/old-free-domains/register) | Free subdomains for personal sites, open-source projects, and more. | 2 | 603 |
+| [ohmyzsh/ohmyzsh](https://github.com/ohmyzsh/ohmyzsh) | 🙃 A delightful, community-driven framework for managing your zsh configuration. Built by 2,600+ contributors, with hundreds of plugins (git, rails, laravel, node, python, docker, kubectl, aws, and more), themes to spice up your terminal, and automatic updates to keep your command line feeling like home. | 1 | 190854 |
+| [ripienaar/free-for-dev](https://github.com/ripienaar/free-for-dev) | A list of SaaS, PaaS and IaaS offerings that have free tiers of interest to devops and infradev | 1 | 144233 |
+| [oraios/serena](https://github.com/oraios/serena) | A powerful MCP toolkit for coding, providing semantic retrieval and editing capabilities  - the IDE for your agent | 1 | 31783 |
 | [kaitranntt/ccs](https://github.com/kaitranntt/ccs) | Switch between Claude accounts, Gemini, Copilot, OpenRouter (300+ models) via CLIProxyAPI OAuth proxy. Visual dashboard, remote proxy support, WebSearch fallback. Zero-config to production-ready. | 1 | 2908 |
 | [sirmalloc/ccstatusline](https://github.com/sirmalloc/ccstatusline) | 🚀 Beautiful highly customizable statusline for Claude Code CLI with powerline support, themes, and more. | 1 | 13704 |
 | [Bogdanp/awesome-advent-of-code](https://github.com/Bogdanp/awesome-advent-of-code) | A collection of awesome resources related to the yearly Advent of Code challenge. | 1 | 3234 |
 | [onyx-dot-app/documentation](https://github.com/onyx-dot-app/documentation) | Documentation for the Onyx Software | 1 | 34 |
-| [projectlombok/lombok](https://github.com/projectlombok/lombok) | Very spicy additions to the Java programming language. | 1 | 13483 |
-| [HugoBlox/kit](https://github.com/HugoBlox/kit) | 🧱 Describe your site, AI builds it, you own it as Markdown. Snap together Tailwind blocks like Lego — landing pages, blogs, portfolios, docs & more. No AI slop. Free to deploy anywhere 👇 | 1 | 9802 |
+| [projectlombok/lombok](https://github.com/projectlombok/lombok) | Very spicy additions to the Java programming language. | 1 | 13482 |
+| [HugoBlox/kit](https://github.com/HugoBlox/kit) | 🧱 Describe your site, AI builds it, you own it as Markdown. Snap together Tailwind blocks like Lego — landing pages, blogs, portfolios, docs & more. No AI slop. Free to deploy anywhere 👇 | 1 | 9798 |
 | [tkowalcz/tjahzi](https://github.com/tkowalcz/tjahzi) | Java clients, log4j2 and logback appenders for Grafana Loki | 1 | 141 |
 | [dhyeythumar/awesome-readme-tools](https://github.com/dhyeythumar/awesome-readme-tools) | A curated list of awesome readme tools. ✌ | 1 | 281 |
-| [thedev-id/thedev.id](https://github.com/thedev-id/thedev.id) | Identity for developers on the web. | 1 | 1836 |
+| [thedev-id/thedev.id](https://github.com/thedev-id/thedev.id) | Identity for developers on the web. | 1 | 1835 |
 | [is-amazing/register](https://github.com/is-amazing/register) | Register your is-amaz.ing project domain here! | 1 | 149 |
 | [DavidNiessen/SimpleGuicePlugin](https://github.com/DavidNiessen/SimpleGuicePlugin) | An example for dependency injection (Google Guice) in a Spigot plugin | 1 | 2 |
 
