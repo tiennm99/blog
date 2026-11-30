@@ -17,6 +17,30 @@ const labels = {
     merged: "Merged PRs",
     empty: "_No projects yet._",
   },
+  zh: {
+    name: "名称",
+    description: "描述",
+    stars: "星标数",
+    link: "链接",
+    merged: "已合并的 PR",
+    empty: "_暂无项目。_",
+  },
+  ja: {
+    name: "名前",
+    description: "説明",
+    stars: "スター数",
+    link: "リンク",
+    merged: "マージ済み PR",
+    empty: "_プロジェクトはまだありません。_",
+  },
+  ko: {
+    name: "이름",
+    description: "설명",
+    stars: "별 개수",
+    link: "링크",
+    merged: "병합된 PR",
+    empty: "_아직 프로젝트가 없습니다._",
+  },
 };
 
 /**
@@ -84,7 +108,7 @@ function table(headers, rows, empty) {
  * Repos with at least one star, most-starred first.
  * @param {import("./github-api.js").Repo[]} repos
  * @param {string} [user] GitHub login whose repos drop the owner prefix.
- * @param {"vi" | "en"} [language]
+ * @param {keyof typeof labels} [language]
  * @returns {string[]}
  */
 export function renderStarred(repos, user, language = "vi") {
@@ -102,7 +126,7 @@ export function renderStarred(repos, user, language = "vi") {
  * Repos with a live demo URL.
  * @param {import("./github-api.js").Repo[]} repos
  * @param {string} [user] GitHub login whose repos drop the owner prefix.
- * @param {"vi" | "en"} [language]
+ * @param {keyof typeof labels} [language]
  * @returns {string[]}
  */
 export function renderDemo(repos, user, language = "vi") {
@@ -118,7 +142,7 @@ export function renderDemo(repos, user, language = "vi") {
 /**
  * Repos owned by others, by merged pull request count.
  * @param {import("./github-api.js").Contribution[]} contributions
- * @param {"vi" | "en"} [language]
+ * @param {keyof typeof labels} [language]
  * @returns {string[]}
  */
 export function renderContributed(contributions, language = "vi") {

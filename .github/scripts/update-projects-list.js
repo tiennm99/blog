@@ -27,6 +27,9 @@ import {
 const pages = [
   { language: "vi", file: "content/projects/index.vi.md" },
   { language: "en", file: "content/projects/index.md" },
+  { language: "zh", file: "content/projects/index.zh.md" },
+  { language: "ja", file: "content/projects/index.ja.md" },
+  { language: "ko", file: "content/projects/index.ko.md" },
 ];
 
 // Namespaces whose deployments are previews of work in progress, so linking to
