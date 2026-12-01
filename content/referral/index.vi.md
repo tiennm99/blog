@@ -1,7 +1,7 @@
 ---
 title: Ưu đãi giới thiệu
 description: Liên kết giới thiệu cho công cụ AI, dịch vụ triển khai, cơ sở dữ liệu và lưu trữ đám mây.
-tags: ["Referral", "AI Tools", "AI Gateway", "LLM API", "OrcaRouter", "Hermes Agent", "Claude Code", "Cloud Storage", "Cloud Computing", "Alibaba Cloud", "Database", "Aiven", "NanoGPT", "Lovable", "Bolt", "Tripo", "Railway", "DigitalOcean", "Runpod"]
+tags: ["Referral", "AI Tools", "AI Gateway", "LLM API", "OrcaRouter", "Hermes Agent", "Claude Code", "Cloud Storage", "Cloud Computing", "Alibaba Cloud", "Database", "Aiven", "NanoGPT", "Lovable", "Bolt", "Tripo", "Railway", "DigitalOcean", "Runpod", "Kilo Code"]
 aliases:
   - invite
 menu:
@@ -60,6 +60,10 @@ Mã mời: `T8ESAY`.
 ### [LLM Gateway](https://llmgateway.io/?ref=jdsmz02j3nmaB9BqziZt)
 
 Cổng API mã nguồn mở kết nối nhiều nhà cung cấp mô hình qua giao diện tương thích với OpenAI và Anthropic. Bạn có thể dùng khóa API của mình, trả theo mức sử dụng hoặc chọn gói DevPass.
+
+### [Kilo Pass](https://share.kilo.ai/mzbaajiR)
+
+Kilo Pass là gói thuê bao tín dụng hằng tháng cho Kilo Code, công cụ coding agent cho VS Code, JetBrains và CLI, có sẵn cổng AI tích hợp. Đăng ký gói tháng qua liên kết giới thiệu để nhận **thêm 50% tín dụng Kilo Pass**; mình cũng nhận mức thưởng tương tự, tối đa cho năm người bạn.
 
 ### [NanoGPT](https://nano-gpt.com/r/KRRRwQj4)
 
