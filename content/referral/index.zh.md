@@ -1,7 +1,7 @@
 ---
 title: 推荐优惠
 description: AI 工具、部署服务、数据库和云存储的推荐链接。
-tags: ["Referral", "AI Tools", "AI Gateway", "LLM API", "OrcaRouter", "Hermes Agent", "Claude Code", "Cloud Storage", "Cloud Computing", "Alibaba Cloud", "Database", "Aiven", "NanoGPT", "Lovable", "Bolt", "Tripo", "Railway", "DigitalOcean", "Runpod"]
+tags: ["Referral", "AI Tools", "AI Gateway", "LLM API", "OrcaRouter", "Hermes Agent", "Claude Code", "Cloud Storage", "Cloud Computing", "Alibaba Cloud", "Database", "Aiven", "NanoGPT", "Lovable", "Bolt", "Tripo", "Railway", "DigitalOcean", "Runpod", "Kilo Code"]
 aliases:
   - invite
 menu:
@@ -60,6 +60,10 @@ GLM Coding Plan 可搭配 Claude Code 和 Cline 等工具使用。打开邀请�
 ### [LLM Gateway](https://llmgateway.io/?ref=jdsmz02j3nmaB9BqziZt)
 
 这个开源 API 网关通过兼容 OpenAI 和 Anthropic 的接口接入多家模型供应商。你可以使用自己的 API 密钥、按用量付费，或选择 DevPass 套餐。
+
+### [Kilo Pass](https://share.kilo.ai/mzbaajiR)
+
+Kilo Pass 是 Kilo Code 的月度额度订阅。Kilo Code 是一款适用于 VS Code、JetBrains IDE 和命令行的编程智能体，内置 AI 网关。通过推荐链接订阅月度套餐可获得 **额外 50% 的 Kilo Pass 额度**。我也会获得同等额度的奖励，最多可从五位朋友的订阅中获得奖励。
 
 ### [NanoGPT](https://nano-gpt.com/r/KRRRwQj4)
 

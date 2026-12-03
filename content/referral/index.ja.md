@@ -1,7 +1,7 @@
 ---
 title: 紹介特典
 description: AI ツール、デプロイサービス、データベース、クラウドストレージの紹介リンクです。
-tags: ["Referral", "AI Tools", "AI Gateway", "LLM API", "OrcaRouter", "Hermes Agent", "Claude Code", "Cloud Storage", "Cloud Computing", "Alibaba Cloud", "Database", "Aiven", "NanoGPT", "Lovable", "Bolt", "Tripo", "Railway", "DigitalOcean", "Runpod"]
+tags: ["Referral", "AI Tools", "AI Gateway", "LLM API", "OrcaRouter", "Hermes Agent", "Claude Code", "Cloud Storage", "Cloud Computing", "Alibaba Cloud", "Database", "Aiven", "NanoGPT", "Lovable", "Bolt", "Tripo", "Railway", "DigitalOcean", "Runpod", "Kilo Code"]
 aliases:
   - invite
 menu:
@@ -60,6 +60,10 @@ Nous Research が提供する、Hermes Agent をクラウドで実行するサ�
 ### [LLM Gateway](https://llmgateway.io/?ref=jdsmz02j3nmaB9BqziZt)
 
 OpenAI と Anthropic に互換性のあるインターフェースで複数のモデルプロバイダーをつなぐ、オープンソースの API ゲートウェイです。自分の API キーを使う方法、従量課金、DevPass プランから選べます。
+
+### [Kilo Pass](https://share.kilo.ai/mzbaajiR)
+
+Kilo Pass は、Kilo Code で使えるクレジットの月額プランです。Kilo Code は VS Code、JetBrains IDE、CLI 向けのコーディングエージェントで、AI ゲートウェイを内蔵しています。紹介リンクから月額プランに登録すると、**Kilo Pass クレジットが 50% 上乗せ**されます。私にも同額の特典が付与され、対象は友人 5 人までです。
 
 ### [NanoGPT](https://nano-gpt.com/r/KRRRwQj4)
 

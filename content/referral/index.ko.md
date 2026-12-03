@@ -1,7 +1,7 @@
 ---
 title: 추천 혜택
 description: AI 도구, 배포 서비스, 데이터베이스, 클라우드 스토리지 추천 링크입니다.
-tags: ["Referral", "AI Tools", "AI Gateway", "LLM API", "OrcaRouter", "Hermes Agent", "Claude Code", "Cloud Storage", "Cloud Computing", "Alibaba Cloud", "Database", "Aiven", "NanoGPT", "Lovable", "Bolt", "Tripo", "Railway", "DigitalOcean", "Runpod"]
+tags: ["Referral", "AI Tools", "AI Gateway", "LLM API", "OrcaRouter", "Hermes Agent", "Claude Code", "Cloud Storage", "Cloud Computing", "Alibaba Cloud", "Database", "Aiven", "NanoGPT", "Lovable", "Bolt", "Tripo", "Railway", "DigitalOcean", "Runpod", "Kilo Code"]
 aliases:
   - invite
 menu:
@@ -60,6 +60,10 @@ Token Plan을 처음 구매할 때 **10% 할인**을 받습니다. 저는 구매
 ### [LLM Gateway](https://llmgateway.io/?ref=jdsmz02j3nmaB9BqziZt)
 
 OpenAI 및 Anthropic 호환 인터페이스로 여러 모델 제공업체를 연결하는 오픈 소스 API 게이트웨이입니다. 자신의 API 키를 쓰거나, 사용량에 따라 결제하거나, DevPass 플랜을 선택할 수 있습니다.
+
+### [Kilo Pass](https://share.kilo.ai/mzbaajiR)
+
+Kilo Pass는 Kilo Code에서 사용할 크레딧을 제공하는 월간 구독입니다. Kilo Code는 AI 게이트웨이가 내장된 VS Code, JetBrains IDE, CLI용 코딩 에이전트입니다. 추천 링크로 월간 플랜을 구독하면 **Kilo Pass 크레딧을 50% 추가로** 받습니다. 저도 같은 크레딧을 받으며, 최대 다섯 명의 친구를 추천할 때까지 적용됩니다.
 
 ### [NanoGPT](https://nano-gpt.com/r/KRRRwQj4)
 
