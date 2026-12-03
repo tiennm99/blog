@@ -4,7 +4,7 @@ date: 2020-05-01
 tags: [ "Arch", "Linux", "GRUB" ]
 ---
 
-GRUB の見た目を変えてみませんか。今日は少しきれいにする方法を紹介します。ここでは Arch のリポジトリにある litarvan テーマを例にします。
+GRUB の見た目をもっときれいにしたいと思いませんか？今日は少しきれいにする方法を紹介します。ここでは Arch のリポジトリにある litarvan テーマを例にします。
 
 ```shell
 yay -S grub-theme-vimix

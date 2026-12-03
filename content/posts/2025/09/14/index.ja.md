@@ -34,7 +34,7 @@ Artem Zakirullin は、流行語やベストプラクティスのなかで本当
 
 Shawn は、Claude をチャットツールとして扱うだけでなく、周囲に構造化されたフレームワークを作ることを提案します。Claude がコードを書き、人はプロジェクト管理、設計、ソフトウェアアーキテクチャといった価値の高い役割に移ります。効果を生むのは曖昧な指示より、明確なルール、手順、コンテキストです。
 
-著者は Claude Code を組み込む際に考えるべき八つの判断を整理します。作業要件の置き場所（Markdown のバックログ、構造化した仕様、チケット管理）、コマンド集やコーディング規約、検査フックによるモデルの誘導、役割別のエージェントの調整、ワークツリーやコンテナを使った競合のない並列セッション、MCP 経由のデータベースやテストランナー、外部システムとの接続、PM、アーキテクト、実装、QA といった Claude の担当、小さなプルリクエストからアプリ全体の骨組みまで成果物の規模、文書による長期的な文脈の保存です。Agent OS、Backlog.md、Claude-Flow、Symphony、Roo Commander、Claudable などのオープンソースプロジェクトにも触れています。AI は明確な構造の中で最もうまく働きます。今後は、AI を魔法の箱と考えるより、管理すべきチームメイトとして扱う方向にツールが収れんし、仕組みに投資するほど成果も増えると結んでいます。
+著者は Claude Code を組み込む際に考えるべき八つの判断を整理します。作業要件の置き場所（Markdown のバックログ、構造化した仕様、チケット管理）、コマンド集やコーディング規約、検査フックによるモデルの誘導、役割別のエージェントの調整、ワークツリーやコンテナを使った競合のない並列セッション、MCP 経由のデータベースやテストランナー、外部システムとの接続、PM、アーキテクト、実装、QA といった Claude の担当、小さなプルリクエストからアプリ全体の骨組みまで成果物の規模、文書による長期的な文脈の保存です。Agent OS、Backlog.md、Claude-Flow、Symphony、Roo Commander、Claudable などのオープンソースプロジェクトにも触れています。AI は明確な構造の中で最もうまく働きます。今後は、AI を魔法の箱と考えるより、管理すべきチームメイトとして扱う方向にフレームワークが収れんし、仕組みに投資するほど成果も増えると結んでいます。
 
 ## [The Last Programmers](https://www.xipu.li/posts/the-last-programmers)
 
@@ -42,16 +42,16 @@ Xipu Li は、自分の手でアイデアをコードに変える最後の世代
 
 著者はソフトウェアをチョコレートにたとえます。製造工程が標準化されれば誰でも作れるようになり、競争の中心はブランド、流通、顧客心理に移ります。技術的な実装がコモディティになると、価値のあるものは三つ残ります。調査票より行動から人の本当の需要を知ること、何を作り何を作らないか判断すること、そしてふさわしい相手に製品を届けることです。初心者もプログラミングを学ぶべきですが、それだけが能力だと考える必要はありません。昔から大事なのは、人を理解し、欲しいものを作り、手元まで届けることです。それ以外は実装の詳細にすぎません。
 
-## おまけ：[ByteByteGo](https://bytebytego.com/) の面白い図解
+## Bonus：[ByteByteGo](https://bytebytego.com/) の面白い画像
 
 ![A Guide to Rate Limiting Strategies](https://substack-post-media.s3.amazonaws.com/public/images/c8da4839-d519-43a9-bffb-2c81a2c153f4_2250x2624.png)
 ![9 Docker Best Practices You Should Know](https://substack-post-media.s3.amazonaws.com/public/images/94510aef-adee-4c78-84cf-05dfe5f9d6c0_3000x3900.png)
 ![Where Do We Cache Data?](https://substack-post-media.s3.amazonaws.com/public/images/a5e59510-28d9-423e-bdc4-986d24e58f91_2808x4096.jpeg)
 
-## おまけ：面白い動画
+## Bonus：面白い動画をいくつか
 
 [All New Java Language Features Since Java 21 #RoadTo25](https://www.youtube.com/watch?v=X0-TGhktFnE)
 
 ---
 
-*この記事は 2026 年 9 月 27 日に Opus 5.5 を使用した Claude Code で書き直し、2026 年 11 月 9 日に GPT 6.1 Sol を使用した Codex でレビュー・編集し、2026 年 11 月 16 日に Sonnet 5.5 を使用した Claude Code で再確認しました。*
+*この記事は 2026 年 9 月 27 日に Claude Code と Opus 5.5 で書き直され、2026 年 11 月 9 日に Codex と GPT 6.1 Sol でレビュー・編集され、2026 年 11 月 16 日に Claude Code と Sonnet 5.5 で再確認されました。*

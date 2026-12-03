@@ -5,7 +5,7 @@ tags: ["AI-Assisted", "Newsletter", "Software Architecture", "Java", "Linux", "A
 categories: ["Newsletter"]
 ---
 
-*Newsletter #69을 즐겨 주세요. ~~이 글은 [Claude Code](https://github.com/anthropics/claude-code), [Claude Code Router](https://github.com/musistudio/claude-code-router), [iFlow Open Platform](https://platform.iflow.cn) 및 GLM-4.6으로 작성되었습니다.~~*
+*Newsletter #69를 즐겨 주세요. ~~이 글은 [Claude Code](https://github.com/anthropics/claude-code), [Claude Code Router](https://github.com/musistudio/claude-code-router), [iFlow Open Platform](https://platform.iflow.cn) 및 GLM-4.6으로 작성되었습니다.~~*
 
 ## [How and Why Netflix Built a Real-Time Distributed Graph: Part 1 — Ingesting and Processing Data Streams at Internet Scale](https://netflixtechblog.com/how-and-why-netflix-built-a-real-time-distributed-graph-part-1-ingesting-and-processing-data-80113e124acc)
 

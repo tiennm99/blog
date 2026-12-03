@@ -21,7 +21,7 @@ Henri Sivonen 反驳了因为 `"🤦🏼‍♂️".length` 返回 7 就嘲笑 Ja
 
 ## [An Illustrated Guide to OAuth](https://www.ducktyped.org/p/an-illustrated-guide-to-oauth/)
 
-Aditya Bhargava 用插图介绍 OAuth，从它的起源讲起。2007 年，Twitter 想让第三方应用代用户发推文，用户无需把密码交给它们。OAuth 的关键是访问令牌（access token），类似与各个用户绑定的 API key。文章用理财应用 YNAB 连接 Chase 银行的例子说明流程的两个阶段。用户先在 Chase 登录，选择授予的权限范围（scope）。Chase 随后把用户重定向回 YNAB，并附上授权码（authorization code）。URL 可能出现在浏览器历史或服务器日志里，所以这里传的是授权码。接着，YNAB 的后端通过 HTTPS 发出 POST 请求，附带 client secret，用授权码换取访问令牌。
+Aditya Bhargava 用插图介绍 OAuth，从它的起源讲起。2007 年，Twitter 想让第三方应用代用户发推文，用户无需把密码交给它们。OAuth 的关键是访问令牌（access token），类似与各个用户绑定的 API key。文章用理财应用 YNAB 连接 Chase 银行的例子说明流程的两个阶段。用户先在 Chase 登录，选择授予的权限范围（scope）。Chase 随后把用户重定向回 YNAB，并附上授权码（authorization code）。URL 可能出现在浏览器历史或服务器日志里，所以这里传的是授权码，而不是访问令牌。接着，YNAB 的后端通过 HTTPS 发出 POST 请求，附带 client secret，用授权码换取访问令牌。
 
 文章介绍了资源所有者（resource owner）、OAuth 客户端（OAuth client）、授权服务器（authorization server）、资源服务器（resource server）和权限范围（scope）等标准术语，也从开发者的角度说明要先注册应用以取得 client ID 和 client secret，再声明 redirect URI，让授权服务器拒绝把用户重定向到恶意网站的请求。作者区分了经过浏览器的前通道（front-channel）与服务器直接通信的后通道（back-channel）。前者的参数出现在 URL 上，谁都看得到，后者通常把参数放在 POST 请求体里。纯前端和移动端应用无法保管 client secret，因此应该用 PKCE，有后端的应用也建议使用 PKCE。文章最后介绍了 implicit flow、令牌刷新流程，以及位于 OAuth 之上、用于通过 Google 登录等功能的 OpenID Connect。作者认为，OAuth 的复杂之处在于每一步都旨在防住一种攻击方式。
 

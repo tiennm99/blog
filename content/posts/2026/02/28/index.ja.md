@@ -55,11 +55,11 @@ Robin Tegg は、2026 年時点の Java 製 UI フレームワークとライブ
 
 著者がモノリスを懐かしむのは、動作を読みやすく、デプロイもデバッグも簡単だからです。一台に SSH で入り、ログを読んで直せます。CloudWatch、Prometheus、Grafana、Datadog を開いても、なぜ `503` になったか分からないといった事態が少ないのです。それでも Go と Rust がクラウドで普及するのは、正直でない環境の中で正直な言語だからだと言います。Go はエラーを第一級の値とし、Rust はコンパイル時に多くのメモリ安全性を保証します。どちらも不確かさを減らします。現在の優れたクラウドエンジニアには、コードを書く腕とともに、ネットワーク構造、IAM の影響範囲、監視戦略、レイテンシー予算、障害ドメイン、コストモデルへの理解が必要です。
 
-### おまけ
+### Bonus
 
-**画像**
+**画像：**
 ![Must-Know Software Architecture Patterns](https://substackcdn.com/image/fetch/$s_!V-F7!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F57c857fb-0db2-4701-93f7-343fac614657_2250x2862.png)
 
 ---
 
-*この記事は 2026 年 9 月 27 日に Opus 5.5 を使用した Claude Code で書き直し、2026 年 11 月 9 日に GPT 6.1 Sol を使用した Codex でレビュー・編集し、2026 年 11 月 16 日に Sonnet 5.5 を使用した Claude Code で再確認しました。*
+*この記事は 2026 年 9 月 27 日に Claude Code と Opus 5.5 で書き直され、2026 年 11 月 9 日に Codex と GPT 6.1 Sol でレビュー・編集され、2026 年 11 月 16 日に Claude Code と Sonnet 5.5 で再確認されました。*

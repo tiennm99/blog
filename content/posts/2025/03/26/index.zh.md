@@ -68,14 +68,14 @@ categories: []
   - 在 GitHub 检查该提交是否已同步。
 - 如果想马上同步，点击「Update now」（重试按钮）。
 
-注意事项
+注意事项：
 
 - 新提交会自动从 GitLab 同步到 GitHub。
 - 如果一个分支已合并到默认分支，并在源项目中删除，下次推送时镜像也会删掉该分支。
 - 如果分支上还有未合并的更改，则会保留该分支。
 - 如果分支已经分叉，「Mirroring repositories」会显示错误。
 
-参考资料
+参考资料：
 
 1. https://meesvandongen.nl/posts/mirror-gitlab-github
 2. https://docs.gitlab.com/user/project/repository/mirror/push/#set-up-a-push-mirror-from-gitlab-to-github

@@ -35,9 +35,9 @@ Stein のアルゴリズムはハードウェアと相性が良く、除算を�
 
 Wilson Lin は、二か月でウェブ検索エンジンをゼロから作った経緯を説明します。検索結果に SEO 目的の粗悪なコンテンツが増えた一方、Transformer ベースのテキスト埋め込みモデルは自然言語をよく理解する、という二つの観察が出発点でした。目標はキーワードを照合するだけでなく、クエリ全体の意図を理解することです。ページを正規化してメニュー、フッター、コメント欄を除き、意味を持つテキストだけを残し、spaCy のモデルで文に分割します。間接的な参照の意味が失われないよう、節の見出しやリストの前置きなどの文脈を各文に加えます。
 
-大規模処理では、200 台の GPU で 30 億件の SBERT 埋め込みベクトルを生成し、数百のクローラーがピーク時に毎秒 5 万ページを処理して 2 億 8,000 万ページをインデックスに登録しました。RocksDB と HNSW を CPU 200 コア、RAM 4 TB、SSD 82 TB に分散し、クエリのエンドツーエンドのレイテンシーは約 500 ms でした。オブジェクトストレージと PostgreSQL を順にやめて RocksDB に移った理由や、Hetzner、Oracle Cloud、Runpod を選んだことで AWS の数十分の一のコストになったことも紹介されています。最大の教訓は二つです。検索で見つからなければ役に立たないので、量が質を左右します。そして最も難しいのはクロールとコンテンツの選別です。今後は Common Crawl と静的埋め込みモデルの活用、Rust でのクローラーの書き直し、高品質なコンテンツを中心とするインデックスづくりを考えています。
+大規模処理では、200 台の GPU で 30 億件の SBERT 埋め込みベクトルを生成し、数百のクローラーがピーク時に毎秒 5 万ページを処理して 2 億 8,000 万ページをインデックスに登録しました。RocksDB と HNSW を CPU 200 コア、RAM 4 TB、SSD 82 TB に分散し、クエリのエンドツーエンドのレイテンシーは約 500 ms でした。オブジェクトストレージと PostgreSQL を順にやめて RocksDB に移った理由や、Hetzner、Oracle Cloud、Runpod を選んだことで AWS の数十分の一のコストになったことも紹介されています。最大の教訓は二つです。見つからなければ役に立たないので、量こそが質です。そして最も難しいのはクロールとコンテンツの選別です。今後は Common Crawl と静的埋め込みモデルの活用、Rust でのクローラーの書き直し、高品質なコンテンツを中心とするインデックスづくりを考えています。
 
-## おまけ：[ByteByteGo](https://bytebytego.com/) の面白い図解
+## Bonus：[ByteByteGo](https://bytebytego.com/) の面白い画像
 
 ![What is the SOLID Principle?](https://substack-post-media.s3.amazonaws.com/public/images/7136a64a-5300-4eed-852f-cdaf6cf73c6a_3000x3900.png)
 ![Common HTTP Status Codes](https://substack-post-media.s3.amazonaws.com/public/images/fe53c806-a56f-4004-97e8-bbc6b5b9eb3d_3000x3900.jpeg)
@@ -47,4 +47,4 @@ Wilson Lin は、二か月でウェブ検索エンジンをゼロから作った
 
 ---
 
-*この記事は 2026 年 9 月 27 日に Opus 5.5 を使用した Claude Code で書き直し、2026 年 11 月 9 日に GPT 6.1 Sol を使用した Codex でレビュー・編集し、2026 年 11 月 16 日に Sonnet 5.5 を使用した Claude Code で再確認しました。*
+*この記事は 2026 年 9 月 27 日に Claude Code と Opus 5.5 で書き直され、2026 年 11 月 9 日に Codex と GPT 6.1 Sol でレビュー・編集され、2026 年 11 月 16 日に Claude Code と Sonnet 5.5 で再確認されました。*

@@ -21,7 +21,7 @@ Cleaner 可以配合 `AutoCloseable` 使用：`close()` 方法调用 `clean()`�
 
 ## [5 Hidden Git Tips for Java Developers](https://www.azul.com/blog/5-hidden-git-tips-for-java-developers/)
 
-Luqman Saeed 在 Azul 的博客里用 Java 项目示例介绍了 Git 中五个不太受关注的功能，超出了熟悉的 commit、push 和 pull。第一个是 `git bisect`。如果不清楚哪个 commit 引入了 bug，可以用 `git bisect bad` 标记当前有问题的 commit，再用 `git bisect good <commit-hash>` 标记一个行为正常的旧 commit。Git 会二分查找，依次检出中间的 commit 供你测试，直到定位问题，最后用 `git bisect reset` 结束。接着是 `git blame <tên-tệp>`，它显示每行最后由谁在何时修改；加上 `-L 50,60` 可以只看某个范围，方便在排错或重构前了解背景。如果中途要切换工作，`git stash` 可以暂存未提交的改动，`git stash pop` 则将它们取回。还可以用 `git stash list` 和 `git stash apply <stash-id>` 管理多次暂存。
+Luqman Saeed 在 Azul 的博客里用 Java 项目示例介绍了 Git 中五个不太受关注的功能，超出了熟悉的 commit、push 和 pull。第一个是 `git bisect`。如果不清楚哪个 commit 引入了 bug，可以用 `git bisect bad` 标记当前有问题的 commit，再用 `git bisect good <commit-hash>` 标记一个行为正常的旧 commit。Git 会二分查找，依次检出中间的 commit 供你测试，直到定位问题，最后用 `git bisect reset` 结束。接着是 `git blame <文件名>`，它显示每行最后由谁在何时修改；加上 `-L 50,60` 可以只看某个范围，方便在排错或重构前了解背景。如果中途要切换工作，`git stash` 可以暂存未提交的改动，`git stash pop` 则将它们取回。还可以用 `git stash list` 和 `git stash apply <stash-id>` 管理多次暂存。
 
 对于 Maven 或 Gradle 生成的 `.class` 文件或 `target/` 目录等临时产物，`git clean -n` 可以预览将删除的内容，`-f` 删除未跟踪的文件，`-fd` 连目录一起删除，`-x` 还会删除 `.idea/` 等被忽略的文件。最后，git hooks 是在 commit、push 或 merge 等事件之前或之后自动执行的脚本。例如，在 `.git/hooks` 中放置一个 `pre-commit` hook，就能运行 `mvn test`，并在测试失败时取消提交。附加提示：`git checkout -` 可以切回刚刚工作的分支，不必重输分支名，既省时又能避免打错。
 

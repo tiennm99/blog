@@ -49,9 +49,9 @@ IPv6 도입률은 국가, 유선 사업자, 이동통신망마다 크게 다릅�
 
 데이터를 바꾸는 작업에는 구체적이고 빠르며 검증된 롤백 방법이 필요합니다. 외부 의존성은 언젠가 느려지거나 요청을 제한하거나 중단됩니다. 처리율 제한, 중단의 영향, 서비스 약속을 이해하고 캐시, 대기열, 이전 데이터 사용 등 대안을 준비합니다. 위험한 작업에는 두 사람이 확인하는 원칙을 적용합니다. 한밤중에 누군가를 불러 같이 확인하자고 말하기 꺼려진다면, 그만큼 혼자 해선 안 된다는 신호입니다. 마지막으로 임시 방편은 예상보다 오래 살아남습니다. 최소 기능 버전도 단순하면서 오래 버틸 만한 품질을 갖추고, 나중에 고칠 요량으로 취약한 패치를 남기지 않습니다.
 
-### 보너스
+### Bonus
 
-**이미지**
+**이미지:**
 ![Top Anti-Patterns in Service Architecture](https://substackcdn.com/image/fetch/$s_!mGbr!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F8558b1b2-984f-4c42-bb23-e63a2252533c_2650x3068.png)
 
 ---

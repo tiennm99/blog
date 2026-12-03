@@ -1,5 +1,5 @@
 ---
-title: "Coolify로 배포한 Nextcloud에 클라이언트로 로그인할 수 없을 때"
+title: "Coolify로 배포한 Nextcloud에 클라이언트로 로그인할 수 없는 문제 해결하기"
 date: 2025-03-13
 tags: [ "Nextcloud", "Coolify", "Self-hosted"]
 ---

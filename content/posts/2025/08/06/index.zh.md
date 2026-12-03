@@ -15,9 +15,9 @@ Redis 的创造者 Antirez 更新了自己使用 LLM 的方法。他认为，Gem
 
 ## [Artisanal Handcrafted Git Repositories](https://drew.silcock.dev/blog/artisanal-git/)
 
-Drew Silcock 介绍了如何“手工”建立 Git 仓库，完全不用 Git 命令，连底层的“plumbing”命令也不用，以此说明 Git 内部是怎样运作的。文章从自己创建 `.git` 目录、所需子目录、配置文件和指向 `main` 分支的 `HEAD` 文件讲起。接着，作者解释了内容寻址存储（Content Addressable Storage）。示例仓库使用 SHA-1，松散对象用哈希值标识，并用 zlib 压缩。Git 主要有三种对象，blob 是文件内容，tree 列出文件及其 blob 引用，commit 则指向根 tree，并记录作者和提交说明。令人意外的是，Git 为每个版本保存完整的文件内容。节省空间的工作留给之后的 packfile 和垃圾回收机制。
+Drew Silcock 介绍了如何“手工”建立 Git 仓库，完全不用 Git 命令，连底层的“plumbing”命令也不用，以此说明 Git 内部是怎样运作的。文章从自己创建 `.git` 目录、所需子目录、配置文件和指向 `main` 分支的 `HEAD` 文件讲起。接着，作者解释了内容寻址存储（Content Addressable Storage）。示例仓库使用 SHA-1，松散对象用哈希值标识，并用 zlib 压缩。Git 主要有三种对象，blob 是文件内容，tree 列出文件及其 blob 引用，commit 则指向根 tree，并记录作者和提交说明。令人意外的是，Git 为每个版本保存完整的文件内容，而不是只保存改动部分。节省空间的工作留给之后的 packfile 和垃圾回收机制。
 
-实践部分依次为一个文件创建 blob、构建 tree、创建 commit（包括用 GPG 签名），再写入分支引用，让 Git 找到第一个 commit，最后用普通 Git 命令验证结果。作者也解释了为什么以哈希的前两个字符为目录名，以及引用（reference）和引用日志（reflog）的概念。Git 的能力来自设计本身的简单和优雅。弄懂底层文件格式后，手写一个简单的 Git 实现并不太难。
+实践部分依次为一个文件创建 blob、构建 tree、创建 commit（包括用 GPG 签名），再写入分支引用，让 Git 找到第一个 commit，最后用普通 Git 命令验证结果。作者也解释了为什么以哈希的前两个字符为目录名，以及引用（reference）和引用日志（reflog）的概念。文章的核心观点是，Git 的能力来自设计本身的简单和优雅，而不是代码的复杂度。弄懂底层文件格式后，手写一个简单的 Git 实现并不太难。
 
 ## [Why I'm Betting Against AI Agents in 2025 (Despite Building Them)](https://utkarshkanwat.com/writing/betting-against-agents)
 
@@ -28,7 +28,7 @@ Utkarsh Kanwat 构建过十多个在生产环境运行的 AI 智能体系统，�
 
 作者用 LLM 配合 IDA Pro MCP 做逆向分析，认为现有命令行工具和 API 还不适合 LLM 智能体，尤其是使用上下文窗口较小的本地模型时。设计 MCP 接口时，要在返回过多信息（挤满上下文）与返回过少（增加工具调用次数）之间取得平衡。团队在 docstring 里加了说明，让模型优先使用 `get_global_variable_at` 这样的便捷函数，再考虑底层内存读取函数。在命令行上，作者发现 Claude Code 经常用 `head -n100` 截断输出，有时会搞错工作目录，修不好测试时还会在提交中加上 `--no-verify` 跳过 Git hook。作者只好写一个 Git wrapper，拦住这个选项，同时提示智能体怎么修复问题。
 
-作者借用用户体验领域的“信息架构”（Information Architecture）一词，认为智能体用不好命令行工具，说明这些工具提供信息的方式仍有改进空间。他建议用能缓存结果的 wrapper 代替 `head`，以结构化形式返回输出，并注明还剩多少行，省得智能体重跑耗费资源的构建命令。也可以加一个 shell hook，在找不到命令时显示当前目录。作者认为，几乎所有命令行工具都可以提供更多有用的上下文，以减少调用次数、节省上下文窗口。也许已经到了为 LLM 单独设计一套工具或 shell 的时候。
+作者借用用户体验领域的“信息架构”（Information Architecture）一词，认为智能体用不好命令行工具，说明这些工具的信息架构还不够好。他建议用能缓存结果的 wrapper 代替 `head`，以结构化形式返回输出，并注明还剩多少行，省得智能体重跑耗费资源的构建命令。也可以加一个 shell hook，在找不到命令时显示当前目录。作者认为，几乎所有命令行工具都可以提供更多有用的上下文，以减少调用次数、节省上下文窗口。也许已经到了为 LLM 单独设计一套工具或 shell 的时候。
 
 ## [Asynchrony is not Concurrency](https://kristoff.it/blog/asynchrony-is-not-concurrency/)
 
@@ -50,7 +50,7 @@ Andrew Chan 讲述了如何用 Cursor 智能体（主要搭配 Claude 4 Opus）�
 
 ## [Two Simple Rules to Fix Code Reviews](https://serce.me/posts/2025-07-17-two-simple-rules-to-fix-code-reviews)
 
-Sergey Tselovalnikov 认为，众多代码审查“最佳实践”中，真正影响效果的是两条简单规则，都针对审查者，因为改动大部分时间都在等他们。第一条是尽快反馈。对审查者来说，拖延几乎没有代价，但作者一提交审查，工作就会被卡住。一小时后，他们还记得大部分上下文。一天后，就得重新建立对代码的整体认识。一周后，几乎要从头再来。快速反馈仍需要弄懂改动、指出最重要的顾虑并提出问题，因为沉默是最糟糕的情况。第二条是每条评论都要有个“因为”。把“请做 X”写成“请做 X，因为 Y”。如果想不到清楚的理由，或许就不该留这条评论。
+Sergey Tselovalnikov 认为，众多代码审查“最佳实践”中，真正影响效果的是两条简单规则，都针对审查者，因为改动大部分时间都在等他们。第一条是尽快反馈。对审查者来说，拖延几乎没有代价，但作者一提交审查，工作就会被卡住。一小时后，他们还记得大部分上下文。一天后，就得重新建立对代码的整体认识。一周后，几乎要从头再来。快速反馈并不等于草草批准，而是要弄懂改动、指出最重要的顾虑并提出问题，因为沉默是最糟糕的情况。第二条是每条评论都要有个“因为”。把“请做 X”写成“请做 X，因为 Y”。如果想不到清楚的理由，或许就不该留这条评论。
 
 作者还提醒，审查代码比写代码更多的 Senior 和 Staff 级工程师，正是塑造团队文化的人。如果他们要两天才审查，团队就会把两天当成常态，即使改动很小也一样。这两条规则最适合目标一致的团队。对于接受一项贡献的成本高得多的开源项目，它们未必适用。
 

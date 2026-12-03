@@ -55,9 +55,9 @@ Daniel Lemire が、現代の CPU の分岐予測器がいくつの分岐を「�
 
 実務で役立つ教訓は、性能の測り方にあります。テストデータが分岐予測器の記憶できる範囲に収まると、CPU がパターンを学習してしまい、実データよりずっとよい数字が出ます。本番に近い計測結果が欲しければ、小さなデータセットを繰り返し使う代わりに、十分な量と多様性のあるデータを使う必要があります。
 
-### おまけ
+### Bonus
 
-**画像**
+**画像：**
 ![Different Types of Tests](https://substackcdn.com/image/fetch/$s_!tS1T!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F958d36d9-6b19-4949-b6a6-6aa614ede834_2508x2960.jpeg)
 ![How Single Sign-On (SSO) Works](https://substackcdn.com/image/fetch/$s_!c4WE!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fd86cd367-494f-4031-9793-f27e6142e54b_2508x3000.png)
 ![How LLMs Use AI Agents with Deep Research](https://substackcdn.com/image/fetch/$s_!em-f!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F7e7e23e9-2a5a-4b06-a3fa-ccb6c5493f1d_2508x3000.png)
@@ -65,4 +65,4 @@ Daniel Lemire が、現代の CPU の分岐予測器がいくつの分岐を「�
 
 ---
 
-*この記事は 2026 年 9 月 27 日に Claude Code（Opus 5.5）で書き直し、2026 年 11 月 9 日に Codex（GPT 6.1 Sol）でレビュー・修正し、2026 年 11 月 16 日に Claude Code（Sonnet 5.5）で再確認しました。*
+*この記事は 2026 年 9 月 27 日に Claude Code と Opus 5.5 で書き直され、2026 年 11 月 9 日に Codex と GPT 6.1 Sol でレビュー・編集され、2026 年 11 月 16 日に Claude Code と Sonnet 5.5 で再確認されました。*

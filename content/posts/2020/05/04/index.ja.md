@@ -18,7 +18,7 @@ Include = /etc/pacman.d/mirrorlist
 続いてシステムを更新します。
 
 ```shell
-yay (hoặc sudo pacman -Syyu)
+yay (または sudo pacman -Syyu)
 ```
 
 ## Steam をインストールする
@@ -31,7 +31,7 @@ yay -S steam
 
 ## ディスクリート GPU で遊ぶ
 
-ノート PC で Linux を使う人はディスクリート GPU をあまり気にしません。そもそも当時は Linux でゲームをするのも少し珍しかったですね :v。ただ、Steam のゲームの起動オプションを次のように設定すれば、ディスクリート GPU を使えます。
+ノート PC で Linux を使う人は、たぶんディスクリート GPU をあまり気にしないでしょう（そもそも Linux を入れてゲームをするのも少し変わっていますよね :v）。ただ、Steam のゲームの起動オプションを次のように設定すれば、ディスクリート GPU を使えます。
 
 ```shell
 DRI_PRIME=1 %command%

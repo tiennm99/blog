@@ -25,7 +25,7 @@ menu:
 
 AgentKit 原名 ClaudeKit，为 Claude Code、Codex 和 GitHub Copilot 等编程助手提供技能、命令和工作流程。
 
-通过推荐链接首次购买可享 **20% 折扣**。 推荐码：`BWA910UK`。
+通过推荐链接首次购买可享 **20% 折扣**。推荐码：`BWA910UK`。
 
 ## AI 编程套餐和模型 API {#ai-coding-platforms--llm-apis}
 

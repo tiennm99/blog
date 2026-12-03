@@ -5,11 +5,11 @@ tags: ["AI-Assisted", "AI Agents", "Software Engineering", "Performance", "Algor
 categories: ["Newsletter"]
 ---
 
-*请欣赏第 136 期 Newsletter。*
+*欢迎阅读 Newsletter #136。*
 
 ## [Fast and Hard Code](https://lucumr.pocoo.org/2026/8/22/fast-hard-code/)
 
-Armin Ronacher 认为，「编程已经解决」这个梗无论有几分真，熟不熟悉某门语言已经没那么重要了。让人费劲的地方不一定会拦住智能体，所以有了 LLM 后，语言选择的后果远没有从前那么大。不喜欢就用另一门语言重写，哪怕自己从没学过。人们也因此更容易按照一门语言的形象和宣传来选。他看到不少以前不会选 Rust 的人已经在发布 Rust 代码。他把这部分归因于两个近来的趋势：人们更常讨论软件速度，也发现 LLM 很擅长在维持原有行为的前提下优化代码。
+Armin Ronacher 认为，「编程已经解决」这个梗无论有几分真，熟不熟悉某门语言已经没那么重要了。对人造成的阻力拦不住智能体，所以有了 LLM 后，语言选择的后果远没有从前那么大。不喜欢就用另一门语言重写，哪怕自己从没学过。人们也因此更容易按照一门语言的形象和宣传来选。他看到不少以前不会选 Rust 的人已经在发布 Rust 代码。他把这部分归因于两个近来的趋势：人们更常讨论软件速度，也发现 LLM 很擅长在维持原有行为的前提下优化代码。
 
 Mitchell Hashimoto、Charlie Marsh、Jarred Sumner 和 Daniel Lemire 一向看重性能，也都乐于让智能体写代码。有了 autoresearch 一类工具，其他人也能把优化工作交给智能体。越来越多追求快和小的项目选用「难写的语言」。受益的不只是 Rust，连核心社区对 AI 颇为抵触的 Zig 也一样。Cloudflare 的 Artifacts 服务用完全由 Zig 编写的 Git 协议引擎，编译成约 100 KB 的 WebAssembly；Vercel 则推出了 Zig 编写的编程智能体 fx。还有人用 DWARF、eBPF、自写网络驱动、密码学和非常老的硬件做出了令人印象深刻的东西，这些领域以前常常遥不可及。世界也许会多出一些粗制滥造的产物，但想把软件做得又快又小的开发者也会更多。
 
@@ -21,7 +21,7 @@ Philip Su 回忆了 16 年前的经历。他在 Microsoft 工作 12 年后，成
 
 ## [AI is removing the middle class of software engineering](https://blog.florianherrengt.com/ai-removing-middle-class-software-engineering.html)
 
-Florian Herrengt 以一个 2026 年常见的画面开篇。周一早晨，资深工程师打开电脑，发现七个待审 PR，第一个就有 24,000 多行，描述也是 AI 写的。一个古怪的缺陷第四次出现时，写功能的人解释不了数据从哪儿来，只能再问 Claude。作者认为，AI 移除了速度限制，让工程文化薄弱的项目更快失败。令人担心的是，缺少经验的人看过去还会觉得一切正常。坏决定也很难撤回，例如 LLM 花十分钟加一张表，等真实数据进来再删表，就需要周密的迁移计划。
+Florian Herrengt 以一个 2026 年常见的画面开篇。周一早晨，资深工程师打开电脑，发现七个待审 PR，第一个就有 24,000 多行，描述也是 AI 写的。一个古怪的缺陷第四次出现时，写功能的人解释不了数据从哪儿来，只能再问 Claude。作者认为，AI 移除了速度限制，让工程文化薄弱的项目更快失败。可悲的是，在缺少经验的人看来，一切似乎仍在正常运行。坏决定也很难撤回，例如 LLM 花十分钟加一张表，等真实数据进来再删表，就需要周密的迁移计划。
 
 能力不足的工程师一直都有，变化在于速度，就像以每小时 30 公里撞车和以每小时 200 公里撞车的区别。代码审查、测试和 CI 还在，但它们是为不可能一下生成海量改动的时代设计的。一天出十个 PR 的人，或许只是把工作甩给团队里最难替代的人。作者预测 AI 将拉大薪资差距：优秀工程师借 AI 提速后更值钱，而缺乏判断力、无法评估 LLM 建议的人更难获聘。他自己每天都用 AI，问题在于有人用它代替理解，而非帮助自己建立理解。
 
@@ -33,9 +33,9 @@ yy 的主要区别是只需与预计算的 10 的幂相乘一次，而传统 Sch
 
 ## [Quake Shareware, a CD-ROM just a little too full](https://fabiensanglard.net/quake_shareware_cd/index.html)
 
-Fabien Sanglard 回顾了 Quake 1996 年的共享软件光盘。1990 年代中期，640 MiB 的 CD-ROM 远比开发团队制作的游戏素材大。Quake 共享版只占 22 MiB，于是 id Software 用剩余空间装下自家全套游戏的加密版本。玩家花 9.95 美元买光盘，拨打 1-800-ID-GAMES，在电话中提供一次性挑战码，付款后收到解锁序列号。挑战码每次启动都会改变，以防重放。TestDrive Corp 提供的保护工具会改写 EXE 的开头，并把原始头部加密保存。光盘上架仅 39 天，GNOMON 就发布了能解锁盘上所有游戏的 QCRACK.EXE。《Masters of Doom》记载，id 最后有近 15 万张光盘滞销在仓库里。
+Fabien Sanglard 回顾了 Quake 1996 年的共享软件光盘。1990 年代中期，640 MiB 的 CD-ROM 远比开发团队制作的游戏素材大。Quake 共享版只占 22 MiB，于是 id Software 用剩余空间装下自家全套游戏的加密版本。玩家花 9.95 美元买光盘，拨打 1-800-ID-GAMES，向接线员报出 CHALLENGE 码，付款后收到用于解锁的 SERIAL 码。CHALLENGE 码每次运行都会变化，以防重放攻击。TestDrive Corp 提供的加锁工具会“改造”EXE 文件：覆盖开头的 32 KiB，并把原始头部加密成单独的文件。光盘上架仅 39 天，黑客组织 GNOMON 就发布了 QCRACK.EXE，能根据 CHALLENGE 为盘上所有游戏自动生成 SERIAL。《Masters of Doom》记载，id 最后有近 15 万张光盘滞销在仓库里。
 
-防护的根本问题是，序列号只是表示已付款，机制本身没有真正的秘密。光盘上的解锁程序已经具备本地验证所需的信息，整套保护因而只能寄希望于实现不被看穿。作者还发现了其他疏漏：SKU.17 中「Final」的大小写写错，导致 Final DOOM 无法通过热线解锁；这份加密文件的明文副本 SKU.TXT 就在光盘上。他用「Fab 剃刀」解释：凡能归因于时间压力的，就别归咎于愚蠢。
+漏洞在于 SERIAL 不含任何秘密，它只是已付款的凭证。光盘上的解锁程序 FLOW.EXE 自己就能根据 CHALLENGE 算出 SERIAL，再与用户输入的值比较，因此整套保护只能依靠隐匿式安全（security by obscurity）。作者还发现了其他疏漏：SKU.17 中「Final」的大小写写错，导致 Final DOOM 无法通过热线解锁；这份加密文件的明文副本 SKU.TXT 就在光盘上。他用「Fab 剃刀」解释：凡能归因于时间压力的，就别归咎于愚蠢。
 
 ## [How Instacart Built a Modern Search Infrastructure on Postgres](https://tech.instacart.com/how-instacart-built-a-modern-search-infrastructure-on-postgres-c528fa601d54)
 
@@ -53,11 +53,11 @@ Daniel Stenberg 讲起 curl 终于在 curl.se/perf 有了公开性能测试。�
 
 ngrok 的 Annie Sexton 用一组交互演示讲解数据压缩，最后得出结论：压缩就是预测，而 LLM 也是压缩器。压缩靠的是利用重复和冗余，例如游程编码用「字符和重复次数」替代一串相同字符。压缩器有三部分：变换负责准备数据，模型给每个符号分配概率，熵编码器把概率变成比特流。算术编码按每个符号的概率逐步缩小 0 到 1 的区间，整条消息最终变成一个数。熵是概率的 −log₂ 的平均值，也是无损压缩的理论下限。gzip 和 Brotli 使用的 Huffman 编码给常见符号较短的代码，但只能使用整数长度的比特。
 
-考虑上下文后，概率会更准。「U」在英语里很少见，通常却会跟在「Q」后面。LLM 同样会预测下一 token 的概率分布。编码实际出现的 token 需要 −log₂ 概率个比特，因此猜得准且有把握时成本低，自信地猜错就很贵。拿狄更斯的一段文本来说，一阶模型压到原来的 24%，GPT-2 加算术编码只需 10%。日常压缩不使用 LLM，因为两端都需要数 GB 权重。无损压缩技术本身已基本成熟，剩下的问题是怎样改善预测器。训练 LLM 降低交叉熵，也就是在训练压缩器。
+考虑上下文后，概率会更准。「U」在英语里很少见，但在「Q」之后几乎必然出现。LLM 同样会预测下一 token 的概率分布。编码实际出现的 token 需要 −log₂ 概率个比特，因此猜得准且有把握时成本低，自信地猜错就很贵。拿狄更斯的一段文本来说，一阶模型压到原来的 24%，GPT-2 加算术编码只需 10%。日常压缩不使用 LLM，因为两端都需要数 GB 权重。无损压缩技术本身已基本成熟，剩下的问题是怎样改善预测器。训练 LLM 降低交叉熵，也就是在训练压缩器。
 
 ## [How Anthropic Builds And How Engineering Will Change Soon](https://www.developing.dev/p/how-anthropic-builds-and-how-engineering)
 
-Ryan Peterman 与 Claude Code 团队的工程师 Thariq Shihipar 聊了聊 Anthropic 如何在开发中使用模型。入门时，先把 Claude 当成一起思考的同事，给足背景，再尝试把工作提升一个抽象层次：构建能构建系统的系统。Thariq 认为，模型能力越强、运行越久，执行框架越重要。需要 Auto mode、沙箱或 Artifacts 等软件让操作更安全、成果也更容易呈现。他用 Fable 做规划、头脑风暴和详细规格，再用 Claude Opus 5 实现。只要有好的技能和验证流程，建立系统自动向 Claude 发出指令的循环工程，能让团队跟进以前顾不过来的 issue。
+Ryan Peterman 与 Claude Code 团队的工程师 Thariq Shihipar 聊了聊 Anthropic 如何在开发中使用模型。入门时，先把 Claude 当成一起思考的同事，给足背景，再尝试把工作提升一个抽象层次：构建能构建系统的系统，而不只是构建产品。Thariq 认为，执行框架只会越来越重要，而不是变得不重要：模型能力越强、运行越久，就越需要 Auto mode、沙箱或 Artifacts 等复杂软件来保证安全工作并呈现成果。他用 Fable 做规划、头脑风暴和详细规格，再用 Claude Opus 5 实现。只要有好的技能和验证流程，建立系统自动向 Claude 发出指令的循环工程，能让团队跟进以前顾不过来的 issue。
 
 他的写作规则是，只有愿意把提示词也给人看时，才把模型产出发出去。数据报告可以让 Claude 写，建议内部发展方向的长文几乎总是人写。维护代码时，命名和风格没以前重要了，更需要简化代码的技能，也需要约 100 倍于以前的测试代码。为了减少故障，Anthropic 希望有一个能重放请求、到处做混沌测试的理想环境。学习写代码仍然值得，因为只有懂技术的人才能评价软件的好坏。「编程已经解决」只意味着编程不像过去那样难以预测。
 
@@ -67,13 +67,13 @@ Ryan Peterman 与 Claude Code 团队的工程师 Thariq Shihipar 聊了聊 Anthr
 
 V2 使用定点算术：乘以 2³²/3600 + 1，用高 32 位求小时，再把低位乘以 60 求分，秒数同理。V3 沿用上一篇的取模技巧，根据 60 = 64 − 4 用 `(time + 4*tmin) % 64` 求秒。此外还有处理毫秒、闰秒、ARM NEON SIMD 的版本，以及 Consroe 的 SWAR 变体。Apple M4 Pro 上，V1、V2、V3 分别花费 Neri 版本的 0.65、0.64 和 0.60 倍时间。Ryzen 9 9950X3D 配合 Clang 时，V2 和 V3 只需 0.49 倍时间。这些技巧已用于 Java 的 ITU 库和 Elixir。快速变体只在有限的输入范围内正确，性能也因平台而异。作者推荐大多数库选各方面最均衡的 V2。
 
-### 补充
+### Bonus
 
-**视频**
+**视频：**
 [HTTP vs HTTPS Explained](https://www.youtube.com/watch?v=WvSVSbGo0wI)
 > ByteByteGo 的视频比较了 HTTP 和 HTTPS，解释 HTTPS 如何用 TLS 加密数据并验证服务器，让浏览器与网站之间的连接更安全。
 
-**图片**
+**图片：**
 ![Top 12 Agent Skills You Should Know](https://substackcdn.com/image/fetch/$s_!6j7M!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F2d0d1c6c-a864-4b20-b1fc-2d86c8ad2fab_2484x3002.png)
 ![9 Types of API Testing](https://substackcdn.com/image/fetch/$s_!m1c9!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F8b053abe-404e-4bca-8e49-52a47392ab83_2484x3002.png)
 ![Forward Proxy, Reverse Proxy, and API Gateway Explained](https://substackcdn.com/image/fetch/$s_!4xag!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fac1ed471-18f6-45dd-ad5f-02bc6d96d375_2484x3002.png)

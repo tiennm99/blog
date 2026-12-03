@@ -29,7 +29,7 @@ Diwank 分享了使用 Claude 编写真正在生产环境运行的代码的经�
 
 Flask-SocketIO 等常用 Python 库的作者 Miguel Grinberg 解释了为什么生成代码的 AI 工具和智能体不适合他。主要原因是这些工具没能让他做得更快。放进生产环境的代码始终由他负责，所以无论是否使用 AI，在 commit 之前，他都得仔细阅读并理解每一行。审查 AI 编写的代码，与自己写花的时间一样多，有时还更久。原以为“省下”的时间，在这个必经的审查环节里就被抵消了。
 
-Grinberg 也反驳了把 AI 比作实习生的说法。实习生会不断学习，逐渐能独立工作，而在他看来，AI 工具没有跨会话的记忆。每次新任务都要回到起点，像个失忆的实习生。他把学习新语言和新框架看成乐趣，也是在为职业生涯投资。开源社区的贡献虽然同样需要认真审查，却也带来了 AI 给不了的东西，人与人之间的真实互动、反馈和帮助项目进步的新想法。
+Grinberg 也反驳了把 AI 比作实习生的说法。实习生会不断学习，逐渐能独立工作，而在他看来，AI 工具没有跨会话的记忆。每次新任务都要回到起点，像个失忆的实习生。他把学习新语言和新框架看成乐趣，也是在为职业生涯投资，而不是需要交给 AI 的障碍。开源社区的贡献虽然同样需要认真审查，却也带来了 AI 给不了的东西，人与人之间的真实互动、反馈和帮助项目进步的新想法。
 
 ## [AI coding assistants aren't really making devs feel more productive](https://leaddev.com/velocity/ai-coding-assistants-arent-really-making-devs-feel-more-productive)
 

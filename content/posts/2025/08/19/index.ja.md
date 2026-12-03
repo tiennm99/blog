@@ -4,7 +4,7 @@ date: 2025-08-19
 tags: ["ByteByteGo", "System Design"]
 ---
 
-*最近のニュースレターをよく読んでいる方は、「おまけ：[ByteByteGo](https://bytebytego.com/) の面白い図」が姿を消したことに気づいたかもしれません。実は画像だけは AI エージェントに任せず手作業で貼っているので、見かけた図をずっとスルーしていました。だいぶたまったので一気に放出します、へへ。とはいえ本当に多いので、第 2 弾、第 3 弾と続くかも :v。前置きはこのくらいにして、今回の ByteByteGo の図をどうぞ。*
+*最近のニュースレターをよく読んでいる方は、「Bonus：[ByteByteGo](https://bytebytego.com/) の面白い画像」が姿を消したことに気づいたかもしれません。実は画像だけは AI エージェントに任せず手作業で貼っているので、見かけた図をずっとスルーしていました。だいぶたまったので一気に放出します、へへ。とはいえ本当に多いので、第 2 弾、第 3 弾と続くかも :v。前置きはこのくらいにして、今回の ByteByteGo の図をどうぞ。*
 
 ![How to Learn API Development?](https://substack-post-media.s3.amazonaws.com/public/images/3eedbbd4-e0a4-4519-be5c-ee0c644df55f_1280x1502.gif)
 

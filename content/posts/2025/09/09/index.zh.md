@@ -27,7 +27,7 @@ samwho.dev 上的这篇文章用许多浏览器内的互动示例直观介绍了
 
 ## [Personal AI Evaluations August 2025](https://darkcoding.net/software/personal-ai-evals-aug-2025/)
 
-Graham King 按个人需要评估大型语言模型（LLM）。他从 bash 历史里的 130 条提示词中选出 12 个问题，分为四组，包括编程、系统管理、技术解释，以及常识和创作。随后通过 OpenRouter 在 11 个模型上运行这些问题，包括 Claude Sonnet 4、DeepSeek、Gemini 2.5 Flash 和 Pro、Kimi K2、GPT-OSS-120B、Qwen3 和 GLM 4.5。他用 Rust 编写工具，在评分时隐藏回答来自哪个模型，同时记录各模型的成本、延迟和吞吐量。
+Graham King 按个人需要评估大型语言模型（LLM），而不是依赖排行榜。他从 bash 历史里的 130 条提示词中选出 12 个问题，分为四组，包括编程、系统管理、技术解释，以及常识和创作。随后通过 OpenRouter 在 11 个模型上运行这些问题，包括 Claude Sonnet 4、DeepSeek、Gemini 2.5 Flash 和 Pro、Kimi K2、GPT-OSS-120B、Qwen3 和 GLM 4.5。他用 Rust 编写工具，在评分时隐藏回答来自哪个模型，同时记录各模型的成本、延迟和吞吐量。
 
 主要结论是，多数模型的答案都不错，因此成本和延迟才是决定因素。Gemini 2.5 Pro 和 Claude Sonnet 等闭源模型毫无优势，甚至经常表现比开放模型差，价格却高得多。Gemini 2.5 Flash 最快。Kimi K2、Qwen3 和 DeepSeek 属于最便宜的一组。两款 DeepSeek 和两款 Qwen3 模型的平均准确率最高。推理模式（reasoning）很少有帮助，写诗是个例外。整个测试只记录到一次“幻觉”，即 GPT-OSS-120B 编造了一部不存在的电影。为此，作者用 tmux 同时问多个模型，日常问题用 DeepSeek，需要第二种意见时加上 Gemini Flash 和 Qwen3，问题难时则用推理模型。
 

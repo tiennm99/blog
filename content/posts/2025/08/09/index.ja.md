@@ -66,7 +66,7 @@ Colton は、SNS で「AI を使うエンジニアは生産性が 10〜100 倍�
 }
 ```
 
-デバッグのコツとして、PostToolUse フックで入力 JSON 全体をファイルに記録し、Claude が何を渡すかを確認する方法も紹介します。`/hooks` コマンドでは、設定を表示し、編集できます。著者によると、フックを使うと Claude Code が開発ワークフローの調整役になり、コードと一緒に管理される一貫した品質チェックを、チーム全員で使えます。
+デバッグのコツとして、PostToolUse フックで入力 JSON 全体をファイルに記録し、Claude が何を渡すかを確認する方法も紹介します。`/hooks` コマンドでは、設定を表示し、編集できます。著者によると、フックを使うと Claude Code がアシスタントから開発ワークフローの調整役に変わり、コードと一緒に管理される一貫した品質チェックを、チーム全員で使えます。
 
 ## [What the Hell is GetOpaque in Java](https://mlangc.github.io/java/concurrency/2025/08/03/what-the-hell-is-get-opaque.html)
 
@@ -90,7 +90,7 @@ Matt Holden は、数百行あった `CLAUDE.md` を 13 行に縮めた方法を
 
 Markus Westergren は、Java に懐疑的だった頃から支持するようになるまでの 25 年を振り返ります。アセンブラーと C に慣れていた 1999 年に初めて Java に触れたときは、重く、自動でメモリを管理する仕組みも信頼できないと感じ、キャリアの最初の 8 年は C を使い続けました。SCJP 6 の資格取得に向けて勉強し、Java が大きく成熟したと知ったことが転機です。Java の強みは、理解する負担を減らす方向に進化することだと述べています。たとえばジェネリクスを使えば、リストに何が入るかがすぐ分かります。現代の Java にはレコード、シールインターフェース、switch のパターンマッチング、仮想スレッドもあります。後方互換性も大きな利点です。著者が Java 1.4 から Java 7 に移した業務アプリケーションは、大きく書き直さずに現在も Java 21 で動きます。今日学ぶスキルも長く使い続けられます。
 
-Java のエコシステムは、選択肢が多くても混乱していません。Oracle、Azul Zulu、Red Hat、Amazon Corretto などの JDK ディストリビューション、Spring Boot、Quarkus、Jakarta EE などのフレームワーク、Maven や Gradle などのビルドツールがあります。初心者には Java 17 または 21 から始め、オブジェクト指向プログラミング、コレクションライブラリ、例外処理、並行プログラミングの基礎を身につけるよう勧めています。実用的なプロジェクトを作り、コミュニティに参加し、Maven、JUnit、Spring Boot にも慣れます。2025 年の Java は、停滞せずに安定し、大きな混乱を起こさずに進化するという、珍しい性質を持っています。
+Java のエコシステムは、選択肢が多くても混乱していません。Oracle、Azul Zulu、Red Hat、Amazon Corretto などの JDK ディストリビューション、Spring Boot、Quarkus、Jakarta EE などのフレームワーク、Maven や Gradle などのビルドツールがあります。初心者には Java 17 または 21 から始め、オブジェクト指向プログラミング、コレクションライブラリ、例外処理、並行プログラミングの基礎を身につけるよう勧めています。実用的なプロジェクトを作り、コミュニティに参加し、Maven、JUnit、Spring Boot にも慣れることを勧めています。2025 年の Java は、停滞せずに安定し、大きな混乱を起こさずに進化するという、珍しい性質を持っています。
 
 ## [Why You Should Rethink Legacy and Consider Event-Driven Architecture](https://blog.scottlogic.com/2025/08/06/rethink-legacy-consider-event-driven-architecture.html)
 

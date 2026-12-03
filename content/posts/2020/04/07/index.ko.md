@@ -14,7 +14,7 @@ tags: [ "Arch", "Linux" ]
 
 먼저 Arch Linux 공식 사이트에서 최신 설치 이미지를 내려받습니다. <https://www.archlinux.org/download/>
 
-Windows에서는 Rufus로 설치 미디어를 만듭니다. 기본 BIOS 부팅 모드를 선택하면 BIOS와 UEFI에서 모두 부팅할 수 있습니다. UEFI 전용을 고르면 오히려 부팅이 안 될 때도 있어요 :v. Linux에서는 `dd if=<đường dẫn đến file .iso> of=/dev/sdX bs=1MB` 명령을 사용할 수 있습니다. 여기서 sdX는 USB 드라이브입니다. Disks(`gnome-disks`) 같은 GUI 도구에서 Restore Disk Image...를 선택해도 됩니다.
+Windows에서는 Rufus로 설치 미디어를 만듭니다. 기본 BIOS 부팅 모드를 선택하면 BIOS와 UEFI에서 모두 부팅할 수 있습니다. UEFI 전용을 고르면 오히려 부팅이 안 될 때도 있어요 :v. Linux에서는 `dd if=<.iso 파일 경로> of=/dev/sdX bs=1MB` 명령을 사용할 수 있습니다. 여기서 sdX는 USB 드라이브입니다. Disks(`gnome-disks`) 같은 GUI 도구에서 Restore Disk Image...를 선택해도 됩니다.
 
 ## 네트워크 설정하기
 

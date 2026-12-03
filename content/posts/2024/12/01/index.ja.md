@@ -16,6 +16,6 @@ Oracle Cloud のセットアップ時にブート・ボリュームを 200 GB �
 sudo /usr/libexec/oci-growfs -y
 ```
 
-参考資料
+参考資料：
 - [https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/resizingavolume.htm](https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/resizingavolume.htm)
 - [https://docs.oracle.com/en-us/iaas/oracle-linux/oci-utils/index.htm#oci-growfs](https://docs.oracle.com/en-us/iaas/oracle-linux/oci-utils/index.htm#oci-growfs)

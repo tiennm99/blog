@@ -49,9 +49,9 @@ ZAR の CTO、Obie Fernandez は、Claude Code に一つのプロンプトを渡
 
 大事なのは「システムのことを一切考えない」ことです。Claude とは自然に会話し、多くの場合は Wispr Flow で音声入力します。Claude Code のセッションは常に少なくとも一つ開いておきます。仕事が重なればセッションを増やし、複数の会議を同時に準備します。「morning sync」で予定と優先事項を整理し、「prep for 1:1 with Daniel」でこれまでのやり取りを振り返って議題を提案させ、「log decision about X」で決定を構造化して記録します。会議後は文字起こしを貼るだけで、Claude がメモとタスク一覧を作ります。Rube/MCP を Calendar、Slack、Twitter、Linear と連携することは欠かせません。作業の文脈を切り替えず、Claude が直接操作できるからです。Fernandez は、いずれすべての知識労働者に同様の仕組みが必要になり、導入をためらう人は取り残されると考えています。
 
-### おまけ
+### Bonus
 
-**画像**
+**画像：**
 ![Monolithic vs Microservices vs Serverless](https://substackcdn.com/image/fetch/$s_!OXGA!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F6025205d-78d1-4aa9-b2ba-281d1b9fc57e_2484x3002.png)
 ![CLI vs MCP](https://substackcdn.com/image/fetch/$s_!70vn!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F71e475fe-34fa-44f8-a564-02f946456588_2508x3042.png)
 ![Comparing 5 Major Coding Agents](https://substackcdn.com/image/fetch/$s_!INti!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F29e4bde9-65ea-4d95-bc99-1802e4f74448_2484x3002.png)
@@ -59,4 +59,4 @@ ZAR の CTO、Obie Fernandez は、Claude Code に一つのプロンプトを渡
 
 ---
 
-*この記事は 2026 年 9 月 27 日に Claude Code（Opus 5.5）で書き直し、2026 年 11 月 9 日に Codex（GPT 6.1 Sol）でレビュー・修正し、2026 年 11 月 16 日に Claude Code（Sonnet 5.5）で再確認しました。*
+*この記事は 2026 年 9 月 27 日に Claude Code と Opus 5.5 で書き直され、2026 年 11 月 9 日に Codex と GPT 6.1 Sol でレビュー・編集され、2026 年 11 月 16 日に Claude Code と Sonnet 5.5 で再確認されました。*

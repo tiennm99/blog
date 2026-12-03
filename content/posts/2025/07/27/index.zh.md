@@ -30,7 +30,7 @@ wsl --install
 
 ### 安装 Node.js
 
-虽然当时 [Claude Code 只要求 Node.js 18 或更高版本](https://docs.anthropic.com/en/docs/claude-code/setup#:~:text=Software%3A%20Node.js%2018%2B)，WSL 安装的 Ubuntu 24.04 默认提供的 nodejs 软件包也已经是 18.x，但我觉得还是用最新的 Node.js LTS 更好，当时是 22.x。说不定以后 Claude Code 改了要求，我还能继续用呢 :v 所以下面按这份指南来装。<https://nodesource.com/products/distributions>
+虽然目前 [Claude Code 只要求 Node.js 18 或更高版本](https://docs.anthropic.com/en/docs/claude-code/setup#:~:text=Software%3A%20Node.js%2018%2B)，WSL 安装的 Ubuntu 24.04 默认提供的 nodejs 软件包也已经是 18.x，但我觉得还是用最新的 Node.js LTS 更好，目前是 22.x。说不定以后 Claude Code 改了要求，我还能继续用呢 :v 所以下面按这份指南来装。<https://nodesource.com/products/distributions>
 
 简要命令如下。
 
@@ -88,7 +88,7 @@ claude mcp add -s project serena -- uvx --from git+https://github.com/oraios/ser
 
 ## 为 Java 项目配置 Serena
 
-当时 [Serena 在 Linux 和 macOS 上处理 Java 项目存在问题](https://github.com/oraios/serena?tab=readme-ov-file#claude-code:~:text=There%20may%20be%20issues%20with%20java%20on%20macos%20and%20linux)。我用一个 Gradle 项目试过，常常因为权限错误而跑不了 java 命令。可同一条命令在终端里能正常运行，路径和 chmod 之类也没有问题。所以这里有个土办法，在 Windows 上运行 Serena，再让 Serena MCP 客户端通过 SSE 连过去。具体步骤如下。
+目前 [Serena 在 Linux 和 macOS 上处理 Java 项目存在问题](https://github.com/oraios/serena?tab=readme-ov-file#claude-code:~:text=There%20may%20be%20issues%20with%20java%20on%20macos%20and%20linux)。我用一个 Gradle 项目试过，常常因为权限错误而跑不了 java 命令。可同一条命令在终端里能正常运行，路径和 chmod 之类也没有问题。所以这里有个土办法，在 Windows 上运行 Serena，再让 Serena MCP 客户端通过 SSE 连过去。具体步骤如下。
 
 ### 在 Windows 中操作
 
@@ -132,7 +132,7 @@ ip route show | grep -i default | awk '{ print $3}'
 
 记下输出里的 IP。比如我这里是 `172.21.0.1`。
 
-**说明。** 用 WSL1 的话，IP 就是 127.0.0.1。
+**说明：** 用 WSL1 的话，IP 就是 127.0.0.1。
 
 #### 配置 Serena MCP 客户端
 
@@ -146,7 +146,7 @@ claude mcp add -s project --transport sse serena http://172.21.0.1:9121/sse
 
 接着运行 `claude`，就能连到宿主机上运行的 MCP 服务端了。
 
-**注意。** Java 项目的 Serena 初始化比较慢，可能要几分钟。可以在仪表盘上看进度，默认地址是 <http://127.0.0.1:24282/dashboard/index.html>。
+**注意：** Java 项目的 Serena 初始化比较慢，可能要几分钟。可以在仪表盘上看进度，默认地址是 <http://127.0.0.1:24282/dashboard/index.html>。
 
 ## 总结
 

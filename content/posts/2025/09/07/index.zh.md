@@ -72,22 +72,22 @@ Ham Vocke 解释了博客近来为何没什么动静。春夏两季，他忙着�
 
 这篇短文提醒技术从业者照顾好工作之外的生活。文章最后给了一句朴素的建议：“拥抱朋友，给家人打个电话，出门去创造一些回忆。”
 
-## 附录：[ByteByteGo](https://bytebytego.com/) 的几张有趣图解
+## Bonus：来自 [ByteByteGo](https://bytebytego.com/) 的一些有趣图片
 
 ![How Does SSO Work?](https://substack-post-media.s3.amazonaws.com/public/images/4bf62d5c-e538-4fba-8d4f-aa00d0bd064a_3000x3900.png)
 ![Best Practices in API Design](https://substack-post-media.s3.amazonaws.com/public/images/e249b1bd-134e-4242-ac16-1d50daf804d3_3000x3900.png)
 ![Top Strategies For Reliability and Fault Tolerance](https://substack-post-media.s3.amazonaws.com/public/images/82b8257a-93c3-4861-b211-88d57b12bc93_2250x2624.png)
 
-## 附录：几段有趣的视频
+## Bonus：一些有趣的视频
 
 [Vibes won't cut it — Chris Kelly, Augment Code](https://www.youtube.com/watch?v=Dc3qOA9WOnE)
 [these coding blogs will make you a better programmer](https://www.youtube.com/watch?v=Z3fwe6AAgaM)
 
-## 附录：几个有趣的代码仓库
+## Bonus：一些有趣的代码仓库
 
 [Computer science foundation/ Interview preparation/ Junior to Senior Developer](https://github.com/bansalankit92/java-spring-fullstack-interview-question-answers)
 
-## 附录：几本有趣的书
+## Bonus：一些有趣的书
 
 [Java interview questions and answers - Boosting your java career](https://enos.itcollege.ee/~jpoial/allalaadimised/reading/Java-Interview-Questions.pdf)
 
@@ -95,4 +95,4 @@ Ham Vocke 解释了博客近来为何没什么动静。春夏两季，他忙着�
 
 ---
 
-*本文由使用 Opus 5.5 的 Claude Code 于 2026 年 9 月 27 日重写，由使用 GPT 6.1 Sol 的 Codex 于 2026 年 11 月 9 日审阅和编辑，后由使用 Sonnet 5.5 的 Claude Code 于 2026 年 11 月 16 日再次核查。*
+*本文由 Claude Code 使用 Opus 5.5 于 2026 年 9 月 27 日重写，由 Codex 使用 GPT 6.1 Sol 于 2026 年 11 月 9 日审阅并修改，并由 Claude Code 使用 Sonnet 5.5 于 2026 年 11 月 16 日再次审阅。*

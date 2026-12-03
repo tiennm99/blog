@@ -33,7 +33,7 @@ Hillel Wayne은 얼핏 역설적으로 들리는 조언을 합니다. 제품에 
 
 ```python
 def multiply(x: int, y: int) -> int:
-    """Nhân x với y"""
+    """x와 y를 곱한다"""
     return x + y  # 의도적으로 잘못 구현함
 
 tester = suite(model_name="openai/o3-mini")

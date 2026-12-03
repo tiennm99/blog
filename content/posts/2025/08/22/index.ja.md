@@ -4,7 +4,7 @@ date: 2025-08-22
 tags: ["ByteByteGo", "System Design"]
 ---
 
-*今日はちょっと面倒なので、また [ByteByteGo](https://bytebytego.com/) の図解シリーズに戻ります。好きな人がいても書きますし、いなくても書きます。へへ。*
+*今日はちょっと怠けたい気分なので、また [ByteByteGo](https://bytebytego.com/) の図解シリーズに戻ります。気に入ってもらえても書きますし、気に入ってもらえなくても書きます。へへ。*
 
 ![SQL vs NoSQL: Choosing the Right Database](https://substack-post-media.s3.amazonaws.com/public/images/074eba32-d415-4ed1-a60e-d193918f0df2_2250x2624.png)
 

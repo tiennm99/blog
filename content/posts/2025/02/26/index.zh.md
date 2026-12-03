@@ -26,7 +26,7 @@ Git LFS 适用于以下几种情况：
 
 Git LFS 能减轻仓库负担，但也有一些限制：
 
-1. **GitHub 的流量和存储限制：** 写这篇文章时，GitHub Free 只为 Git LFS 提供 1 GB 存储空间和每月 1 GB 流量，超出会产生额外费用。
+1. **GitHub 的流量和存储限制：** GitHub Free 只为 Git LFS 提供 1 GB 存储空间和每月 1 GB 流量，超出会产生额外费用。
 
 2. **与 GitHub Pages 的兼容问题：** 从使用 LFS 的仓库部署 GitHub Pages 时，LFS 文件不会得到正确处理，可能导致链接失效、内容无法显示。
 

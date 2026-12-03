@@ -35,13 +35,13 @@ Bassim Eledath 提出了一个八级框架，描述开发团队如何逐步提�
 
 Vitalii Honchar 将规范驱动开发（spec-driven development）介绍为“vibe coding”之后的下一步。开发者从一开始就写好详细的技术规范，让 AI 按规范自行实现，省去在每项小改动中不断引导的工夫。流程依次分为四步：与 AI 一起用 Markdown 编写需求规范，让 AI 根据规范生成实施计划，把计划拆成便于管理的小任务，最后让 AI 执行全部任务，人工介入很少。作者用 GitHub Spec Kit 按这套流程初始化项目。
 
-与 vibe coding 相比，这种方法能让 AI 更贴合已定义的需求，从第一天起就有文档，开发者也能在 AI 实现时去做别的事。实际例子是 AgentD，一项在本地调度并运行 AI 智能体的服务。作者没有亲自写代码，花了约五小时就完成了，而手工开发需要几周。他认为，软件工程师应把重点转向架构思考、需求定义和质量验证，编码速度可以交给 AI。
+与 vibe coding 相比，这种方法能让 AI 更贴合已定义的需求，从第一天起就有文档，开发者也能在 AI 实现时去做别的事。实际例子是 AgentD，一项在本地调度并运行 AI 智能体的服务。作者没有亲自写代码，花了约五小时就完成了，而手工开发需要几周。他认为，软件工程师应把重点转向架构思考、需求定义和质量验证，而不是与 AI 比拼编码速度。
 
 ## [Go vs Java: The Minimalist vs The Enterprise Veteran](https://dev.to/adamthedeveloper/go-vs-java-the-minimalist-vs-the-enterprise-veteran-1gg3)
 
 文章比较了两门设计理念相反的语言。Go 走极简路线，没有类和继承，直到 2022 年才加入泛型。Java 则提供泛型、继承、接口和注解等丰富的工具。作者认为，Go 的简洁让新人第一天就能读懂代码。性能方面，Go 编译成原生二进制文件，启动时间以毫秒计，很适合在容器中运行的工作负载。Java 跑在 JVM 上，启动较慢，但服务运行一段时间后，JIT 会逐步优化代码。
 
-并发方面的差距已显著缩小。Go 的 goroutine 和 channel 本来就很轻量、简洁，而 Java 21 的虚拟线程也采用 M:N 调度，沿用熟悉的线程 API，尽管机制和限制仍与 goroutine 不同。生态方面，Java 有数百万个成熟的库，Spring 占据主导地位。Go 更重质量，标准库足以应付大部分任务。Go 适合做基础设施、CLI、微服务和云原生应用，Java 适合复杂的企业系统。两门语言各有优势，选择取决于项目要求和团队能力。
+并发方面的差距已显著缩小。Go 的 goroutine 和 channel 本来就很轻量、简洁，而 Java 21 的虚拟线程也采用 M:N 调度，沿用熟悉的线程 API，尽管机制和限制仍与 goroutine 不同。生态方面，Java 有数百万个成熟的库，Spring 占据主导地位。Go 更重质量，标准库足以应付大部分任务。Go 适合做基础设施、CLI、微服务和云原生应用，Java 适合复杂的企业系统。作者的结论是，没有哪门语言绝对占优，选择取决于项目要求和团队能力。
 
 ## [The ultimate guide to /goal](https://x.com/Saboo_Shubham_/status/2054988166541770782)
 

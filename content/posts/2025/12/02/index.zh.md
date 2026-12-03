@@ -31,7 +31,7 @@ max([]) # ValueError
 max([], default=5) # → 5
 ```
 
-Clojure 社区项目 clojuredocs.org 树立了一个榜样。用户给每个内置函数贡献示例，常把 `into`、`spit`、`map` 等相关函数一起用上，使例子更贴近实际。很少有项目备齐四类文档，所以作者往往不想点“Documentation”链接，怕打开的是自动生成、枯燥难读的 API 参考。他会改找教程，只为看示例，无需别人一步步带着做。
+Clojure 社区项目 clojuredocs.org 树立了一个榜样。用户给每个内置函数贡献示例，常把 `into`、`spit`、`map` 等相关函数一起用上，使例子更贴近实际。很少有项目备齐四类文档，所以作者往往不想点“Documentation”链接，怕打开的是自动生成、枯燥难读的 API 参考。他会改找教程，不是为了让人一步步带着做，而是为了看示例。
 
 ## [Hazardous States and Accidents](https://entropicthoughts.com/hazardous-states-and-accidents)
 
@@ -51,7 +51,7 @@ Mitchell Hashimoto 分享了使用 Amp 做智能体编程的完整过程，为 G
 
 他的流程包括与“oracle”一起规划、拆分任务、用独立会话清理代码、写文档和重构，编写模拟脚本测试更新流程，连接前端和后端，最后总要问智能体还有哪里能改进。他强调，必须亲手写一部分，并在合并前认真审查，自己不理解的代码绝不发布。整个过程用了 16 次会话，token 花费 15.98 美元，工作时间约 8 小时。作者认为这样比独自完成更快，尤其在调整 SwiftUI 界面时，而且他忙别的工作时，AI 还能继续做。
 
-## 附录：[ByteByteGo](https://bytebytego.com/) 的有趣图解
+## Bonus：来自 [ByteByteGo](https://bytebytego.com/) 的一些有趣图片
 
 ![A Guide to Microservices Architecture for Building Scalable Systems](https://substackcdn.com/image/fetch/$s_!lKZF!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fde422306-ef24-4d81-ac91-cb24ff284706_2250x2624.heic)
 
@@ -59,4 +59,4 @@ Mitchell Hashimoto 分享了使用 Amp 做智能体编程的完整过程，为 G
 
 ---
 
-*本文由使用 Opus 5.5 的 Claude Code 于 2026 年 9 月 27 日重写，由使用 GPT 6.1 Sol 的 Codex 于 2026 年 11 月 9 日审阅和编辑，后由使用 Sonnet 5.5 的 Claude Code 于 2026 年 11 月 16 日再次核查。*
+*本文由 Claude Code 使用 Opus 5.5 于 2026 年 9 月 27 日重写，由 Codex 使用 GPT 6.1 Sol 于 2026 年 11 月 9 日审阅并修改，并由 Claude Code 使用 Sonnet 5.5 于 2026 年 11 月 16 日再次审阅。*

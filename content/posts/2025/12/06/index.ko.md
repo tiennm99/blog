@@ -5,7 +5,7 @@ tags: ["AI-Assisted", "Caching", "Consistent Hashing", "Linux", "Java", "Perform
 categories: ["Newsletter"]
 ---
 
-*뉴스레터 #64를 즐겨 주세요. ~~이 글은 [Claude Code](https://github.com/anthropics/claude-code), [Claude Code Router](https://github.com/musistudio/claude-code-router), [iFlow Open Platform](https://platform.iflow.cn), Qwen3-Coder-Plus[^qwen3-coder-plus]를 사용해 작성했습니다.~~*
+*Newsletter #64를 즐겨 주세요. ~~이 글은 [Claude Code](https://github.com/anthropics/claude-code), [Claude Code Router](https://github.com/musistudio/claude-code-router), [iFlow Open Platform](https://platform.iflow.cn), Qwen3-Coder-Plus[^qwen3-coder-plus]를 사용해 작성했습니다.~~*
 
 [^qwen3-coder-plus]: ~~Qwen3-Coder-480B-A35B-Instruct~~
 
@@ -51,7 +51,7 @@ David Teller는 자신이 프로그래밍을 바라보는 방식을 바꾼 언�
 
 산업용 언어 중 Java는 충실한 표준 라이브러리와 좋은 문서, JVM이 인상적이었습니다. Erlang은 ‘실패하게 두라(let it fail)’는 철학과 분산 시스템용 액터 모델이 돋보였고, Coq는 명세를 타입으로, 프로그램을 형식 검증이 가능한 증명으로 바꿉니다. Opalang은 다계층 컴파일을 시도해 클라이언트, 서버, 데이터베이스용 코드를 자동으로 분리했습니다. Rust는 함수형 언어의 보장과 시스템 프로그래밍의 성능을 결합합니다. 저자는 연구용 언어의 많은 아이디어가 널리 쓰이는 소프트웨어로 들어왔다고 강조하며, 다음으로 큰 변화를 가져올 프로그래밍 모델을 여전히 기다립니다.
 
-## 보너스. [ByteByteGo](https://bytebytego.com/)의 흥미로운 그림
+## Bonus: [ByteByteGo](https://bytebytego.com/)의 흥미로운 이미지
 
 ![Docker vs Kubernetes](https://substack-post-media.s3.amazonaws.com/public/images/9cfa2d94-1602-47c2-8942-b585c1d8d285_2252x2752.jpeg)
 ![Batch vs Stream Processing](https://substackcdn.com/image/fetch/$s_!P-gB!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F8c9090b5-77c7-4f04-88bc-481df27de32d.tif)
@@ -60,7 +60,7 @@ David Teller는 자신이 프로그래밍을 바라보는 방식을 바꾼 언�
 ![How to Debug a Slow API?](https://substackcdn.com/image/fetch/$s_!-jEP!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fa7885eb0-3b6d-4be3-bbb7-332b3f9fc0e0_2360x2920.jpeg)
 ![Top Service-to-Service Communication Patterns](https://substackcdn.com/image/fetch/$s_!uW-M!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fd7494e44-82ec-43fc-bd7f-eabea7776dd1_2250x2624.png)
 
-*평가. 전체적으로 꽤 괜찮은 글입니다. 다만 요약이 조금 길어서 더 개선해야겠습니다.*
+*평가: 전체적으로 꽤 괜찮은 글입니다. 다만 요약이 조금 길어서 더 개선해야겠습니다.*
 
 ---
 

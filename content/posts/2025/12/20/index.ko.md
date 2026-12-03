@@ -5,7 +5,7 @@ tags: ["AI-Assisted", "Newsletter", "Go", "Databases", "Performance", "Caching",
 categories: ["Newsletter"]
 ---
 
-*~~최근에야 [OpenRouter에서 Claude Code 연동을 지원한다는 사실](https://openrouter.ai/docs/guides/guides/claude-code-integration)을 알게 돼서 오늘 써 봤어요. 이 글은 [Claude Code](https://claude.com/product/claude-code) + [Open Router](https://openrouter.ai/) + [Z.AI: GLM 4.5 Air (free)](https://openrouter.ai/z-ai/glm-4.5-air:free)로 작성했습니다.~~ Newsletter #73을 즐겨 주세요.*
+*~~최근에야 [OpenRouter에서 Claude Code 연동을 지원한다는 사실](https://openrouter.ai/docs/guides/guides/claude-code-integration)을 알게 돼서 오늘 써 봤어요. 이 글은 [Claude Code](https://claude.com/product/claude-code) + [Open Router](https://openrouter.ai/) + [Z.AI: GLM 4.5 Air (free)](https://openrouter.ai/z-ai/glm-4.5-air:free)로 작성했어요.~~ Newsletter #73을 즐겨 주세요.*
 
 ## [System Design Deep Dive: Time Series Databases (TSDBs) Explained](https://designgurus.substack.com/p/system-design-deep-dive-time-series)
 

@@ -60,7 +60,7 @@ David Teller は、プログラミングの考え方を変えた言語を振り�
 ![How to Debug a Slow API?](https://substackcdn.com/image/fetch/$s_!-jEP!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fa7885eb0-3b6d-4be3-bbb7-332b3f9fc0e0_2360x2920.jpeg)
 ![Top Service-to-Service Communication Patterns](https://substackcdn.com/image/fetch/$s_!uW-M!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fd7494e44-82ec-43fc-bd7f-eabea7776dd1_2250x2624.png)
 
-**評価：** *全体としては、まずまずの質の記事になりました。ただ、要約は少し長いので、もう少し改善が必要です。*
+*評価：全体としては、まずまずの質の記事になりました。ただ、要約は少し長いので、もう少し改善が必要です。*
 
 ---
 

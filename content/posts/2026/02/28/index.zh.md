@@ -27,7 +27,7 @@ Gerd Hoffmann 讲述了自己为何关闭自托管的 Git 服务器。他从 201
 
 ## [Java UI in 2026: The Complete Guide](https://robintegg.com/2026/02/08/java-ui-in-2026-the-complete-guide)
 
-Robin Tegg 汇总了截至 2026 年超过 25 个由 Java 编写的用户界面框架和库，按 Web、桌面、移动端和终端四种平台分类。文章的主要观点是，这些技术可以在生产环境使用，仍在积极维护，已在大型企业、银行和政府机构运行，服务数亿用户。Web 方面，Vaadin 和 Apache Wicket 可以完全用 Java 编写界面，无须 JavaScript。PrimeFaces 和 Jakarta Faces 面向 Jakarta EE 生态。HTMX 搭配 Spring Boot 走超媒体路线。j2html 生成类型安全的 HTML，Thymeleaf 是传统的界面模板选项，TeaVM 则把 Java 字节码编译为 JavaScript 或 WebAssembly。
+Robin Tegg 汇总了截至 2026 年超过 25 个由 Java 编写的用户界面框架和库，按 Web、桌面、移动端和终端四种平台分类。文章的主要观点是，这些并非勉强维持的老旧项目，而是可以在生产环境使用的技术，仍在积极维护，已在大型企业、银行和政府机构运行，服务数亿用户。Web 方面，Vaadin 和 Apache Wicket 可以完全用 Java 编写界面，无须 JavaScript。PrimeFaces 和 Jakarta Faces 面向 Jakarta EE 生态。HTMX 搭配 Spring Boot 走超媒体路线。j2html 生成类型安全的 HTML，Thymeleaf 是传统的界面模板选项，TeaVM 则把 Java 字节码编译为 JavaScript 或 WebAssembly。
 
 桌面方面，JavaFX 是现代标准，JCEF 内嵌 Chromium，以便使用 HTML/CSS 界面。FlatLaf 让 Swing 焕然一新，NetBeans Platform 和 Eclipse RCP 适合带插件系统的大型模块化应用。移动端方面，Codename One 可以一次编写、到处运行，无须 Mac 也能在云端编译 iOS 应用。Gluon Mobile 通过 GraalVM 原生编译扩展 JavaFX。终端方面，JLine 处理命令行输入，Maven 和 Gradle 都在用它。Lanterna 提供构建文本界面的工具集。每个框架都附有介绍、代码示例和入门链接，文中还有一张表，帮助读者按实际场景选择工具。
 
@@ -47,7 +47,7 @@ Robin Tegg 汇总了截至 2026 年超过 25 个由 Java 编写的用户界面�
 
 作者在 AWS 上用了多年 Go，一切看似顺利，部署快，团队生产率也高。但在云上，系统很少轰轰烈烈地出故障，倒是容易“在财务上出故障”。Go 适合作为后端的默认选择，因为并发模型简单、标准库强、可执行文件小、启动快，出故障的方式也通常易于预测。问题是低效率会悄悄累积，这里多用 10% 的 CPU，那里多占 200 MB 内存，再多开一台机器“以防万一”。Go 的垃圾回收器虽然好用，仍有代价，包括预留内存、消耗 CPU 周期、高负载下难以预测的延迟，以及更低的容器密度。AWS 只管寄账单。
 
-高吞吐量服务和流式数据管道开始让 Go 吃力时，作者用上了 Rust。他强调，Rust 的速度有具体原因，它迫使开发者正视内存分配、数据所有权、内存布局和缓存行为。第一个 Rust 服务的开发耗时是原来的三倍，但运行时内存用量很平稳，延迟稳定，CPU 用量也符合预期。这样就可以用更小规格的 EC2 实例，提高容器密度，减少 ECS/EKS 上的内存不足故障，还能降低 CPU 密集型任务的 Lambda 成本。经验是把语言用在合适的地方。Go 适合 API、业务逻辑和胶水代码，Rust 适合数据管道、对延迟敏感的组件和 CPU 密集型任务。
+高吞吐量服务和流式数据管道开始让 Go 吃力时，作者用上了 Rust。他强调，Rust 并不会神奇地更快，它是迫使开发者正视内存分配、数据所有权、内存布局和缓存行为。第一个 Rust 服务的开发耗时是原来的三倍，但运行时内存用量很平稳，延迟稳定，CPU 用量也符合预期。这样就可以用更小规格的 EC2 实例，提高容器密度，减少 ECS/EKS 上的内存不足故障，还能降低 CPU 密集型任务的 Lambda 成本。经验是把语言用在合适的地方。Go 适合 API、业务逻辑和胶水代码，Rust 适合数据管道、对延迟敏感的组件和 CPU 密集型任务。
 
 ## [The Cloud Is Not Your Computer: Why Go and Rust Developers Secretly Miss the Monolith](https://dev.to/tirixa-hub/the-cloud-is-not-your-computer-why-go-and-rust-developers-secretly-miss-the-monolith-594c)
 

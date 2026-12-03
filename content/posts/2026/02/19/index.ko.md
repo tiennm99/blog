@@ -5,7 +5,7 @@ tags: ["AI-Assisted", "Newsletter", "Web Development", "Engineering Career", "Gr
 categories: ["Newsletter"]
 ---
 
-*뉴스레터 #82를 즐겨 주세요.*
+*Newsletter #82를 즐겨 주세요.*
 
 ## [How the Lobsters front page works](https://blog.nilenso.com/blog/2026/01/20/lobsters-front-page/)
 
@@ -32,4 +32,4 @@ categories: ["Newsletter"]
 
 ---
 
-*이 글은 2026년 9월 27일 Opus 5.5를 사용하는 Claude Code로 다시 작성했습니다.*
+*이 글은 2026년 9월 27일에 Claude Code와 Opus 5.5로 다시 작성되었습니다.*

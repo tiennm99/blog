@@ -1,15 +1,15 @@
 ---
-title: "VNGeoGuessr：越南版地理猜谜游戏"
+title: "VNGeoGuessr：专为越南打造的 GeoGuessr"
 date: 2025-08-16
 tags: ["VNGeoGuessr", "Web Game", "Vietnam", "Geography", "Side Project"]
 categories: ["Project"]
 ---
 
-大家好！今天想给大家介绍我刚做完的一个小项目，**VNGeoGuessr**，一款玩法类似 GeoGuessr、专门猜越南地点的游戏。
+大家好！今天 MiTi 想给大家介绍自己刚做完的一个小项目，**VNGeoGuessr**，一款玩法类似 GeoGuessr、专门猜越南地点的游戏。
 
 ## VNGeoGuessr 是什么？
 
-VNGeoGuessr 模仿了 GeoGuessr 的玩法（当然简陋得多 :v），专门选用越南城市的场景。现在可以在越南家乡的街道上挑战自己了。当前支持河内、胡志明市、岘港、大叻和德和（我的家乡 :v）等地点。还想玩哪些地方，欢迎告诉我 :v
+VNGeoGuessr 模仿了 GeoGuessr 的玩法（当然简陋得多 :v），专门选用越南城市的场景。不用再去猜世界各地的陌生地点，现在可以在越南家乡的街道上挑战自己了。当前支持河内、胡志明市、岘港、大叻和德和（我的家乡 :v）等地点。还想玩哪些地方，欢迎告诉我 :v
 
 ## 怎么玩
 

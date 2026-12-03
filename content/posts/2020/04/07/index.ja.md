@@ -14,7 +14,7 @@ tags: [ "Arch", "Linux" ]
 
 まず、Arch Linux の公式サイトから最新のインストールイメージをダウンロードします。<https://www.archlinux.org/download/>
 
-Windows なら Rufus を使ってインストールメディアを作成します（デフォルトの BIOS ブートモードを選べば OK です。BIOS と UEFI の両方に対応し、UEFI のみにすると逆に起動できないこともあります :v）。Linux なら `dd if=<đường dẫn đến file .iso> of=/dev/sdX bs=1MB`（sdX は USB ドライブ）を使うか、Disks（`gnome-disks`）などの GUI ツールで「Restore Disk Image...」を選びます。
+Windows なら Rufus を使ってインストールメディアを作成します（デフォルトの BIOS ブートモードを選べば OK です。BIOS と UEFI の両方に対応し、UEFI のみにすると逆に起動できないこともあります :v）。Linux なら `dd if=<.iso ファイルのパス> of=/dev/sdX bs=1MB`（sdX は USB ドライブ）を使うか、Disks（`gnome-disks`）などの GUI ツールで「Restore Disk Image...」を選びます。
 
 ## ネットワークを設定する
 

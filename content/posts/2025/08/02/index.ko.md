@@ -39,7 +39,7 @@ Armin Ronacher, Simon Willison, Kent Beck, Martin Fowler 등 많은 베테랑 �
 
 ## [Continuous AI](https://www.seangoedecke.com/continuous-ai/)
 
-Sean Goedecke는 "Continuous AI"를 테스트나 타입 검사가 개발자의 별도 실행 없이 계속 돌아가듯, 기존 개발 절차에 AI 도구를 자동으로 통합하는 모든 방식으로 정의합니다. 채팅 창을 열 때만 쓰는 대신 단계마다 작동하는 보조 기능이 됩니다. 예로 자동 pull request 리뷰, 이슈와 pull request의 라벨 지정, 팀 협업을 위한 주기적 요약, Copilot 방식의 코드 자동 완성이 있습니다. 저자의 생각은 Copilot의 pull request 리뷰를 써 보고 바뀌었습니다. 의견 대부분은 별 가치가 없었지만, 다섯 번에서 열 번에 한 번꼴로 자신이 놓친 문제를 찾아냈습니다. 의견을 훑어보는 데 수고가 거의 들지 않아 계속 쓸 만했습니다.
+Sean Goedecke는 "Continuous AI"를 테스트나 타입 검사가 개발자의 별도 실행 없이 계속 돌아가듯, 기존 개발 절차에 AI 도구를 자동으로 통합하는 모든 방식으로 정의합니다. 채팅 창을 열 때만 쓰는 대신 AI는 늘 곁에 있는 보조 계층이 됩니다. 예로 자동 pull request 리뷰, 이슈와 pull request의 라벨 지정, 팀 협업을 위한 주기적 요약, Copilot 방식의 코드 자동 완성이 있습니다. 저자의 생각은 Copilot의 pull request 리뷰를 써 보고 바뀌었습니다. 의견 대부분은 별 가치가 없었지만, 다섯 번에서 열 번에 한 번꼴로 자신이 놓친 문제를 찾아냈습니다. 의견을 훑어보는 데 수고가 거의 들지 않아 계속 쓸 만했습니다.
 
 저자는 무료 사용량이 있는 추론 API인 GitHub Models를 GitHub Actions와 조합해 보라고 제안합니다. 적은 비용으로 기존 절차에 AI를 넣을 수 있습니다. 완전히 자율적인 "AI 엔지니어"를 추구하기보다는 여러 계층의 AI 시스템이 개발자와 나란히 일하면서 자동 검사, 업무 정리, 소프트웨어 엔지니어링 절차의 나머지 일부를 맡는 쪽이 가까운 미래에 더 현실적이라고 봅니다.
 

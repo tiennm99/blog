@@ -5,7 +5,7 @@ tags: ["AI-Assisted", "Go", "Garbage Collection", "AI Agent", "Software Engineer
 categories: ["Newsletter"]
 ---
 
-*请欣赏第 96 期 Newsletter。*
+*欢迎阅读 Newsletter #96。*
 
 ## [Clean Architecture → Separation of Concerns trong Go](https://vjerci.com/writings/clean/separation-of-concerns/)
 
@@ -43,13 +43,13 @@ Simon Willison 分享了用 Claude Artifacts 制作排序算法动画演示的�
 
 经过几轮界面调整后，演示增加了「Run all」按钮，让七种算法在网格中同场竞速。界面实时显示比较和交换次数，并为不同操作配色：粉色表示比较，橙色表示交换，红色表示枢轴，紫色表示已排序部分。试跑时，Timsort 最先完成，后面是快速排序和归并排序，冒泡排序最慢。文章展示了如今的 AI 工具如何仅靠对话和反复调整，就能快速做出交互式学习内容。
 
-### 补充
+### Bonus
 
-**图片**
+**图片：**
 ![12 Claude Code Features Every Engineer Should Know](https://substackcdn.com/image/fetch/w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F438c4c2f-0fa8-4748-9953-b63fd69674f4_2508x3000.png)
 ![How does REST API work?](https://substackcdn.com/image/fetch/w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F75e97a13-b186-4f16-ab59-f9a96867f744_1899x1536.jpeg)
 ![7 Key Load Balancer Use Cases](https://substackcdn.com/image/fetch/w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F0169578f-af50-4b3a-b8ed-542ee7ebf80f_2250x2814.png)
 
 ---
 
-*本文于 2026 年 9 月 27 日由 Claude Code（Opus 5.5）重写，2026 年 11 月 9 日由 Codex（GPT 6.1 Sol）审阅并修订，2026 年 11 月 16 日由 Claude Code（Sonnet 5.5）复核。*
+*本文由 Claude Code 使用 Opus 5.5 于 2026 年 9 月 27 日重写，由 Codex 使用 GPT 6.1 Sol 于 2026 年 11 月 9 日审阅并修改，并由 Claude Code 使用 Sonnet 5.5 于 2026 年 11 月 16 日再次审阅。*

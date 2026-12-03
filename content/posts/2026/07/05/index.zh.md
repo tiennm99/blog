@@ -5,7 +5,7 @@ tags: ["AI-Assisted", "Newsletter", "Performance", "Go", "PostgreSQL", "Security
 categories: ["Newsletter"]
 ---
 
-*请欣赏第 117 期 Newsletter。*
+*欢迎阅读 Newsletter #117。*
 
 ## [Should you normalize RGB values by 255 or 256?](https://30fps.net/pages/255-vs-256-division/)
 
@@ -17,7 +17,7 @@ Pekka Väänänen 拆解了图像处理中一个看似微小却常引发争论�
 
 Nicolas Seriot 把一个关于 Jira 的老玩笑变成了严肃的证明：Jira Automation 可以模拟已被证明图灵完备的 Minsky 寄存器机。在他的实现中，每个寄存器由某个类型的关联事项数量表示，例如 Bug 或 Task；指令指针是某个 Epic 的当前状态；指令表是一组自动化规则；每个运行节拍对应于自动化触发的一次状态迁移。仅靠创建、删除和检查关联事项，Jira 就能表示 `INC`、`DEC` 和条件分支。
 
-最简例子是加法：用 `TODO`、`DEV`、`PROD` 等状态，把寄存器 A 的 Bug 数全部转移到寄存器 B 的 Task 数。只要 A 还有 Bug，规则就删除一条，然后转到使 B 递增的状态；A 为 0 时则转到停止状态。作者还通过更改事项类型，把一次减一和一次加一合并，将斐波那契程序缩短到三个状态、三个寄存器。程序运行到 Jira Cloud 的自动化链深度上限，之后需要操作人员重新触发。配额限制不否定这个论证，因为物理计算机也都有上限。文章想说明的是，复杂的自动化规则确实有程序的形态，具备状态、内存、分支和循环。
+最简例子是加法：用 `TODO`、`DEV`、`PROD` 等状态，把寄存器 A 的 Bug 数全部转移到寄存器 B 的 Task 数。只要 A 还有 Bug，规则就删除一条，然后转到使 B 递增的状态；A 为 0 时则转到停止状态。作者还通过更改事项类型，把一次减一和一次加一合并，将斐波那契程序缩短到三个状态、三个寄存器。程序运行到 Jira Cloud 的自动化链深度上限，之后需要操作人员重新触发。配额限制不否定这个论证，因为物理计算机也都有上限。文章并不是建议用 Jira 编程，而是想说明，复杂的自动化规则确实有程序的形态，具备状态、内存、分支和循环。
 
 ## [USB for Software Developers: An introduction to writing userspace USB drivers](https://werwolv.net/posts/usb_for_sw_devs/)
 
@@ -57,4 +57,4 @@ Nawaz Dhandala 介绍了 Linux 上用 `ss` 查看套接字的方法。它是老�
 
 ---
 
-*本文于 2026 年 9 月 27 日由 Claude Code（Opus 5.5）重写，2026 年 11 月 9 日由 Codex（GPT 6.1 Sol）审阅并修订，2026 年 11 月 16 日由 Claude Code（Sonnet 5.5）复核。*
+*本文由 Claude Code 使用 Opus 5.5 于 2026 年 9 月 27 日重写，由 Codex 使用 GPT 6.1 Sol 于 2026 年 11 月 9 日审阅并修改，并由 Claude Code 使用 Sonnet 5.5 于 2026 年 11 月 16 日再次审阅。*

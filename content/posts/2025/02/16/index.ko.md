@@ -25,7 +25,7 @@ Vlad Mihalcea는 데이터베이스 스키마를 설계할 때 크기가 작은 
 
 Raphael De Lio는 "429 Too Many Requests" 오류나 유료 요금제의 요청 한도처럼 요청 속도 제한(rate limiting)을 접하는 익숙한 사례로 글을 시작합니다. 이 기능은 남용을 막고, 공정한 접근을 보장하고, 부하를 조절하고, 비용을 줄이고, 서비스 중단을 예방합니다. Figma는 Redis 기반 제한기로 초대 메일을 대량 발송하는 공격을 막은 적이 있습니다. Stripe는 잘못된 설정이나 악의적인 사용자가 리소스를 독점하는 일을 막기 위해 이 기능이 필요합니다. Redis는 속도, 신뢰성, 원자적 연산, 영속성, Lua 스크립팅 덕분에 널리 쓰입니다. GitHub도 클라이언트 측 샤딩을 적용한 Redis 기반 솔루션으로 전환했습니다.
 
-글은 널리 쓰이는 알고리즘 다섯 가지를 비교합니다. Leaky Bucket은 일정한 속도로 요청을 처리하므로 꾸준한 트래픽에 적합하지만 급증에는 취약합니다. Token Bucket은 토큰이 남아 있으면 짧은 트래픽 급증을 허용합니다. Fixed Window Counter는 단순하지만 두 시간 창의 경계에 요청을 몰면 제한을 피하기 쉽습니다. Sliding Window Log는 가장 정확하지만 규모가 커지면 메모리와 CPU를 많이 씁니다. Sliding Window Counter는 정확성과 효율성 사이에서 균형을 잡습니다. 적합한 알고리즘을 선택하려면 트래픽 특성, 필요한 정확도, 리소스 한도, 사용자 경험을 고려해야 합니다. 저자는 요청 속도 제한을 임계값 설정부터 효율적이고 공정하며 사용하기 쉬운 시스템 설계까지 이어지는 과제로 봅니다. 각 알고리즘을 Java와 Redis로 구현하는 글은 매주 공개될 예정입니다.
+글은 널리 쓰이는 알고리즘 다섯 가지를 비교합니다. Leaky Bucket은 일정한 속도로 요청을 처리하므로 꾸준한 트래픽에 적합하지만 급증에는 취약합니다. Token Bucket은 토큰이 남아 있으면 짧은 트래픽 급증을 허용합니다. Fixed Window Counter는 단순하지만 두 시간 창의 경계에 요청을 몰면 제한을 피하기 쉽습니다. Sliding Window Log는 가장 정확하지만 규모가 커지면 메모리와 CPU를 많이 씁니다. Sliding Window Counter는 정확성과 효율성 사이에서 균형을 잡습니다. 적합한 알고리즘을 선택하려면 트래픽 특성, 필요한 정확도, 리소스 한도, 사용자 경험을 고려해야 합니다. 저자는 요청 속도 제한이 단순히 임계값을 정하는 일이 아니라 효율적이고 공정하며 사용하기 쉬운 시스템을 설계하는 일이라고 봅니다. 각 알고리즘을 Java와 Redis로 구현하는 글은 매주 공개될 예정입니다.
 
 ## [Why does Cloudflare Pages have such a generous Free tier?](https://mattsayar.com/why-does-cloudflare-pages-have-such-a-generous-free-tier/)
 

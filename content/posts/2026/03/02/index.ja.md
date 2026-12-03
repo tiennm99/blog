@@ -51,4 +51,4 @@ Web 版 Codex の公開に携わった Calvin French-Owen は、2026 年 2 月�
 
 ---
 
-*この記事は 2026 年 9 月 27 日に Opus 5.5 を使用した Claude Code で書き直しました。*
+*この記事は 2026 年 9 月 27 日に Claude Code と Opus 5.5 で書き直されました。*

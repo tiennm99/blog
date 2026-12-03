@@ -33,7 +33,7 @@ Milan Milanović は、非常に大きな規模では単純なバグでも大惨
 
 ## [Build System Tradeoffs](https://jyn.dev/build-system-tradeoffs)
 
-Rust コンパイラーのビルドシステムを開発する jyn は、複雑なプロジェクトが考慮すべきことを概観します。ビルドしたばかりのプログラムを実行すること（例えば結合テストが `cargo test` の中で `cargo build` を呼ぶ場合）、依存関係を正確に追うこと、対象用のコンパイラー、標準ライブラリ、リンカーを要するクロスコンパイル、動的リンクと静的リンクの選択、安全にキャッシュを使う条件となる再現可能なビルドです。最もありがちな誤りは設定を専用言語に押し込むことだと著者は言います。「宣言的」なビルドは幻想であり、普通のプログラミング言語を使って、ビルドグラフを Ninja のような最小限の形式にシリアライズするほうがよいという考えです。
+Rust コンパイラーのビルドシステムを開発する jyn は、ビルドシステムに関する連載の初回として、複雑なプロジェクトが考慮すべきことを概観します。ビルドしたばかりのプログラムを実行すること（例えば結合テストが `cargo test` の中で `cargo build` を呼ぶ場合）、依存関係を正確に追うこと、対象用のコンパイラー、標準ライブラリ、リンカーを要するクロスコンパイル、動的リンクと静的リンクの選択、安全にキャッシュを使う条件となる再現可能なビルドです。最もありがちな誤りは設定を専用言語に押し込むことだと著者は言います。「宣言的」なビルドは幻想であり、普通のプログラミング言語を使って、ビルドグラフを Ninja のような最小限の形式にシリアライズするほうがよいという考えです。
 
 依存関係を追う方法は四つあります。`gcc -M` のようなコンパイラーの支援があっても、手動で宣言すると間違えやすくなります。常に最初からビルドすれば正確ですが、高くつきます。Bazel、Buck2、Nix のような hermetic ビルドでは宣言した入力しか使えず、リモートキャッシュが使えます。Tup、Ekam などの追跡型ビルドはシステムコールを監視して依存関係を自動で見つけるので宣言は不要ですが、ほぼ Linux に限られ、グラフが事前に分からないため大規模になると難しくなります。正しさを優先すると必ずトレードオフが生まれます。追跡と hermetic ビルドの組み合わせが有望で、通常の言語でビルドルールを書いてグラフに変換する方法は、意外なほど欠点が少ないと著者は結論づけています。
 
@@ -49,14 +49,14 @@ seatedro は、小さなものをいじって良くしていく「tinkering」�
 
 著者の感覚では、GitHub Desktop ではなくコマンドラインで Git を使うことや、vim のショートカットを知ることは、珍しい技能というより最低限です。ただしバランスも必要で、最後に neovim の設定を変えたのは半年前でした。必要に迫られたわけでもないのに、わずか 1 週間の間に初めて GLSL のフラグメントシェーダー、Rust の手続きマクロ、C++ のテンプレート、Swift のアプリを書き、Helix エディターも使いました。凡庸なものと優れたものを見分ける「センス」は、いろいろ試し、気に入ったものを残し、合わないものを捨てるうちに身につきます。だから、毎日、慣習を疑い、試しては壊してみようという話です。
 
-## おまけ：[ByteByteGo](https://bytebytego.com/) の面白い図解
+## Bonus：[ByteByteGo](https://bytebytego.com/) の面白い画像
 
 ![10 Key Data Structures We Use Every Day](https://substackcdn.com/image/fetch/$s_!Fxka!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F60f07f90-6f22-4b1f-ab2e-d98e8ccc755a_3000x3900.png)
 ![IP Address Cheat Sheet Every Engineer Should Know](https://substackcdn.com/image/fetch/$s_!Nizo!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fffa24eaf-4fc7-4278-a0df-faddb41c765f_2048x2662.png)
 ![Which Protocols Run on TCP and UDP](https://substackcdn.com/image/fetch/$s_!ZdF6!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fef416976-ae0f-48f5-86e1-0189c0b9be88_2360x2664.png)
 
-**感想** *うわ、最後の URL を処理していたら上限に達しました。最初は 2 ドル（約 5 万 2,000 ドン）あったのに、URL は 7 件しか処理できなかったので、1 記事あたり約 7,500 ドン。けっこう高いですね :v 結果も今ひとつで、最後の記事を見れば分かるとおり、まだ英語を使いすぎています。自分の AGENTS.md に原因があるのかもしれないので、あとで調整します。とにかく残高を使い切って無料のツールに戻るという目的は果たせました :v では、また次の記事で :D*
+**評価：** *うわ、最後の URL を処理していたら上限に達しました。最初は 2 ドル（約 5 万 2,000 ドン）あったのに、URL は 7 件しか処理できなかったので、1 記事あたり約 7,500 ドン。けっこう高いですね :v 結果も今ひとつで、最後の記事を見れば分かるとおり、まだ英語を使いすぎています。自分の AGENTS.md に原因があるのかもしれないので、あとで調整します。とにかく残高を使い切って無料のツールに戻るという目的は果たせました :v では、また次の記事で :D*
 
 ---
 
-*この記事は 2026 年 9 月 27 日に Opus 5.5 を使用した Claude Code で書き直し、2026 年 11 月 9 日に GPT 6.1 Sol を使用した Codex でレビュー・編集し、2026 年 11 月 16 日に Sonnet 5.5 を使用した Claude Code で再確認しました。*
+*この記事は 2026 年 9 月 27 日に Claude Code と Opus 5.5 で書き直され、2026 年 11 月 9 日に Codex と GPT 6.1 Sol でレビュー・編集され、2026 年 11 月 16 日に Claude Code と Sonnet 5.5 で再確認されました。*

@@ -5,7 +5,7 @@ tags: ["AI-Assisted", "Software Architecture", "Books", "AI Coding", "Testing", 
 categories: ["Newsletter"]
 ---
 
-*~~iFlow의 무료 API는 꽤 많이 써 봤으니 오늘은 [iFlow CLI](https://github.com/iflow-ai/iflow-cli)를 시험해 봅니다. 사용한 모델은 GLM-4.6입니다.~~ 뉴스레터 #66을 즐겨 주세요.*
+*~~iFlow의 무료 API는 꽤 많이 써 봤으니 오늘은 [iFlow CLI](https://github.com/iflow-ai/iflow-cli)를 시험해 봅니다. 사용한 모델은 GLM-4.6입니다.~~ Newsletter #66을 즐겨 주세요.*
 
 ## [The Ultimate List of Best Software Architecture Books (2026)](https://www.workingsoftware.dev/the-ultimate-list-of-software-architecture-books/?&aid=recmw058VtqAJCyyK)
 
@@ -55,7 +55,7 @@ Den Delimarsky는 AI 시대에 ‘풀스택형 인재’가 되어야 한다고 
 
 글은 창의력과 미적 감각, 비판적 사고, 소통, 분야를 넘나드는 지식, AI 활용, 제품 감각, 실행 속도, 빠른 학습력, 시스템 사고, 주도성이라는 열 가지 역량을 꼽습니다. AI는 안목과 판단력을 대신할 수 없습니다. 아이디어를 구현하는 수단으로 코드 작성 비용을 낮추지만, 무엇을 해야 하는지 제대로 고르는 비용은 줄여 주지 못합니다. 코드 작성이 더 이상 병목이 아니므로, ‘일단 시작하고 방법은 해 나가며 찾는다’는 주도적인 태도가 차이를 만듭니다.
 
-**평가** *iFlow CLI는 처음에는 꽤 잘했지만 뒤로 갈수록 영어를 너무 많이 섞었습니다. 프록시를 통해 더 많은 URL에 접근할 수 있다는 점은 좋았습니다. 다만 중국 프록시라 조금 찜찜하네요. 쓰는 도중 중국어로만 된 줄이 여럿 나와 이해하기 어려웠고 조금 걱정도 됐습니다 :v AGENTS.md를 더 다듬어 다시 시험해 보겠습니다.*
+**평가**: *iFlow CLI는 처음에는 꽤 잘했지만 뒤로 갈수록 영어를 너무 많이 섞었습니다. 프록시를 통해 더 많은 URL에 접근할 수 있다는 점은 좋았습니다. 다만 중국 프록시라 조금 찜찜하네요. 쓰는 도중 중국어로만 된 줄이 여럿 나와 이해하기 어려웠고 조금 걱정도 됐습니다 :v AGENTS.md를 더 다듬어 다시 시험해 보겠습니다.*
 
 ---
 

@@ -5,7 +5,7 @@ tags: ["AI-Assisted", "Open Table Formats", "Spec-Driven Development", "Agentic 
 categories: ["Newsletter"]
 ---
 
-*그렇게 오래 잠수한 것도 아닌데, 이제야 다시 올라왔네요. 뉴스레터 #61을 즐겨 주세요.*
+*한동안 '잠수'했다가 이제야 다시 올라왔네요. Newsletter #61을 즐겨 주세요.*
 
 ## [Beyond Indexes: How Open Table Formats Optimize Query Performance](https://jack-vanlightly.com/blog/2025/10/8/beyond-indexes-how-open-table-formats-optimize-query-performance/)
 

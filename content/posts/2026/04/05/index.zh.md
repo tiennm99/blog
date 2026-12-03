@@ -64,7 +64,7 @@ docker compose exec openclaw-gateway \
 
 ## 注意事项
 
-这个修复方法用环境变量（`-e OPENCLAW_GATEWAY_TOKEN=...`）传入令牌，因为 Docker 中的 CLI 无法正确处理用于传令牌的命令行选项。
+这个修复方法的关键是通过环境变量（`-e OPENCLAW_GATEWAY_TOKEN=...`）传入令牌，而不是用命令行选项传递，因为 Docker 中的 CLI 无法正确处理令牌选项。
 
 ## 参考资料
 

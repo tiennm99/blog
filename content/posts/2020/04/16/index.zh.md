@@ -38,8 +38,7 @@ yay -S antibody
 
 （这条命令项目主页上就有哦 ^^，来源可靠。）
 
-这里我只讲 Antibody 的基本配置。Zsh 会读取 `~/.zshrc`，就像 Bash 会读取 `~/.bashrc` 一样。不过 Antibody 建议把插件列表另写到一个文件里，比如 `~./.zsh_plugins.txt`，然后从静态和动态两种方式中选一种来加载。
-下面是我的 `~./.zsh_plugins.txt` 的示例内容。
+这里我只讲 Antibody 的基本配置。Zsh 会读取 `~/.zshrc`，就像 Bash 会读取 `~/.bashrc` 一样。不过 Antibody 建议把插件列表另写到一个文件里，比如 `~./.zsh_plugins.txt`，然后从静态和动态两种方式中选一种来加载。下面是我的 `~./.zsh_plugins.txt` 的示例内容。
 
 ```shell
 robbyrussell/oh-my-zsh
@@ -110,7 +109,6 @@ antibody bundle < ~/.zsh_plugins.txt
 yay -S grml-zsh-config
 ```
 
-这个软件包会把 Zsh 配置成和安装 Arch 时用的安装环境一模一样。
-如果想自己定制，最好把它卸掉，因为它会和主题配置冲突。倒也可以改，但太麻烦了，干脆卸掉就完事了 :v
+这个软件包会把 Zsh 配置成和安装 Arch 时用的安装环境一模一样。如果想自己定制，最好把它卸掉，因为它会和主题配置冲突。倒也可以改，但太麻烦了，干脆卸掉就完事了 :v
 
 大家再见，下篇文章见！^^

@@ -5,7 +5,7 @@ tags: ["AI-Assisted", "Newsletter", "PostgreSQL", "Database", "System Design", "
 categories: ["Newsletter"]
 ---
 
-*请欣赏第 122 期 Newsletter。*
+*欢迎阅读 Newsletter #122。*
 
 ## [The worst take in tech: new grad hiring](https://www.scottkennedy.us/new-grads)
 
@@ -23,7 +23,7 @@ Scott Kennedy 反驳了一种日渐流行的说法：既然 AI 会自动完成�
 
 文章介绍了如何把 SQL 作为发现异常交易迹象的起点。六种模式可用于信用卡、电商和医疗支付。频次模式按时间窗口聚合交易，发现持卡人短时间内集中消费的情况。采用不同长度的窗口，既能发现几秒内的试卡行为，也能发现持续数小时的交易序列。「不可能的移动」模式通过 `LAG` 和地理距离公式，识别同一张卡在短得不合理的时间内出现在相距很远的两地。金额模式查找试卡常见的小额整数交易，或紧贴控制阈值下方的金额。可疑商户模式将每个销售点的活动与自身基线比较，以发现可能被入侵的支付终端。
 
-异常时段模式将交易与持卡人的消费习惯比较，因此只有账户历史足够长时才可靠。最后一种模式用窗口函数预先生成距上笔交易的时间、24 小时内的总金额等派生列，把组合信号简化为几个筛选条件。任何一种模式单独使用都不够准确。据文中判断，同时触发三四种模式的交易极有可能是欺诈。系统仍需妥善处理 `NULL`、安排人工复核误报，并在执行窗口函数前筛选时间范围，以控制成本。
+异常时段模式将交易与持卡人的消费习惯比较，因此只有账户历史足够长时才可靠。最后一种模式用窗口函数预先生成距上笔交易的时间、24 小时内的总金额等派生列，把组合信号简化为几个筛选条件。任何一种模式单独使用都不够准确。同时触发三四种模式的交易极有可能是欺诈。系统仍需妥善处理 `NULL`、安排人工复核误报，并在执行窗口函数前筛选时间范围，以控制成本。
 
 ## [We replaced Redis with MySQL for inventory reservations—and it scaled (2026)](https://shopify.engineering/scaling-inventory-reservations)
 
@@ -53,7 +53,7 @@ Datadog 后来改用混合方式。候选组里的备用库使用同步复制，
 
 Git 支持三个范围的忽略规则，各有各的用途。`.gitignore` 会纳入源代码库，适合团队共享的规则。`.git/info/exclude` 在仓库的 Git 目录里，不受版本跟踪，只对本机这份仓库有效，适合私人笔记或工具等不宜放进共享 `.gitignore` 的例外。`~/.config/git/ignore` 是适用于本机所有仓库的全局忽略文件，适合操作系统或编辑器反复生成的文件，比如 macOS 上的 `.DS_Store`。
 
-可以用 `git config --global core.excludesFile ~/.gitignore_global` 更改全局忽略文件的位置，用 `git config --global --unset core.excludesFile` 恢复默认。不清楚某个文件为什么被忽略时，`git check-ignore -v <tệp>` 可以快速追溯。它会显示规则所在的配置文件、行号和匹配的模式。如果没有输出，就没有忽略规则匹配该文件。
+可以用 `git config --global core.excludesFile ~/.gitignore_global` 更改全局忽略文件的位置，用 `git config --global --unset core.excludesFile` 恢复默认。不清楚某个文件为什么被忽略时，`git check-ignore -v <文件>` 可以快速追溯。它会显示规则所在的配置文件、行号和匹配的模式。如果没有输出，就没有忽略规则匹配该文件。
 
 ## [The only scalable delete in Postgres is DROP TABLE](https://planetscale.com/blog/the-only-scalable-delete)
 
@@ -63,4 +63,4 @@ Git 支持三个范围的忽略规则，各有各的用途。`.gitignore` 会纳
 
 ---
 
-*本文于 2026 年 9 月 27 日由 Claude Code（Opus 5.5）重写，2026 年 11 月 9 日由 Codex（GPT 6.1 Sol）审阅并修订，2026 年 11 月 16 日由 Claude Code（Sonnet 5.5）复核。*
+*本文由 Claude Code 使用 Opus 5.5 于 2026 年 9 月 27 日重写，由 Codex 使用 GPT 6.1 Sol 于 2026 年 11 月 9 日审阅并修改，并由 Claude Code 使用 Sonnet 5.5 于 2026 年 11 月 16 日再次审阅。*

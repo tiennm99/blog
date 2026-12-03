@@ -11,11 +11,11 @@ categories: ["Newsletter"]
 
 Brian Houck 介绍了他参与撰写的论文《8 Myths on Software Engineering and GenAI》。论文把软件工程中关于 AI 的八个常见误解归为三类：开发者实际上怎样分配时间、如何衡量 AI 的影响，以及真实组织如何采用 AI。2025 年的一项研究发现，开发者只有约 14% 的时间用来写代码，其余时间花在设计、开会、审查代码和协作上。因此，代码生成工具只能推动一小部分工作。一个环节提速，很容易把瓶颈推到审查环节。用代码行数衡量生产率，连 AI 生成的行也算进去，会加重审查负担。PR 吞吐量是较好的指标，但仍应放在一组均衡的指标中考虑。
 
-关于 AI 工具的研究结果差异很大。有些发现速度明显提高，有些没有观察到明显变化，还有一项发现，有经验的开发者使用 AI 后反而多花了 18% 的时间。任务、经验，乃至提示词的写法，都会影响结果。采用方面，80% 的开发者在使用 AI 工具，但只有 29% 相信其准确性。论文最后指出，AI 的影响更多取决于开发者所处的工作体系。组织需要建立信任、流程、防护措施和系统级的衡量方式，单靠购买许可证难以让生产率自行提高。
+关于 AI 工具的研究结果差异很大。有些发现速度明显提高，有些没有观察到明显变化，还有一项发现，有经验的开发者使用 AI 后反而多花了 18% 的时间。任务、经验，乃至提示词的写法，都会影响结果。采用方面，80% 的开发者在使用 AI 工具，但只有 29% 相信其准确性。论文最后指出，AI 的影响更多取决于开发者所处的工作体系，而不是模型本身。组织需要建立信任、流程、防护措施和系统级的衡量方式，单靠购买许可证难以让生产率自行提高。
 
 ## [You Don't Love systemd Timers Enough](https://blog.tjll.net/you-dont-love-systemd-timers-enough/)
 
-作者说，人们仍把所有定时任务叫作“cron job”，但到了 2026 年，已经有了 `cron` 之外的选择。systemd timer 是一种给其他 unit 排定时间的 unit，通常调度与它同名的 `.service`，把“何时运行”和“运行什么”分开。它解决了 `cron` 的常见问题：`$PATH` 难以预料，标准输出和标准错误容易丢失，运行历史不好查，调度语法也不好读。运行结果写入 journal，`systemctl status` 和 `systemctl list-timers` 则能查看上次与下次运行的时间。文章也提醒，`ExecStart=` 默认不通过 shell 执行，也不会自动继承你的交互式 shell 环境，所以要把 unit 文件写清楚。还可以利用 `ExecCondition=`、`OnFailure=` 和 `Restart=` 等现有选项，省去自己编写逻辑。
+作者说，人们仍把所有定时任务叫作“cron job”，但到了 2026 年，已经有了 `cron` 之外的选择。systemd timer 是一种给其他 unit 排定时间的 unit，通常调度与它同名的 `.service`，把“何时运行”和“运行什么”分开。它解决了 `cron` 的常见问题：`$PATH` 难以预料，标准输出和标准错误容易丢失，运行历史不好查，调度语法也不好读。运行结果写入 journal，`systemctl status` 和 `systemctl list-timers` 则能查看上次与下次运行的时间。文章也提醒，`ExecStart=` 默认不通过 shell 执行，也不会自动继承你的交互式 shell 环境，所以要把 unit 文件写清楚，不要假定它和 shell 脚本一样。还可以利用 `ExecCondition=`、`OnFailure=` 和 `Restart=` 等现有选项，省去自己编写逻辑。
 
 最有用的是传统 `cron` 之外的功能。`systemd-analyze calendar` 可以在使用时间表达式前进行检查和解释。除了用 `OnCalendar=` 按时钟调度，timer 还支持 `OnBootSec=` 和 `OnUnitActiveSec=` 等相对时间设置，分别在开机或上一次 unit 激活后经过一段时间再运行，通常比按固定分钟或小时调度更符合运维意图。`WakeSystem=`、`Persistent=`、`RandomizedDelaySec=`、`FixedRandomDelay=` 和 `RandomizedOffsetSec=` 等选项，可以在需要时唤醒机器、补跑关机期间错过的任务，并减少多台机器同时启动任务造成的惊群现象。作者认为，systemd timer 能比 `cron` 更清楚地表达运维调度需求。
 

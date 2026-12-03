@@ -9,12 +9,12 @@ tags: ["Coolify", "Traefik", "Issue", "Troubleshooting"]
 在 Coolify 上部署并使用 GitLab 或 Gitea 时，有时会遇到下面这样的错误。
 
 ```
-git -c diff.mnemonicprefix=false -c core.quotepath=false --no-optional-locks push -v <remote của bạn> <nhánh trên local>:<nhánh trên remote>
+git -c diff.mnemonicprefix=false -c core.quotepath=false --no-optional-locks push -v <你的 remote> <本地分支>:<远程分支>
 POST git-receive-pack (chunked)
 error: RPC failed; HTTP 504 curl 22 The requested URL returned error: 504
 send-pack: unexpected disconnect while reading sideband packet
 fatal: the remote end hung up unexpectedly
-Pushing to <url git của bạn>
+Pushing to <你的 git url>
 Everything up-to-date
 Completed with errors, see above.
 ```
@@ -22,26 +22,26 @@ Completed with errors, see above.
 你上网搜索后，可能会找到一种做法，调整 Git 的分块缓冲区。
 
 ``` shell
-git config --global http.postBuffer <một số gì đó khá là to>
+git config --global http.postBuffer <某个很大的数字>
 ```
 
 ## 为什么设置 git config http.postBuffer 没用？
 
 **Git 的 http.postBuffer 是什么？**
 - 这是 Git 通过 HTTP POST 发送数据时所使用的缓冲区大小。
-- 按我当时的理解，Git 默认把数据分成小块发送，通常为 1 MB。
-- 在这个理解下，调大 postBuffer 会让每块变大，从而减少请求次数。
+- Git 默认把数据分成小块发送，通常为 1 MB。
+- 调大 postBuffer 意味着每块变大，从而减少请求次数。
 
 **为什么这次没用？**
 
-我当时判断，问题出在 **Coolify 代理的 HTTP 超时**，具体过程如下。
+问题不在于 Git 怎么发送数据，而在于 **Coolify 代理的 HTTP 超时**，具体过程如下。
 
 1. **Git 仍能把数据发送到** Traefik 代理。
 2. **Traefik 代理等待** Git 服务器（GitLab 或 Gitea）响应。
 3. **Git 服务器需要时间处理** 数据，例如压缩、建立索引和校验。
 4. **Traefik 先超时了**，Git 服务器还没来得及响应 → HTTP 504。
 
-按这个判断，Git 发送的是大块还是小块，Git 服务器处理数据所需的时间都一样。因此，增大 postBuffer 解决不了代理层的超时。
+无论 Git 发送的是大块还是小块，Git 服务器处理数据所需的时间都一样。因此，增大 postBuffer 解决不了代理层的超时。
 
 ## 请求路径与故障原因
 
@@ -62,18 +62,18 @@ Git Client → Traefik Proxy → Git Server (GitLab/Gitea)
    - 检查完整性
    - 更新 refs
    - 运行 Git hook（如果有）
-4. 按我当时的诊断，**Traefik 在 `readTimeout` 时限内等待响应**，估计默认值约为 30 秒。
+4. **Traefik 在 `readTimeout` 时限内等待响应**（默认约 30 秒）。
 5. **Git 服务器处理时间超过这个时限** → Traefik 返回 HTTP 504。
 
 **为什么在 Coolify 上会遇到这个问题？**
 - Coolify 使用 Traefik 作为反向代理。
-- 按我当时的判断，Traefik 默认的 `readTimeout` 较短。
+- Traefik 默认的 `readTimeout` 较短。
 - 针对大文件或大型仓库的 Git 操作通常要处理 30 秒以上。
-- 这个问题也可能影响其他需要较长处理时间的 HTTP 服务。
+- 这个问题不只影响 Git，也影响其他需要较长处理时间的 HTTP 服务。
 
 ## 解决办法
 
-进入 `Server > (server của bạn, thường là localhost) > Proxy > Configuration`，其中的服务器一项选你的服务器，通常是 localhost。
+进入 `Server > (你的服务器，通常是 localhost) > Proxy > Configuration`。
 
 ![1](img/image.png)
 
@@ -85,7 +85,7 @@ Git Client → Traefik Proxy → Git Server (GitLab/Gitea)
 ```
 
 **参数说明**
-- 按我当时的解释，`readTimeout` 是 Traefik 等待从后端读取响应的最长时间。
+- `readTimeout` 是 Traefik 等待从后端读取响应的最长时间。
 - `600s`（10 分钟）适用于较大的 git push 操作。
 - 具体数值可以根据仓库大小和网络速度调整。
 

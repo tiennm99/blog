@@ -21,7 +21,7 @@ Gergely Orosz 与前 Meta Staff Engineer Evan King、曾在 Amazon 和 Meta 担�
 
 ## [Senior Developer Skills in the AI Age: Leveraging Experience for Better Results](https://manuel.kiessling.net/2025/03/31/how-seasoned-developers-can-achieve-great-results-with-ai-coding-agents/)
 
-Manuel Kießling 认为，Cursor 等 AI 编程智能体会放大资深工程师的经验价值。AI 模型掌握广泛的编程知识，却几乎不了解具体项目的架构，因此结果取决于人的引导。根据在 Joboo 与团队合作的经历，他提出了三种办法。第一，给出结构清楚的需求，明确交代数据关系、系统架构和工作范围，免得 AI 偏离方向。第二，利用工具建立约束。linter、静态分析和测试套件持续提供反馈，检查失败时，AI 可以自行修正。第三，用文件做“关键帧”（keyframing）。开发者预先创建空的骨架文件，用正确的命名空间和命名约定，引导 AI 按项目现有结构编写代码，避免随意创建文件。
+Manuel Kießling 认为，Cursor 等 AI 编程智能体不会让资深工程师的经验失去价值，反而会放大它。AI 模型掌握广泛的编程知识，却几乎不了解具体项目的架构，因此结果取决于人的引导。根据在 Joboo 与团队合作的经历，他提出了三种办法。第一，给出结构清楚的需求，明确交代数据关系、系统架构和工作范围，免得 AI 偏离方向。第二，利用工具建立约束。linter、静态分析和测试套件持续提供反馈，检查失败时，AI 可以自行修正。第三，用文件做“关键帧”（keyframing）。开发者预先创建空的骨架文件，用正确的命名空间和命名约定，引导 AI 按项目现有结构编写代码，避免随意创建文件。
 
 用上这些办法后，他的团队只花了几分钟，就完成了一项横跨多个应用和代码库的合同管理功能，原本需要几个小时。虽然自己的 Python 使用经验不多，他甚至让 AI 在几小时内从零搭建了一个 Python 监控应用，靠的是详尽的需求文档和适当的约束。经验是，规划比以往任何时候都重要。AI 几乎什么都能做，资深工程师要确保它做的是该做的事。
 

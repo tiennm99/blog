@@ -27,7 +27,7 @@ Sean Goedecke 认为，编程 AI 智能体没有什么“独门诀窍”。2023 
 
 ## [Java, What's Old? Part I: Collections](https://foojay.io/today/java-whats-old-part-i-collections/)
 
-Anthony Goubard 介绍了 JDK 集合相关工具中一些容易被忽略的功能。它们都在 Java 8 或更早的版本中问世，可以直接使用。除了 `Optional<Integer>`，Java 还提供 `OptionalInt`、`OptionalLong` 和 `OptionalDouble`，可直接处理基本类型。`IntSummaryStatistics` 和 `DoubleSummaryStatistics` 会记录最小值、最大值、总和、计数及平均值，并支持合并统计结果。作者是在参加十亿行挑战时发现它们的。`LinkedHashMap` 有一个构造方法，可按访问顺序而非插入顺序排列条目，再重写 `removeEldestEntry` 就能做出一个轻量的 LRU 缓存。可以用 `Collections.synchronizedMap` 包装它以支持多线程访问，遍历及需要原子性的操作序列仍须正确同步。
+Anthony Goubard 介绍了 JDK 集合相关工具中一些容易被忽略的功能。它们都在 Java 8 或更早的版本中问世，可以直接使用。不必使用 `Optional<Integer>`，Java 自带 `OptionalInt`、`OptionalLong` 和 `OptionalDouble`，可直接处理基本类型。`IntSummaryStatistics` 和 `DoubleSummaryStatistics` 会记录最小值、最大值、总和、计数及平均值，并支持合并统计结果。作者是在参加十亿行挑战时发现它们的。`LinkedHashMap` 有一个构造方法，可按访问顺序而非插入顺序排列条目，再重写 `removeEldestEntry` 就能做出一个轻量的 LRU 缓存。可以用 `Collections.synchronizedMap` 包装它以支持多线程访问，遍历及需要原子性的操作序列仍须正确同步。
 
 `WeakHashMap` 对键持有弱引用。当键没有任何强引用时，垃圾回收器可以移除对应的条目。值不使用弱引用，条目可能随时消失，因此不适合依赖遍历或先检查再获取。作者在文件管理器 Ant Commander Pro 中用它缓存格式化后的时间字符串，以降低滚动表格时的 CPU 负载。最后，`BitSet` 存储每个布尔值大约只需 1 位，大小可以灵活调整，还有许多位操作方法，比 `boolean[]` 或 `List<Boolean>` 节省得多。
 
@@ -63,4 +63,4 @@ Krzysztof Kowalczyk 称 Go 是一门遵循二八原则的语言，以 20% 的复
 
 ---
 
-*本文由使用 Opus 5.5 的 Claude Code 于 2026 年 9 月 27 日重写，由使用 GPT 6.1 Sol 的 Codex 于 2026 年 11 月 9 日审阅和编辑，后由使用 Sonnet 5.5 的 Claude Code 于 2026 年 11 月 16 日再次核查。*
+*本文由 Claude Code 使用 Opus 5.5 于 2026 年 9 月 27 日重写，由 Codex 使用 GPT 6.1 Sol 于 2026 年 11 月 9 日审阅并修改，并由 Claude Code 使用 Sonnet 5.5 于 2026 年 11 月 16 日再次审阅。*

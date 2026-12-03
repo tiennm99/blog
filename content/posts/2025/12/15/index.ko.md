@@ -5,7 +5,7 @@ tags: ["AI-Assisted", "Newsletter", "Compilers", "System Design", "Replication",
 categories: ["Newsletter"]
 ---
 
-*뉴스레터 #72를 즐겨 주세요.*
+*Newsletter #72를 즐겨 주세요.*
 
 ## [The Easiest Way to Build a Type Checker](https://jimmyhmiller.com/easiest-way-to-build-type-checker)
 
@@ -35,11 +35,11 @@ Arslan Ahmad는 처음 배우거나 면접을 준비하는 사람을 위해 시�
 
 No Silver Bullet 팟캐스트에서 Three Dots Labs의 Miłosz와 Robert는 유망하게 출발한 소프트웨어 프로젝트가 아무도 손대기 싫은 레거시 코드로 바뀌는 이유를 이야기합니다. 새 기능이 초기 설계와 멀어지는데도 모델을 다시 설계하는 대신 계속 땜질하기 때문입니다. 두 사람은 대부분의 실패가 기술적 난관보다 비즈니스 복잡성을 잘못 다룬 데서 온다고 봅니다. SaaS 앱에 쓰는 기술은 대체로 비슷하며, 기업마다 차이를 만드는 것은 그들이 서비스를 제공하는 분야이기 때문입니다.
 
-두 사람은 도메인 주도 설계(DDD)를 도구 상자로 봅니다. 패턴을 모두 적용할 필요 없이 당면한 문제에 맞는 것만 고르면 됩니다. 실제 기능도 없는데 프레임워크나 플랫폼을 몇 달씩 만드는 등 존재하지 않는 문제를 푸는 일을 경고합니다. 제네릭을 쓰는 메시징 프레임워크를 만들다 게임 잼을 끝내지 못한 경험도 들려줍니다. 데이터 스키마를 설계하기에 앞서 비즈니스 모델을 이해하고, 전술 패턴을 쓰지 않더라도 핵심 도메인과 모듈 경계를 정의하는 전략 패턴은 적용하라고 조언합니다. Miłosz의 요약대로 DDD는 ‘자신이 일하는 분야를 이해한 뒤 코드로 잘 모델링하는 일’입니다.
+두 사람은 도메인 주도 설계(DDD)를 종교가 아닌 도구 상자로 봅니다. 패턴을 모두 적용할 필요 없이 당면한 문제에 맞는 것만 고르면 됩니다. 실제 기능도 없는데 프레임워크나 플랫폼을 몇 달씩 만드는 등 존재하지 않는 문제를 푸는 일을 경고합니다. 제네릭을 쓰는 메시징 프레임워크를 만들다 게임 잼을 끝내지 못한 경험도 들려줍니다. 데이터 스키마를 설계하기에 앞서 비즈니스 모델을 이해하고, 전술 패턴을 쓰지 않더라도 핵심 도메인과 모듈 경계를 정의하는 전략 패턴은 적용하라고 조언합니다. Miłosz의 요약대로 DDD는 ‘자신이 일하는 분야를 이해한 뒤 코드로 잘 모델링하는 일’입니다.
 
-### 보너스
+### Bonus
 
-**이미지**
+**이미지:**
 ![Saga Pattern Demystified: Orchestration vs Choreography](https://substackcdn.com/image/fetch/$s_!lwoL!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fb1ec5785-ad8a-4350-b07d-005f7b04b1f1_2250x2624.png)
 ![Virtualization vs. Containerization](https://substackcdn.com/image/fetch/$s_!SfCa!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F55ac4874-04fc-4ea7-a083-bde8f6f99cf5_2360x2960.png)
 ![5 REST API Authentication Methods](https://substackcdn.com/image/fetch/$s_!zlUS!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F156acc80-7588-4fc1-8f43-7fa1458d646c_2360x2770.png)
@@ -55,7 +55,7 @@ No Silver Bullet 팟캐스트에서 Three Dots Labs의 Miłosz와 Robert는 유�
 ![How DNS Works](https://substackcdn.com/image/fetch/$s_!hn6T!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fa0f70b08-6fa9-4413-9bd4-0571f99dba60_2360x2664.png)
 ![Can a web server provide real-time updates?](https://substackcdn.com/image/fetch/$s_!Sny4!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F7911abd9-06ce-48f4-98c5-c3305b752fb7_800x1142.jpeg)
 
-**동영상**
+**동영상:**
 [How Does a URL Shortener Work?](https://www.youtube.com/watch?v=HHUi8F_qAXM)
 
 ---

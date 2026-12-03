@@ -53,7 +53,7 @@ Datadog はハイブリッド構成へ移行し、昇格候補のスタンバイ
 
 Git には、目的の異なる 3 つの範囲でファイルの無視ルールを設定できます。`.gitignore` はリポジトリに入るため、チーム全員で共有するルールに向いています。`.git/info/exclude` はリポジトリの Git ディレクトリ内にあり、追跡されず、そのマシンにあるリポジトリのコピーにだけ適用されます。共有の `.gitignore` に載せる必要のないメモや個人用ツールなど、個別の除外に適しています。`~/.config/git/ignore` はそのマシンの全リポジトリに適用されるグローバルな無視ファイルで、macOS の `.DS_Store` など、OS やエディターが繰り返し生成するファイルに向いています。
 
-グローバルな無視ファイルの場所は `git config --global core.excludesFile ~/.gitignore_global` で変更でき、`git config --global --unset core.excludesFile` で既定に戻せます。どのルールでファイルが無視されているかわからなければ、`git check-ignore -v <tệp>` が手早い調査方法です。一致した設定ファイル、行番号、パターンが表示されます。何も出なければ、そのファイルを無視するルールはありません。
+グローバルな無視ファイルの場所は `git config --global core.excludesFile ~/.gitignore_global` で変更でき、`git config --global --unset core.excludesFile` で既定に戻せます。どのルールでファイルが無視されているかわからなければ、`git check-ignore -v <path>` が手早い調査方法です。一致した設定ファイル、行番号、パターンが表示されます。何も出なければ、そのファイルを無視するルールはありません。
 
 ## [The only scalable delete in Postgres is DROP TABLE](https://planetscale.com/blog/the-only-scalable-delete)
 

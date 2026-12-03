@@ -5,7 +5,7 @@ tags: [ "AI-Assisted", "Survey", "Tech Stack", "AI Tools", "Distributed Systems"
 categories: [ "Newsletter" ]
 ---
 
-*~~이번 글은 다시 Claude Code로 씁니다 :D 역시 이게 제일 좋아요. 토큰 쓰기가 아까울 때만 다른 에이전트로 갈아탑니다.~~ 뉴스레터 #46을 즐겨 주세요.*
+*~~이번 글은 다시 Claude Code로 씁니다 :D 역시 이게 제일 좋아요. 토큰 쓰기가 아까울 때만 다른 에이전트로 갈아탑니다.~~ Newsletter #46을 즐겨 주세요.*
 
 ## [The Pragmatic Engineer 2025 Survey: What's in your tech stack?](https://newsletter.pragmaticengineer.com/p/the-pragmatic-engineer-2025-survey)
 
@@ -29,7 +29,7 @@ TechCrunch에 따르면 AI 코딩 도구의 무게중심이 코드 편집기에�
 
 Jepsen과 Antithesis가 경력 단계에 관계없이 개발자가 참고할 수 있는 분산 시스템 신뢰성 용어집을 함께 만들었습니다. 저자들은 여러 분야에 흩어져 있던 개념을 한데 모은 최초의 자료라고 설명합니다. 기초 개념, 일관성 모델(시스템에서 허용되는 동작), 가용성 모델, 이상 현상, 장애 유형(데이터 유실, 시계 오차, 비잔틴 장애 등), 테스트 기법으로 나뉘며, 추가로 읽을 자료도 실려 있습니다. 각 항목에는 직관적인 정의와, 더 깊이 알아볼 때 참고할 만한 권위 있는 학술 자료 링크가 있습니다.
 
-저자들은 이 자료를 처음부터 끝까지 읽어야 할 글이 아닌 참고용으로 소개합니다. 통합 테스트를 작성할 때마다 이미 분산 시스템을 테스트하는 셈이라는 설명도 덧붙입니다. 분산 시스템에서는 여러 작업이 동시에 실행되고 부분 장애도 자주 생겨 테스트가 어렵습니다. 이 점을 바탕으로 동시성 테스트, 결함 주입(fault injection), 결정론적 시뮬레이션 테스트, 속성 기반 테스트(property-based testing), 실패 입력 축소(shrinking) 등을 소개합니다. 데이터베이스나 여러 노드로 구성된 시스템을 다룰 때 찾아보기 좋은 자료입니다.
+이 자료는 실용적인 태도가 돋보입니다. 저자들은 이 자료를 처음부터 끝까지 읽어야 할 글이 아닌 참고용으로 소개합니다. 통합 테스트를 작성할 때마다 이미 분산 시스템을 테스트하는 셈이라는 설명도 덧붙입니다. 분산 시스템에서는 여러 작업이 동시에 실행되고 부분 장애도 자주 생겨 테스트가 어렵습니다. 이 점을 바탕으로 동시성 테스트, 결함 주입(fault injection), 결정론적 시뮬레이션 테스트, 속성 기반 테스트(property-based testing), 실패 입력 축소(shrinking) 등을 소개합니다. 데이터베이스나 여러 노드로 구성된 시스템을 다룰 때 찾아보기 좋은 자료입니다.
 
 ## [Test-Driven Development (TDD) with dbt](https://xebia.com/blog/test-driven-development-tdd-with-dbt/)
 

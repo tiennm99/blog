@@ -21,7 +21,7 @@ GitHub와 GitButler를 공동 창립한 Scott Chacon은 Git의 20주년을 맞�
 
 ## [A Modest Critique of Optional Handling](https://mccue.dev/pages//4-5-25-optional-critique)
 
-Ethan McCue는 많은 Java 개발자가 원래 `null`을 반환하던 메서드를 리팩터링할 때 `java.util.Optional`을 적절하지 않게 사용하는 방식을 분석합니다. 그의 설명에 따르면 `Optional`은 스트림 연산 체인과 API 설계에서 가장 유용합니다. `null`이라는 개념을 완전히 대체하는 데 쓰기에는 맞지 않습니다. 흔한 조언은 `.isPresent()`/`.get()`을 피하고 `.map()`이나 `.ifPresent()`를 쓰라는 것입니다. 이 방식은 체크 예외를 처리하거나 여러 `Optional` 값을 한꺼번에 조합하거나 람다 안에서 지역 변수를 바꿀 때 곧 어려움에 부딪힙니다. `.ifPresent()` 호출을 중첩하면 들여쓰기도 깊어져 코드를 읽기 어려워집니다.
+Ethan McCue는 많은 Java 개발자가 원래 `null`을 반환하던 메서드를 리팩터링할 때 `java.util.Optional`을 적절하지 않게 사용하는 방식을 분석합니다. 그의 설명에 따르면 `Optional`은 스트림 연산 체인과 API 설계에서 가장 유용합니다. `null`이라는 개념을 완전히 대체하는 데 쓰기에는 맞지 않습니다. 흔한 조언은 `.isPresent()`/`.get()`을 피하고 `.map()`이나 `.ifPresent()`를 쓰라는 것입니다. 하지만 이 방식은 체크 예외를 처리하거나 여러 `Optional` 값을 한꺼번에 조합하거나 람다 안에서 지역 변수를 바꿀 때 곧 어려움에 부딪힙니다. `.ifPresent()` 호출을 중첩하면 들여쓰기도 깊어져 코드를 읽기 어려워집니다.
 
 저자가 제안하는 해법은 간단합니다. `.orElse(null)`로 `Optional`을 null을 담을 수 있는 지역 변수로 바꾼 다음 기존 방식대로 null을 검사합니다. 정적 분석 도구가 지역 변수를 더 잘 추적할 수 있고, 체크 예외가 더는 걸림돌이 되지 않으며, 값이 없을 가능성도 사용하는 각 지점에서 명확하게 드러납니다. 변환 예제와 함께, 주니어 개발자에게 ".isPresent/.get을 피하라"는 규칙을 기계적으로 따르기보다 명확하고 유지보수하기 쉬운 방식을 고르라는 교훈을 줍니다.
 

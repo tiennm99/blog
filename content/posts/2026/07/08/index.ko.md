@@ -41,7 +41,7 @@ Stefano Fago는 ‘돈에는 무조건 `BigDecimal`’이나 ‘`double`은 잘�
 
 Sumner Evans는 Conventional Commits가 엉뚱한 부분에 초점을 둔다고 비판합니다. 커밋 메시지에서 가장 중요한 정보는 변경된 코드 영역, 하위 시스템, 패키지, 서비스 같은 범위라고 봅니다. 이력을 보는 사람은 보통 리베이스하거나, 디버깅하거나, 장애를 조사하므로 어떤 부분이 바뀌었는지 바로 알아야 합니다. 하지만 Conventional Commits는 `fix`, `feat`, `chore` 같은 변경 유형을 맨 앞에 두고 범위는 선택 사항으로 둡니다. 유형은 설명만 봐도 드러나는 경우가 많고, 한 커밋이 수정, 리팩터링, 기능 추가를 동시에 하면 분류 자체가 논쟁이 되기도 합니다.
 
-글은 Conventional Commits가 내세운 장점에 차례로 반박합니다. 커밋 이력으로 변경 기록을 자동 생성하면 결과가 좋지 않습니다. 사용자용 변경 기록과 개발자용 커밋 로그에는 서로 다른 수준의 정보가 필요하기 때문입니다. 시맨틱 버전을 자동으로 올리는 일도 되돌리기가 있거나 호환성을 깨는 변경이 뒤늦게 드러나거나 수정되면 실수하기 쉽습니다. 커밋 유형으로 파이프라인을 실행하는 데는 보안 위험도 있습니다. 자동화는 사람이 입력한 제목보다 실제로 변경된 파일을 근거로 삼아야 합니다. 대신 Linux, FreeBSD, Git, Go, Node.js처럼 범위부터 쓰는 방식을 권합니다. 형식은 `scope: mô tả`이고, 예를 들면 `net/http/cookiejar: add godoc links`입니다. 범위는 각 프로젝트의 자연스러운 구성에 맞춥니다.
+글은 Conventional Commits가 내세운 장점에 차례로 반박합니다. 커밋 이력으로 변경 기록을 자동 생성하면 결과가 좋지 않습니다. 사용자용 변경 기록과 개발자용 커밋 로그에는 서로 다른 수준의 정보가 필요하기 때문입니다. 시맨틱 버전을 자동으로 올리는 일도 되돌리기가 있거나 호환성을 깨는 변경이 뒤늦게 드러나거나 수정되면 실수하기 쉽습니다. 커밋 유형으로 파이프라인을 실행하는 데는 보안 위험도 있습니다. 자동화는 사람이 입력한 제목보다 실제로 변경된 파일을 근거로 삼아야 합니다. 대신 Linux, FreeBSD, Git, Go, Node.js처럼 범위부터 쓰는 방식을 권합니다. 형식은 `scope: 설명`이고, 예를 들면 `net/http/cookiejar: add godoc links`입니다. 범위는 각 프로젝트의 자연스러운 구성에 맞춥니다.
 
 ## [Stop using JWTs!](https://gist.github.com/samsch/0d1f3d3b4745d778f78b230cf6061452)
 
@@ -49,9 +49,9 @@ Sam Schlinkert는 브라우저 로그인에 서버 측 세션을 우선 권합�
 
 글은 인증 정보를 `localStorage`에 저장하면 XSS의 영향이 커질 수 있다고 경고합니다. 쿠키 기반 세션에서는 `Secure`와 `HttpOnly`가 유용한 방어 수단이지만, 아키텍처에 따라 CSRF와 XSS, 세션 만료도 처리해야 합니다. JWT가 꼭 필요하다면 RFC 8725에 따라 허용 알고리즘을 제한하고 서명과 발급자, 대상 등 클레임을 검증합니다. PASETO는 더 안전하도록 설계됐지만 모든 세션 관리 문제를 자동으로 해결하지는 않습니다. 초보 개발자에게는 프레임워크에 내장된 세션 기능부터 쓰는 편이 실용적입니다. `Secure`와 `HttpOnly`를 붙인 쿠키에 Redis나 데이터베이스 같은 세션 저장소를 조합하고, 권한 철회 요구나 신뢰 경계가 분명한 경우에만 별도의 토큰을 도입합니다.
 
-### 보너스
+### Bonus
 
-**이미지**
+**이미지:**
 ![The AI Agent Stack, Explained](https://substackcdn.com/image/fetch/$s_!N2N1!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F5edb76e4-d060-48d2-bd73-afe04f1cff5a_1284x1536.jpeg)
 ![Understanding Git Reset Modes](https://substackcdn.com/image/fetch/$s_!wI2g!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F148840a3-d7df-4308-adad-c227f4d280e8_2360x2960.png)
 ![How NAT Works](https://substackcdn.com/image/fetch/$s_!CKOS!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F8d2521b0-1dd8-4b28-afbd-34f2bb44ee50_2360x2960.png)
@@ -59,7 +59,7 @@ Sam Schlinkert는 브라우저 로그인에 서버 측 세션을 우선 권합�
 ![Single Agent vs. Multi-Agent Architecture](https://substackcdn.com/image/fetch/$s_!Z5zI!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F5233378c-3c59-40b1-9de2-6515b9d3e928_2484x3002.png)
 ![7 Permission Modes Every Claude Code User Should Know](https://substackcdn.com/image/fetch/$s_!U8C6!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F1b849efb-0467-4a5d-b735-f2296b125e9f_2484x3002.png)
 
-**동영상**
+**동영상:**
 [Running LLMs Locally for Learning and Privacy](https://www.youtube.com/watch?v=U8lGbSaCCYI)
 > ByteByteGo 영상은 개인 기기에서 직접 LLM을 실행하는 것이 학습과 실험, 개인정보 보호에 어떤 이점이 있는지 설명합니다. 데이터를 외부 서비스로 보내지 않아도 되고, 오프라인에서도 쓸 수 있으며, 비용을 더 잘 통제할 수 있습니다. 개인 실험부터 고성능 추론 서비스까지 목적에 따라 Ollama, LM Studio, MLX-LM, vLLM, SGLang 같은 도구도 살펴봅니다.
 

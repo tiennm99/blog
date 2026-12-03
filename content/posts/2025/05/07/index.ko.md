@@ -21,7 +21,7 @@ Cleaner를 `AutoCloseable`과 조합할 수 있습니다. `close()`에서 `clean
 
 ## [5 Hidden Git Tips for Java Developers](https://www.azul.com/blog/5-hidden-git-tips-for-java-developers/)
 
-Luqman Saeed는 Azul 블로그에서 익숙한 commit, push, pull을 넘어, 눈여겨볼 만한 Git 기능 다섯 가지를 Java 프로젝트 예제와 함께 소개합니다. 첫 번째는 `git bisect`입니다. 어느 커밋이 버그를 만들었는지 모를 때 현재 커밋은 `git bisect bad`, 정상 작동하던 이전 커밋은 `git bisect good <commit-hash>`로 표시합니다. Git은 이진 탐색으로 중간 커밋을 차례로 체크아웃하고, 사용자가 문제의 커밋을 찾아낼 때까지 테스트합니다. 끝나면 `git bisect reset`으로 정리합니다. `git blame <tên-tệp>`는 각 줄을 누가 마지막으로 언제 수정했는지 보여 줍니다. `-L 50,60`으로 범위를 제한할 수 있어 디버깅이나 리팩터링에 앞서 맥락을 파악하는 데 도움이 됩니다. 중간에 다른 작업으로 전환할 때는 `git stash`로 커밋하지 않은 변경 사항을 임시 보관하고 `git stash pop`으로 되돌립니다. `git stash list`와 `git stash apply <stash-id>`로 여러 보관 항목을 관리할 수 있습니다.
+Luqman Saeed는 Azul 블로그에서 익숙한 commit, push, pull을 넘어, 눈여겨볼 만한 Git 기능 다섯 가지를 Java 프로젝트 예제와 함께 소개합니다. 첫 번째는 `git bisect`입니다. 어느 커밋이 버그를 만들었는지 모를 때 현재 커밋은 `git bisect bad`, 정상 작동하던 이전 커밋은 `git bisect good <commit-hash>`로 표시합니다. Git은 이진 탐색으로 중간 커밋을 차례로 체크아웃하고, 사용자가 문제의 커밋을 찾아낼 때까지 테스트합니다. 끝나면 `git bisect reset`으로 정리합니다. `git blame <파일명>`는 각 줄을 누가 마지막으로 언제 수정했는지 보여 줍니다. `-L 50,60`으로 범위를 제한할 수 있어 디버깅이나 리팩터링에 앞서 맥락을 파악하는 데 도움이 됩니다. 중간에 다른 작업으로 전환할 때는 `git stash`로 커밋하지 않은 변경 사항을 임시 보관하고 `git stash pop`으로 되돌립니다. `git stash list`와 `git stash apply <stash-id>`로 여러 보관 항목을 관리할 수 있습니다.
 
 Maven이나 Gradle이 생성한 `.class` 파일이나 `target/` 디렉터리 같은 임시 결과물은 `git clean -n`으로 삭제 대상을 미리 확인할 수 있습니다. `-f`는 추적하지 않는 파일을, `-fd`는 디렉터리까지, `-x`는 `.idea/`처럼 무시되는 파일도 삭제합니다. Git 훅은 commit, push, merge 같은 이벤트의 전후에 자동 실행하는 스크립트입니다. 예를 들어 `.git/hooks`에 둔 `pre-commit` 훅에서 `mvn test`를 실행하고 테스트가 실패하면 커밋을 중단할 수 있습니다. 추가 팁으로, `git checkout -`를 사용하면 브랜치 이름을 다시 입력하지 않고 직전에 작업한 브랜치로 돌아가 시간을 아끼고 오타를 피할 수 있습니다.
 

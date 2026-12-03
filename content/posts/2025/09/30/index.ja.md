@@ -20,9 +20,9 @@ Skydio のエンジニアリングディレクター Elliot Graebert は、早�
 ~~ZGC はアプリケーションの停止時間を大きく短縮し、ヒープサイズにかかわらず 10 ms 未満に抑えることを目指します。CMS のような従来世代の GC とは、性能面で大きな違いがあります。~~
 
 ~~プラットフォーム間のレイテンシーも比較しています。~~
-~~- JVM（ZGC 使用時）。GC の設計改善で停止時間を大幅に短縮します。~~
-~~- Go。並行処理と三色マーキングのアルゴリズムによって低遅延の GC を実現します。~~
-~~- Rust。所有権モデルにより GC を必要とせず、GC の負担なしに予測しやすい性能を得られます。~~
+~~- JVM（ZGC 使用時）：GC の設計改善で停止時間を大幅に短縮します。~~
+~~- Go：並行処理と三色マーキングのアルゴリズムによって低遅延の GC を実現します。~~
+~~- Rust：所有権モデルにより GC を必要とせず、GC の負担なしに予測しやすい性能を得られます。~~
 
 ~~**要点**~~
 ~~- ZGC はアプリケーションの停止時間を 10 ms 未満に短縮します。~~
@@ -52,7 +52,7 @@ Elasticsearch で働いた頃は、個々のプロジェクトにアップグレ
 
 Google Testing Blog で Kyle Freeman が「Tech on the Toilet」をもとに書いた記事は、よくある場面から始まります。設定ファイルの末尾で二人プレイを有効にしたのに、ゲームを起動すると機能が見当たりません。`enable_two_players` フラグが異なる値で二度宣言されており、行がばらばらだと気づきにくいのです。並べ替えると重複行が隣り合い、問題がすぐに見つかります。リストやソースコードの行を整列させると読みやすく、保守しやすくなり、バグも防ぎやすくなります。
 
-これを自動化するツールとして keep-sorted（[github.com/google/keep-sorted](http://github.com/google/keep-sorted)）を紹介しています。並べ替えたい行をコメント `keep-sorted start` と `keep-sorted end` で囲み、`keep-sorted [file1] [file2] ...` を実行します。pre-commit に組み込めばコミットごとに実行できます。大文字と小文字を区別しない並べ替え、数値順、接頭辞順、正規表現も指定できます。例えば `by_regex` で Go の配列を行末コメントに従って並べ替えられます。ただし、依存関係の読み込み順のように、元の順序に意味がないか先に確認します。
+これを自動化するツールとして keep-sorted（[github.com/google/keep-sorted](http://github.com/google/keep-sorted)）を紹介しています。並べ替えたい行をコメント `keep-sorted start` と `keep-sorted end` で囲み、`keep-sorted [file1] [file2] ...` を実行します。pre-commit に組み込めばコミットごとに実行できます。大文字と小文字を区別しない並べ替え、数値順、接頭辞順、正規表現も指定できます。例えば `by_regex` で Go の配列を行末コメントに従って並べ替えられます。重要な注意点として、並べ替える前に、依存関係の読み込み順のように元の順序に意味がないかを必ず確認します。
 
 ## [Rating 26 years of Java changes](https://neilmadden.blog/2025/09/12/rating-26-years-of-java-changes/)
 
@@ -61,7 +61,7 @@ Neil Madden は、1999 年の Java 1.1.8 から Java 25 まで、Java を使っ�
 一方、NIO は API が煩雑で 0/10、Streams は複雑で並列処理への期待をあおりすぎ、資源も漏れやすいとして 1/10 で、現代の Java 最大の失敗の一つと呼ばれています。暗号 API は誤用しやすいため 1/10 です。最も低いのはモジュールの -10/10 で、混乱が大きい割に実益がごく少ないとしています。仮想スレッドには期待しているものの、採点にはまだ十分な実績がありません。定期リリース、パターンマッチング、耐量子暗号にも触れ、読者に採点への意見を募って締めくくります。
 
 
-## おまけ：[ByteByteGo](https://bytebytego.com/) の面白い図解
+## Bonus：[ByteByteGo](https://bytebytego.com/) の面白い画像
 
 ![Python vs Java](https://substack-post-media.s3.amazonaws.com/public/images/aa5ea98b-c832-429d-8e48-63f25b7feb5a_3000x3900.jpeg)
 ![Design Patterns Cheat Sheet](https://substack-post-media.s3.amazonaws.com/public/images/4863d93c-ca2a-4b5a-b0b4-fe3621a6c184_2250x2920.png)
@@ -75,4 +75,4 @@ Neil Madden は、1999 年の Java 1.1.8 から Java 25 まで、Java を使っ�
 
 ---
 
-*この記事は 2026 年 9 月 27 日に Opus 5.5 を使用した Claude Code で書き直し、2026 年 11 月 9 日に GPT 6.1 Sol を使用した Codex でレビュー・編集し、2026 年 11 月 16 日に Sonnet 5.5 を使用した Claude Code で再確認しました。*
+*この記事は 2026 年 9 月 27 日に Claude Code と Opus 5.5 で書き直され、2026 年 11 月 9 日に Codex と GPT 6.1 Sol でレビュー・編集され、2026 年 11 月 16 日に Claude Code と Sonnet 5.5 で再確認されました。*

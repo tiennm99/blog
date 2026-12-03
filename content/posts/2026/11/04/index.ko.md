@@ -49,7 +49,7 @@ Zellij 웹 클라이언트는 정말 쓰고 싶었습니다. 10월 21일부터 1
 
 10월 24일에는 대신 ttyd를 통해 tmux를 쓰는 방법을 알아봤습니다. tmux의 접두 키는 Ctrl+B라서 기본 설정에서는 Zellij의 모드 단축키보다 브라우저 단축키와 덜 겹칩니다. 그래도 브라우저가 허용하는 키 안에서 써야 합니다.
 
-ttyd 템플릿을 추가했지만 실제로 써 보지는 않았습니다. 이후 Orca와 T3 Code로 필요한 일을 할 수 있게 되어 템플릿도 제거했습니다. 터미널만으로는 제게 부족했습니다. 파일 하나 보고 싶을 때도 Claude에게 부탁해야 한다면 좀 번거롭잖아요.
+ttyd 템플릿을 추가했지만 실제로 써 보지는 않았습니다. 이후 Orca와 T3 Code로 필요한 일을 할 수 있게 되어 템플릿도 제거했습니다. 터미널만으로는 제게 부족했습니다. 파일 하나 보고 싶을 때도 Claude에게 부탁해야 한다면 좀 번거롭습니다.
 
 11월 3일에 Paseo, Zellij, ttyd 템플릿을 한 커밋에서 archive로 옮겼습니다. Zellij 컨테이너는 제거했고, 지금도 쓰는 터미널은 DeskMini의 브라우저 SSH와 code-server의 내장 터미널입니다.
 
@@ -75,7 +75,7 @@ ttyd 템플릿을 추가했지만 실제로 써 보지는 않았습니다. 이�
 
 GNOME은 RDP Graphics Pipeline을 요구했지만, 당시 Cloudflare 쪽의 IronRDP가 지원 여부를 알리지 않아 GNOME이 연결을 닫았습니다. 제가 읽은 Cloudflare 문서에도 지원되는 대상으로 Windows 컴퓨터만 나와 있었습니다. 이번에 시험한 구성에서는 이 경로로 GNOME에 접속할 수 없었습니다.
 
-VNC도 살펴봤지만 설치해 보지는 않았습니다. 이 Ubuntu 26.04 설정에서는 GNOME을 Wayland에서 실행하고, GNOME Remote Desktop은 RDP를 제공했습니다. 제가 살펴본 VNC 방식은 X11이나 wlroots가 필요했습니다. GNOME에서 VNC를 켜는 버튼이 나오는 기존 안내서도 제가 쓰는 버전과 맞지 않았습니다.
+VNC도 살펴봤지만 설치해 보지는 않았습니다. 이 구성의 Ubuntu 26.04 GNOME에서는 Wayland와 RDP를 제공하는 GNOME Remote Desktop만 남아 있었습니다. 제가 살펴본 VNC 방식은 X11이나 wlroots가 필요했습니다. GNOME에서 VNC를 켜는 버튼이 나오는 기존 안내서도 제가 쓰는 버전과 맞지 않았습니다.
 
 Guacamole로 바꿔 10월 21일과 22일 이틀 동안 DeskMini에 Docker로 guacamole, guacd, PostgreSQL을 구성했습니다. Graphics Pipeline을 지원한 첫 릴리스인 1.6.0으로 버전을 고정했습니다. 그때 `latest` 태그는 amd64만 제공하는 개발 빌드였습니다.
 
@@ -103,7 +103,7 @@ Guacamole을 통한 SSH에서는 끊겼을 때 더 불편했습니다. 셸이 �
 
 **Tailscale과 cloudflared**는 역할을 나눴습니다. 원격 로그인과 웹 인터페이스는 Tunnel과 Access가 맡고, 제 기기 사이의 다른 연결은 Tailscale이 처리합니다. 이 구성이 WARP-to-WARP보다 단순해 보여서 골랐습니다. GNOME Remote Desktop을 조사할 때는 로그인 화면에서 원격으로 로그인하는 것과 로그인 이후에 데스크톱을 공유하는 것을 구분했습니다. 이 부분은 기록해 둔 테스트 결과가 아직 없습니다.
 
-**Gitea와 gitea-mirror**는 composes 저장소에서 배포해 DeskMini의 GitHub 백업에 사용합니다. 크롤러가 Gitea에 들어온 이야기는 [2026년 10월 29일 글](/posts/2026/10/29/)에 썼습니다.
+**Gitea와 gitea-mirror**는 composes 저장소에서 배포해 DeskMini의 GitHub 백업에 사용합니다. 크롤러가 Gitea에 들어온 이야기는 [2026년 10월 29일 글](/ko/posts/2026/10/29/)에 썼습니다.
 
 백업에도 문제가 있었습니다. Gitea의 기본 타임아웃 때문에 수 GB 규모의 클론이 중간에 끊겼고, Bun의 fetch는 5분 동안 데이터가 오지 않으면 연결을 닫아 클론이 끝나지 않은 저장소를 남겼습니다. 타임아웃을 늘려 해결했습니다. 헬스 체크에서 토큰 없이 GitHub API를 너무 자주 호출하자 익명 요청 한도에도 걸려 호출 빈도를 낮췄습니다. tea CLI의 업스트림 저장소가 보관 처리되고 gt 1.0.0이 출시됐을 때 tea를 gt로 교체했습니다. 백업을 집으로 옮긴 이유는 기록하지 않았으므로 특정 장애 때문이었다고 말할 수는 없습니다.
 

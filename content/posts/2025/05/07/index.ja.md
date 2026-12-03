@@ -21,7 +21,7 @@ Cleaner は `AutoCloseable` と組み合わせられます。`close()` メソッ
 
 ## [5 Hidden Git Tips for Java Developers](https://www.azul.com/blog/5-hidden-git-tips-for-java-developers/)
 
-Azul のブログで Luqman Saeed は、使い慣れた commit、push、pull 以外に知っておくと便利な Git の機能を、Java プロジェクトの例とともに五つ紹介します。最初は `git bisect` です。バグを持ち込んだ commit が分からなければ、問題のある現在の commit を `git bisect bad`、正しく動く古い commit を `git bisect good <commit-hash>` で指定します。Git が途中の commit を順にチェックアウトして二分探索するので、原因が見つかるまでテストし、最後に `git bisect reset` で終了します。次の `git blame <tên-tệp>` は、各行を最後に変更した人と時刻を表示します。`-L 50,60` で範囲を指定でき、デバッグやリファクタリング前に背景を調べるのに役立ちます。途中で別の作業に切り替えるときは、`git stash` で未コミットの変更を退避し、`git stash pop` で戻します。`git stash list` と `git stash apply <stash-id>` を使えば複数の退避を管理できます。
+Azul のブログで Luqman Saeed は、使い慣れた commit、push、pull 以外に知っておくと便利な Git の機能を、Java プロジェクトの例とともに五つ紹介します。最初は `git bisect` です。バグを持ち込んだ commit が分からなければ、問題のある現在の commit を `git bisect bad`、正しく動く古い commit を `git bisect good <commit-hash>` で指定します。Git が途中の commit を順にチェックアウトして二分探索するので、原因が見つかるまでテストし、最後に `git bisect reset` で終了します。次の `git blame <ファイル名>` は、各行を最後に変更した人と時刻を表示します。`-L 50,60` で範囲を指定でき、デバッグやリファクタリング前に背景を調べるのに役立ちます。途中で別の作業に切り替えるときは、`git stash` で未コミットの変更を退避し、`git stash pop` で戻します。`git stash list` と `git stash apply <stash-id>` を使えば複数の退避を管理できます。
 
 Maven や Gradle が生成した `.class` や `target/` などの一時ファイルを整理する場合、`git clean -n` で削除対象を確認できます。`-f` は追跡されていないファイル、`-fd` はディレクトリも削除し、`-x` は `.idea/` のような無視対象も含めて削除します。最後に、git hooks は commit、push、merge などのイベントの前後で自動実行されるスクリプトです。例えば、`.git/hooks` の `pre-commit` hook で `mvn test` を実行し、テストに失敗したら commit を中止できます。おまけに、`git checkout -` はブランチ名を打ち直さず直前に作業していたブランチへ戻る方法で、手間も入力ミスも減らせます。
 

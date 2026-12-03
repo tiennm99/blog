@@ -18,7 +18,7 @@ Include = /etc/pacman.d/mirrorlist
 然后更新系统：
 
 ```shell
-yay (hoặc sudo pacman -Syyu)
+yay (或 sudo pacman -Syyu)
 ```
 
 ## 安装 Steam
@@ -31,7 +31,7 @@ yay -S steam
 
 ## 用独立显卡玩游戏
 
-用 Linux 笔记本的人通常不太在意独显，而且装 Linux 还打游戏，在当时也有点「少见」:v。不过，可以在 Steam 的游戏启动选项里设置使用独显：
+用 Linux 笔记本的人通常不太在意独显，而且装 Linux 还打游戏，本来就有点「少见」:v。不过，可以在 Steam 的游戏启动选项里设置使用独显：
 
 ```shell
 DRI_PRIME=1 %command%

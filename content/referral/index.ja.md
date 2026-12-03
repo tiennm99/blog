@@ -25,7 +25,7 @@ menu:
 
 AgentKit（旧 ClaudeKit）は、Claude Code、Codex、GitHub Copilot などのコーディングアシスタント向けにスキル、コマンド、ワークフローを提供します。
 
-紹介リンクを使うと、初回購入が **20% オフ**になります。 紹介コード：`BWA910UK`。
+紹介リンクを使うと、初回購入が **20% オフ**になります。紹介コード：`BWA910UK`。
 
 ## AI コーディングプランとモデル API {#ai-coding-platforms--llm-apis}
 

@@ -67,4 +67,4 @@ Addy Osmani は、コーディングエージェントの品質を大きく左�
 
 ---
 
-*この記事は 2026 年 9 月 27 日に Claude Code（Opus 5.5）で書き直し、2026 年 11 月 9 日に Codex（GPT 6.1 Sol）でレビュー・修正し、2026 年 11 月 16 日に Claude Code（Sonnet 5.5）で再確認しました。*
+*この記事は 2026 年 9 月 27 日に Claude Code と Opus 5.5 で書き直され、2026 年 11 月 9 日に Codex と GPT 6.1 Sol でレビュー・編集され、2026 年 11 月 16 日に Claude Code と Sonnet 5.5 で再確認されました。*

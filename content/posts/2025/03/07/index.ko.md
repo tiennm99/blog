@@ -111,7 +111,7 @@ jobs:
         uses: actions/deploy-pages@v4
 ```
 
-### 캐시를 사용하는 두 단계
+### 캐시 사용 방법 자세히 보기
 
 위 워크플로에는 캐시와 관련된 단계가 두 개 있습니다.
 
@@ -209,9 +209,9 @@ Hugo 리소스를 캐시한 것처럼 다른 의존성에도 같은 방식을 �
 
 ## 마무리
 
-GitHub Actions Cache로 CI/CD 워크플로를 최적화할 수 있습니다. Hugo에서는 `resources` 디렉터리를 캐시하면 빌드 시간을 크게 줄일 수 있습니다. 처리해야 할 이미지나 스타일시트가 많은 프로젝트라면 특히 효과가 큽니다.
+GitHub Actions Cache는 CI/CD 워크플로를 최적화하는 데 도움이 되는 강력한 도구입니다. Hugo에서는 `resources` 디렉터리를 캐시하면 빌드 시간을 크게 줄일 수 있습니다. 처리해야 할 이미지나 스타일시트가 많은 프로젝트라면 특히 효과가 큽니다.
 
-이 글은 GitHub Actions Cache를 사용하는 기본 예제입니다. 실제로는 프로젝트에 따라 더 복잡한 캐시 전략이 필요할 수 있습니다.
+이 글은 GitHub Actions Cache를 사용하는 기본 예제일 뿐입니다. 실제로는 프로젝트에 따라 더 복잡한 캐시 전략이 필요할 수 있습니다.
 
 자세한 내용은 GitHub Actions Cache 저장소 [https://github.com/actions/cache](https://github.com/actions/cache) 또는 GitHub 문서 [https://docs.github.com/en/actions/guides/caching-dependencies-to-speed-up-workflows](https://docs.github.com/en/actions/guides/caching-dependencies-to-speed-up-workflows)에서 확인할 수 있습니다.
 

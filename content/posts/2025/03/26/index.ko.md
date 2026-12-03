@@ -19,7 +19,7 @@ GitHub에서 새 저장소를 만들 때 다른 Git 소스에서 [저장소를 �
 - `Generate new token`을 클릭합니다.
 - 토큰 이름을 지정하고 필요한 권한을 고릅니다.
   - `Expiration`에서 만료일을 정해 두는 것이 좋습니다.
-  - `Repository access`는 `Only select repositories`를 골라 실제로 필요한 저장소에만 접근을 허용하는 편이 좋습니다. 같은 리소스 소유자의 여러 저장소를 설정하고 나중에 하나씩 수정하는 번거로움을 줄이고 싶다면 `All repositories`도 고려할 수 있습니다.
+  - `Repository access`는 자유롭게 정하면 되지만, `Only select repositories`를 골라 실제로 필요한 저장소에만 접근을 허용하는 편이 좋습니다. 같은 리소스 소유자의 여러 저장소를 설정하고 나중에 하나씩 수정하는 번거로움을 줄이고 싶다면 `All repositories`도 고려할 수 있습니다.
   - `Permissions`의 `Contents`에서 `Access: Read and write`를 골라 저장소 읽기와 쓰기를 허용합니다.
 - 생성된 토큰을 복사합니다. 토큰은 한 번만 표시됩니다.
 

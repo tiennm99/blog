@@ -73,9 +73,9 @@ Cloudflare는 11개월에 걸쳐 구축한 내부 AI 인프라를 소개합니�
 
 지식 계층은 Backstage를 서비스 카탈로그로 쓰고, 코드 저장소 약 3,900개에 AGENTS.md를 자동으로 생성합니다. 에이전트가 추측할 필요 없이 구조, 관례, 경계를 알 수 있도록 합니다. 실행 계층에서는 AI Code Reviewer가 모든 병합 요청을 평가합니다. 위험도를 분류하고, 전문 에이전트에 작업을 맡기고, 발견 사항을 범주와 심각도별로 제시하며, 사내 엔지니어링 표준을 에이전트 스킬로 묶은 Engineering Codex의 구체적인 규칙을 인용합니다. Cloudflare는 각 구성 요소보다 그것들을 연결한 방식이 차이를 만든다고 설명합니다.
 
-### 보너스
+### Bonus
 
-**이미지**
+**이미지:**
 ![MCP vs Skills, Clearly Explained](https://substackcdn.com/image/fetch/$s_!7jIm!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F5632abfa-88b9-4f40-8feb-13b4a7c6e1ce_2484x3002.png)
 ![5 Way to Defend Prompt Injection](https://substackcdn.com/image/fetch/$s_!gUOK!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F32f62036-5c89-4686-941e-57d84297de42_2484x3002.png)
 

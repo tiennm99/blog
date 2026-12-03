@@ -5,7 +5,7 @@ tags: ["AI-Assisted", "Cursor", "Prompt Engineering", "AI Coding", "Java", "Mach
 categories: ["Newsletter"]
 ---
 
-*昨日の記事の ~~Claude Code + Serena MCP~~ を使った作業がまだ終わっていないので、今日は AI と一緒に作る退屈なニュースレターに戻ります！！ Newsletter #38 をお楽しみください。へへ :>*
+*昨日の記事の ~~Claude Code + Serena MCP~~ を使った作業がまだ終わっていないので、今日はまた AI で書く退屈な Newsletter シリーズに戻ります！！ Newsletter #38 をお楽しみください。へへ :>*
 
 ## [9 Lessons From Cursor's System Prompt](https://byteatatime.dev/posts/cursor-prompt-analysis/)
 
@@ -53,7 +53,7 @@ x86-64 は命令長が固定されておらず、歴史的な事情も多く、�
 
 SQL は宣言型の言語です。利用者は必要な結果を示し、計算方法はデータベース管理システムが決めます。クエリオプティマイザーは、実行可能なプランを生成し、コストを推定し、最も安いものを選びます。たとえば、テーブルの大半の行を返すなら、インデックスをたどるより全体を順次スキャンするほうが速い場合があります。PostgreSQL がいつプランを切り替えるかを見るため、Jan Nidzwetzki は Picasso に着想を得たオープンソースツール Plan Explorer を作りました。2 次元空間上のパラメーターの組み合わせすべてでクエリを実行し、選ばれたプラン、推定コスト、実行時間、推定行数、実際の行数を可視化します。PostgreSQL を WebAssembly にコンパイルした PGlite でブラウザー内で動かすことも、サーバーモードで実際の PostgreSQL にクエリを送り、`EXPLAIN (ANALYZE)` を実行することもできます。
 
-インデックス付きの 10 万行のテーブルを自己結合する例では、フィルター条件に応じて PostgreSQL が 5 種類のプランを使うことが分かります。興味深いのは、クエリに `LEFT JOIN` と書いてあっても、PostgreSQL が `INNER JOIN` を実行することです。右側のテーブルのフィルターが、左外部結合で生じる NULL を含む行をすべて取り除くためです。別の例では、実際には独立した 2 つのフィルター条件に相関があると PostgreSQL が仮定し、行数の推定が実際の値から大きく外れました。著者によると、拡張統計（extended statistics）で推定を改善できる可能性があります。図の「芸術的」な価値に加え、Plan Explorer は、PostgreSQL のコストモデルを調整したり、独自のモデルを組み込んだりしたい人にも役立ちます。
+インデックス付きの 10 万行のテーブルを自己結合する例では、フィルター条件に応じて PostgreSQL が 5 種類のプランを使うことが分かります。興味深いのは、クエリに `LEFT JOIN` と書いてあっても、PostgreSQL が `INNER JOIN` を実行することです。右側のテーブルのフィルターが、左外部結合で生じる NULL を含む行をすべて取り除くためです。このツールは予測の誤りも明らかにしました。実際には独立した 2 つのフィルター条件に相関があると PostgreSQL が仮定し、行数の推定が実際の値から大きく外れたのです。著者によると、拡張統計（extended statistics）で推定を改善できる可能性があります。図の「芸術的」な価値に加え、Plan Explorer は、PostgreSQL のコストモデルを調整したり、独自のモデルを組み込んだりしたい人にも役立ちます。
 
 ---
 

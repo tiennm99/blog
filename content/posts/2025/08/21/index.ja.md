@@ -9,12 +9,12 @@ tags: ["Coolify", "Traefik", "Issue", "Troubleshooting"]
 GitLab や Gitea を Coolify にデプロイして使っていると、次のようなエラーに遭遇することがあります。
 
 ```
-git -c diff.mnemonicprefix=false -c core.quotepath=false --no-optional-locks push -v <remote của bạn> <nhánh trên local>:<nhánh trên remote>
+git -c diff.mnemonicprefix=false -c core.quotepath=false --no-optional-locks push -v <リモート> <ローカルのブランチ>:<リモートのブランチ>
 POST git-receive-pack (chunked)
 error: RPC failed; HTTP 504 curl 22 The requested URL returned error: 504
 send-pack: unexpected disconnect while reading sideband packet
 fatal: the remote end hung up unexpectedly
-Pushing to <url git của bạn>
+Pushing to <Git の URL>
 Everything up-to-date
 Completed with errors, see above.
 ```
@@ -22,26 +22,26 @@ Completed with errors, see above.
 検索すると、次のように Git のチャンク用バッファーを調整する方法が見つかるかもしれません。
 
 ``` shell
-git config --global http.postBuffer <một số gì đó khá là to>
+git config --global http.postBuffer <かなり大きな数値>
 ```
 
 ## なぜ git config http.postBuffer では解決しないのか？
 
 **Git の http.postBuffer とは？**
 - Git が HTTP POST でデータを送信するときに使うバッファーのサイズです。
-- 私は、デフォルトでは Git が小さなチャンク（通常 1 MB）に分けてデータを送ると考えていました。
-- この考え方では、postBuffer を大きくするとチャンクが大きくなり、リクエスト回数が減ります。
+- デフォルトでは、Git は小さなチャンク（通常 1 MB）に分けてデータを送ります。
+- postBuffer を大きくすると、一度に送るチャンクが大きくなり、リクエスト回数が減ります。
 
 **このケースで効果がなかった理由**
 
-このとき私が原因と見たのは、Git の送信方法ではなく、**Coolify のプロキシで起きる HTTP タイムアウト**です。
+問題は Git のデータの送り方ではなく、**Coolify のプロキシの HTTP タイムアウト**にあります。
 
-1. **Git は正常にデータを送信でき**、データは Traefik プロキシまで届きます。
+1. **Git は Traefik プロキシまでデータを送信できています。**
 2. **Traefik プロキシは Git サーバー**（GitLab／Gitea）**からの応答を待ちます。**
 3. **Git サーバーではデータの処理**（圧縮、インデックス作成、検証など）**に時間がかかります。**
 4. **Git サーバーが応答する前に Traefik がタイムアウトし**、HTTP 504 が返ります。
 
-この見立てでは、Git が送るチャンクの大きさを変えても、Git サーバー側の処理にかかる時間は変わりません。そのため、postBuffer を大きくしてもプロキシ側のタイムアウトは解消しません。
+Git が送るチャンクが大きくても小さくても、Git サーバー側の処理にかかる時間は変わりません。そのため、postBuffer を大きくしてもプロキシ側のタイムアウトは解消しません。
 
 ## 構成とエラーの原因
 
@@ -62,18 +62,18 @@ Git Client → Traefik Proxy → Git Server (GitLab/Gitea)
    - 整合性を確認する
    - refs を更新する
    - Git フックを実行する（設定されている場合）
-4. 私の見立てでは、**Traefik は応答を待ちます。** 待機時間は `readTimeout`（デフォルトで約 30 秒）までです。
+4. **Traefik は** `readTimeout`（デフォルトで約 30 秒）の間、**応答を待ちます。**
 5. **Git サーバーの処理がそれより長引くと**、Traefik が HTTP 504 を返します。
 
 **なぜ Coolify で起きるのか？**
 - Coolify は Traefik をリバースプロキシとして使います。
-- 当時の見立てでは、Traefik のデフォルトの `readTimeout` はかなり短めでした。
+- Traefik のデフォルトの `readTimeout` はかなり短めです。
 - 大きなファイルやリポジトリを扱う Git の操作では、処理に 30 秒以上かかることがよくあります。
 - Git のほかにも、処理に時間のかかる HTTP サービスで同じエラーが起こり得ます。
 
 ## 解決方法
 
-`Server > (server của bạn, thường là localhost) > Proxy > Configuration` を開きます。対象のサーバーは通常 localhost です。
+`Server > (お使いのサーバー、通常は localhost) > Proxy > Configuration` を開きます。
 
 ![1](img/image.png)
 
@@ -85,8 +85,8 @@ Git Client → Traefik Proxy → Git Server (GitLab/Gitea)
 ```
 
 **設定値の説明**
-- この診断では、`readTimeout` を Traefik がバックエンドからの応答を読み取るまでの最大待機時間と捉えました。
-- `600s`（10 分）は、大きな git push を処理するための目安です。
+- `readTimeout`：Traefik がバックエンドからの応答の読み取りを待つ最大時間です。
+- `600s`（10 分）：大きな git push の処理に適した時間です。
 - リポジトリのサイズやネットワーク速度に合わせて調整できます。
 
 設定全体の例です。今後の Coolify のバージョンで変わる可能性があるので、行の追加方法だけを参考にしてください。
@@ -154,7 +154,7 @@ services:
 2. **Restart Proxy** でプロキシを再起動し、新しいタイムアウト設定を適用します。
 3. **動作確認**。プロキシが再び動き始めるまで待ちます（通常は 30〜60 秒）。
 
-## 注意点
+## 重要な注意点
 
 - **タイムアウトを長くしすぎないようにします。** 実際にエラーが起きたとき、接続が長時間止まったままになることがあります。
 - **まず小さなリポジトリで試します。** 設定が正しく動くことを確認します。

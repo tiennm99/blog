@@ -5,7 +5,7 @@ tags: ["AI-Assisted", "Newsletter", "Software Engineering", "Databases", "Garbag
 categories: ["Newsletter"]
 ---
 
-*뉴스레터 #78을 즐겨 주세요.*
+*Newsletter #78을 즐겨 주세요.*
 
 ## [The Next Two Years of Software Engineering](https://addyosmani.com/blog/next-two-years/)
 
@@ -61,9 +61,9 @@ Jeff Dean과 Sanjay Ghemawat가 Google의 Abseil 사이트에 공개한 『Perfo
 
 그렇다고 직업이 사라지는 것은 아닙니다. 기본적인 코드 작성 수요가 줄어드는 것입니다. 미국 노동통계국은 개발 일자리가 약 15% 늘 것으로 보고, SignalFire는 Meta, Netflix, Uber, Google이 퇴사 속도보다 더 빠르게 채용한다고 기록했습니다. Antler의 Magnus Grimeland는 코드가 늘수록 엔지니어가 고쳐야 할 버그도 증가한다고 봅니다. 달라지는 것은 필요한 기술 수준입니다. 시스템 설계, 성능, 보안, AI 활용 능력이 중요해집니다. 주니어 공고는 2022년 이전 대비 약 40% 줄어 입문자는 더 어렵습니다. 글은 2026년에 배울 언어로 AI/ML용 Python, 프런트엔드용 JavaScript와 TypeScript, 백엔드·인프라용 Go, 기업용 Java, iOS용 Swift를 제안합니다.
 
-### 보너스
+### Bonus
 
-**이미지**
+**이미지:**
 
 ![12 Architectural Concepts Developers Should Know](https://substackcdn.com/image/fetch/$s_!0P7Z!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F7546f89c-8b6f-4ced-8d40-4e0137ab5941_2360x2852.png)
 ![Top Developer Tools You Can Use in 2026](https://substackcdn.com/image/fetch/$s_!Co3P!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fb7f3c175-c0d6-4d02-992d-114ac588b45c_2252x2752.png)

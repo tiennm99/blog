@@ -1,11 +1,11 @@
 ---
-title: "VNGeoGuessr, 베트남을 무대로 한 장소 맞히기 게임"
+title: "VNGeoGuessr - 베트남판 GeoGuessr"
 date: 2025-08-16
 tags: ["VNGeoGuessr", "Web Game", "Vietnam", "Geography", "Side Project"]
 categories: ["Project"]
 ---
 
-안녕하세요! 오늘은 제가 막 완성한 작은 프로젝트 **VNGeoGuessr**를 소개합니다. GeoGuessr처럼 장소를 맞히되, 베트남을 무대로 한 게임입니다.
+안녕하세요! 오늘은 MiTi가 막 완성한 작은 프로젝트 **VNGeoGuessr**를 소개합니다. GeoGuessr처럼 장소를 맞히되, 베트남을 무대로 한 게임입니다.
 
 ## VNGeoGuessr란?
 

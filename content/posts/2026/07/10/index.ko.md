@@ -53,7 +53,7 @@ Datadog은 혼합 방식으로 옮겼습니다. 승격 후보인 대기 서버�
 
 Git은 용도가 서로 다른 세 범위의 파일 무시 규칙을 지원합니다. `.gitignore`는 저장소에 포함되므로 팀이 공유해야 하는 규칙에 적합합니다. `.git/info/exclude`는 저장소의 Git 디렉터리에 있고 추적되지 않으므로 현재 컴퓨터의 저장소 사본에만 적용됩니다. 공유 `.gitignore`에 들어갈 필요가 없는 메모 파일이나 개인 도구 같은 예외에 알맞습니다. `~/.config/git/ignore`는 그 컴퓨터의 모든 저장소에 적용되는 전역 무시 파일입니다. macOS의 `.DS_Store`처럼 운영체제나 편집기가 반복해서 만드는 파일에 적합합니다.
 
-`git config --global core.excludesFile ~/.gitignore_global`로 전역 무시 파일의 위치를 바꾸고 `git config --global --unset core.excludesFile`로 기본값으로 돌아갈 수 있습니다. 어떤 규칙 때문에 파일이 무시되는지 모를 때는 `git check-ignore -v <tệp>`로 가장 빠르게 확인할 수 있습니다. 이 명령은 설정 파일, 줄 번호, 일치한 패턴을 표시합니다. 아무것도 출력하지 않으면 그 파일을 무시하는 규칙이 없다는 뜻입니다.
+`git config --global core.excludesFile ~/.gitignore_global`로 전역 무시 파일의 위치를 바꾸고 `git config --global --unset core.excludesFile`로 기본값으로 돌아갈 수 있습니다. 어떤 규칙 때문에 파일이 무시되는지 모를 때는 `git check-ignore -v <파일>`로 가장 빠르게 확인할 수 있습니다. 이 명령은 설정 파일, 줄 번호, 일치한 패턴을 표시합니다. 아무것도 출력하지 않으면 그 파일을 무시하는 규칙이 없다는 뜻입니다.
 
 ## [The only scalable delete in Postgres is DROP TABLE](https://planetscale.com/blog/the-only-scalable-delete)
 

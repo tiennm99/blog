@@ -29,7 +29,7 @@ Nolan Lawson은 전산언어학 석사 학위가 있고, 나중에 유명한 "�
 
 Palak Bansal과 Mark Manley가 Google Testing Blog의 Code Health 연재에서 Go로 작성한 `createPizza` 함수의 두 버전을 비교합니다. 첫 버전은 도우와 토핑을 준비하고, 루프로 오븐이 목표 온도에 도달하기를 기다리고, 피자를 구운 뒤 포장하고 자르는 모든 일을 한 함수에 넣습니다. 둘째 버전은 `prepare`, `bake`, `box`를 호출하는 세 단계로만 구성됩니다. 각 함수는 `addToppings`나 `heatOven` 같은 하위 함수에 일을 맡깁니다. 다른 함수를 부를 필요 없이 구현 세부 사항만 처리하는 함수에 도달할 때까지 같은 식으로 구성합니다. 둘째 버전이 더 이해하기 쉽습니다. 첫 버전은 오븐을 가열하는 방법 같은 하위 세부 사항, 피자를 굽는 중간 단계, 준비하고 굽고 포장한다는 상위 의도를 한데 섞습니다.
 
-한 함수 안에서 여러 추상화 수준을 뒤섞지 않으려면 같은 수준의 함수 호출끼리 묶고, 상위 수준에서 세부 사항으로 내려가며 흐름을 따라갈 수 있도록 직관적인 이름을 붙입니다. 코드 자체가 동작을 설명하면 읽고 디버깅하고 재사용하기 쉬워집니다. 저자들은 더 깊이 알고 싶다면 Robert C. Martin의 *Clean Code*를 읽어 보라고 권합니다.
+교훈은 한 함수 안에서 여러 추상화 수준을 뒤섞지 말라는 것입니다. 같은 수준의 함수 호출끼리 묶고, 상위 수준에서 세부 사항으로 내려가며 흐름을 따라갈 수 있도록 직관적인 이름을 붙입니다. 코드 자체가 동작을 설명하면 읽고 디버깅하고 재사용하기 쉬워집니다. 저자들은 더 깊이 알고 싶다면 Robert C. Martin의 *Clean Code*를 읽어 보라고 권합니다.
 
 ## [How Apple Pay Handles 41 Million Transactions a Day Securely](https://newsletter.systemdesign.one/p/how-does-apple-pay-work)
 

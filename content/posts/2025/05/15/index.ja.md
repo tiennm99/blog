@@ -17,7 +17,7 @@ Airbnb のデータサイエンスチームは、多数の売り手と買い手�
 
 Azul の Simon Ritter は、2025 年 3 月 18 日にリリースされた JDK 24 の注目機能を 6 つ取り上げます。このリリースの 24 件の JEP は、Java が半年ごとのリリースに移行して以来、最多です。Project Leyden の JEP 483 では、Application Class Data Sharing を土台に、JVM の起動時点でアプリケーションのクラスがロードとリンクを済ませた状態になり、起動時間が短くなります。JEP 485（Stream Gatherers）は Gatherer インターフェースを追加します。Collector が終端操作に使えるのと同じように、開発者は Stream の中間操作を自分で定義できます。JEP 491 は、仮想スレッドの大きな制約を取り除きます。以前は、モニターがキャリアスレッドにひもづいていたため、仮想スレッドが synchronized ブロック内でブロックすると、キャリアスレッドを「ピン留め」していました。今はモニターを仮想スレッド自体にひもづけます。
 
-残る 3 つの JEP は、古い機能の整理に関わります。JEP 486 は、JDK 17 から非推奨で、サーバー側のコードの保護にはほぼ使われなくなっていた Security Manager を恒久的に無効化します。依存しているアプリケーションは、アップグレード時に構成の見直しが必要になる場合があります。JEP 498 では、sun.misc.Unsafe のメモリアクセスメソッドを初めて呼ぶ際に JVM が警告を出し、VarHandle や Foreign Function & Memory API への移行を促します。JEP 501 は、現在は Linux にだけ残る 32 ビット x86 ポートを将来の削除対象にします。Windows 版は JDK 21 で削除されています。次の長期サポート版である JDK 25 への移行に備えられる、簡潔なまとめです。
+残る 3 つの JEP は、古い機能の整理に関わります。JEP 486 は、JDK 17 から非推奨で、サーバー側のコードの保護にはほぼ使われなくなっていた Security Manager を恒久的に無効化します。依存しているアプリケーションは、アップグレード時にアーキテクチャの変更が必要になる場合があります。JEP 498 では、sun.misc.Unsafe のメモリアクセスメソッドを初めて呼ぶ際に JVM が警告を出し、VarHandle や Foreign Function & Memory API への移行を促します。JEP 501 は、現在は Linux にだけ残る 32 ビット x86 ポートを将来の削除対象にします。Windows 版は JDK 21 で削除されています。次の長期サポート版である JDK 25 への移行に備えられる、簡潔なまとめです。
 
 ## [JavaOne 2025: Function and Memory Access in Pure Java](https://www.infoq.com/news/2025/04/foreign-function-minborg/)
 

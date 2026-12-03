@@ -15,7 +15,7 @@ Jimmy Miller 说，他读过 Hindley-Milner 和算法 W 的资料，却始终弄
 
 ## [Deprecation](https://abseil.io/resources/swe-book/html/ch15.html)
 
-这是《Software Engineering at Google》的第 15 章，讨论如何有计划地淘汰过时系统。该章把代码视为负担，因为系统都要花钱运行和维护。已有功能相当的替代方案时，同时维护两套会增加复杂性，拖慢新系统的发展。不过系统年头长本身并不是淘汰的理由。组织也应只选力所能及的淘汰项目，并承诺做到底。
+这是《Software Engineering at Google》的第 15 章，讨论如何有计划地淘汰过时系统。该章的前提是“代码是负担，而不是资产”，因为系统都要花钱运行和维护。已有功能相当的替代方案时，同时维护两套会增加复杂性，拖慢新系统的发展。不过系统年头长本身并不是淘汰的理由。组织也应只选力所能及的淘汰项目，并承诺做到底。
 
 作者解释了淘汰为什么难。海勒姆定律意味着用户会依赖没有承诺过的行为。新系统很少与旧系统完全等价，工程师对自己写的代码有感情，为清理工作争取资源也往往难以说服别人。Google 区分建议弃用和有截止日期的强制淘汰，强调明确负责人、设定里程碑并提供迁移支持，还可通过静态分析或大规模代码变更阻止新增用法。对开发者而言，重要的经验是从一开始就把系统设计得可以逐块替换，并优先就地改进，避免整套重写。
 
@@ -33,13 +33,13 @@ Arslan Ahmad 在一篇文章中汇总了 50 个重要的系统设计概念，面
 
 ## [DDD: A Toolbox, Not a Religion](https://threedots.tech/episode/ddd-toolbox-not-religion)
 
-在这期 No Silver Bullet 播客里，Three Dots Labs 的 Miłosz 和 Robert 聊到，为什么软件项目开局很有希望，最后却变成没人愿意碰的遗留代码。新功能和原设计越来越偏离，团队没有重新建模，只是一遍遍打补丁。他们认为，大多数项目失败是因为没有处理好业务复杂性。SaaS 应用用的技术往往相似，真正让公司彼此不同的是各自服务的领域。
+在这期 No Silver Bullet 播客里，Three Dots Labs 的 Miłosz 和 Robert 聊到，为什么软件项目开局很有希望，最后却变成没人愿意碰的遗留代码。新功能和原设计越来越偏离，团队没有重新建模，只是一遍遍打补丁。他们认为，大多数项目失败不是因为技术挑战，而是因为没有处理好业务复杂性。SaaS 应用用的技术往往相似，真正让公司彼此不同的是各自服务的领域。
 
-两位作者把领域驱动设计（DDD）当成工具箱，按遇到的问题选择合适的模式就行。不要解决想象中的问题，例如在有任何实际功能之前，先花几个月造框架或平台。他们提到，有一次写了一个使用泛型的消息框架，最后却没完成游戏创作挑战。建议先弄懂业务模型，再设计数据模式。即使不使用战术模式，也应应用识别核心领域、划分模块边界等战略模式。正如 Miłosz 所说，DDD 关乎理解你正在做的领域，再用代码把它建模好。
+两位作者把领域驱动设计（DDD）当成工具箱，而不是宗教。不必套用所有模式，按遇到的问题选择合适的就行。不要解决想象中的问题，例如在有任何实际功能之前，先花几个月造框架或平台。他们提到，有一次写了一个使用泛型的消息框架，最后却没完成游戏创作挑战。建议先弄懂业务模型，再设计数据模式。即使不使用战术模式，也应应用识别核心领域、划分模块边界等战略模式。正如 Miłosz 所说：“DDD 关乎理解你正在做的领域，再用代码把它建模好。”
 
-### 附录
+### Bonus
 
-**图片**
+**图片：**
 ![Saga Pattern Demystified: Orchestration vs Choreography](https://substackcdn.com/image/fetch/$s_!lwoL!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fb1ec5785-ad8a-4350-b07d-005f7b04b1f1_2250x2624.png)
 ![Virtualization vs. Containerization](https://substackcdn.com/image/fetch/$s_!SfCa!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F55ac4874-04fc-4ea7-a083-bde8f6f99cf5_2360x2960.png)
 ![5 REST API Authentication Methods](https://substackcdn.com/image/fetch/$s_!zlUS!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F156acc80-7588-4fc1-8f43-7fa1458d646c_2360x2770.png)
@@ -55,9 +55,9 @@ Arslan Ahmad 在一篇文章中汇总了 50 个重要的系统设计概念，面
 ![How DNS Works](https://substackcdn.com/image/fetch/$s_!hn6T!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fa0f70b08-6fa9-4413-9bd4-0571f99dba60_2360x2664.png)
 ![Can a web server provide real-time updates?](https://substackcdn.com/image/fetch/$s_!Sny4!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F7911abd9-06ce-48f4-98c5-c3305b752fb7_800x1142.jpeg)
 
-**视频**
+**视频：**
 [How Does a URL Shortener Work?](https://www.youtube.com/watch?v=HHUi8F_qAXM)
 
 ---
 
-*本文由使用 Opus 5.5 的 Claude Code 于 2026 年 9 月 27 日重写。*
+*本文由 Claude Code 使用 Opus 5.5 于 2026 年 9 月 27 日重写。*

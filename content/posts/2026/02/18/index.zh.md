@@ -23,7 +23,7 @@ ByteByteGo 介绍了无需深入专业知识就能用上的高性能编程原则
 
 Cloudflare 推出了 Moltworker，让用户在其基础设施上运行开源个人 AI 助手 Moltbot（2026 年 1 月改名为 OpenClaw），省去另买 Mac mini 的开销。系统使用一个中间 Worker，为 API 和经过调整的脚本提供路由和代理，由 Cloudflare Access 保护。底层的 Sandbox SDK 提供隔离容器，运行 Moltbot 的原生运行时，并提供简单的命令执行和生命周期管理 API。Browser Rendering 提供无头 Chromium，通过轻量的 Chrome DevTools Protocol 代理访问，让智能体浏览网页、填写表单和截图。R2 保存会话记忆与聊天记录，挂载为文件系统的一部分，临时容器销毁后数据也不会丢失。
 
-AI Gateway 在智能体和模型提供商之间转发请求，支持自带密钥（BYOK）或统一计费，还能集中查看费用和日志。Zero Trust Access 使用自定义身份验证策略保护 API 和管理界面，自动签发 JWT 以验证每个请求。Workers 现在与 Node.js 的兼容性较好。Cloudflare 测试了 1,000 个 npm 包，排除构建工具、命令行工具和仅适用于浏览器的包后，有 15 个包无法运行。大部分逻辑因此可以直接跑在 Workers 上。源码已在 GitHub 公开。Cloudflare 强调，这是概念验证，用来展示其平台能运行复杂的 AI 应用。
+AI Gateway 在智能体和模型提供商之间转发请求，支持自带密钥（BYOK）或统一计费，还能集中查看费用和日志。Zero Trust Access 使用自定义身份验证策略保护 API 和管理界面，自动签发 JWT 以验证每个请求。Workers 现在与 Node.js 的兼容性较好。Cloudflare 测试了 1,000 个 npm 包，排除构建工具、命令行工具和仅适用于浏览器的包后，有 15 个包无法运行。大部分逻辑因此可以直接跑在 Workers 上。源码已在 GitHub 公开。Cloudflare 强调，这只是概念验证，用来展示其平台能运行复杂的 AI 应用。
 
 ## [Building a High-Performance Rotating Bloom Filter in Java](https://medium.com/@udaysagar.2177/building-a-high-performance-rotating-bloom-filter-in-java-a9e75de993bf)
 
@@ -35,11 +35,11 @@ AI Gateway 在智能体和模型提供商之间转发请求，支持自带密钥
 
 文章讲解 Java 线程池的基础知识。作者把每来一个任务就创建线程，比作每接一份披萨订单就招聘、培训再解雇一名员工。这会消耗内存和 CPU，线程数激增时还可能拖垮服务器。通过 `ExecutorService` 维持并复用一组工作线程，可以限制最大线程数，也因为线程已就绪而降低延迟，并能方便地调度延迟或定期任务。常见的四种方式是用于可预测负载的固定线程池、按需建线程并复用来处理许多短任务的缓存线程池、用于延迟和重复任务的调度线程池，以及 Java 21 起支持的虚拟线程，能以很低的开销同时运行数百万项任务。
 
-实践中，应用 try-with-resources 正确关闭线程池，忘记关闭 `ExecutorService` 是常见的内存泄漏原因。CPU 密集型任务可以把池大小设为处理器核心数。数据库或 API 调用等 I/O 密集型任务宜使用虚拟线程。用 `ThreadFactory` 给线程取有意义的名字便于调试，也应避免在公开 API 中用 `newCachedThreadPool()`，因为流量激增时可能创建大量线程。
+实践中，应始终用 try-with-resources 正确关闭线程池，忘记关闭 `ExecutorService` 是常见的内存泄漏原因。CPU 密集型任务可以把池大小设为处理器核心数。数据库或 API 调用等 I/O 密集型任务宜使用虚拟线程。用 `ThreadFactory` 给线程取有意义的名字便于调试，也应避免在公开 API 中用 `newCachedThreadPool()`，因为流量激增时可能创建大量线程。
 
 ## [Goodbye Java, Hello Go!](https://wso2.com/library/blogs/goodbye-java-hello-go)
 
-WSO2 是一家拥有 20 年历史的企业中间件公司，约 95% 的服务端代码用 Java 编写。它宣布下一代产品将改用 Go，主要因为基础设施的使用方式变了。容器时代的服务器不再一跑几个月，而是启动、处理任务、随后销毁。中间件也变成与业务逻辑位于同一进程中的库。Java 在启动后的 JIT 优化在这种模式下作用较小，启动时间以秒而非毫秒计，大型生态又抬高内存和 CPU 用量，推高基础设施成本。WSO2 认为，GraalVM native image 和 Project Loom 是给另一个时代设计的语言与运行时打补丁。
+WSO2 是一家拥有 20 年历史的企业中间件公司，约 95% 的服务端代码用 Java 编写。它宣布下一代产品将改用 Go，主要因为基础设施的使用方式变了。容器时代的服务器不再一跑几个月，而是启动、处理任务、随后销毁。中间件也变成与业务逻辑位于同一进程中的库。Java 在启动后的 JIT 优化在这种模式下作用较小，启动时间以秒而非毫秒计，大型生态又抬高内存和 CPU 用量，推高基础设施成本。WSO2 认为，GraalVM native image 和 Project Loom 只是给另一个时代设计的语言与运行时打补丁。
 
 WSO2 也考虑了 Rust，但认为没必要。Rust 适合操作系统、浏览器和贴近硬件的软件，而它开发的 API 网关和身份网关位于更高层。Go 在内存管理效率、足够用的并发机制、交叉编译为机器码之间取得了平衡，经过 Kubernetes、Docker 验证，库和工程人才也都充足。公司用了近十年 Go，例如 OpenChoreo、重写后的 Ballerina 编译器和身份平台 Thunder。现有 Java 产品仍将得到无限期支持。
 
@@ -59,11 +59,11 @@ Erik Doernenburg 在 Martin Fowler 的网站上，记录了使用 AI 智能体�
 
 作者请 Claude 把 Fabrice Bellard 的 RISC-V 模拟器 TinyEMU 从 C 移植到 Go，得到一个支持 VirtIO 设备、文件系统挂载和网络的纯 Go Linux 环境。只需 `go run` 就能在模拟机内部以 root 身份运行 Linux，无需宿主机特权或容器，凡是 Go 能运行的平台都能用。Claude 很快写出了基础设施，开头让人兴奋，最后 20% 却很折磨。Linux 能启动，initrd 却无法挂载，项目停滞数周，作者又因为没亲自写代码而缺少上下文。Claude 常常偏离要求，擅自加入“更好”的错误处理，或忽略保持 C 版行为的指令。作者于是按批审查函数，并明确要求与原版对照。他还批评任务管理工具 Beads 太臃肿（29.4 万行 Go、128 MB 仓库），建议改用 Ticket。
 
-经验包括尽量拆出小而具体的任务，明确提交标准和测试覆盖率，经常清理会话以换用新的上下文，要求智能体为所有额外工作和偏离开工单，以及不要指望多次会话后自动出现一致的 API。这个项目令作者对与 LLM 一起编程既兴奋又谨慎。亲手写更少受挫，质量更高，产出却较慢。想做好，需要把 Claude 当成要密切指导的初级开发者。
+经验包括尽量拆出小而具体的任务，明确提交标准和测试覆盖率，经常清理会话以换用新的上下文，要求智能体为所有额外工作和偏离开工单，以及不要指望多次会话后自动出现一致的 API。这个项目令作者对与 LLM 一起编程既兴奋又谨慎。亲手写更少受挫，质量更高，产出却较慢。想做好，需要把 Claude 当成需要严密监督的初级开发者。
 
-### 附录
+### Bonus
 
-**图片**
+**图片：**
 
 ![How to Scale An API](https://substackcdn.com/image/fetch/w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F36412c2b-8782-476e-9db4-aaf794629b74_2250x2624.png)
 ![HTTP/2 over TCP vs HTTP/3 over QUIC](https://substackcdn.com/image/fetch/$s_!4V7B!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc9589feb-6f59-4971-9da4-26712d1a2ca1_2360x2960.png)
@@ -72,4 +72,4 @@ Erik Doernenburg 在 Martin Fowler 的网站上，记录了使用 AI 智能体�
 
 ---
 
-*本文由使用 Opus 5.5 的 Claude Code 于 2026 年 9 月 27 日重写，由使用 GPT 6.1 Sol 的 Codex 于 2026 年 11 月 9 日审阅和编辑，后由使用 Sonnet 5.5 的 Claude Code 于 2026 年 11 月 16 日再次核查。*
+*本文由 Claude Code 使用 Opus 5.5 于 2026 年 9 月 27 日重写，由 Codex 使用 GPT 6.1 Sol 于 2026 年 11 月 9 日审阅并修改，并由 Claude Code 使用 Sonnet 5.5 于 2026 年 11 月 16 日再次审阅。*

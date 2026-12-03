@@ -5,7 +5,7 @@ tags: ["AI-Assisted", "Newsletter", "Software Architecture", "Code Review", "Per
 categories: ["Newsletter"]
 ---
 
-*뉴스레터 #86을 즐겨 주세요.*
+*Newsletter #86을 즐겨 주세요.*
 
 ## [Do Not Surrender to the Tech Tree](https://www.macroscience.org/p/do-not-surrender-to-the-tech-tree)
 
@@ -55,9 +55,9 @@ SimCity 2000을 할 때부터 도로를 좋아한 저자는 도시 건설 게임
 
 해법은 원호입니다. 반지름이 유효한 범위에서 평행 이동해도 원래 원호와 중심이 같은 원호가 됩니다. 반지름이 다른 원호를 이어 붙이면 토목 설계 원칙에 맞는 여러 형태를 만들 수 있습니다. 교점도 베지에의 복잡한 반복 계산 대신 O(1) 공식으로 구할 수 있습니다. 원호의 한계는 곡률이 일정해 고속으로 커브에 진입할 때 횡력이 갑자기 커진다는 점입니다. 도로 설계자는 곡률을 점차 높이는 클로소이드 같은 완화 곡선을 쓰지만, 수학이 매우 복잡합니다. 저속의 도시 도로라면 원호로 충분합니다. 저자는 호기심과 인디 개발자를 위한 자료 부족 때문에 도로 시스템을 직접 만들었고, 더 나은 해법을 커뮤니티에 공유하고자 합니다.
 
-### 보너스
+### Bonus
 
-**이미지**
+**이미지:**
 ![12 Architectural Concepts Developers Should Know](https://substackcdn.com/image/fetch/w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F7712ce10-d199-49ef-94f9-e983e47a92d9_2360x2852.png)
 
 ---

@@ -4,7 +4,7 @@ date: 2025-08-19
 tags: ["ByteByteGo", "System Design"]
 ---
 
-*留心看最近几期 Newsletter 的朋友，可能发现少了「附录：几张来自 [ByteByteGo](https://bytebytego.com/) 的有趣图片」。确实如此。图片都是我手动插的，没有交给 AI 智能体，所以看到图也全跳过去了。现在攒了不少，干脆一次「放图」放个够，嘿嘿。不过话虽这么说，图实在太多，搞不好还得出第 2、第 3 辑 :v。废话不多说，来看看这次的 ByteByteGo 图解吧。*
+*留心看最近几期 Newsletter 的朋友，可能发现少了「Bonus：来自 [ByteByteGo](https://bytebytego.com/) 的一些有趣图片」。确实如此。图片都是我手动插的，没有交给 AI 智能体，所以看到图也全跳过去了。现在攒了不少，干脆一次「放图」放个够，嘿嘿。不过话虽这么说，图实在太多，搞不好还得出第 2、第 3 辑 :v。废话不多说，来看看这次的 ByteByteGo 图解吧。*
 
 ![How to Learn API Development?](https://substack-post-media.s3.amazonaws.com/public/images/3eedbbd4-e0a4-4519-be5c-ee0c644df55f_1280x1502.gif)
 

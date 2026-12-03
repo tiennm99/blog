@@ -18,15 +18,15 @@ _~~就像之前说的，今天我会用 Roo Code 试着写 Newsletter。接下�
 
 ## [Cursor Unveils Game-Changing Web App for AI Coding Agents](https://opentools.ai/news/cursor-unveils-game-changing-web-app-for-ai-coding-agents)
 
-AI 编辑器 Cursor 背后的公司 Anysphere 刚推出了一款 Web 应用，可以直接在浏览器里管理 AI 编程智能体。用户无需打开 IDE，只要设备能联网，就可以用自然语言给智能体分派任务、跟踪进展，并合并它生成的代码改动。这款应用是现有 IDE 的补充，发布时仅向 Pro 及以上套餐的用户开放。
+AI 编辑器 Cursor 背后的公司 Anysphere 刚推出了一款 Web 应用，可以直接在浏览器里管理 AI 编程智能体。用户无需打开 IDE，只要设备能联网，就可以用自然语言给智能体分派任务、跟踪进展，并合并它生成的代码改动。这款应用是现有 IDE 的补充，而不是替代，发布时仅向 Pro 及以上套餐的用户开放。
 
 文章也介绍了背景。Cursor 的年度经常性收入已经超过 5 亿美元，《财富》500 强中有一半以上的公司在使用它。Anysphere 的首席执行官预测，到 2026 年，AI 智能体将承担软件工程师约 20% 的工作量。社区的反响总体积极，但人们仍担心大型代码库的处理能力、价格和隐私。对年轻开发者来说，这表明给 AI 智能体分派任务并掌控其工作，正在逐渐成为日常工作的一部分。
 
 ## [The Heart of Software Engineering Still Beats](https://annievella.com/posts/the-heart-of-software-engineering-still-beats/)
 
-Annie Vella 认为，AI 工具虽然正在大幅改变软件开发方式，但这个职业的核心仍然有价值。在作者看来，写代码本质上是在建模。先对一个流程、系统或想法形成有结构的心智模型，再把它写成计算机能执行的形式。设计也贯穿于编写代码、测试、调试和实际运行系统的过程。工程师的本领，正是在不断调整这些抽象层的过程中形成的。
+Annie Vella 认为，AI 工具虽然正在大幅改变软件开发方式，但这个职业的核心仍然有价值。在作者看来，写代码本质上是在建模。先对一个流程、系统或想法形成有结构的心智模型，再把它写成计算机能执行的形式。设计也不是一个独立的阶段，而是贯穿于编写代码、测试、调试和实际运行系统的过程。工程师的本领，正是在不断调整这些抽象层的过程中形成的。
 
-文章承认，生成式 AI 正在引发身份认同危机。许多工程师最自豪的工作，是把想法变成代码。如今这部分工作可以自动完成，不少人因此觉得自己成了工作的旁观者。不过，作者把这一变化视为职业的演进。建模能力正在向上移一层，从编写代码变成给 AI 工具组织上下文，也就是上下文工程（context engineering）。塑造无形系统、看着想法逐渐成形的乐趣依然存在，只是表现形式变了。
+文章承认，生成式 AI 正在引发身份认同危机。许多工程师最自豪的工作，是把想法变成代码。如今这部分工作可以自动完成，不少人因此觉得自己成了工作的旁观者。不过，作者把这一变化视为职业的演进，而不是被取代。建模能力正在向上移一层，从编写代码变成给 AI 工具组织上下文，也就是上下文工程（context engineering）。塑造无形系统、看着想法逐渐成形的乐趣依然存在，只是表现形式变了。
 
 ## [Expert Generalist](https://martinfowler.com/articles/expert-generalist.html)
 
@@ -94,7 +94,7 @@ git bisect reset         # 回到起始 commit
 
 作者的经验是，遇到 Git 问题时，先查最新的官方文档。Git 已经发展了很多，针对手头的问题，很可能有比 StackOverflow 旧答案更简单、更安全的解法。
 
-_试过之后，我发现无论用 Cline 还是 Roo Code，Kimi K2 的响应总比 Qwen 3 Coder 快。Roo Code 发的请求比 Cline 多，但我对两者的结果满意度差不多。OpenRouter 是按请求次数限额的，所以每次 Claude Code 用完额度，我大概会先用 Cline + Kimi K2 顶一下。_
+_试过之后，我发现无论用 Cline 还是 Roo Code，Kimi K2 的响应总比 Qwen 3 Coder 快。Roo Code 发的请求比 Cline 多，但我对两者的结果满意度差不多。OpenRouter 是按请求次数而不是 token 总量限额的，所以每次 Claude Code 用完额度，我大概会先用 Cline + Kimi K2 顶一下。_
 
 ---
 

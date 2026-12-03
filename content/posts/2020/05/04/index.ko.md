@@ -4,7 +4,7 @@ date: 2020-05-04
 tags: [ "Arch", "Linux", "Game", "Steam" ]
 ---
 
-Steam은 Linux를 챙겨 주는 드문 게임 플랫폼입니다. 대부분의 다른 플랫폼은 Linux를 지원하지 않지만, Steam에는 게이머를 위한 자체 Linux 운영체제 SteamOS가 있고 Ubuntu도 공식 지원합니다. 《Dota 2》와 《CS:GO》처럼 Steam의 이름을 알린 게임도 많습니다. 얼마 전에는 재미있어 보이는 《Dota Underlords》를 해 보고 푹 빠졌는데, 이제 끊기로 결심했어요 ^^. 요즘은 연인과 가볍게 농장을 꾸미는 《Farm Together》만 합니다 :v. 취향에 맞는 게 별로 없었던 Linux 네이티브 게임을 빼면, 제게는 지금 Steam이 Linux에서 게임하기 가장 좋은 플랫폼입니다.
+Steam은 Linux를 챙겨 주는 드문 게임 플랫폼입니다. 대부분의 다른 플랫폼은 Linux를 지원하지 않지만, Steam에는 게이머를 위한 자체 Linux 운영체제 SteamOS가 있고 Ubuntu도 공식 지원합니다. 《Dota 2》와 《CS:GO》처럼 Steam의 이름을 알린 게임도 많습니다. 얼마 전에는 꽤 재미있는 《Dota Underlords》를 해 보고 푹 빠졌는데, 이제 끊기로 결심했어요 ^^. 요즘은 연인과 가볍게 농장을 꾸미는 《Farm Together》만 합니다 :v. 취향에 맞는 게 별로 없었던 Linux 네이티브 게임을 빼면, 제게는 지금 Steam이 Linux에서 게임하기 가장 좋은 플랫폼입니다.
 
 ## multilib 활성화
 
@@ -18,7 +18,7 @@ Include = /etc/pacman.d/mirrorlist
 그다음 시스템을 업데이트합니다.
 
 ```shell
-yay (hoặc sudo pacman -Syyu)
+yay (또는 sudo pacman -Syyu)
 ```
 
 ## Steam 설치

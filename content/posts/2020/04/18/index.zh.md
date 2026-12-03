@@ -6,8 +6,7 @@ tags: [ "Arch", "Linux", "Firefox" ]
 
 ## 将缓存放在内存中
 
-Firefox 默认同时使用内存和磁盘缓存。放到内存里，访问缓存会更快，也能减少磁盘写入次数，对 SSD 尤其有好处。设置方法如下：
-在 Firefox 地址栏输入 `about:config`。  
+Firefox 默认同时使用内存和磁盘缓存。放到内存里，访问缓存会更快，也能减少磁盘写入次数，对 SSD 尤其有好处。设置方法如下：在 Firefox 地址栏输入 `about:config`。  
 将 `browser.cache.disk.enable` 设为 `false`。  
 确认 `browser.cache.memory.enable` 为 `true`。  
 也可以用 `browser.cache.memory.capacity` 调整 Firefox 用于缓存的内存量。保留默认值 -1，Firefox 就会自动选择容量。
@@ -32,8 +31,7 @@ yay -S profile-sync-daemon
 BROWSERS=”firefox”
 ```
 
-Profile-sync-daemon 也支持 google-chrome，详细信息就在这个文件里，可以把你用的浏览器加到上面的列表。
-让 Profile-sync-daemon 随系统启动：
+Profile-sync-daemon 也支持 google-chrome，详细信息就在这个文件里，可以把你用的浏览器加到上面的列表。让 Profile-sync-daemon 随系统启动：
 
 ```shell
 systemctl --user enable psd.service

@@ -7,7 +7,7 @@ categories: ["Newsletter"]
 
 *哎呀，好久没亲手写 Newsletter 了，写作手艺大概也生疏了。正好到了第 100 期，我还是努力写一点吧。这次文章没有 `AI-Assisted` 标签，主要聊原本就有越南语版本的文章。我也会多聊自己的体验，不像 AI 朋友那样做摘要。希望大家别失望，就当换换口味吧！^^*
 
-*「请欣赏第 100 期 Newsletter」！^^*
+*“欢迎阅读 Newsletter #100”！^^*
 
 ## [Bên trong Moonshot (Kimi)](https://dentmakers.substack.com/p/ben-trong-moonshot-kimi)
 

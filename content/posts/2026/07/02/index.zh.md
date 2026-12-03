@@ -21,7 +21,7 @@ TCP keepalive 的默认值很保守。运维中常见的设置是先等 30–60 
 
 ## [When Is 100% Vibe Coding OK ?](https://dev.to/realvorl/when-is-100-vibe-coding-ok--38p)
 
-Viorel PETCU 开篇讲了自己花大量时间审查“凭感觉”写出来的规范。读起来似乎很连贯，却几乎没有具体内容，也无法用于现有系统。作者经常用 vibe coding 做一次性脚本、临时图表、临时解析器或没人需要维护的文档，因为这些场景更看重速度。软件需要长期维护时，问题就完全不同了。
+Viorel PETCU 开篇讲了自己花大量时间审查“凭感觉”写出来的规范。读起来似乎很连贯，却几乎没有具体内容，也无法用于现有系统。作者并不反对 vibe coding，甚至经常用它做一次性脚本、临时图表、临时解析器或没人需要维护的文档，因为在这些场景里，速度比严谨更重要。软件需要长期维护时，问题就完全不同了。
 
 他举了一个木制拼图的例子。25 块完全一样的五连立方体要填满一个 `5×5×5` 的立方体。自己拼装失败后，作者用 Go 和 ChatGPT 求解。起初最难的是表示方式，从坐标约定、切片记号，到如何旋转和命名拼块，都要先定清楚。模型确定后，剩下的就是用递归和回溯做经典穷举，现代硬件够快，无须再优化。只花了约两小时，项目就成了一个通用求解器，还能导出 OBJ/MTL 文件供 Blender 查看。作者能识别并排除错误假设、凭空捏造的约束和有问题的代码，是因为他确切知道这道题有解。他认为，只要人掌握不变量、约束真实、输出可验证，vibe coding 就可以“完全没问题”。如果需求本身也是凭感觉定的，系统就缺少能让结果收敛的依据。
 
@@ -51,7 +51,7 @@ Loris Cro 以 Zig 为例，反对在生产环境中关闭断言。断言是代�
 
 ## [The Software Engineering Books I keep recommending](https://newsletter.techworld-with-milan.com/p/best-software-engineering-books-2026)
 
-Milan Milanović 博士分享了自己常推荐的软件工程书籍。阅读让他的讨论和决策更有广度与深度，在 AI 时代，也让他更善于评估和引导 AI 工具。这份书单按读者遇到的问题分组，引导读者先问“我卡在哪里？”，再决定读什么。大部分书不依赖某项具体技术，因此书里的知识经得起时间考验。
+Milan Milanović 博士分享了自己常推荐的软件工程书籍。阅读让他的讨论和决策更有广度与深度，在 AI 时代，也让他更善于评估和引导 AI 工具。这份书单不是“人人必读”清单，而是按读者遇到的问题分组，因为该问的不是“该读什么”，而是“我卡在哪里”。大部分书不依赖某项具体技术，因此书里的知识经得起时间考验。
 
 编程思维方面，有 `The Pragmatic Programmer`、`Clean Code`（其中一些规则已经过时），以及作者最常重读的 `A Philosophy of Software Design`。架构方面，有 `Fundamentals of Software Architecture`、`Software Architecture: The Hard Parts` 和 `Domain-Driven Design Quickly`。系统与数据方面，有第二版 `Designing Data-Intensive Applications` 和更容易入门的 `Understanding Distributed Systems`。AI 方面，有讲语言模型如何运作的 `The Hundred-Page Language Models Book`，以及 Chip Huyen 讲如何构建实际 AI 应用的 `AI Engineering`。其余类别包括测试方面的 `The Art of Unit Testing`，开发流程方面讲四项 DORA 指标的 `Accelerate` 和 `Refactoring`，以及职业发展方面的 `The Software Engineer's Guidebook` 和 `Deep Work`。作者也介绍了自己关于软件工程定律的新书。
 

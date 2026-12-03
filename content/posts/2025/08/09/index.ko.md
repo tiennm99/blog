@@ -5,7 +5,7 @@ tags: ["AI-Assisted", "AI Coding", "Claude Code", "Java", "Concurrency", "System
 categories: ["Newsletter"]
 ---
 
-*뉴스레터 #50을 즐겨 주세요.*
+*Newsletter #50을 즐겨 주세요.*
 
 ## [There is No Memory Safety Without Thread Safety](https://www.ralfj.de/blog/2025/07/24/memory-safety.html)
 
@@ -66,7 +66,7 @@ Colton은 소셜 미디어에서 AI를 쓰는 엔지니어가 10~100배 생산�
 }
 ```
 
-저자는 디버깅 요령도 소개합니다. PostToolUse 훅에서 입력 JSON 전체를 파일에 기록해 Claude가 어떤 데이터를 전달하는지 살펴보고, `/hooks` 명령으로 설정을 확인하거나 수정합니다. 훅을 쓰면 Claude Code를 개발 흐름을 조율하는 도구로 활용하고, 소스 코드와 함께 팀 전체에서 일관되게 적용할 품질 검사도 관리할 수 있다는 설명입니다.
+저자는 디버깅 요령도 소개합니다. PostToolUse 훅에서 입력 JSON 전체를 파일에 기록해 Claude가 어떤 데이터를 전달하는지 살펴보고, `/hooks` 명령으로 설정을 확인하거나 수정합니다. 훅을 쓰면 Claude Code가 도우미에서 개발 흐름을 조율하는 도구로 바뀌고, 소스 코드와 함께 팀 전체에서 일관되게 적용할 품질 검사도 관리할 수 있다는 설명입니다.
 
 ## [What the Hell is GetOpaque in Java](https://mlangc.github.io/java/concurrency/2025/08/03/what-the-hell-is-get-opaque.html)
 

@@ -50,20 +50,20 @@ Nokia、TSB、Boeing、Microsoft の例では、悪い情報そのものはあ�
 
 ## [Loop Engineering](https://addyo.substack.com/p/loop-engineering)
 
-Addy Osmani は「ループエンジニアリング」をプロンプトエンジニアリングの次の段階と呼んでいます。エージェントに一回ずつ指示する代わりに、仕事を探し、割り当て、結果を確かめ、次の手を決めるループを設計します。目標を決め、達成まで AI が処理を繰り返すという考えです。必要な要素は Codex にも Claude Code にもそろっています。著者はツールの優劣を争うより、両方で動くループを設計するよう提案します。
+Addy Osmani は「ループエンジニアリング」をプロンプトエンジニアリングの次の段階と呼んでいます。エージェントに一回ずつ指示する代わりに、仕事を探し、割り当て、結果を確かめ、次の手を決めるループを設計します。目標を決め、達成まで AI が処理を繰り返すという考えです。著者によれば、この形はすでに現実のものです。必要な要素は Codex にも Claude Code にもそろっているからです。著者はツールの優劣を争うより、両方で動くループを設計するよう提案します。
 
 ループの構成要素は五つです。自動化はスケジュールに沿って Issue を分類し、CI の失敗を要約し、新しい不具合を探します。ワークツリーによって複数のエージェントがファイルを上書きせず並行作業できます。スキルにプロジェクトの知識をまとめれば、セッションごとに説明する手間が省けます。多くは MCP ベースのコネクタを通じて、課題管理、データベース、Slack、ステージング API などに接続します。サブエージェントで作業と確認を分けます。コードを書いたエージェントは自分の成果に甘くなりがちだからです。コンテキスト外の永続メモリも必要です。たとえば Markdown ファイルや Linear のボードなら、モデルが実行の間に忘れても記録は残ります。ただし、ループでエンジニアの役割が消えるわけではありません。監督なしで動くループは、監督なしで間違えます。できたコードを読み理解しなければ、「理解の負債」が速くたまるだけです。よいループなら、エンジニアがシステムを深く理解したまま作業を速められます。
 
-### おまけ
+### Bonus
 
-**画像**
+**画像：**
 ![Latency vs Throughput vs Bandwidth](https://substackcdn.com/image/fetch/$s_!Y582!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F1b5057ba-3667-446b-9760-b726da1431f4_2484x3002.png)
 ![7 Permission Modes Every Claude Code User Should Know](https://substackcdn.com/image/fetch/$s_!bdjh!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc9c8ec17-676c-441a-9c97-d08f8eec804f_2484x3002.png)
 
-**動画**
+**動画：**
 [How Do CPUs, GPUs, and TPUs Differ?](https://www.youtube.com/watch?v=MUWAbpg1xLo)
 > CPU、GPU、TPU の違いを解説する動画です。CPU は汎用の処理に柔軟に対応し、GPU は並列処理に強く、TPU は機械学習の処理に特化しています。短い解説で、レイテンシ、スループット、コストに合わせてハードウェアを選ぶ助けになります。
 
 ---
 
-*この記事は 2026 年 9 月 27 日に Claude Code（Opus 5.5）で書き直し、2026 年 11 月 9 日に Codex（GPT 6.1 Sol）でレビュー・修正し、2026 年 11 月 16 日に Claude Code（Sonnet 5.5）で再確認しました。*
+*この記事は 2026 年 9 月 27 日に Claude Code と Opus 5.5 で書き直され、2026 年 11 月 9 日に Codex と GPT 6.1 Sol でレビュー・編集され、2026 年 11 月 16 日に Claude Code と Sonnet 5.5 で再確認されました。*

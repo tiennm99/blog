@@ -5,7 +5,7 @@ tags: ["AI-Assisted", "OpenClaw", "Docker", "Self-hosted"]
 categories: ["Sharing"]
 ---
 
-Docker で [OpenClaw](https://github.com/open-claw/open-claw) をセルフホストしていて、ブラウザーからアクセスすると **「disconnected (1008): pairing required」** が出る場合の対処方法を紹介します。
+Docker で [OpenClaw](https://github.com/open-claw/open-claw) をセルフホストしていて、ブラウザーからアクセスすると **「disconnected (1008): pairing required」** が出る場合に、すばやく直す方法を紹介します。
 
 ## 問題
 
@@ -64,7 +64,7 @@ docker compose exec openclaw-gateway \
 
 ## 注意点
 
-この方法では、環境変数（`-e OPENCLAW_GATEWAY_TOKEN=...`）でトークンを渡します。Docker 内の CLI はトークン用のコマンドラインオプションを正しく処理できないためです。
+この方法の要点は、コマンドラインオプションで渡すのではなく、環境変数（`-e OPENCLAW_GATEWAY_TOKEN=...`）でトークンを渡すことです。Docker 内の CLI はトークン用のコマンドラインオプションを正しく処理できないためです。
 
 ## 参考資料
 

@@ -30,11 +30,11 @@ Alexander Obregon は、Java が JVM レベルでスレッドを同期する仕�
 
 Alexander Obregon は、ログ設定、例外処理、データベース設定などの共通ロジックを各プロジェクトにコピーせず、独自の Spring Boot starter にまとめる方法を解説します。中核は自動設定です。`@AutoConfiguration` を付けたクラスで Bean を宣言し、アプリケーションがすでに Bean を定義していればスキップする `@ConditionalOnMissingBean` や、必要なクラスがクラスパスにあるときだけ有効にする `@ConditionalOnClass` と組み合わせます。Spring Boot 3 以降、このクラスは旧バージョンの `spring.factories` に代わり、`META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports` に登録します。`@ConfigurationProperties` と `@EnableConfigurationProperties` を使えば、利用者は `application.properties` から starter を設定できます。
 
-後半はパッケージ化と配布です。Spring のドキュメントはサードパーティー製 starter に `[tên]-spring-boot-starter` の形式を勧め、公式プロジェクトが使う `spring-boot` という接頭辞は避けるよう案内しています。次に `spring-boot-autoconfigure` と IDE のプロパティ補完を支える設定プロセッサーを依存に追加し、`mvn clean install` でローカル検証してから、社内または公開 Maven リポジトリに配布します。starter は小さく保ち、必須でない依存には `optional` を指定して、利用側のバージョン競合を防ぐとよいといいます。構成が正しく条件も満たされていれば、残りは起動時に Spring が処理します。
+後半はパッケージ化と配布です。Spring のドキュメントはサードパーティー製 starter に `[名前]-spring-boot-starter` の形式を勧め、公式プロジェクトが使う `spring-boot` という接頭辞は避けるよう案内しています。次に `spring-boot-autoconfigure` と IDE のプロパティ補完を支える設定プロセッサーを依存に追加し、`mvn clean install` でローカル検証してから、社内または公開 Maven リポジトリに配布します。starter は小さく保ち、必須でない依存には `optional` を指定して、利用側のバージョン競合を防ぐとよいといいます。構成が正しく条件も満たされていれば、残りは起動時に Spring が処理します。
 
 ## [Real-World Garbage Collection Solutions](https://dzone.com/articles/real-world-garbage-collection-solutions)
 
-DZone のこの記事では、少ないコストで大きな性能改善につながった GC チューニングの事例を紹介します。まず、監視すべき指標は、アプリケーションが実際に処理に使った時間の割合としてのスループット（重要なシステムでは約 99% が目安）、GC 停止に伴う遅延、GC の CPU 時間、応答時間です。記録するには GC ログを `-Xlog:gc*:file=<đường dẫn>`（Java 9 以降）か `-XX:+PrintGCDetails -Xloggc:<đường dẫn>`（Java 8 以前）で有効にし、GCeasy などで分析します。
+DZone のこの記事では、少ないコストで大きな性能改善につながった GC チューニングの事例を紹介します。まず、監視すべき指標は、アプリケーションが実際に処理に使った時間の割合としてのスループット（重要なシステムでは約 99% が目安）、GC 停止に伴う遅延、GC の CPU 時間、応答時間です。記録するには GC ログを `-Xlog:gc*:file=<パス>`（Java 9 以降）か `-XX:+PrintGCDetails -Xloggc:<パス>`（Java 8 以前）で有効にし、GCeasy などで分析します。
 
 三つの事例があります。ある保険会社では、ピーク時間帯に full GC が連続していました。メモリを増やしてヒープのサイズを調整すると、スループットが 23% 上がり、GC の CPU 時間は半減しました。倉庫のロボットを制御するアプリケーションは、126 GB のヒープで CMS を使い、ときどき最大 5 分停止していました。G1 に切り替えると、停止は最長で約 2 秒、平均で 198 ms になりました。あるクラウド事業者は、Parallel GC で 40 GB のヒープを二つの世代に均等に割り当てていました。若い世代（young generation）を 1 GB に縮めると、スループットが 99% に上がり、平均遅延は 12 秒から 139 ms に下がりました。Java アプリケーションが遅いときは、GC の分析から始めるべきだと結論づけています。
 

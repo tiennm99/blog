@@ -156,7 +156,7 @@ Windows에서 Claude Code와 Serena MCP를 설정하는 방법을 살펴봤습�
 
 ## 2025년 7월 29일 업데이트
 
-규모가 큰 프로젝트에서는 `serena-mcp-server`를 실행하기 전에 `index-project`를 실행하는 편이 좋습니다. 원문에서 소개한 형식은 `uvx --from git+https://github.com/oraios/serena index-project`입니다.
+규모가 큰 프로젝트에서는 `serena-mcp-server`를 실행하기 전에 `index-project`를 실행하는 편이 좋습니다. 안내된 명령은 `uvx --from git+https://github.com/oraios/serena index-project`입니다.
 
 요약하면 다음과 같습니다.
 

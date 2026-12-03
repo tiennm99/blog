@@ -14,7 +14,7 @@ tags: [ "Arch", "Linux" ]
 
 先从 Arch Linux 官网下载最新的安装镜像：<https://www.archlinux.org/download/>
 
-如果用 Windows，可以用 Rufus 制作安装介质。保留默认的 BIOS 启动选项即可，生成的介质能识别 BIOS 和 UEFI 两种启动方式。只选 UEFI 有时反而不行 :v。如果用 Linux，可以执行 `dd if=<đường dẫn đến file .iso> of=/dev/sdX bs=1MB`（将其中的 ISO 路径和 U 盘设备名换成实际值），也可以在「磁盘」（`gnome-disks`）里选择「还原磁盘镜像……」。
+如果用 Windows，可以用 Rufus 制作安装介质。保留默认的 BIOS 启动选项即可，生成的介质能识别 BIOS 和 UEFI 两种启动方式。只选 UEFI 有时反而不行 :v。如果用 Linux，可以执行 `dd if=<ISO 文件路径> of=/dev/sdX bs=1MB`（将其中的 ISO 路径和 U 盘设备名换成实际值），也可以在「磁盘」（`gnome-disks`）里选择「还原磁盘镜像……」。
 
 ## 设置网络
 

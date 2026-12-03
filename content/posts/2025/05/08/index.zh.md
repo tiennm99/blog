@@ -30,11 +30,11 @@ Alexander Obregon 解释了 Java 如何在 JVM 层同步线程。每个对象都
 
 Alexander Obregon 介绍了如何把日志配置、异常处理、数据库配置等共用逻辑打包成自定义 Spring Boot starter，省去在各项目间复制代码。starter 的核心是自动配置机制。用 `@AutoConfiguration` 标记一个类，在其中声明 bean，再结合 `@ConditionalOnMissingBean`（应用已经自行定义该 bean 时就跳过）或 `@ConditionalOnClass`（所需类在 classpath 上时才启用）等条件。从 Spring Boot 3 起，该类在 `META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports` 文件中注册，取代旧版本的 `spring.factories`。结合 `@ConfigurationProperties` 和 `@EnableConfigurationProperties`，用户还可以通过 `application.properties` 自定义 starter。
 
-后半部分讨论打包与发布。对于第三方 starter，Spring 文档推荐用 `[tên]-spring-boot-starter` 这种命名形式，避开官方项目使用的 `spring-boot` 前缀。其余步骤包括声明 `spring-boot-autoconfigure` 和配置处理器，让 IDE 提示属性，运行 `mvn clean install` 在本地测试，再发布到内部或公共 Maven 仓库。作者也建议让 starter 保持精简，把非必需的依赖标为 `optional`，避免使用它的应用出现版本冲突。结构正确且条件满足时，Spring 会在启动过程中自动处理剩下的工作。
+后半部分讨论打包与发布。对于第三方 starter，Spring 文档推荐用 `[名称]-spring-boot-starter` 这种命名形式，避开官方项目使用的 `spring-boot` 前缀。其余步骤包括声明 `spring-boot-autoconfigure` 和配置处理器，让 IDE 提示属性，运行 `mvn clean install` 在本地测试，再发布到内部或公共 Maven 仓库。作者也建议让 starter 保持精简，把非必需的依赖标为 `optional`，避免使用它的应用出现版本冲突。结构正确且条件满足时，Spring 会在启动过程中自动处理剩下的工作。
 
 ## [Real-World Garbage Collection Solutions](https://dzone.com/articles/real-world-garbage-collection-solutions)
 
-DZone 上的这篇文章列举了几个真实案例，说明调优 GC 能以较低成本大幅改善性能。作者先列出要跟踪的指标，包括吞吐量（应用真正工作的时间占比，关键系统应达到约 99%）、GC 暂停带来的延迟、GC 占用的 CPU 时间，以及响应时间。要收集数据，可以用 `-Xlog:gc*:file=<đường dẫn>`（Java 9 及以上）或 `-XX:+PrintGCDetails -Xloggc:<đường dẫn>`（Java 8 及以下）开启 GC 日志，再用 GCeasy 等工具进行分析。
+DZone 上的这篇文章列举了几个真实案例，说明调优 GC 能以较低成本大幅改善性能。作者先列出要跟踪的指标，包括吞吐量（应用真正工作的时间占比，关键系统应达到约 99%）、GC 暂停带来的延迟、GC 占用的 CPU 时间，以及响应时间。要收集数据，可以用 `-Xlog:gc*:file=<路径>`（Java 9 及以上）或 `-XX:+PrintGCDetails -Xloggc:<路径>`（Java 8 及以下）开启 GC 日志，再用 GCeasy 等工具进行分析。
 
 三个案例说明了调优的效果。一家保险公司在高峰期接连发生 Full GC。增加内存并调整堆大小后，吞吐量提高了 23%，GC 消耗的 CPU 时间减半。一个控制仓库机器人的应用使用 CMS，堆大小为 126 GB，偶尔会暂停长达 5 分钟。改用 G1 后，最长暂停缩短到约 2 秒，平均为 198 毫秒。一家云服务商使用 Parallel GC，40 GB 的堆在两代之间均分。将年轻代（young generation）缩小到 1 GB 后，吞吐量升至 99%，平均延迟从 12 秒降至 139 毫秒。作者的结论是，Java 应用变慢时，应先分析 GC。
 

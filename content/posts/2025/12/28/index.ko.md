@@ -5,7 +5,7 @@ tags: ["AI-Assisted", "Newsletter", "System Design", "Microservices", "Linux", "
 categories: ["Newsletter"]
 ---
 
-*뉴스레터 #75를 즐겨 주세요.*
+*Newsletter #75를 즐겨 주세요.*
 
 ## [Front-End vs. Back-End vs. System Design – What's the Difference in Interviews?](https://designgurus.substack.com/p/front-end-vs-back-end-vs-system-design)
 
@@ -37,7 +37,7 @@ categories: ["Newsletter"]
 
 주요 기술에는 상태 검사로 고장 난 서버를 자동으로 제외하는 로드 밸런서, 장애가 나면 팔로워를 리더로 승격하는 리더-팔로워 데이터베이스 복제, 두 가지 장애 조치 전략이 있습니다. 액티브-패시브는 단순하지만 대기 장비가 거의 늘 놀고 있어 낭비가 생깁니다. 액티브-액티브는 장비를 모두 활용하지만 복잡합니다. 서버 두 대라면 한 대가 고장 났을 때 다른 한 대가 전체 부하를 감당해야 합니다. 요청량 제한도 급격한 트래픽 증가로 연쇄 장애가 생기는 것을 막습니다. 한도를 넘으면 HTTP 429를 반환합니다. 99.999%를 달성하려면 지역 재해를 견딜 수 있도록 여러 지역에 서버를 배치해야 합니다. ‘둘은 하나고, 하나는 없는 것과 같다’는 말처럼 항상 예비 수단을 마련합니다.
 
-## 보너스
+## Bonus
 
 ### 이미지
 

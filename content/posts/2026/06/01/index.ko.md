@@ -5,7 +5,7 @@ tags: ["AI-Assisted", "Claude Code", "Codex", "OpenCode", "DeepSeek", "Gemini CL
 categories: ["Sharing"]
 ---
 
-오늘부터 **Claude Code**, **Codex**, **OpenCode**, **Gemini CLI / Antigravity** 등 여러 AI 코딩 도구로 뉴스레터를 써 보겠습니다. 이미 **돈을 내고 있는 구독을 최대한 활용하기** 위해서입니다. 구독 중인 도구를 두루 쓰고, 특히 사용량이 많이 남은 것부터 써서 낭비를 줄이려고 합니다.
+오늘부터 **Claude Code**, **Codex**, **OpenCode**, **Gemini CLI / Antigravity** 등 여러 AI 코딩 도구로 뉴스레터를 써 보겠습니다. 이미 **돈을 내고 있는 구독을 최대한 활용하기** 위해서입니다. 도구 하나만 쓰고 다른 구독은 놀려 두는 대신, 구매한 구독을 모두 우선해서 쓰고, 특히 사용량이 많이 남은 것부터 써서 낭비를 줄이려고 합니다.
 
 ## OpenCode + OpenCode Go
 

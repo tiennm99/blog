@@ -15,7 +15,7 @@ ZGC 是 Java 的低延迟垃圾收集器，这篇文章详细介绍了它如何�
 
 ## [Optimizing the Garbage Collector when Migrating Cloud Workloads](https://foojay.io/today/optimizing-the-garbage-collector-when-migrating-cloud-workloads/)
 
-“一次编写，到处运行”的原则让 Java 应用能较顺利地从 x86 机器迁到使用 Arm 芯片的云服务器，例如 AWS Graviton 或 Azure Cobalt。不过，要在 Arm Neoverse 架构上取得最佳性能，仍需调优垃圾收集器（GC）。文章建议使用 Java 11 或更高版本的 OpenJDK，利用为较新 Arm 平台做的专门优化。由于 G1 能很好地兼顾吞吐量和延迟，大多数服务器应用可以从 G1 起步。对延迟敏感且堆较大的应用，可以考虑 ZGC 或 Shenandoah（Java 17 及以上）。
+“一次编写，到处运行”的原则让 Java 应用能较顺利地从 x86 机器迁到使用 Arm 芯片的云服务器，例如 AWS Graviton 或 Azure Cobalt。不过，要在 Arm Neoverse 架构上取得最佳性能，仍需调优垃圾收集器（GC）。文章建议使用 Java 11 或更高版本的 OpenJDK，利用为较新 Arm 平台做的专门优化。由于 G1 能很好地兼顾吞吐量和延迟，大多数服务器应用可以稳妥地从 G1 起步。对延迟敏感且堆较大的应用，可以考虑 ZGC 或 Shenandoah（Java 17 及以上）。
 
 配置方面，作者建议用 `-XX:MaxGCPauseMillis` 设定暂停时间目标，让 JVM 自行调整。可以开启 `-XX:+UseAdaptiveSizePolicy`，让 JVM 按实际负载改变堆和各代的大小，同时谨慎选择堆大小，在收集频率与暂停时间之间取得平衡。最后，用 `-Xlog:gc` 开启 GC 日志，并用 Java Flight Recorder 监控 GC 活动。只有用真实工作负载试验，才能知道哪套配置能达到你的性能目标。
 
@@ -53,7 +53,7 @@ Atlassian 介绍了 HULA，这是一个由人参与流程（human-in-the-loop）
 
 许多人认为，大型科技公司进展缓慢是因为流程差或工程师懒。Sean Goedecke 认为，实际原因是功能不断累积带来的复杂性。每项新功能都可能与所有已有功能相互影响，产品越大，需要考虑的相互作用就越多。还有些棘手的功能会影响整个系统。例如，新增一种用户类型，会让工程师不得不重新检查每项现有功能的访问权限，而且以后也得一直记着这件事。认知负担大到“做成任何事都真的非常、非常难”，工程师甚至容易漏掉显而易见的问题。
 
-那为什么企业还在不停加功能？因为这能带来收入。正如 Dan Luu 所说，看起来不起眼的功能也可能贡献几个百分点的营收，而 Google Ads 或 AWS S3 这类产品的 1% 营收已经是一笔巨款。作者认为，大公司的缓慢是一种有意为之的取舍。企业接受较慢的开发速度，以换取功能丰富的产品带来的收入。
+那为什么企业还在不停加功能？因为这能带来收入。正如 Dan Luu 所说，看起来不起眼的功能也可能贡献几个百分点的营收，而 Google Ads 或 AWS S3 这类产品的 1% 营收已经是一笔巨款。作者认为，大公司的缓慢并不说明组织混乱，而是一种有意为之的取舍。企业接受较慢的开发速度，以换取功能丰富的产品带来的收入。
 
 ---
 

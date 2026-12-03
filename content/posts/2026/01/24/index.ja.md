@@ -45,7 +45,7 @@ JetBrains のガイドでは、Java が中心の会社に Kotlin を導入する
 
 ## [go.sum Is Not a Lockfile](https://words.filippo.io/gosum/)
 
-Filippo Valsorda は、go.sum が Node の package-lock.json や Rust の Cargo.lock と同じロックファイルだという誤解を正します。実際は Go Checksum Database のローカルキャッシュで、モジュールのバージョンと暗号学的ハッシュの対応表です。記載されたバージョンは使われないこともあり、選択には一切関与しません。モジュールの初期設計で既定で有効でなかったのも、ビルド結果に影響しないためです。役割はセキュリティです。Checksum Database は、各バージョンについてエコシステム全体に同じ内容が届くことを保証し、go.sum はその検証をローカルで自己完結できるようにします。
+Filippo Valsorda は、go.sum が Node の package-lock.json や Rust の Cargo.lock と同じロックファイルだという誤解を正します。実際は Go Checksum Database のローカルキャッシュで、モジュールのバージョンと暗号学的ハッシュの対応表です。記載されたバージョンは使われないこともあり、選択には一切関与しません。モジュールの初期設計で既定で有効でなかったのも、ビルド結果に影響しないためです。唯一の役割はセキュリティです。Checksum Database は、各バージョンについてエコシステム全体に同じ内容が届くことを保証し、go.sum はその検証をローカルで自己完結できるようにします。
 
 見るべきなのは、マニフェストとロックファイルを兼ねる go.mod です。Go 1.17（2021 年 8 月）から、メインモジュールのビルドとテストに必要な推移的依存関係を、正確なバージョンとともに人が読める一つのファイルに記録します。最小バージョン選択（MVS）と組み合わせて、ダイヤモンド形の依存関係の競合、依存先に未実装の機能の使用、新たな依存を加えた際に侵害されているかもしれない最新版を自動取得することを避けます。解決処理は気づかないほど速く終わります。依存グラフを調べるなら golang.org/x/mod/modfile や `go mod edit -json` で go.mod を読み、go.sum は解析しないよう述べています。
 
@@ -55,9 +55,9 @@ Christopher Besch は、GitHub や GitLab に似たセルフホスト可能な�
 
 レビューしやすいよう変更を四つのプルリクエストに分けました。PR #7510 でアーキテクチャに沿って `/models/actions` から `/services/actions` にコードを移し、PR #7491 で発行・購読システムに `ActionRunNowDone` トピックを追加します。PR #7509 でメールサービスを購読させ、ワークフローの失敗と復旧を通知し、PR #7508 で Webhook を送ります。並行する変更と名前がぶつかり、構造体を改名した話もあります。最後に、デバッグ情報付きで Forgejo をビルドし、Forgejo Runner と Docker 上の MailDev、Webhook 受信用の Node.js スクリプトを動かす開発環境を示します。単体・結合テストの実行と Delve によるデバッグも説明し、十分なテストがメンテナーの信頼につながると述べています。
 
-### おまけ
+### Bonus
 
-**画像**
+**画像：**
 
 ![Message Brokers 101](https://substackcdn.com/image/fetch/w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F3ec94ed4-46b2-40bd-8d28-a25fdde639c8_2250x2624.png)
 ![Cloud Load Balancer Cheat Sheet](https://substackcdn.com/image/fetch/$s_!hXRV!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fe99863c7-7ab7-4f61-9961-af7e4c6ee64f.png)
@@ -68,4 +68,4 @@ Christopher Besch は、GitHub や GitLab に似たセルフホスト可能な�
 
 ---
 
-*この記事は 2026 年 9 月 27 日に Opus 5.5 を使用した Claude Code で書き直し、2026 年 11 月 9 日に GPT 6.1 Sol を使用した Codex でレビュー・編集し、2026 年 11 月 16 日に Sonnet 5.5 を使用した Claude Code で再確認しました。*
+*この記事は 2026 年 9 月 27 日に Claude Code と Opus 5.5 で書き直され、2026 年 11 月 9 日に Codex と GPT 6.1 Sol でレビュー・編集され、2026 年 11 月 16 日に Claude Code と Sonnet 5.5 で再確認されました。*

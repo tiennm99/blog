@@ -71,11 +71,11 @@ Ilograph はシステムのアーキテクチャ図を分かりにくくする�
 
 経験豊富なエンジニアと技術リーダー 15 人が、AI を活用した開発の進め方を紹介しています。共通して重視しているのは、コードを書く前に設計を詰めることです。AI が実装を担うと設計がボトルネックになるため、そこに時間をかけます。成果を上げているエンジニアは、その場の思いつきで毎回プロンプトを書く代わりに、再利用できるワークフローやテンプレート、プロジェクトの基準と期待を記した CLAUDE.md を用意しています。
 
-責務の分離も重視されます。コード生成と検証を分け、セキュリティ、性能、正しさのそれぞれを専門のエージェントにレビューさせます。マージやデプロイなど重要な判断は人間が行います。AI の最初の出力は下書きの段階なので、異なる視点から何度かレビューする必要があります。
+責務の分離も重視されます。コード生成と検証を分け、セキュリティ、性能、正しさのそれぞれを専門のエージェントにレビューさせます。マージやデプロイなど重要な判断は人間が行います。AI の最初の出力は下書きにすぎず、完成品ではないので、異なる視点から何度かレビューする必要があります。
 
-### おまけ
+### Bonus
 
-**画像**
+**画像：**
 ![Load Balancer vs API Gateway](https://substackcdn.com/image/fetch/$s_!YJG0!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fd3e5a12b-4237-4661-b090-d518a6da7f20_2508x3000.png)
 ![REST vs gRPC](https://substackcdn.com/image/fetch/$s_!LrVm!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F7a20a0cb-3142-4c32-b772-f002f1a288fd_2880x3862.jpeg)
 ![Session-Based vs JWT-Based Authentication](https://substackcdn.com/image/fetch/$s_!6SID!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F14a25337-0104-4c6c-b91a-3a2cd6afd6e4_2508x3000.png)
@@ -83,4 +83,4 @@ Ilograph はシステムのアーキテクチャ図を分かりにくくする�
 
 ---
 
-*この記事は 2026 年 9 月 27 日に Claude Code（Opus 5.5）で書き直し、2026 年 11 月 9 日に Codex（GPT 6.1 Sol）でレビュー・修正し、2026 年 11 月 16 日に Claude Code（Sonnet 5.5）で再確認しました。*
+*この記事は 2026 年 9 月 27 日に Claude Code と Opus 5.5 で書き直され、2026 年 11 月 9 日に Codex と GPT 6.1 Sol でレビュー・編集され、2026 年 11 月 16 日に Claude Code と Sonnet 5.5 で再確認されました。*

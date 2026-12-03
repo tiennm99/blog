@@ -5,7 +5,7 @@ tags: ["AI-Assisted", "Newsletter", "Compiler", "AI Agents", "Performance", "Sys
 categories: ["Newsletter"]
 ---
 
-*뉴스레터 #90을 즐겨 주세요.*
+*Newsletter #90을 즐겨 주세요.*
 
 ## [Against Query Based Compilers](https://matklad.github.io/2026/02/25/against-query-based-compilers.html)
 
@@ -31,9 +31,9 @@ Stripe는 AI 에이전트가 결제 연동을 처음부터 끝까지 구축할 �
 
 결과는 기대를 넘었습니다. Claude Opus 4.5는 풀스택 과제 네 개에서 평균 92%를 기록했고, GPT-5.2는 gym 과제 두 개에서 73%로 앞섰습니다. 에이전트는 기존 Card Element 연동을 Checkout으로 이전하고, Stripe Link로 테스트 결제를 직접 완료했으며, 기존 Checkout 화면에서 API 매개변수의 80% 이상을 정확히 역추론했습니다. 그래도 모호한 상황에는 약했습니다. 가짜 데이터 때문에 발생한 400 오류를 엔드포인트가 잘 동작한 증거로 본 경우가 있었고, 브라우저 동작이 막혔을 때 새로고침만 하면 되는데도 포기하기도 했습니다. Stripe는 커뮤니티가 에이전트 도구를 개선할 수 있도록 AI 툴킷에 벤치마크를 공개했습니다. 벤치마크를 만드는 과정에서도 문서 오류를 찾아 고칠 수 있었습니다.
 
-### 보너스
+### Bonus
 
-**이미지**
+**이미지:**
 ![CPU vs GPU vs TPU](https://substackcdn.com/image/fetch/$s_!SFnp!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fdf0d363e-62b7-4b3f-940d-d19f7a55c610_3000x3900.png)
 ![How OAuth 2 Works](https://substackcdn.com/image/fetch/$s_!ipY-!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F2931d40e-cce8-4ecd-a520-b5f80679c315_2528x3626.png)
 ![How Distributed Tracing Works at the High Level?](https://substackcdn.com/image/fetch/$s_!Ehq9!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F4f417b56-c66c-45fd-8308-dab9af381ced_2252x2752.png)

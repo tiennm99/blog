@@ -64,7 +64,7 @@ docker compose exec openclaw-gateway \
 
 ## 참고
 
-이 방법은 환경 변수(`-e OPENCLAW_GATEWAY_TOKEN=...`)로 토큰을 전달합니다. Docker 안의 CLI가 토큰을 전달하는 명령줄 옵션을 제대로 처리하지 못하기 때문입니다.
+이 방법의 핵심은 명령줄 옵션 대신 환경 변수(`-e OPENCLAW_GATEWAY_TOKEN=...`)로 토큰을 전달하는 것입니다. Docker 안의 CLI가 토큰 옵션을 제대로 처리하지 못하기 때문입니다.
 
 ## 참고 자료
 

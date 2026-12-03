@@ -9,9 +9,9 @@ categories: [ "Newsletter" ]
 
 ## [The magic of software; or, what makes a good engineer also makes a good engineering organization](https://moxie.org/2024/09/23/a-good-engineer.html)
 
-Moxie Marlinspike 认为，软件开发处在科学与工程的交汇处，产品愿景和对技术的理解会相互影响。从构想到实现的过程也可能反过来启发新的构想。一个典型例子是 20 世纪 80 年代游戏中的“颜色循环”（color cycling）动画效果。它之所以能出现，是因为程序员对索引色（indexed color）的工作原理理解得足够深入，能想出别人意料之外的用法。作者认为，优秀的工程师保持好奇心，愿意弄清抽象层内部是怎么运作的，也会让这种理解启发产品的新可能。
+Moxie Marlinspike 认为，软件开发处在科学与工程的交汇处，产品愿景和对技术的理解会相互影响，而不是从构想到实现的单向过程。一个典型例子是 20 世纪 80 年代游戏中的“颜色循环”（color cycling）动画效果。它并非源自预先设定的构想，而是因为程序员对索引色（indexed color）的工作原理理解得足够深入，能想出别人意料之外的用法。作者认为，优秀的工程师保持好奇心，愿意弄清抽象层内部是怎么运作的，也会让这种理解启发产品的新可能。
 
-这一原则也适用于整个工程组织。各团队各自为政、彼此视为黑箱时，组织就会失去进行重大变革所需的全局视野。作者以 Skype 在转向移动平台时遇到的困难为例。他也提醒读者，别机械照搬大型科技公司的组织方式，许多公司是在现有结构的掣肘下取得成功的。最后，工程师和组织都需要保持好奇，鼓励大家跨越团队边界了解彼此的工作，避免知识被隔在各个团队里。
+这一原则也适用于整个工程组织。各团队各自为政、彼此视为黑箱时，组织就会失去进行重大变革所需的全局视野。作者以 Skype 在转向移动平台时遇到的困难为例。他也提醒读者，别机械照搬大型科技公司的组织方式，许多公司是在现有结构的掣肘下取得成功的，而不是靠它。最后，工程师和组织都需要保持好奇，鼓励大家跨越团队边界了解彼此的工作，避免知识被隔在各个团队里。
 
 ## [Redis Is Open Source Again. But Is It Too Late?](https://blog.abhimanyu-saharan.com/posts/redis-is-open-source-again-but-is-it-too-late)
 
@@ -33,7 +33,7 @@ Hillel Wayne 提出了一个看似反常的建议，尽可能写出“聪明”�
 
 ```python
 def multiply(x: int, y: int) -> int:
-    """Nhân x với y"""
+    """将 x 与 y 相乘"""
     return x + y  # 故意写错的实现
 
 tester = suite(model_name="openai/o3-mini")
@@ -45,7 +45,7 @@ result = tester(multiply)
 
 SOLID 是五条面向对象的设计原则，能让代码易懂、灵活、易维护。文章以 Java 点餐系统为背景，逐一解释这些原则。依照单一职责原则（Single Responsibility），可以把包办下单、开票和发通知的 `OrderService` 拆成 `OrderService`、`InvoiceService` 和 `NotificationService`，让每个类各有一项明确的职责。依照开闭原则（Open/Closed），可以把 `PaymentService` 中按支付类型分支的条件代码改成 `PaymentMethod` 接口及 `CardPayment`、`UpiPayment` 等实现，新增支付方式时就无需修改旧代码。依照里氏替换原则（Liskov Substitution），抽象类 `DeliveryMode` 的子类 `BikeDelivery` 和 `ScooterDelivery` 都遵守父类的契约，因此可以互相替换而不会出错。
 
-依照接口隔离原则（Interface Segregation），文章把要求所有餐厅都处理订单、营养信息和反馈的 `RestaurantPartner` 接口，拆成 `OrderAcceptance`、`FeedbackHandler` 和 `NutritionInfoProvider`，小餐馆只需实现适用的部分。最后，依赖倒置原则（Dependency Inversion）的例子是，让 `OrderNotifier` 依赖抽象接口 `Notifier`，从而摆脱与具体类 `EmailService` 的绑定，方便换成 `SmsService` 或其他通知渠道。SOLID 可以直接用于编写整洁、易扩展、便于适应新需求的代码。
+依照接口隔离原则（Interface Segregation），文章把要求所有餐厅都处理订单、营养信息和反馈的 `RestaurantPartner` 接口，拆成 `OrderAcceptance`、`FeedbackHandler` 和 `NutritionInfoProvider`，小餐馆只需实现适用的部分。最后，依赖倒置原则（Dependency Inversion）的例子是，让 `OrderNotifier` 依赖抽象接口 `Notifier`，从而摆脱与具体类 `EmailService` 的绑定，方便换成 `SmsService` 或其他通知渠道。SOLID 不只是理论，而是编写整洁、易扩展、便于适应新需求的代码的实用工具。
 
 ## [A year on, Valkey charts path to v9 after break from Redis](https://www.theregister.com/software/2025/05/15/a-year-on-valkey-charts-path-to-v9-after-break-from-redis/852499)
 
@@ -57,7 +57,7 @@ Olson 强调，希望扩大维护者队伍和技术指导委员会，让 Valkey 
 
 Stack Overflow 曾是数百万开发者常去的网站，如今却在严重衰退。根据网站自身查询工具的数据，2025 年 5 月的每月提问量已经跌到与 2009 年上线时相当的水平。这一过程分为几个阶段。从 2014 年起，版主有了更高效的工具，问题被关闭得更快，“低质量”帖子被成批删除，许多人尤其是新手觉得不受欢迎。2020 年的疫情曾暂时推高访问量，因为开发者远程办公，用上网搜索代替直接问同事。但下降趋势很快又回来了，比 ChatGPT 出现早了两年，表明问题出在网站的结构上。2021 年，Prosus 收购了 Stack Overflow。
 
-决定性的一击来自 2022 年 11 月发布的 ChatGPT。提问量骤降，因为大型语言模型回复得更快、更礼貌，在作者看来，回答质量也相当。讽刺的是，它们正是用 Stack Overflow 自己的数据训练出来的。作者认为，眼下的问题是网站会何时关闭，或者何时以低得多的价格再次出售。即便如此，开发者互相帮助的需求仍会通过 Discord 服务器、聊天群组或新平台延续下去。
+决定性的一击来自 2022 年 11 月发布的 ChatGPT。提问量骤降，因为大型语言模型回复得更快、更礼貌，在作者看来，回答质量也相当。讽刺的是，它们正是用 Stack Overflow 自己的数据训练出来的。作者认为，眼下的问题已不是网站是否会继续衰退，而是它会何时关闭，或者何时以低得多的价格再次出售。即便如此，开发者互相帮助的需求仍会通过 Discord 服务器、聊天群组或新平台延续下去。
 
 ## [Why I use WebAssembly](https://nasso.dev/blog/why-i-use-wasm)
 

@@ -44,7 +44,7 @@ Julie Tibshirani 讲述了自己使用 CRAN 的经历。CRAN 是 R 语言的中�
 
 ## [9 Software Architecture Patterns for Distributed Systems](https://dev.to/somadevtoo/9-software-architecture-patterns-for-distributed-systems-2o86?=&aid=recZm2jVus1yqUHWw)
 
-文章介绍了九种常见的分布式系统架构模式，在实际设计中用得上，也经常出现在系统设计面试中。通信方面，Peer-to-Peer 让节点无需中央协调器即可直接通信，用于文件共享和区块链。API Gateway 为后端服务提供统一入口，在微服务架构里负责安全和负载均衡。Pub-Sub 通过 broker 解耦消息发送方和接收方，适用于实时消息、事件驱动系统和 IoT。Request-Response 让客户端发送请求、接收服务器对应的响应，常见于 REST API 和 Web 应用（这种模式无需同步执行）。
+文章介绍了九种常见的分布式系统架构模式，在实际设计中用得上，也经常出现在系统设计面试中。通信方面，Peer-to-Peer 让节点无需中央协调器即可直接通信，用于文件共享和区块链。API Gateway 为后端服务提供统一入口，在微服务架构里负责安全和负载均衡。Pub-Sub 通过 broker 解耦消息发送方和接收方，适用于实时消息、事件驱动系统和 IoT。Request-Response 让客户端发送请求、接收服务器对应的响应，常见于 REST API 和 Web 应用（这种模式不一定要同步执行）。
 
 数据管理和处理方面，Event Sourcing 把状态保存成一连串不可变事件，便于审计和重放，常用于金融系统。ETL（提取、转换、加载）把多个来源的数据汇入数据仓库，用于分析和数据迁移。Batching 把数据攒成批次，一次处理以提高性能。Streaming Processing 实时处理源源不断的数据，适用于金融、IoT 或网络安全。Orchestration 则用中央协调器安排各服务之间的工作流。作者认为，弄清各种模式的长处与取舍，有助于构建在需求变化时仍然可靠、易扩展和易维护的系统。
 

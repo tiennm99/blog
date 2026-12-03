@@ -9,12 +9,12 @@ tags: ["Coolify", "Traefik", "Issue", "Troubleshooting"]
 GitLab이나 Gitea를 Coolify에 배포해서 쓰다 보면 다음과 같은 오류가 날 때가 있습니다.
 
 ```
-git -c diff.mnemonicprefix=false -c core.quotepath=false --no-optional-locks push -v <remote của bạn> <nhánh trên local>:<nhánh trên remote>
+git -c diff.mnemonicprefix=false -c core.quotepath=false --no-optional-locks push -v <내-remote> <로컬-브랜치>:<원격-브랜치>
 POST git-receive-pack (chunked)
 error: RPC failed; HTTP 504 curl 22 The requested URL returned error: 504
 send-pack: unexpected disconnect while reading sideband packet
 fatal: the remote end hung up unexpectedly
-Pushing to <url git của bạn>
+Pushing to <내-git-url>
 Everything up-to-date
 Completed with errors, see above.
 ```
@@ -22,19 +22,19 @@ Completed with errors, see above.
 검색하다 보면 다음과 같이 Git의 버퍼 크기를 조정하라는 해결책을 찾을 수도 있습니다.
 
 ``` shell
-git config --global http.postBuffer <một số gì đó khá là to>
+git config --global http.postBuffer <아주-큰-숫자>
 ```
 
 ## git config http.postBuffer로 해결되지 않는 이유
 
 **Git의 http.postBuffer란?**
 - Git이 HTTP POST로 데이터를 보낼 때 사용하는 버퍼 크기입니다.
-- 원문에서는 Git이 기본적으로 데이터를 작은 청크(보통 1MB)로 나눠 보낸다고 설명합니다.
-- 이 설명에 따르면 postBuffer를 늘리면 더 큰 청크를 보내 요청 횟수를 줄입니다.
+- Git은 기본적으로 데이터를 작은 청크(보통 1MB)로 나눠 보냅니다.
+- postBuffer를 늘리면 더 큰 청크로 보내므로 요청 횟수가 줄어듭니다.
 
 **이번 경우에는 왜 효과가 없을까요?**
 
-제가 겪은 문제의 원인은 **Coolify 프록시의 HTTP 타임아웃**이었습니다. Git이 데이터를 보내는 방식을 바꿔도 해결되지 않았습니다.
+문제는 Git이 데이터를 보내는 방식이 아니라 **Coolify 프록시의 HTTP 타임아웃**에 있습니다.
 
 1. **Git은 데이터를 Traefik 프록시로 전송합니다.**
 2. **Traefik 프록시는 Git 서버(GitLab 또는 Gitea)의 응답을 기다립니다.**
@@ -62,12 +62,12 @@ Git Client → Traefik Proxy → Git Server (GitLab/Gitea)
    - 무결성 확인
    - 참조 업데이트
    - Git 훅이 있으면 실행
-4. **Traefik이 응답을 기다립니다.** 당시 제가 사용한 설정에서는 `readTimeout`을 기본값인 약 30초로 보았습니다.
+4. **Traefik이 `readTimeout`(기본값 약 30초) 동안 응답을 기다립니다.**
 5. **Git 서버의 처리가 이보다 오래 걸리면** Traefik이 HTTP 504를 반환합니다.
 
 **Coolify에서 이 오류가 발생하는 이유**
 - Coolify는 Traefik을 리버스 프록시로 사용합니다.
-- 이 글에서 다루는 Traefik의 기본 `readTimeout`은 비교적 짧습니다.
+- Traefik의 기본 `readTimeout`은 꽤 짧습니다.
 - 대용량 파일이나 저장소를 다루는 Git 작업은 처리에 30초 넘게 걸리는 경우가 흔합니다.
 - Git뿐 아니라 처리 시간이 긴 다른 HTTP 서비스에서도 이 오류가 발생할 수 있습니다.
 
@@ -85,7 +85,7 @@ Git Client → Traefik Proxy → Git Server (GitLab/Gitea)
 ```
 
 **설정값**
-- `readTimeout`: 이 글에서는 Traefik이 백엔드 응답을 기다리는 최대 시간으로 설명합니다.
+- `readTimeout`: Traefik이 백엔드의 응답을 읽을 때까지 기다리는 최대 시간입니다.
 - `600s`(10분): 규모가 큰 Git 푸시 작업에 적합한 시간입니다.
 - 저장소의 크기와 네트워크 속도에 따라 조정할 수 있습니다.
 

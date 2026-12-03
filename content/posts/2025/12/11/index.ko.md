@@ -5,7 +5,7 @@ tags: ["AI-Assisted", "Debugging", "Open Source", "system-performance", "Network
 categories: ["Newsletter"]
 ---
 
-*뉴스레터 #68을 즐겨 주세요. ~~이 글은 [Claude Code](https://github.com/anthropics/claude-code), [Claude Code Router](https://github.com/musistudio/claude-code-router), [iFlow Open Platform](https://platform.iflow.cn), GLM-4.6으로 작성했습니다. 이번에는 CCR이 iFlow Platform의 여러 모델을 쓰도록 설정했습니다.~~*
+*Newsletter #68을 즐겨 주세요. ~~이 글은 [Claude Code](https://github.com/anthropics/claude-code), [Claude Code Router](https://github.com/musistudio/claude-code-router), [iFlow Open Platform](https://platform.iflow.cn), GLM-4.6으로 작성했습니다. 이번에는 CCR이 iFlow Platform의 여러 모델을 쓰도록 설정했습니다.~~*
 
 ## [Conscious Debugging: 10 Effective Strategies That Actually Work 🐛](https://thetshaped.dev/p/conscious-debugging-10-effective-debugging-strategies-debug-like-pro)
 
@@ -63,7 +63,7 @@ GIN 인덱스가 디스크와 메모리에서 커지고 쓰기 비용이 높을 
 
 ## [making things true](https://threadreaderapp.com/thread/1990057444253241545.html)
 
-Ryo Lu는 디자인이 색을 고르고 화면을 다듬는 미적 작업에 그치지 않는다고 말합니다. 겉모습 아래의 구조를 이해하고, 복잡한 것을 기본 요소로 나눠 관계를 파악한 다음, 더 단순하고 강력하게 다시 조합하는 일입니다. Notion 팀은 메모나 작업 관리 앱을 하나 더 만드는 대신 블록, 데이터베이스, 뷰, 관계라는 소프트웨어의 ‘원자’를 찾았습니다. 이 관점에서 Asana, Linear, Evernote, Airtable은 같은 기본 개념을 고정된 방식으로 결합한 제품입니다. Notion은 사용자가 필요한 것을 직접 조립하도록 레고 블록을 건넵니다. Cursor는 다른 층위에서 비슷한 일을 합니다. 사용자가 원하는 것을 설명하면 AI가 이를 코드로 풀어, 사람의 의도와 실행 가능한 소프트웨어 사이의 장벽을 낮춥니다.
+Ryo Lu는 이 연재 게시물에서 디자인이 색을 고르고 화면을 다듬는 미적 작업에 그치지 않는다고 말합니다. 겉모습 아래의 구조를 이해하고, 복잡한 것을 기본 요소로 나눠 관계를 파악한 다음, 더 단순하고 강력하게 다시 조합하는 일입니다. Notion 팀은 메모나 작업 관리 앱을 하나 더 만드는 대신 블록, 데이터베이스, 뷰, 관계라는 소프트웨어의 ‘원자’를 찾았습니다. 이 관점에서 Asana, Linear, Evernote, Airtable은 같은 기본 개념을 고정된 방식으로 결합한 제품입니다. Notion은 사용자가 필요한 것을 직접 조립하도록 레고 블록을 건넵니다. Cursor는 다른 층위에서 비슷한 일을 합니다. 사용자가 원하는 것을 설명하면 AI가 이를 코드로 풀어, 사람의 의도와 실행 가능한 소프트웨어 사이의 장벽을 낮춥니다.
 
 저자는 언어, 음악, DNA도 유한한 요소를 무한히 조합하는 사례라고 봅니다. 컴퓨터 역사에서 전환점이 된 것은 새 기능보다 명령줄, 그래픽 인터페이스, 하이퍼링크, 휴대전화의 센서 같은 새 기본 요소(primitive)였습니다. AI도 이런 기본 요소입니다. 개발자는 시스템의 핵심 요소를 찾아보며 ‘이것의 본질은 뭘까, 본질을 잃기 전까지 무엇을 덜어낼 수 있을까?’라고 물어볼 수 있습니다.
 
@@ -73,13 +73,13 @@ Yusuf Aytas는 실행이 좋은 조직의 일터는 ‘조용하다’고 봅니
 
 좋은 실행의 신호는 운영상 잡음이 적고, 처벌 걱정 없이 문제를 일찍 알릴 심리적 안전이 있으며, 리더가 세부 사항을 통제하기보다 걸림돌을 없애 줘 자율성이 살아 있는 것입니다. 측정할 수도 있습니다. 인도 시간과 처리량이 안정적이고, 작게 자주 릴리스하고, 경보가 잡음 없이 의미를 전달하며, 변경 실패율이 통제 범위에 있습니다. 조용함은 일이 없다는 뜻이 아니라 시스템이 스스로의 발목을 잡지 않는다는 신호입니다.
 
-### 보너스
+### Bonus
 
-**이미지**
+**이미지:**
 ![How to Design Good APIs](https://substackcdn.com/image/fetch/$s_!tANe!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F7f80d730-11c4-4d55-81bf-fa4629cc2f0f_2360x2960.png)
 ![Types of Virtualization](https://substackcdn.com/image/fetch/$s_!gReB!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc2e93eb2-84ab-427f-b587-e14b599e0fee_2360x2960.png)
 
-**동영상**
+**동영상:**
 [Why is Kafka Popular?](https://www.youtube.com/watch?v=7_wkWQ9rB5I)
 
 ---

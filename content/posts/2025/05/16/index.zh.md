@@ -17,7 +17,7 @@ Thomas A. Limoncelli 从一个很日常的例子讲起，他重新安排了在�
 
 ## [Microsoft's Original Source Code Released for 50th Anniversary](https://www.gatesnotes.com/microsoft-original-source-code)
 
-微软成立 50 周年之际，Bill Gates 公布了公司第一款产品 Altair BASIC 的原始代码，称它是自己写过“最有意思”的代码。故事要从 1975 年 1 月的《Popular Electronics》封面说起，上面介绍了 MITS 公司的 Altair 8800 计算机。Gates 和 Paul Allen 联系了创始人 Ed Roberts，说他们已经有了一个能在 Altair 芯片上运行的 BASIC 版本，实际上却一行都还没写。两人选择做解释器（interpreter），让程序逐行运行，初学者可以马上得到反馈，也更容易修正错误。
+微软成立 50 周年之际，Bill Gates 公布了公司第一款产品 Altair BASIC 的原始代码，称它是自己写过“最有意思”的代码。故事要从 1975 年 1 月的《Popular Electronics》封面说起，上面介绍了 MITS 公司的 Altair 8800 计算机。Gates 和 Paul Allen 联系了创始人 Ed Roberts，说他们已经有了一个能在 Altair 芯片上运行的 BASIC 版本，实际上却一行都还没写。两人选择做解释器（interpreter）而不是编译器，让程序逐行运行，初学者可以马上得到反馈，也更容易修正错误。
 
 两人没有 Intel 8080 芯片，于是 Allen 在哈佛的 PDP-10 上编写程序模拟它，Gates 负责核心部分，Monte Davidoff 负责数学运算包。经过约两个月的日夜工作，他们用紧凑的数据结构和高效的算法，把整个解释器塞进只有 4 KB 的内存。当时，内存甚至比机器本身还贵。演示顺利，MITS 买下授权，Micro-Soft 由此成立。对于今天的开发者，这个故事生动展示了硬件资源极其有限时如何做优化。Gates 的回忆录《Source Code》讲了更多细节。
 
@@ -27,7 +27,7 @@ Thomas A. Limoncelli 从一个很日常的例子讲起，他重新安排了在�
 
 Kenneth Auchenberg 直言，无代码在 2025 年已经走到尽头。过去十年，无代码和低代码平台承诺让更多人能开发软件，却没有一个真正获得突破，也没有取代传统编程。如今，基于 AI 和大型语言模型的新一代工具正在兴起，带来所谓的“vibe coding”。Bolt、Lovable 和 v0 等工具表明，根据自然语言描述生成达到生产环境要求的真实代码已经可行，而且效果比使用所见即所得（WYSIWYG）的拖放编辑器更好。
 
-作者认为，用户真正想要的是更好的写代码方式。他们想拿到实际的源代码，保有完全控制权，自由修改并部署到任何地方，避免被专有运行环境锁定。Webflow 和 Retool 等上一代产品，把编辑器、托管、运行环境和界面组件全都包在一个封闭系统里。现在，大型语言模型可以生成简洁的 React 代码，遵循开放标准和行业良好实践，再部署到开放的基础设施上。作者把这称作无代码的“解包”（unbundling）。
+作者认为，用户其实并不想要“更少的代码”，而是想要更好的写代码方式。他们想拿到实际的源代码，保有完全控制权，自由修改并部署到任何地方，避免被专有运行环境锁定。Webflow 和 Retool 等上一代产品，把编辑器、托管、运行环境和界面组件全都包在一个封闭系统里。现在，大型语言模型可以生成简洁的 React 代码，遵循开放标准和行业良好实践，再部署到开放的基础设施上。作者把这称作无代码的“解包”（unbundling）。
 
 ---
 

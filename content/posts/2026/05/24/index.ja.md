@@ -55,12 +55,12 @@ Addy Osmani が、Wharton の Steven Shaw と Gideon Nave の研究から「cogn
 
 ソフトウェアエンジニアは特に陥りやすいといいます。生成されたコードはコンパイルでき、リンターを通れば一見正しく見えます。生産性指標はマージした PR の数を測り、モデルの語り口は常に断定的です。判断を委ねるたびに小さな借りが生じ、積み重なると「理解の負債」、つまり存在するコードの量と人が実際に理解している量の差になります。対抗策として著者は、出力を見る前に自分の予想を立てる、ジュニアが書いたつもりで差分を読む、モデルに自ら反論させる、疲れているときに注意を払う、PR を小さく保つ、タスクを終える条件に検証の証拠を含める、といった方法を挙げています。コードは出荷され続けても、システムへの理解が薄れていくなら、理解の負債がたまっています。
 
-### おまけ
+### Bonus
 
-**画像**
+**画像：**
 ![Claude Code vs. OpenClaw: 5 Design Dimensions](https://substackcdn.com/image/fetch/$s_!oEvb!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F49df56c9-1f92-4f88-bd16-8cd59dab407c_2484x3002.jpeg)
 ![Why Does Git Revert Cause Conflicts?](https://substackcdn.com/image/fetch/$s_!6UGD!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F265133fd-d0f8-48c0-b170-73f6e6a49fec_1280x1605.jpeg)
 
 ---
 
-*この記事は 2026 年 9 月 27 日に Claude Code（Opus 5.5）で書き直し、2026 年 11 月 9 日に Codex（GPT 6.1 Sol）でレビュー・修正し、2026 年 11 月 16 日に Claude Code（Sonnet 5.5）で再確認しました。*
+*この記事は 2026 年 9 月 27 日に Claude Code と Opus 5.5 で書き直され、2026 年 11 月 9 日に Codex と GPT 6.1 Sol でレビュー・編集され、2026 年 11 月 16 日に Claude Code と Sonnet 5.5 で再確認されました。*

@@ -5,7 +5,7 @@ tags: ["AI-Assisted", "Go", "Performance", "Backend", "Concurrency", "Security",
 categories: ["Newsletter"]
 ---
 
-*请欣赏第 126 期 Newsletter。*
+*欢迎阅读 Newsletter #126。*
 
 ## [2. Portable Executables](https://anteiku.fun/papers/an-introduction-to-modern-malware-development-for-red-teams/02_portable_executables/)
 
@@ -41,7 +41,7 @@ categories: ["Newsletter"]
 
 文章只用 Go 标准库对比了六种并发 `string → string` 缓存：无锁映射（基线）、单个 `Mutex`、单个 `RWMutex`、`sync.Map`、256 分片映射和写时复制。测试覆盖不同读写比例，并从单核扩展到八核。结果显示，单把锁无法随着核心数扩展。八核下，使用 `Mutex` 的纯读负载甚至比单核还慢。读操作争用时常下意识选 `RWMutex`，但它的速度提高约一倍就停住了，因为读者计数器成了新的争用点。在写入较多时，它甚至比 `Mutex` 慢。
 
-分片设计让每片有自己的映射和锁，是唯一在各种负载下都接近榜首的方式。不同键上的操作可以并行，速度最多达到单锁的八倍。写时复制在纯读负载下领先，但一旦有写入，速度几乎跌到零，因为每次写都要复制整个映射。因此只适合很少更新的数据。偏斜的键分布能靠缓存局部性加快读取，却会在写入时把争用集中到少数分片。256 只是这次测试的平衡点。选择并发结构前，应使用实际的键分布、硬件和负载做测量。
+分片设计让每片有自己的映射和锁，是唯一在各种负载下都接近榜首的方式。不同键上的操作可以并行，速度最多达到单锁的八倍。写时复制在纯读负载下领先，但一旦有写入，速度几乎跌到零，因为每次写都要复制整个映射。因此只适合很少更新的数据。偏斜的键分布能靠缓存局部性加快读取，却会在写入时把争用集中到少数分片。256 只是这次测试的平衡点，并非通用常数。选择并发结构前，应使用实际的键分布、硬件和负载做测量。
 
 ## [The .join() That Should Be a Bug](https://kronotop.com/blog/the-join-that-should-be-a-bug/)
 
@@ -51,4 +51,4 @@ categories: ["Newsletter"]
 
 ---
 
-*本文于 2026 年 9 月 27 日由 Claude Code（Opus 5.5）重写。*
+*本文由 Claude Code 使用 Opus 5.5 于 2026 年 9 月 27 日重写。*

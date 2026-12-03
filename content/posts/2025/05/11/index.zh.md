@@ -9,7 +9,7 @@ categories: [ "Newsletter" ]
 
 ## [Google's principles for measuring developer productivity](https://newsletter.getdx.com/p/googles-principles-for-measuring-developer-productivity)
 
-Abi Noda 总结了 Google 研究人员 Ciera Jaspan 和 Collin Green 的论文《Measuring Productivity: All Models Are Wrong, But Some Are Useful》。核心观点是，衡量工程师的生产力，本质上是在建立模型。任何模型都必须舍弃一些细节，重要的是它能发挥作用，又不会适得其反。研究者从多年经验中归纳出五条原则。第一，避免只依赖一个指标的模型，因为它无法反映生产力本身涉及的取舍。第二，衡量所有值得关注的结果，并为每个结果设置多个指标。如果两个衡量速度的指标走势相反，这本身就是值得调查的信号。第三，留意测量会带来什么激励。一旦一个指标变成目标，它就不再是好的衡量指标。第四，同时涵盖速度、便利性和质量三个方面。第五，把系统里的数据和工程师在问卷中自行报告的数据结合起来。
+Abi Noda 总结了 Google 研究人员 Ciera Jaspan 和 Collin Green 的论文《Measuring Productivity: All Models Are Wrong, But Some Are Useful》。核心观点是，衡量工程师的生产力，本质上是在建立模型。任何模型都必须舍弃一些细节，重要的是它能发挥作用，又不会适得其反。研究者从多年经验中归纳出五条原则。第一，避免只依赖一个指标的模型，因为它无法反映生产力本身涉及的取舍。第二，衡量所有值得关注的结果，并为每个结果设置多个指标。如果两个衡量速度的指标走势相反，这本身就是值得调查的信号。第三，留意测量会带来什么激励。一旦一个指标变成目标，它就不再是好的衡量指标。第四，同时涵盖速度、便利性和质量三个方面，而不是只盯着其中一个。第五，把系统里的数据和工程师在问卷中自行报告的数据结合起来。
 
 文章最后给出了几点实用提醒。团队小到一个会议室就能坐下时，大家坐在一起聊聊就够了，无需衡量生产力。较大的团队可以先从问卷调查开始，因为它能帮助了解工程师的整体体验。最后，选择任何指标之前，都要先想清楚为什么要测量。
 

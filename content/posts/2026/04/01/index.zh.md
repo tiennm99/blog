@@ -23,7 +23,7 @@ categories: ["Sharing"]
 
 ## MiniMax Token Plan
 
-Claude 之外，我也在试用 [**MiniMax Token Plan**](https://platform.minimax.io/docs/token-plan/intro)。MiniMax 是一个 AI 平台，旗下模型处理长上下文的能力很亮眼。据宣传，M2.7 还具备自学习、自我改进的能力，挺让人期待。我正把它接到自己托管的 OpenClaw 上，让团队同事和我家弟弟或妹妹在 Claude Pro 的 token 用完后临时顶上。有位同事觉得，如果把 Claude 当满分，MiniMax 大概有 7/10，挺有潜力。他对 MiniMax 的评价甚至高于之前的 Z.ai GLM-5。GLM-5.1 发布时，我的编程套餐已经快到期了，所以没怎么比较。
+Claude 之外，我也在试用 [**MiniMax Token Plan**](https://platform.minimax.io/docs/token-plan/intro)。MiniMax 是一个 AI 平台，旗下模型处理长上下文的能力很亮眼。据宣传，M2.7 还具备自学习、自我改进的能力，挺让人期待。我正把它接到自己托管的 OpenClaw 上，让团队同事和我弟弟在 Claude Pro 的 token 用完后临时顶上。有位同事觉得，如果把 Claude 当满分，MiniMax 大概有 7/10，挺有潜力。他对 MiniMax 的评价甚至高于之前的 Z.ai GLM-5。GLM-5.1 发布时，我的编程套餐已经快到期了，所以没怎么比较。
 
 ## 总结
 

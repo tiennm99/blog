@@ -1,29 +1,39 @@
 ---
-title: "Mazebrite の迷路画像に関するアクセス制御の問題"
+title: "mazebrite.com の結果画像を無料で手に入れる方法"
 date: 2022-11-27
 tags: [ "Tip", "Trick" ]
 ---
 
-[mazebrite.com](https://mazebrite.com/) は、隠しメッセージ入りの迷路を作れる面白いサイトです。結果の取得には 1 件あたり $0.99 かかります。
+[mazebrite.com](https://mazebrite.com/) は、隠しメッセージ入りの迷路を作れるなかなか面白いサイトです。ただ、Mazebrite は結果 1 件ごとに $0.99 を請求します。こんな感じです：
 
-![Mazebrite の料金画面](img/1.png)
+![Mazebrite の料金](img/1.png)
 
-この記事は、当時 [mazebrite.com](https://mazebrite.com/) で見つけたアクセス制御の問題を記録したものです。
+そこでこの記事では、[mazebrite.com](https://mazebrite.com/) の結果画像を無料で手に入れる方法を紹介します。
 
-#### 注意点
-1. 2022 年 11 月 28 日時点で確認した内容です。その後も同じ状態かどうかは分かりません。
-2. 筆者は、画像の著作権について各自で確認するよう注意を促しています。
+#### 注意：
+1. このトリックは現時点（2022 年 11 月 28 日）では使えますが、今後どうなるかは分かりません :D
+2. MiTi は画像を手に入れるトリックを紹介しているだけなので、著作権などについては自己責任でお願いします :D
 
-#### 確認できたこと
+#### さっそくやってみよう！
 
-[mazebrite.com](https://mazebrite.com/) で迷路を作ると、プレビューが表示されます。
+1. [mazebrite.com](https://mazebrite.com/) にアクセスし、いつもどおり迷路を作ります。
 
-![迷路を作成する画面](img/2.png)
+![迷路を作成](img/2.png)
 
-プレビューには透かし入りの画像が 3 枚あります。
+こんな感じで、透かし入りの画像が 3 枚表示されます：
 
-![透かし入りのプレビュー](img/3.png)
+![透かし入りの結果](img/3.png)
 
-当時のサイトは結果の取得を有料にしていましたが、透かしのない 3 種類の画像には同じアクセス制限がかかっていませんでした。
+2. 右クリック -> Inspect を選ぶか、ショートカットキー（F12）または Ctrl + Shift + I で Inspect を開きます。次に Elements タブに切り替えます。ここで id が __MazeSolution__ の `<div>` タグを探します。下の画像で下線を引いた部分が画像のリンクです。
 
-このブログと [Facebook](https://www.facebook.com/tiennm99) もよろしくお願いします。
+![Inspect](img/4.png)
+
+あとは _Tester_ という単語を取り除き、先頭に `mazebrite.com` を付けると、結果画像の完全な URL になります。たとえば上の画像からは、次の 3 つのリンクが得られました：
+- [https://www.mazebrite.com/SavedMazes/j0uo5hMITI*VIVIhPINK-Solution.png](https://www.mazebrite.com/SavedMazes/j0uo5hMITI*VIVIhPINK-Solution.png)
+![結果 1](img/5.png)
+- [https://www.mazebrite.com/SavedMazes/j0uo5hMITI*VIVIhPINK-Clues.png](https://www.mazebrite.com/SavedMazes/j0uo5hMITI*VIVIhPINK-Clues.png)
+![結果 2](img/6.png)
+- [https://www.mazebrite.com/SavedMazes/j0uo5hMITI*VIVIhPINK-Bare.png](https://www.mazebrite.com/SavedMazes/j0uo5hMITI*VIVIhPINK-Bare.png)
+![結果 3](img/7.png)
+
+うまくいきますように。このサイトと [Facebook](https://www.facebook.com/tiennm99) で MiTi を応援してください。

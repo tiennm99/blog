@@ -30,7 +30,7 @@ Jared Wilber 和 Lucía Santamaría 的 MLU-Explain 系列用直观的图示介�
 
 Luca Cavallin 结合 Liz Rice 的《Container Security》和自己对底层 Linux 组件的研究，提醒读者，容器并不会自动变得安全。容器本质上是由几层隔离机制包起来的 Linux 进程。命名空间限制进程能看到什么，cgroups 限制它能使用哪些资源，但同一宿主机上的所有容器仍然共用一个内核。因此，内核漏洞、挂载配置错误、授予 CAP_SYS_ADMIN 等过宽的能力权限，或遗忘的 setuid 文件，都可能留下提权风险。仅仅以非 root 用户运行还不够。最小权限、纵深防御、缩小攻击面和限制影响范围等原则仍然有效。
 
-为了加固容器，作者建议通过 seccomp 过滤系统调用，用 AppArmor 或 SELinux 加上强制访问控制，并使用用户命名空间，把容器内的 root 映射为宿主机上的非特权用户。运行不可信代码或支持多租户时，如果需要更强的隔离，可以用 gVisor、Kata Containers 或 Firecracker，也可以直接使用虚拟机，让每个来宾系统拥有自己的内核。文章也强调供应链安全：把 Dockerfile 当成一份执行策略，使用精简的基础镜像，用 digest 固定镜像版本，分开构建和运行阶段，用 cosign 为镜像签名，并让准入控制在部署前拒绝来源不符或未经签名的镜像。
+为了加固容器，作者建议通过 seccomp 过滤系统调用，用 AppArmor 或 SELinux 加上强制访问控制，并使用用户命名空间，把容器内的 root 映射为宿主机上的非特权用户。运行不可信代码或支持多租户时，如果需要更强的隔离，可以用 gVisor、Kata Containers 或 Firecracker，也可以直接使用虚拟机，让每个来宾系统拥有自己的内核。文章也强调供应链安全：把 Dockerfile 当成一份执行策略，使用精简的基础镜像，用 digest 而不是 tag 固定镜像版本，分开构建和运行阶段，用 cosign 为镜像签名，并让准入控制在部署前拒绝来源不符或未经签名的镜像。
 
 ## [An ode to bzip](https://purplesyringa.moe/blog/an-ode-to-bzip/)
 

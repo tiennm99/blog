@@ -9,9 +9,9 @@ categories: ["Newsletter"]
 
 ## [How and Why Netflix Built a Real-Time Distributed Graph: Part 1 — Ingesting and Processing Data Streams at Internet Scale](https://netflixtechblog.com/how-and-why-netflix-built-a-real-time-distributed-graph-part-1-ingesting-and-processing-data-80113e124acc)
 
-Netflix が動画のオンデマンド視聴から、広告付きプラン、ライブイベント、モバイルゲームへと広がるにつれ、複数の端末や事業にまたがる会員の行動を理解しにくくなりました。数百のマイクロサービスがそれぞれデータを管理する構成では、データが分断され、分析チームは手作業で結びつける必要があります。そこでデータエンジニアのチームが構築したのが、リアルタイム分散グラフ（Real-Time Distributed Graph、RDG）です。関係を調べる際、高コストな JOIN の代わりにノードとエッジを順にたどれます。新しいエンティティを追加しやすく、パターンや異常も見つけやすくなります。
+Netflix が動画のオンデマンド視聴から、広告付きプラン、ライブイベント、モバイルゲームへと広がるにつれ、複数の端末や事業にまたがる会員の行動を理解しにくくなりました。数百のマイクロサービスがそれぞれデータを管理する構成では、データが分断され、分析チームは手作業で結びつける必要があります。そこでデータエンジニアのチームが構築したのが、リアルタイム分散グラフ（Real-Time Distributed Graph、RDG）です。データをグラフとして表すことで、関係を調べる際、高コストな JOIN の代わりにノードとエッジを順にたどれます。新しいエンティティを追加しやすく、パターンや異常も見つけやすくなります。
 
-第 1 部は取り込みと処理の層を扱います。ユーザー行動は API Gateway を経て Kafka トピックへ流れます。各トピックは毎秒約 100 万メッセージに達し、Avro で符号化され、過去データを再処理できるよう Iceberg テーブルにも保存されます。Apache Flink のジョブがノイズを除き、メタデータを付け、イベントをノードとエッジに変換し、短い時間窓で更新をまとめて重複を除いてから、毎秒 500 万件以上を Data Mesh に書き出します。すべてのトピックを一つの Flink ジョブで扱うと調整が難しかったので、Kafka トピックごとにジョブを分けました。運用の負担と引き換えに、安定性と個別に調整できる利点を得ました。
+第 1 部は取り込みと処理の層を扱います。ユーザー行動は API Gateway を経て Kafka トピックへ流れます。各トピックは毎秒約 100 万メッセージに達し、Avro で符号化され、過去データを再処理できるよう Iceberg テーブルにも保存されます。Apache Flink のジョブがノイズを除き、メタデータを付け、イベントをノードとエッジに変換し、短い時間窓で更新をまとめて重複を除いてから、毎秒 500 万件以上を Data Mesh に書き出します。注目すべき教訓として、すべてのトピックを一つの Flink ジョブで扱うと調整が難しかったので、Kafka トピックごとにジョブを分けました。運用の負担と引き換えに、安定性と個別に調整できる利点を得ました。
 
 ## [Start Small, Scale Smart: The Real Value of Incremental Architecture](https://newsletter.optimistengineer.com/p/incremental-architecture-what-you)
 
@@ -29,7 +29,7 @@ Netflix が動画のオンデマンド視聴から、広告付きプラン、ラ
 
 著者は、約 45 人のエンジニアが通常のロードマップ作業を休む、四半期ごとの「Fixit Week」を紹介します。二つのタイムゾーンにいた 40 人が 1 週間で 189 件を修正しました。一人平均 4 件、最多は 12 件です。ルールは明快でした。一件に 2 日以上かけず、エンドユーザーの小さな問題や開発者の生産性向上に絞り、会議、設計、ロードマップ作業はしません。作業規模に応じた得点、ランキング、日々の進捗、「最初のバグ」や「一番厄介なバグ」などの達成でもらえる T シャツでゲームの要素も取り入れました。
 
-4 年間残っていた機能要望を 1 日で解決し、フロントエンド開発者の日々の手順を省く 25 行の GitHub Action も作りました。成功の要因は、事前にバグへラベルを付けて規模を見積もり、盛り上がるだけの参加者を集め、得点を人事評価に結びつけず、AI ツールで文脈の切り替え負担を減らしたことです。著者によれば、Fixit は自分の仕事への誇り、変更がすぐに公開される喜び、チームの一体感をもたらします。
+主な成果として、4 年間残っていた機能要望を 1 日で解決し、フロントエンド開発者の日々の手順を省く 25 行の GitHub Action も作りました。成功の要因は、事前にバグへラベルを付けて規模を見積もり、盛り上がるだけの参加者を集め、得点を人事評価に結びつけず、AI ツールで文脈の切り替え負担を減らしたことです。著者によれば、Fixit は自分の仕事への誇り、変更がすぐに公開される喜び、チームの一体感をもたらします。
 
 ## [The Math of Why You Can't Focus at Work](https://justoffbyone.com/posts/math-of-why-you-cant-focus-at-work/)
 
@@ -53,7 +53,7 @@ Stefano Marinelli は、DOS と Commodore 64 を経て 1996 年に始まった�
 
 この記事は、経験豊富なエンジニアが、若手よりも AI エージェントの構築に時間がかかりがちな理由を説明します。従来のソフトウェアは決定的ですが、言語モデルを使うエージェントは確率的です。若手はモデルを信頼して早く公開し、ベテランはコードで確率的な振る舞いをなくそうとします。著者は五つの課題を挙げます。第一に、テキストが新しい状態表現になります。「計画は良いが米国市場に集中してほしい」といった情報は、固定スキーマに押し込まず自然言語で残す必要があります。第二に、制御を譲ります。解約したい利用者が特典を聞いて考えを変えるような読めない対話では、分岐をすべて固定せずモデルに進行を任せます。
 
-第三に、エラーを入力として扱います。途中で止める代わりにエラーを捕らえ、エージェントが自力で修正できるよう文脈に戻します。第四に、単体テストから評価（eval）へ広げます。決定的なテストに加え、信頼性を測り、モデルに出力品質を評価させ、途中の推論手順も追います。第五に、エージェントは変わっても API は変わりません。エージェントは字義どおりに解釈するため、説明を明確にし、`email` より `user_email_address` のように具体的な名前を付けて誤った推測を防ぎます。確実性の一部と引き換えに、意味を扱う柔軟さを得るという結論です。
+第三に、エラーを入力として扱います。途中で止める代わりにエラーを捕らえ、エージェントが自力で修正できるよう文脈に戻します。第四に、単体テストから評価（eval）へ広げます。決定的なテストに加え、信頼性を測り、モデルに出力品質を評価させ、途中の推論手順も追います。第五に、エージェントは変わっても API は変わりません。エージェントは字義どおりに解釈するため、説明を明確にし、`email` より `user_email_address` のように具体的な名前を付けてハルシネーションを防ぎます。確実性の一部と引き換えに、意味を扱う柔軟さを得るという結論です。
 
 ## [How Java Achieves Zero-Copy File Transfer](https://javabulletin.substack.com/p/how-java-achieves-zero-copy-file)
 
@@ -61,9 +61,9 @@ Stefano Marinelli は、DOS と Commodore 64 を経て 1996 年に始まった�
 
 Java には主に三つの方法があります。`FileChannel.transferTo()` はプラットフォームと転送先のチャネルが対応していれば `sendfile` を使えます。`transferFrom()` は逆方向の転送で、同じシステムコールを使う一般的な保証はありません。`MappedByteBuffer` はファイルのページを JVM のアドレス空間にマッピングし、読み取り専用、読み書き、コピーオンライトに対応しますが、それだけでネットワークへのゼロコピー経路はできません。高性能なサーバー向けには、Netty の `DefaultFileRegion` がネイティブのトランスポートの機能を使います。ただしユーザー空間で処理する TLS は暗号化が必要なため、通常は直接転送できません。小さいファイルではシステムコールのコストに見合わないことがあり、圧縮などデータを変換する処理にも使えません。
 
-### おまけ
+### Bonus
 
-**画像**
+**画像：**
 ![Top Strategies to Build High Availability Systems](https://substack-post-media.s3.amazonaws.com/public/images/20ed383c-5900-4f31-9041-afb5581b1ad4_2250x2624.png)
 ![Cloudflare vs. AWS vs. Azure](https://substackcdn.com/image/fetch/$s_!Eyti!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F862d0649-d77b-410f-95a5-6505c9eeb15a_2250x2814.png)
 ![Popular Backend Tech Stack](https://substackcdn.com/image/fetch/$s_!52bX!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F65613a28-2320-4bb6-a610-5ab96b13240d_800x903.jpeg)
@@ -73,4 +73,4 @@ Java には主に三つの方法があります。`FileChannel.transferTo()` は
 
 ---
 
-*この記事は 2026 年 9 月 27 日に Opus 5.5 を使用した Claude Code で書き直し、2026 年 11 月 9 日に GPT 6.1 Sol を使用した Codex でレビュー・編集し、2026 年 11 月 16 日に Sonnet 5.5 を使用した Claude Code で再確認しました。*
+*この記事は 2026 年 9 月 27 日に Claude Code と Opus 5.5 で書き直され、2026 年 11 月 9 日に Codex と GPT 6.1 Sol でレビュー・編集され、2026 年 11 月 16 日に Claude Code と Sonnet 5.5 で再確認されました。*

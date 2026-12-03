@@ -33,4 +33,4 @@ Philipp Schmid 很少作预测，但经历了转折意义十足的 2025 年，�
 
 ---
 
-*本文由使用 Opus 5.5 的 Claude Code 于 2026 年 9 月 27 日重写。*
+*本文由 Claude Code 使用 Opus 5.5 于 2026 年 9 月 27 日重写。*

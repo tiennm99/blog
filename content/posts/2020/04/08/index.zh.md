@@ -57,8 +57,7 @@ pacman -S sudo
 pacman -S neovim
 ```
 
-（我用 Neovim 来编辑文件。你也可以按喜好选 Vim、vi 或 nano，我只是比较喜欢 Neovim :））
-`EDITOR=nvim visudo`（visudo 默认使用 vi，要用 Neovim 就指定 EDITOR。）
+（我用 Neovim 来编辑文件。你也可以按喜好选 Vim、vi 或 nano，我只是比较喜欢 Neovim :））`EDITOR=nvim visudo`（visudo 默认使用 vi，要用 Neovim 就指定 EDITOR。）
 
 取消 `wheel ALL=(ALL) ALL` 那行的注释，保存退出就好了 :D。
 

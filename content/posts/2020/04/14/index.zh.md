@@ -4,8 +4,7 @@ date: 2020-04-14
 tags: [ "Arch", "Linux", "Cinnamon" ]
 ---
 
-一眼就能看出来，Linux Mint 自带的 Cinnamon 比你刚装好的这个好看多了。哎呀，刚装好的这个也太丑了。
-所以我们就来把它打扮得和 Mint 里一样吧！😀
+一眼就能看出来，Linux Mint 自带的 Cinnamon 比你刚装好的这个好看多了。哎呀，刚装好的这个也太丑了。所以我们就来把它打扮得和 Mint 里一样吧！😀
 
 ## Slick-greeter
 
@@ -21,9 +20,7 @@ yay -S lightdm-slick-greeter
 yay -S lightdm-settings
 ```
 
-按下面的方法修改 /etc/lightdm/lightdm.conf：
-在 `[Seat:*]` 一节下找到 `greeter-session=example-gtk-gnome` 这一行，取消注释，
-改成 `greeter-session=lightdm-slick-greeter`。
+按下面的方法修改 /etc/lightdm/lightdm.conf：在 `[Seat:*]` 一节下找到 `greeter-session=example-gtk-gnome` 这一行，取消注释，改成 `greeter-session=lightdm-slick-greeter`。
 
 ## 主题和图标
 
@@ -43,24 +40,19 @@ yay -S mint-themes mint-x-icons mint-y-icons
 yay -S cinnamon-sound-effects mint-sounds
 ```
 
-进入 Settings，在 Hardware -> Sound 的 Sounds 选项卡里调整一下就能用了！
-（如果没效果，可以试着重启 Cinnamon。）
+进入 Settings，在 Hardware -> Sound 的 Sounds 选项卡里调整一下就能用了！（如果没效果，可以试着重启 Cinnamon。）
 
 ## 必备软件
 
-刚装好的 Cinnamon 几乎没什么软件可用 :/，所以我才建议先装 gnome 软件包组，再装 Cinnamon。
-常用的有截图工具、终端和软件管理器：
+刚装好的 Cinnamon 几乎没什么软件可用 :/，所以我才建议先装 gnome 软件包组，再装 Cinnamon。常用的有截图工具、终端和软件管理器：
 
 ```shell
 yay -S gnome-screenshot gnome-terminal gnome-software
 ```
 
-不过，装 gnome 也会“附赠”不少其他软件 :v。Arch 讲究的是“Keep It Simple”，所以不装 gnome 也没关系，
-需要什么就装什么。
+不过，装 gnome 也会“附赠”不少其他软件 :v。Arch 讲究的是“Keep It Simple”，所以不装 gnome 也没关系，需要什么就装什么。
 
-这也是 Arch 上的 Cinnamon 有点让人遗憾的地方。其他桌面环境通常有配套的额外软件包组。`deepin` 有 `deepin-extra`，
-`gnome` 有 `gnome-extra`，`mate` 有 `mate-extra`，连以“轻量”著称的 `xfce4` 都有 `xfce4-goodies`，
-`cinnamon` 却还没有。如果你想给 Cinnamon 配一套软件，我觉得装下面这些就基本够了：
+这也是 Arch 上的 Cinnamon 有点让人遗憾的地方。其他桌面环境通常有配套的额外软件包组。`deepin` 有 `deepin-extra`，`gnome` 有 `gnome-extra`，`mate` 有 `mate-extra`，连以“轻量”著称的 `xfce4` 都有 `xfce4-goodies`，`cinnamon` 却还没有。如果你想给 Cinnamon 配一套软件，我觉得装下面这些就基本够了：
 
 ```shell
 yay -S xed xviewer xreader xplayer pix blueberry
@@ -76,5 +68,4 @@ yay -S nemo-fileroller
 
 之后重启 Nemo：`nemo -q`
 
-这篇只是把它装得像 Mint。至于怎么让 Arch 上的 Cinnamon 更有个性、更花哨，就留到另一篇再聊吧。
-大家再见，下次见。
+这篇只是把它装得像 Mint。至于怎么让 Arch 上的 Cinnamon 更有个性、更花哨，就留到另一篇再聊吧。大家再见，下次见。

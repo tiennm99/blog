@@ -15,11 +15,11 @@ GitLab から GitHub へのミラーリングは、次の手順で設定しま�
 
 1. まず GitHub の個人用アクセストークンを作ります。
 
-- `GitHub Settings` > `Developer settings` > `Personal access tokens` > `Fine-grained tokens` を開きます。 https://github.com/settings/personal-access-tokens
+- `GitHub Settings` > `Developer settings` > `Personal access tokens` > `Fine-grained tokens` を開きます。https://github.com/settings/personal-access-tokens
 - `Generate new token` をクリックします。
 - トークンに名前を付けて、必要なアクセス権を設定します。
   - `Expiration` には有効期限を設定しておくとよいです。
-  - `Repository access` は `Only select repositories` を選び、実際に必要なリポジトリだけに絞るのがおすすめです。同じリソース所有者のリポジトリを複数設定し、あとで個別に変更する手間を省きたいなら、`All repositories` も選択肢です。
+  - `Repository access` は自由に選べますが、`Only select repositories` を選び、実際に必要なリポジトリだけに絞るのが一番おすすめです。同じリソース所有者のリポジトリを複数設定し、あとで個別に変更する手間を省きたいなら、`All repositories` も選択肢です。
   - `Permissions` の `Contents` で `Access: Read and write` を選び、リポジトリの読み書きを許可します。
 - 生成されたトークンをコピーします。表示されるのは一度だけです。
 

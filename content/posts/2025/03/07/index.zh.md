@@ -115,7 +115,7 @@ jobs:
 
 上面的工作流有两个与缓存有关的步骤。
 
-1. **Restore resources** 恢复之前运行时留下的缓存
+1. **Restore resources：** 恢复之前运行时留下的缓存
 
 ```yaml
 - name: Restore resources
@@ -128,7 +128,7 @@ jobs:
       ${{ runner.os }}-resources-
 ```
 
-2. **Save resources** 构建结束后保存新的缓存
+2. **Save resources：** 构建结束后保存新的缓存
 
 ```yaml
 - name: Save resources

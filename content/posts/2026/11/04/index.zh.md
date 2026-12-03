@@ -103,7 +103,7 @@ VNC 也在考察范围内，不过我没装来试。我的 Ubuntu 26.04 上的 G
 
 **Tailscale 和 cloudflared** 各有分工。Tunnel 和 Access 负责远程登录以及 Web 界面，Tailscale 负责我各台设备之间的其他连接。我选这个方案是因为用起来比 WARP-to-WARP 简单。关于 GNOME Remote Desktop，考察时区分了在登录屏幕远程登录和已经登录后共享桌面这两种方式。我没有记录这部分的测试结果。
 
-**Gitea 和 gitea-mirror** 从 composes 仓库部署，在 DeskMini 上给 GitHub 做备份。爬虫访问 Gitea 的事，我已经在 [2026 年 10 月 29 日的文章](/posts/2026/10/29/) 里说过了。
+**Gitea 和 gitea-mirror** 从 composes 仓库部署，在 DeskMini 上给 GitHub 做备份。爬虫访问 Gitea 的事，我已经在 [2026 年 10 月 29 日的文章](/zh/posts/2026/10/29/) 里说过了。
 
 备份也出过问题。Gitea 默认的超时阈值会中断几 GB 的克隆操作，Bun fetch 则会断开 5 分钟没有数据传输的连接，留下克隆到一半的仓库。我提高了超时阈值来处理。健康检查没带 token，还过于频繁地调用 GitHub API，触发了匿名请求的速率限制，所以我降低了检查频率。tea 在上游被归档、gt 到了 1.0.0 后，CLI 从 tea 换成了 gt。至于为什么把备份搬回家，我没有记录，无法确定是出于哪一次具体的故障。
 

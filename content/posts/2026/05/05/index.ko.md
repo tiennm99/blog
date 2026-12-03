@@ -31,9 +31,9 @@ ratfactor 블로그의 저자가 삶의 변화 속에서 개인 프로젝트를 
 
 저자는 습관과 프로젝트를 이어 가는 일을 접시 돌리기에 비유합니다. 예상치 못한 일이 닥치면 접시가 한꺼번에 떨어집니다. 다시 시작하는 것보다 유지하는 편이 쉬우므로 적어도 하나는 계속 돌아가게 두라고 권합니다. 기술도 녹슬지 않도록 꾸준히 연습해야 합니다. 글에서 말하는 ‘통제 범위’는 상황에 따라 넓어지거나 좁아집니다. 그 안에서 할 수 있는 일을 잘했다면 자책할 필요가 없고, 전화로 예약하는 일이 꺼려지는 것처럼 단지 불편할 뿐인 장애물도 있습니다. AI 기업이 사람들의 창작물을 긁어모으는 데서 느끼는 허무함도 이야기하지만, 저자는 신경을 끄고 계속 만들기로 합니다. 느려도 꾸준히 나아가야 일을 끝낼 수 있기에, 구체적인 목표 대신 ‘천천히 꾸준히 나아가는 해’를 보내기로 합니다.
 
-### 보너스
+### Bonus
 
-**이미지**
+**이미지:**
 ![Data Warehouse vs Data Lake vs Data Mesh](https://substackcdn.com/image/fetch/$s_!9kS2!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F71595c9b-f94f-4ae8-851e-ea4f07342c29_2484x3002.png)
 ![API Concepts Every Software Engineer Should Know](https://substackcdn.com/image/fetch/$s_!U4gw!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F8e8297aa-f856-4b2b-af5d-986023db89e7_2508x3000.png)
 ![Polling vs Long Polling vs Webhooks vs SSE](https://substackcdn.com/image/fetch/$s_!SAsk!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F7616a6b1-8eb6-4dc3-9456-b0e57bc9b0ee_2484x3002.png)

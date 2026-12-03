@@ -21,7 +21,7 @@ categories: ["Newsletter"]
 
 ## [Is Cloudflare silently killing the web hosting industry?](https://webhosting.today/2026/06/17/is-cloudflare-silently-killing-the-web-hosting-industry/)
 
-Konrad Keck 认为，Cloudflare 正在改变网站的起步流程，以此冲击托管行业。过去，客户会购买域名和共享主机，在 cPanel 里安装 WordPress、配置 SSL 和邮件，然后可能在 CDN 和安全层加上 Cloudflare。如今，项目可以从 Claude Code、Cursor、Lovable、Bolt、Replit 等代码生成工具开始。此时大家问的是“部署到哪里”。Cloudflare、Vercel 和 Netlify 恰恰是为抓住这个时机而设计的。Cloudflare 因此也在工作流程上与其他服务商竞争。
+Konrad Keck 认为，Cloudflare 冲击托管行业的方式不是成为传统托管服务商，而是把网站的起点拉到另一套流程里。过去，客户会购买域名和共享主机，在 cPanel 里安装 WordPress、配置 SSL 和邮件，然后可能在 CDN 和安全层加上 Cloudflare。如今，项目可以从 Claude Code、Cursor、Lovable、Bolt、Replit 等代码生成工具开始。此时大家问的不再是“买哪个主机套餐”，而是“部署到哪里”。Cloudflare、Vercel 和 Netlify 恰恰是为抓住这个时机而设计的。因此，Cloudflare 竞争的不只是基础设施，还有工作流程。
 
 有两个主要因素。其一是通过 Pages、Workers、静态资源和按用量定价的 R2/D1 实现近乎免费的部署，让传统托管在落地页、文档站、前端和小型 API 上失去优势。其二是用低价域名作为整个生态的入口。Registrar API 把流程连了起来，智能体能创建项目、推荐域名、查价、注册、配置 DNS 并发布，用户不用打开任何托管面板。不过，传统托管还有用武之地。WordPress、WooCommerce 和旧版 PHP、真正的企业邮件、系统迁移、紧急支持、本地市场及合规需求，仍然需要有人提供服务。传统服务商面临的战略问题是，怎样转向专业的托管服务，提供超出网站默认起点的价值。
 
@@ -39,7 +39,7 @@ Stay SaaSy 讨论了一种容易藏在领导层里的组织问题：同样的弱
 
 ## [SQLite improving performance with pre-sort](https://andersmurphy.com/2026/06/07/sqlite-improving-performance-with-pre-sort.html)
 
-Anders Murphy 在 SQLite 的 UUID4/UUID7 实验后又试了一个更难的场景：主键是用 `SecureRandom` 生成的 160 位随机值，例如会话令牌。这里既需要尽可能高的随机性，也希望避免泄露时间信息，因此不能用 UUID7。向 `WITHOUT ROWID` 表（主键为 `BLOB PRIMARY KEY`）批量插入 100 万行时，速度只有每秒约 10 万条记录，而且随着表变大逐渐减慢。原因在于 B+ 树要始终保持有序。顺序写入很快，而随机键会触及许多页面，导致不断拆分页面并重新平衡树。
+Anders Murphy 在 SQLite 的 UUID4/UUID7 实验后又试了一个更难的场景：主键是用 `SecureRandom` 生成的 160 位随机值，例如会话令牌。这里既需要尽可能高的随机性，也希望避免泄露时间信息，因此不能用 UUID7。向 `WITHOUT ROWID` 表（主键为 `BLOB PRIMARY KEY`）批量插入 100 万行时，速度只有每秒约 10 万条记录，而且随着表变大逐渐减慢。原因不在于 SQLite 慢，而在于 B+ 树的本质：它要始终保持有序。顺序写入很快，而随机键会触及许多页面，导致不断拆分页面并重新平衡树。
 
 优化思路很简单。既然数据已经分批，就在插入前按键对每一批排序。SQLite 用 `memcmp()` 比较 BLOB，因此应用端的比较函数要给出接近的顺序。作者取 20 字节数组的前 8 个字节，将其转成无符号整数，加快比较。尽管多了排序开销，表达到约 1,000 万行时，每批插入的耗时也从约 11.1 秒降到 3.8 秒，速度达到原来的 2–3 倍。批处理既减少事务数，也让我们能在写入之前把数据排成对存储引擎更友好的顺序。
 
@@ -47,7 +47,7 @@ Anders Murphy 在 SQLite 的 UUID4/UUID7 实验后又试了一个更难的场景
 
 Gergely Orosz 描述了 Meta 从 2026 年 4 月起把力量集中到 AI 后的紧张局面。Meta 曾有强大的工程文化，刚性的流程少，重视个人影响力，稳定的基础设施让大家可以“快速行动”，工程师也被视为创造利润的核心。但在 Mark Zuckerberg 和 Alexandr Wang 的领导下，很多团队有 30–50% 的核心工程师被调入约 6,500 人的 ADO 部门，负责数据标注、模型输出评估和 RLHF，基础设施与安全团队也在其中。公司还监控工程师的键盘和鼠标操作来获取训练数据，起初没有退出选项，后来因遭到反对而缩小范围。裁员压力持续存在，公司也在度量 AI token 用量。
 
-值得关注的是激励机制已经偏离目标。当 token 用量成为绩效信号，工程师就会优化这个指标（30 天消耗 60.2 万亿个 token），真正的质量却被放到一边。安全团队经历人员调整，AI 生成、只由 AI 审查的代码又快速推入生产，风险很快累积。文章把这与 5 月 30 日的 Instagram 账号被接管事件，以及 Meta 首席信息安全官随后辞职联系起来。更普遍的教训是，MTTR 衡量的是故障恢复速度。恢复再快，也补不了正在流失的人工理解、管控措施和工程责任。
+值得关注的不只是“Meta 用 AI 用得太多”，而是激励机制已经偏离目标。当 token 用量成为绩效信号，工程师就会优化这个指标（30 天消耗 60.2 万亿个 token），真正的质量却被放到一边。安全团队经历人员调整，AI 生成、只由 AI 审查的代码又快速推入生产，风险很快累积。文章把这与 5 月 30 日的 Instagram 账号被接管事件，以及 Meta 首席信息安全官随后辞职联系起来。更普遍的教训是，别把 MTTR 当成系统质量。恢复再快，也补不了正在流失的人工理解、管控措施和工程责任。
 
 ## [CS 6120: Advanced Compilers: The Self-Guided Online Course](https://www.cs.cornell.edu/courses/cs6120/2025fa/self-guided/)
 

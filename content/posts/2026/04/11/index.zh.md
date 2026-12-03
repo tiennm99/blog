@@ -127,7 +127,7 @@ public class Time {
 
 - **所有获取时间的 API**（`currentDate`、`currentDateTime`、`currentInstant` 等）都走同一个方法 `currentTimeMillis()`。只需要在一处模拟时间，整个系统的时间就能保持一致。
 - **`deltaMillis` 是 `volatile`**，保证不同线程能立即看到改动。这对多线程环境中的测试很重要。
-- **`useMockTime()` 会让时间继续流动**，只是将它 **平移**。比如把模拟时间设为 `2026-01-01 00:00:00` 后，如果现实中过了 5 秒，`Time.currentDateTime()` 就会返回 `2026-01-01 00:00:05`。这是它和 `Clock.fixed()` 的重要区别，时间依然往前走，只是起点变了。
+- **`useMockTime()` 不会冻结**时间，只是将它**平移**。比如把模拟时间设为 `2026-01-01 00:00:00` 后，如果现实中过了 5 秒，`Time.currentDateTime()` 就会返回 `2026-01-01 00:00:05`。这是它和 `Clock.fixed()` 的重要区别，时间依然往前走，只是起点变了。
 - **`useSystemDefaultZoneClock()` 会恢复实际时间**。在 `@AfterEach` 中调用它，测试用例之间就不会互相影响。
 
 ## 用法

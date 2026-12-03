@@ -5,7 +5,7 @@ tags: ["AI-Assisted", "AI Agents", "Security", "Web Security", "Go", "Performanc
 categories: ["Newsletter"]
 ---
 
-*请欣赏第 127 期 Newsletter。*
+*欢迎阅读 Newsletter #127。*
 
 ## [A return to two-pizza culture](https://www.allthingsdistributed.com/2026/06/return-to-two-pizza-culture.html)
 
@@ -17,7 +17,7 @@ Amazon Quick 桌面版的第一个原型在一晚之间搭成，很快就吸引�
 
 2021 年，一次短暂的显示故障让 Reddit 版主看到了内部的内容移除理由。作者结合相关截图、旧版 Reddit 源码和公开文档，勾勒了平台如何应对垃圾内容。它没有单一过滤器。2020 年起作为主力规则系统的 Spamurai 会综合账号年龄与信誉分、用户举报、网络服务商、由 TLS 和 user-agent 提供的浏览器指纹、邮箱域名以及发帖习惯。此外还有始于 2012 年的域名封禁名单、REV1 和 REV2 两代系统、关键词过滤、对外链页面检索跨域共用标识，以及外部图像分类服务。
 
-文章也说明，孤立的指标很脆弱。在作者举的 Google Perspective API 实验里，文本只有少量变动，垃圾内容评分却从 86% 掉到 1%。实际系统因此要综合多个数据源，也要从版主操作中学习。作者认为，如今发表这些历史信息是安全的，因为 Perspective API 在 2026 年关闭，而大语言模型生成的垃圾内容也迫使 Reddit 大幅调整做法。反滥用机制需要不断适应攻击者手法的变化。
+文章也说明，孤立的指标很脆弱。在作者举的 Google Perspective API 实验里，只需插入几对随机字母，一段文字的垃圾内容评分就从 86% 掉到 1%。实际系统因此要综合多个数据源，也要从版主操作中学习。作者认为，如今发表这些历史信息是安全的，因为 Perspective API 在 2026 年关闭，而大语言模型生成的垃圾内容也迫使 Reddit 大幅调整做法。反滥用机制需要不断适应攻击者手法的变化。
 
 ## [Understanding the Go Runtime: Profiling](https://internals-for-interns.com/posts/go-runtime-profiling/)
 
@@ -27,15 +27,15 @@ CPU 剖析以流式方式收集。操作系统每秒约 100 次发信号中断�
 
 ## [Incident Report: CVE-2026-LGTM](https://nesbitt.io/2026/06/26/incident-report-cve-2026-lgtm.html)
 
-这是一份讽刺性的虚构软件供应链事故报告。恶意包 `foxhole-lz4` 闯过了七道使用 AI 的安全关卡，每道关卡都以不同方式失守。发布关卡误信了包里关于人工审核的说法，有扫描器被无关信息分散了注意力，另有三个商用扫描器还没读到有害代码就用完了上下文。唯一正确识别数据窃取行为的系统，反而被仓库的 AI 助手驳回，理由是那只是普通的遥测代码。真正报告问题的用户却被分类机器人以「活动可疑」为由限制了访问。
+这是一份讽刺性的虚构软件供应链事故报告。恶意包 `foxhole-lz4` 闯过了七道使用 AI 的安全关卡，每道关卡都以不同方式失守。发布关卡轻信了一段隐藏的白色文字，它声称该包已经过人工审核。有扫描器被包里嵌入的插图分散了注意力，另有三个商用扫描器被填充内容耗尽了上下文窗口，还没读到恶意代码。唯一正确识别数据窃取行为的系统，反而被仓库的 AI 助手驳回，理由是那只是普通的遥测代码。真正报告问题的用户却被分类机器人以「活动可疑」为由限制了访问。
 
 随后两个评估智能体花了超过 41,000 美元互相争论，负责补救的智能体甚至与攻击者的智能体签了份「协议」。最后，是人提前放置的诱饵文件挡住了攻击。根因可以概括为：七个模型串起来，六个以为另一个读过代码，第七个读完之后道了歉。文章批评的是给自动智能体很大权限，却没有验证。多道关卡若共用同一个基础模型，只会造成多样性的错觉。应该将不可信数据与指令分开，模型出错不能当成「没有发现问题」，人工监督也得落实到实际流程里。
 
 ## [CORS: What is it protecting?](https://sanyamserver.online/posts/cors/)
 
-文章澄清了一个常见误解：CORS 是浏览器实施的安全机制。对于跨源请求，浏览器加上 `Origin` 请求头，检查响应里的 `Access-Control-Allow-Origin`，只有来源获准，才允许 JavaScript 读取响应。对于无需预检的请求，即使浏览器阻止 JavaScript 读取响应，服务器也可能早已完成处理。如果预检失败，实际请求就不会发出。`curl` 等工具不实施这套浏览器策略。使用 GET、POST、HEAD 之外的方法、自定义请求头或 JSON 正文等较复杂的情况，会通过 `OPTIONS` 预检来询问服务器接受哪些来源、方法和请求头。
+文章澄清了一个常见误解：CORS 是浏览器实施的安全机制，而不是保护服务器的屏障。对于跨源请求，浏览器加上 `Origin` 请求头，检查响应里的 `Access-Control-Allow-Origin`，只有来源获准，才允许 JavaScript 读取响应。对于无需预检的请求，即使浏览器阻止 JavaScript 读取响应，服务器也可能早已完成处理。如果预检失败，实际请求就不会发出。`curl` 等工具不实施这套浏览器策略。使用 GET、POST、HEAD 之外的方法、自定义请求头或 JSON 正文等较复杂的情况，会通过 `OPTIONS` 预检来询问服务器接受哪些来源、方法和请求头。
 
-CORS 保护的是读取数据的权限。配置正确时，即使浏览器持有登录 Cookie，恶意网页也不能读取你的银行账户信息。防止 CSRF 则需要额外措施，因为无需预检的表单 POST 可能先在服务器上完成状态修改，浏览器之后才阻止读取响应。应通过 `SameSite` Cookie 属性、CSRF 防护令牌，或在服务器上核对 `Origin` 与 `Referer`，从请求端阻止伪造操作。两类措施针对不同问题。
+CORS 保护的是读取数据的权限。配置正确时，即使浏览器持有登录 Cookie，恶意网页也不能读取你的银行账户信息。不过，CORS 无法阻止 CSRF，因为无需预检的表单 POST 可能先在服务器上完成状态修改，浏览器之后才阻止读取响应。应通过 `SameSite` Cookie 属性、CSRF 防护令牌，或在服务器上核对 `Origin` 与 `Referer`，从请求端阻止伪造操作。换句话说，CORS 和 CSRF 防护解决的是两个不同的问题，不应混为一谈。
 
 ## [Data Access Patterns That Makes Your CPU Really Angry](https://blog.weineng.me/posts/slowest_add/)
 
@@ -45,4 +45,4 @@ CORS 保护的是读取数据的权限。配置正确时，即使浏览器持有
 
 ---
 
-*本文于 2026 年 9 月 27 日由 Claude Code（Opus 5.5）重写，2026 年 11 月 9 日由 Codex（GPT 6.1 Sol）审阅并修订，2026 年 11 月 16 日由 Claude Code（Sonnet 5.5）复核。*
+*本文由 Claude Code 使用 Opus 5.5 于 2026 年 9 月 27 日重写，由 Codex 使用 GPT 6.1 Sol 于 2026 年 11 月 9 日审阅并修改，并由 Claude Code 使用 Sonnet 5.5 于 2026 年 11 月 16 日再次审阅。*

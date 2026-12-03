@@ -27,7 +27,7 @@ State of Clojure 2024 설문에서는 응답자의 73%가 업무에 Clojure를 �
 
 ## [LinkedIn Integrates Protocol Buffers With Rest.li for Improved Microservices Performance](https://www.linkedin.com/blog/engineering/infrastructure/linkedin-integrates-protocol-buffers-with-rest-li-for-improved-m)
 
-Karthik Ramgopal과 Aman Gupta는 LinkedIn이 오픈 소스 REST 프레임워크 Rest.li의 기본 직렬화 형식을 JSON에서 Protocol Buffers(Protobuf)로 바꾼 방법을 공유합니다. Rest.li는 운영 환경의 API 엔드포인트 5만 개 이상에서 사용됩니다. JSON은 읽기 쉽고 여러 언어에서 지원합니다. 텍스트 형식이라 크기가 크고 대역폭을 많이 쓰며 직렬화와 역직렬화도 느려 성능 병목이 됐습니다. 팀은 Flatbuffers, Cap'n'Proto, MessagePack, CBOR, Kryo 등을 검토한 뒤 메시지 크기, 직렬화 속도, LinkedIn이 쓰는 언어에 대한 지원을 가장 잘 충족한 Protobuf를 골랐습니다.
+Karthik Ramgopal과 Aman Gupta는 LinkedIn이 오픈 소스 REST 프레임워크 Rest.li의 기본 직렬화 형식을 JSON에서 Protocol Buffers(Protobuf)로 바꾼 방법을 공유합니다. Rest.li는 운영 환경의 API 엔드포인트 5만 개 이상에서 사용됩니다. JSON은 읽기 쉽고 여러 언어에서 지원하지만, 텍스트 형식이라 크기가 크고 대역폭을 많이 쓰며 직렬화와 역직렬화도 느려 성능 병목이 됐습니다. 팀은 Flatbuffers, Cap'n'Proto, MessagePack, CBOR, Kryo 등을 검토한 뒤 메시지 크기, 직렬화 속도, LinkedIn이 쓰는 언어에 대한 지원을 가장 잘 충족한 Protobuf를 골랐습니다.
 
 문제는 Rest.li의 PDL 데이터 모델에 Protobuf가 요구하는 필드 번호가 없었다는 점입니다. 팀은 필드 이름과 정수를 양방향으로 연결하는 심볼 테이블(symbol table)로 이를 해결했습니다. 서비스는 시작할 때 테이블을 자동으로 만들고, 클라이언트는 테이블을 가져와 캐시합니다. 웹과 모바일 애플리케이션에서는 컴파일할 때 테이블을 생성하며 기존 항목은 삭제하지 않고 새 항목만 추가합니다. 전환은 클라이언트 측 설정으로 점진적으로 활성화했습니다. 평균 처리량은 응답에서 6.25%, 요청에서 1.77% 늘었고, 메시지가 큰 서비스는 지연 시간이 최대 60% 줄었습니다. 눈에 띄게 느려진 서비스는 없었습니다. LinkedIn의 다음 단계는 Rest.li에서 gRPC로 점차 전환하는 것입니다.
 
@@ -53,7 +53,7 @@ Gergely Orosz가 분석한 Indeed 데이터에 따르면 미국 개발자 채용
 
 Glasskube의 Philip Miglinci는 팀이 Java와 Kotlin에서 Go로 전환한 과정을 이야기합니다. Java와 Spring을 오랫동안 써 왔지만 Kubernetes 도구를 만들며 대부분 Go로 작성된 다른 오퍼레이터는 리소스를 거의 쓰지 않는다는 사실을 발견했습니다. 팀이 Kotlin으로 작성한 오퍼레이터와 관련 도구는 유휴 상태에서도 RAM을 2GB 넘게 썼습니다. 그래서 패키지 관리자를 Go로 다시 작성했고, 오픈 소스 소프트웨어 배포 플랫폼이자 팀의 첫 Go 웹 애플리케이션인 Distr에도 Go를 택했습니다.
 
-글은 두 생태계를 여러 면에서 비교합니다. Java는 JIT 컴파일러를 사용하고 증분 컴파일과 실행 중 코드 재로딩을 지원하지만 Gradle과 Maven은 메모리를 꽤 많이 씁니다. Go는 AOT 컴파일로 실행 파일 하나를 만듭니다. 가벼운 Spring Boot 애플리케이션의 시작에는 약 8.2초가 걸렸고, Go 서버는 100밀리초도 되기 전에 준비됐습니다. Java는 Spring이나 Quarkus 같은 종합 프레임워크를 주로 사용합니다. Go는 작고 유연하게 조합할 수 있으며 "흑마법"이 적은 라이브러리를 선호합니다. Spring 방식의 의존성 주입 없이 함수나 생성자로 의존성을 전달합니다(`context.Context`는 마감 시각, 취소 신호, 요청별 데이터에만 사용합니다). 디버깅과 IDE 지원은 비슷하지만 Java의 스택 트레이스는 따라가기 더 쉽습니다. 릴리스 도구로는 GoReleaser에 높은 평가를 내립니다. 저자는 Go가 클라우드 네이티브 애플리케이션과 Kubernetes 도구에 잘 맞으며, 어떤 다른 프로젝트에는 여전히 Java가 좋은 선택이라고 결론짓습니다.
+글은 두 생태계를 여러 면에서 비교합니다. Java는 JIT 컴파일러를 사용하고 증분 컴파일과 실행 중 코드 재로딩을 지원하지만 Gradle과 Maven은 메모리를 꽤 많이 씁니다. Go는 AOT 컴파일로 실행 파일 하나를 만듭니다. 가벼운 Spring Boot 애플리케이션의 시작에는 약 8.2초가 걸렸고, Go 서버는 100밀리초도 되기 전에 준비됐습니다. Java는 Spring이나 Quarkus 같은 종합 프레임워크를 주로 사용합니다. Go는 작고 유연하게 조합할 수 있으며 "흑마법"이 적은 라이브러리를 선호합니다. Spring 방식의 의존성 주입 없이 함수나 생성자로 의존성을 전달합니다(`context.Context`는 마감 시각, 취소 신호, 요청별 데이터에만 사용합니다). 디버깅과 IDE 지원은 비슷하지만 Java의 스택 트레이스는 따라가기 더 쉽습니다. 릴리스 도구로는 GoReleaser에 높은 평가를 내립니다. 저자는 Go가 클라우드 네이티브 애플리케이션과 Kubernetes 도구에 잘 맞으며, 일부 다른 프로젝트에는 여전히 Java가 좋은 선택이라고 결론짓습니다.
 
 ## [Secure Java applications: A deep look into 3 different issues](https://developers.redhat.com/articles/2024/11/18/secure-java-applications-deep-look-3-different-issues)
 

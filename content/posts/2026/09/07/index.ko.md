@@ -29,7 +29,7 @@ Odin 언어를 만든 gingerBill은 좋은 도구가 ‘보이지 않아야’ �
 
 Coxxs는 Telegram의 데이터센터 다섯 곳(DC1~DC5)을 조사했습니다. DC1과 DC3은 마이애미, DC2와 DC4는 암스테르담, DC5는 싱가포르입니다. 각 계정은 가입할 때 특정 데이터센터에 배정됩니다. 번호나 위치를 바꾼다고 배정이 바뀌지는 않으며 직접 고를 수도 없습니다. 한 통계 봇은 DC2와 DC3에 아무도 없다는 결과를 내놓아 보조 데이터센터라는 추측을 불렀습니다. 저자는 새로 만든 자신의 DC2 계정으로 세 가지 판별법을 비교했습니다. MTProto의 `auth.sendCode` 호출에서 반환된 `PHONE_MIGRATE_2` 오류, 프로필 사진 메타데이터의 `dc_id` 필드, 웹 CDN 도메인을 확인했습니다. 마지막 방법은 틀렸습니다. DC2와 DC3은 같은 지역에 있는 DC4와 DC1의 도메인을 웹 CDN에 쓰기 때문에, DC2 계정은 통계 봇에서 모조리 DC4로 잘못 분류됐습니다.
 
-결론은 DC1, DC2, DC4, DC5가 가입 당시 전화번호의 국가 코드에 따라 배정되고(예를 들어 독일의 +49는 DC2), 모두 사용자가 많다는 것입니다. DC3은 여전히 동작하지만 사용자가 거의 없습니다. 저자는 DC3 계정을 두 개만 찾았습니다. 오래된 사진은 DC3에, 새 사진은 DC1에 있어 2020년쯤 두 계정이 DC1으로 옮겨졌음을 시사합니다. 전 세계 전화번호 1만 개 이상을 대상으로 한 별도 조사에서도 DC3에는 새 사용자가 배정되지 않는 것으로 나타났습니다. 글에는 국가 코드별 데이터센터 표가 있고, Telegram 서버 코드가 공개되지 않아 결론 여럿은 추정이라고 저자는 밝혔습니다.
+결론은 DC1, DC2, DC4, DC5가 가입 당시 전화번호의 국가 코드에 따라 배정되고(예를 들어 독일의 +49는 DC2), 모두 사용자가 많다는 것입니다. DC3은 여전히 동작하지만 사용자가 거의 없습니다. 저자는 DC3 계정을 두 개만 찾았습니다. 오래된 사진은 DC3에, 새 사진은 DC1에 있어 2020년쯤 두 계정이 DC1으로 옮겨졌음을 시사합니다. 로그인 방식으로 전 세계 전화번호 1만 개 이상을 확인한 결과에서도 DC3에는 새 사용자가 배정되지 않는 것으로 나타났습니다. 글에는 국가 코드별 데이터센터 표가 있고, Telegram 서버 코드가 공개되지 않아 결론 여럿은 추정이라고 저자는 밝혔습니다.
 
 ## [How I use HTMX with Go](https://www.alexedwards.net/blog/how-i-use-htmx-with-go)
 
@@ -67,9 +67,9 @@ Netflix 엔지니어링 팀은 서비스 간 의존성을 거의 실시간으로
 
 특히 배울 만한 것은 프로덕션에서 겪은 문제입니다. Kafka 소비자가 몇 시간씩 밀리고, 특정 노드가 다른 노드의 100배 트래픽을 받고, 가비지 컬렉션이 업무 로직보다 많은 CPU를 사용했습니다. 결국 Scala 관례와 달리 자주 실행되는 경로에 가변 자료구조를 써야 했습니다. 팀의 교훈은 규모가 모든 것을 바꾸며, 병목 하나를 고치면 다음 병목이 드러나고, ‘모범 사례’는 출발점이라는 것입니다.
 
-### 보너스
+### Bonus
 
-**이미지**
+**이미지:**
 ![MCP vs A2A vs ACP: How AI Agents Actually Talk to Each Other](https://substackcdn.com/image/fetch/$s_!lpxK!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Ff9fb99a2-ec71-476d-a9cb-6c1a43339d90_2484x3002.png)
 ![LLM vs RAG vs Agent evals](https://substackcdn.com/image/fetch/$s_!LZtJ!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F6456348c-5d92-4524-8dd6-d75b4dc7feaf_1280x1547.png)
 ![How Distributed Tracing Works at the High Level?](https://substackcdn.com/image/fetch/$s_!ULeT!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fe81b4572-820e-4790-8861-8efe14f38700_2252x2752.png)
@@ -77,4 +77,4 @@ Netflix 엔지니어링 팀은 서비스 간 의존성을 거의 실시간으로
 
 ---
 
-*이 글은 2026년 9월 27일 Claude Code(Opus 5.5)로 다시 작성했습니다.*
+*이 글은 2026년 9월 27일에 Claude Code와 Opus 5.5로 다시 작성되었습니다.*

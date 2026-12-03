@@ -23,7 +23,7 @@ Troubleshooting 一节总结了作者每年查看数千个生产数据库的经�
 
 SereneDB 首席技术官 Andrey Abramov 重写了六年前关于模糊搜索的分析。当时团队第一次在 IResearch 引擎中推出这项功能，如今 IResearch 已成为 SereneDB 的搜索核心。模糊搜索是一类近似匹配算法的统称，每种算法都有自己的相似度度量。第一种度量是 Levenshtein 距离，即将一个字符串变成另一个字符串所需的最少字符插入、删除和替换次数。Wagner–Fischer 动态规划算法处理每一对词时都需要二次时间，对大词典来说太慢。解决办法是 Schulz 和 Mihov（2002 年）的 Levenshtein 自动机。给定一个词和最大距离，可在线性时间内构建一个只接受该距离范围内字符串的自动机，再让它与词典的 trie 或 FST 求交，剪去不可能匹配的分支。由于状态转移表会迅速膨胀，SereneDB 将 Levenshtein 的最大距离限制为 4，将 Damerau–Levenshtein 限制为 3。后者把交换两个相邻字符算作一次操作。
 
-Levenshtein 距离受词长影响，也处理不了短语中多词或漏词的情况，因此 SereneDB 根据 Kondrak 的研究加入了 n-gram 相似度，以 n-gram 为单位计算最长公共子序列，取代原先的字符单位。阈值只按查询归一化，所以短查询也能找到长字段。在 SQL 中，`ts_levenshtein` 会根据查询长度自动选择距离，并支持拼写纠错，`ts_ngram` 的默认阈值则为 0.7。结论是两种方法各有优劣，许多实际系统会同时使用它们。
+Levenshtein 距离受词长影响，也处理不了短语中多词或漏词的情况，因此 SereneDB 根据 Kondrak 的研究加入了 n-gram 相似度，以 n-gram 为单位计算最长公共子序列，取代原先的字符单位。阈值只按查询归一化，所以短查询也能找到长字段。在 SQL 中，`ts_levenshtein` 会根据查询长度自动选择距离，并支持拼写纠错，`ts_ngram` 的默认阈值则为 0.7。结论是没有哪种方法绝对胜出，许多实际系统会同时使用两者。
 
 ## [email encryption](https://computer.rip/2026-07-19-email-encryption.html)
 
@@ -63,6 +63,6 @@ Andrew Oliver 提醒，随着编程智能体在越来越少的人工监督下工
 
 ## [git worktree gotchas](https://www.olafalders.com/2026/09/16/git-worktree-gotchas/)
 
-Olaf Alders 发现，过去被视为小众工具的 git worktree 如今已经普及，但仍有些坑需要留意。每个 Git 检出的目录都是一个 worktree，最初克隆出来的目录是主工作树，另外创建的是链接工作树。所有这些坑都源于一个事实。在链接工作树里，`.git` 是一个指向该工作树专用 Git 目录的文件。自行沿目录向上查找 `.git` 目录来确定仓库根目录的代码，会越过链接工作树的根目录。如果链接工作树在主工作树里面，查找就会停在主工作树，那里没有你的改动。作者将链接工作树放在完全不同的路径下，并建议用 `git rev-parse --show-toplevel` 查找当前工作树的根目录。要找主工作树，例如需要被 gitignore 忽略的 `.env` 文件时，可用 `git rev-parse --git-common-dir`，再用 `dirname` 往上找一级。
+Olaf Alders 发现，过去被视为小众工具的 git worktree 如今已经普及，但仍有些坑需要留意。每个 Git 检出的目录都是一个 worktree，最初克隆出来的目录是主工作树，另外创建的是链接工作树。所有这些坑都源于一个事实。在链接工作树里，`.git` 不是目录，而是一个指向该工作树专用 Git 目录的文件。自行沿目录向上查找 `.git` 目录来确定仓库根目录的代码，会越过链接工作树的根目录。如果链接工作树在主工作树里面，查找就会停在主工作树，那里没有你的改动。作者将链接工作树放在完全不同的路径下，并建议用 `git rev-parse --show-toplevel` 查找当前工作树的根目录。要找主工作树，例如需要被 gitignore 忽略的 `.env` 文件时，可用 `git rev-parse --git-common-dir`，再用 `dirname` 往上找一级。
 
 第三个坑和链接工作树在 nono、Docker、Landlock 或 Seatbelt 之类的沙箱中运行时使用的 Git hook 有关。Hook 是共享资源，放在主工作树的 `.git/hooks` 下面，而沙箱会阻止访问那里。解决办法是将 hook 放进提交到仓库中的 `.githooks` 目录，再通过 `git config core.hooksPath .githooks` 将其配置为相对路径。Git 运行 hook 前会切换到各自工作树的根目录，所以这个路径总是指向工作树和沙箱内部，只需配置一次就能用于所有工作树。需要记住的是，`.git` 可能是目录，也可能是指针，取决于你位于哪个工作树里。

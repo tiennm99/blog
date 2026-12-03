@@ -30,11 +30,11 @@ Alexander Obregon은 Java가 JVM 수준에서 스레드를 동기화하는 방�
 
 Alexander Obregon은 로깅 설정, 예외 처리, 데이터베이스 설정 같은 공통 로직을 각 프로젝트에 복제하지 않고 사용자 정의 Spring Boot 스타터로 패키징하는 방법을 소개합니다. 핵심은 자동 구성입니다. `@AutoConfiguration`을 붙인 클래스에 빈을 선언하고, 앱에서 같은 빈을 이미 정의했다면 건너뛰는 `@ConditionalOnMissingBean`이나 필요한 클래스가 클래스패스에 있을 때만 활성화하는 `@ConditionalOnClass`와 조합합니다. Spring Boot 3부터 이 클래스는 이전의 `spring.factories` 대신 `META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports`에 등록합니다. `@ConfigurationProperties`와 `@EnableConfigurationProperties`를 사용하면 이용자가 `application.properties`로 스타터 설정을 바꿀 수 있습니다.
 
-이어서 패키징과 배포를 다룹니다. Spring 문서는 서드파티 스타터에 `[tên]-spring-boot-starter` 형식을 권하고, 공식 프로젝트에 쓰는 `spring-boot` 접두사는 피하라고 안내합니다. 나머지 단계는 `spring-boot-autoconfigure`와 IDE 속성 자동 완성을 위한 구성 처리기를 선언하고, `mvn clean install`로 로컬에서 검증한 뒤 사내 또는 공개 Maven 저장소에 배포하는 것입니다. 버전 충돌을 막으려면 스타터를 간결하게 유지하고 필수가 아닌 의존성은 `optional`로 지정하라고 권합니다. 구조가 맞고 조건도 충족된다면 시작할 때 Spring이 나머지를 처리합니다.
+이어서 패키징과 배포를 다룹니다. Spring 문서는 서드파티 스타터에 `[이름]-spring-boot-starter` 형식을 권하고, 공식 프로젝트에 쓰는 `spring-boot` 접두사는 피하라고 안내합니다. 나머지 단계는 `spring-boot-autoconfigure`와 IDE 속성 자동 완성을 위한 구성 처리기를 선언하고, `mvn clean install`로 로컬에서 검증한 뒤 사내 또는 공개 Maven 저장소에 배포하는 것입니다. 버전 충돌을 막으려면 스타터를 간결하게 유지하고 필수가 아닌 의존성은 `optional`로 지정하라고 권합니다. 구조가 맞고 조건도 충족된다면 시작할 때 Spring이 나머지를 처리합니다.
 
 ## [Real-World Garbage Collection Solutions](https://dzone.com/articles/real-world-garbage-collection-solutions)
 
-DZone의 글은 적은 비용으로도 GC 튜닝이 성능을 크게 개선할 수 있는 실제 사례를 소개합니다. 먼저 살펴볼 지표는 애플리케이션이 실제 작업을 처리한 시간의 비율인 처리량(중요 시스템은 약 99%가 목표), GC 일시 중단으로 인한 지연, GC에 든 CPU 시간, 응답 시간입니다. 데이터를 모으려면 `-Xlog:gc*:file=<đường dẫn>`(Java 9 이상) 또는 `-XX:+PrintGCDetails -Xloggc:<đường dẫn>`(Java 8 이하)로 GC 로그를 켜고 GCeasy 같은 도구로 분석합니다.
+DZone의 글은 적은 비용으로도 GC 튜닝이 성능을 크게 개선할 수 있는 실제 사례를 소개합니다. 먼저 살펴볼 지표는 애플리케이션이 실제 작업을 처리한 시간의 비율인 처리량(중요 시스템은 약 99%가 목표), GC 일시 중단으로 인한 지연, GC에 든 CPU 시간, 응답 시간입니다. 데이터를 모으려면 `-Xlog:gc*:file=<경로>`(Java 9 이상) 또는 `-XX:+PrintGCDetails -Xloggc:<경로>`(Java 8 이하)로 GC 로그를 켜고 GCeasy 같은 도구로 분석합니다.
 
 세 사례가 나옵니다. 한 보험사는 피크 시간대에 full GC가 연달아 발생했습니다. 메모리를 늘리고 힙 크기를 조정하자 처리량이 23% 높아지고 GC의 CPU 시간은 절반으로 줄었습니다. 창고 로봇 제어 앱은 126GB 힙에서 CMS를 쓰다가 간혹 5분씩 멈췄습니다. G1으로 바꾼 뒤 최장 약 2초, 평균 198ms로 줄었습니다. 한 클라우드 서비스 사업자는 40GB 힙을 두 세대에 균등하게 나누고 Parallel GC를 사용했습니다. 젊은 세대(young generation)를 1GB로 줄였더니 처리량이 99%에 달하고 평균 지연이 12초에서 139ms로 줄었습니다. 저자는 Java 앱이 느릴 때 먼저 GC를 분석하라고 결론짓습니다.
 
