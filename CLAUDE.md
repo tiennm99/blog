@@ -7,7 +7,7 @@ Instructions for AI coding agents working with this Hugo blog. This file is `CLA
 - **Type**: Hugo static site with Vietnamese tech content
 - **Theme**: nocturne, its own repo [`tiennm99/nocturne`](https://github.com/tiennm99/nocturne), imported as a Hugo Module pinned in `go.mod` (needs Go). Make theme changes and CHANGELOG entries in that repo, then bump the blog with `hugo mod get -u github.com/tiennm99/nocturne`; preview unpushed theme edits with `HUGO_MODULE_REPLACEMENTS="github.com/tiennm99/nocturne -> ../../nocturne" hugo server` (the path resolves from `themes/`, so `../../nocturne` is the clone next to this repo)
 - **Post content language**: Vietnamese (with common English tech words)
-- **Site languages**: English (default, at `/`) and Vietnamese (under `/vi/`), set in `config/_default/languages.yml`. Posts are still written in Vietnamese first: the source is `index.vi.md` and its English translation is the sibling `index.md`, which Hugo assigns to the default language because it has no language suffix
+- **Site languages**: English (default, at `/`), Vietnamese (`/vi/`), Simplified Chinese (`/zh/`), Japanese (`/ja/`) and Korean (`/ko/`), set in `config/_default/languages.yml`; the theme ships English and Vietnamese UI strings, and `i18n/` adds the other three. Posts are still written in Vietnamese first: the source is `index.vi.md`, its English translation is the sibling `index.md` (the default language, no suffix), and the others are `index.zh.md`, `index.ja.md` and `index.ko.md`. English is kept in sync with every post change; Chinese, Japanese and Korean are translated only on request. "Translate to other languages" means every language in `languages.yml` except Vietnamese
 - **Author names**: Use `miti99` in site copy and `MiTi` when referring to the author in posts. The author's real name belongs on the About page only.
 - **User communication**: English by default; use another language only when the user explicitly requests it
 - **Timezone**: Asia/Ho_Chi_Minh (UTC+7)
@@ -74,7 +74,8 @@ The newsletter workflow adds URLs (articles, YouTube videos, images) to the targ
 - `mt-add-image` — image → Bonus → Images (labels Substack images via source-post lookup)
 - `mt-add-tags` — add/update tags in post frontmatter
 - `mt-rewrite-newsletter` — rewrite existing newsletter summaries with a newer model, keeping handwritten lines and stamping a rewrite note
-- `mt-translate-post` — create or sync a post's English `index.md` from its Vietnamese `index.vi.md`; also lists untranslated and stale posts. The `mt-add-*` handlers and `mt-rewrite-newsletter` call it, so newsletters stay bilingual as they grow
+- `mt-translate-post` — create or sync a post's English `index.md` from its Vietnamese `index.vi.md`; also lists untranslated and stale posts. The `mt-add-*` handlers and `mt-rewrite-newsletter` call it, so newsletters stay bilingual as they grow. With `--lang zh|ja|ko` it translates into the other site languages, on request only
+- `mt-translate-post-zh`, `mt-translate-post-ja`, `mt-translate-post-ko` — the Chinese, Japanese and Korean fixed forms and style that `mt-translate-post` follows for those languages
 - `mt-fetch-url` — fallback web fetch chain (local defuddle, the defuddle.md proxy, a reader proxy, then a local headless browser via agent-browser); use only when built-in WebFetch is blocked
 
 `mt-add-url` dispatches `article` / `youtube` / `image`; other types (direct video files, documents, unknown) prompt the user to add or extend a handler.

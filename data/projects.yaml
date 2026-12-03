@@ -5,6 +5,12 @@ featured:
     tagline: "A daily ranking of open-source AI coding tools by GitHub stars, with weekly changes and star history."
     vi:
       tagline: "Bảng xếp hạng công cụ AI mã nguồn mở cho lập trình viên, cập nhật mỗi ngày theo lượt sao GitHub và có biểu đồ theo dõi."
+    zh:
+      tagline: "开源 AI 编程工具的每日排行榜，按 GitHub 星标排序，附每周变化和星标历史。"
+    ja:
+      tagline: "オープンソースの AI コーディングツールを GitHub スター数で毎日ランキング。週ごとの変化とスター履歴付き。"
+    ko:
+      tagline: "오픈소스 AI 코딩 도구를 GitHub 스타 수로 매일 순위를 매기고, 주간 변화와 스타 기록을 보여 줍니다."
     repo: https://github.com/tiennm99/awesome-ai-dev-tools
     demo: https://awesome-ai-dev-tools.pages.dev/
     tags: [go, ai, cloudflare-pages]
@@ -13,6 +19,12 @@ featured:
     tagline: "Play Vietnamese word chain against a bot or in a room for 2–4 players."
     vi:
       tagline: "Chơi nối từ tiếng Việt với bot hoặc lập phòng từ 2 đến 4 người."
+    zh:
+      tagline: "和机器人或在 2–4 人的房间里玩越南语词语接龙。"
+    ja:
+      tagline: "ボットと、または 2〜4 人のルームでベトナム語のしりとりを遊べます。"
+    ko:
+      tagline: "봇과 또는 2~4명이 모인 방에서 베트남어 끝말잇기를 즐기세요."
     repo: https://github.com/tiennm99/noitu
     demo: https://noitu.miti99.dev
     tags: [go, sveltekit, websocket]
@@ -21,6 +33,12 @@ featured:
     tagline: "Generate SVG cards that summarize a GitHub profile."
     vi:
       tagline: "Tạo thẻ SVG tóm tắt thông tin hồ sơ GitHub."
+    zh:
+      tagline: "生成概括 GitHub 个人资料的 SVG 卡片。"
+    ja:
+      tagline: "GitHub プロフィールを要約した SVG カードを生成します。"
+    ko:
+      tagline: "GitHub 프로필을 요약한 SVG 카드를 만듭니다."
     repo: https://github.com/tiennm99/ghglance
     demo: https://ghglance.miti99.dev
     tags: [go, svg, github-action]
@@ -29,6 +47,12 @@ featured:
     tagline: "A modular Telegram bot framework in Go with games, reminders, and scheduled tasks."
     vi:
       tagline: "Framework viết bot Telegram bằng Go, có mô-đun trò chơi, nhắc việc và chạy tác vụ theo lịch."
+    zh:
+      tagline: "用 Go 编写的模块化 Telegram 机器人框架，带有游戏、提醒和定时任务。"
+    ja:
+      tagline: "Go で書かれたモジュール式の Telegram ボットフレームワーク。ゲーム、リマインダー、定期タスクを備えています。"
+    ko:
+      tagline: "게임, 알림, 예약 작업을 갖춘 Go 기반 모듈형 Telegram 봇 프레임워크."
     repo: https://github.com/tiennm99/tiennm99bot
     demo: https://t.me/tiennm99bot
     tags: [go, telegram, mongodb]
@@ -37,6 +61,12 @@ featured:
     tagline: "Guess a different League of Legends champion every day."
     vi:
       tagline: "Đoán tướng Liên Minh Huyền Thoại mỗi ngày."
+    zh:
+      tagline: "每天猜一个不同的英雄联盟英雄。"
+    ja:
+      tagline: "毎日違う League of Legends のチャンピオンを当てよう。"
+    ko:
+      tagline: "매일 다른 리그 오브 레전드 챔피언을 맞혀 보세요."
     repo: https://github.com/tiennm99/loldle
     demo: https://tiennm99.github.io/loldle/
     tags: [sveltekit, go, game]
@@ -45,5 +75,11 @@ featured:
     tagline: "Keep Cloudflare DNS records in sync with the hostnames Traefik serves for Docker containers."
     vi:
       tagline: "Đồng bộ bản ghi DNS trên Cloudflare với tên miền mà Traefik định tuyến tới các container Docker."
+    zh:
+      tagline: "让 Cloudflare DNS 记录与 Traefik 为 Docker 容器提供的主机名保持同步。"
+    ja:
+      tagline: "Traefik が Docker コンテナ向けに配信するホスト名と Cloudflare の DNS レコードを同期します。"
+    ko:
+      tagline: "Traefik이 Docker 컨테이너에 제공하는 호스트 이름과 Cloudflare DNS 레코드를 동기화합니다."
     repo: https://github.com/tiennm99/traefik-cloudflare-dns
     tags: [go, cloudflare, traefik]

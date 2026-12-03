@@ -10,6 +10,18 @@ vi:
   tagline: "Một lập trình viên muốn làm ảo thuật gia."
   bio: |
     Chào bạn, mình là miti99. Mình viết về lập trình, Linux và những gì mình học được khi làm dự án cá nhân và tự vận hành dịch vụ.
+zh:
+  tagline: "一个想成为魔术师的开发者。"
+  bio: |
+    你好，我是 miti99。我写编程、Linux，以及我在做个人项目和自建服务时学到的东西。
+ja:
+  tagline: "マジシャンになりたい開発者。"
+  bio: |
+    こんにちは、miti99 です。プログラミングや Linux、個人プロジェクトやセルフホスティングを通して学んだことを書いています。
+ko:
+  tagline: "마술사가 되고 싶은 개발자."
+  bio: |
+    안녕하세요, miti99입니다. 프로그래밍과 Linux, 그리고 개인 프로젝트를 만들고 서비스를 직접 운영하며 배운 것들을 씁니다.
 
 links:
   - icon: github

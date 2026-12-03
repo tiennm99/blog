@@ -1,0 +1,200 @@
+# UI strings for ja, with the same keys as the theme's i18n/en.yml (tiennm99/nocturne).
+# Keep [SEARCH_TERM], [COUNT] and {{ … }} placeholders as they are.
+
+- id: readingTime
+  translation: "{{ .Count }} 分で読めます"
+
+- id: wordCount
+  translation: "{{ .Count }} 文字"
+
+- id: updatedOn
+  translation: "更新"
+
+- id: search
+  translation: "検索"
+
+- id: searchPlaceholder
+  translation: "記事を検索..."
+
+- id: searchNoScript
+  translation: "検索には JavaScript が必要です。"
+
+- id: searchDisabled
+  translation: "このページでは現在検索を利用できません。"
+
+- id: clearSearch
+  translation: "クリア"
+
+- id: loadMore
+  translation: "もっと見る"
+
+- id: filters
+  translation: "フィルター"
+
+- id: zeroResults
+  translation: "[SEARCH_TERM] の検索結果はありません"
+
+- id: oneResult
+  translation: "[SEARCH_TERM] の検索結果 [COUNT] 件"
+
+- id: manyResults
+  translation: "[SEARCH_TERM] の検索結果 [COUNT] 件"
+
+- id: searching
+  translation: "[SEARCH_TERM] を検索中..."
+
+- id: searchSuggestion
+  translation: "[SEARCH_TERM] の検索結果はありません。[DIFFERENT_TERMS] で試してください。"
+
+- id: altSearch
+  translation: "[SEARCH_TERM] の検索結果はありません。[DIFFERENT_TERM] の結果を表示しています。"
+
+- id: recentPosts
+  translation: "最近の記事"
+
+- id: relatedPosts
+  translation: "関連記事"
+
+- id: featuredProjects
+  translation: "注目のプロジェクト"
+
+- id: viewAll
+  translation: "すべて見る"
+
+- id: tableOfContents
+  translation: "目次"
+
+- id: prev
+  translation: "前へ"
+
+- id: next
+  translation: "次へ"
+
+- id: posts
+  translation: "件の記事"
+
+- id: archiveEmpty
+  translation: "まだ記事はありません。"
+
+- id: archiveCategories
+  translation: "カテゴリー"
+
+- id: archiveTags
+  translation: "人気のタグ"
+
+- id: archiveTerms
+  translation: "カテゴリーとタグ"
+
+- id: month
+  translation: "{{ .Number }}月"
+
+- id: archiveDateFormat
+  translation: "1月2日"
+
+- id: comments
+  translation: "コメント"
+
+- id: toggleTheme
+  translation: "テーマを切り替え"
+
+- id: skipToContent
+  translation: "本文へスキップ"
+
+- id: poweredBy
+  translation: "Powered by"
+
+- id: pageNotFound
+  translation: "ページが見つかりません。"
+
+- id: backHome
+  translation: "ホームに戻る"
+
+- id: prevPost
+  translation: "前の記事"
+
+- id: nextPost
+  translation: "次の記事"
+
+- id: copyCode
+  translation: "コピー"
+
+- id: copiedCode
+  translation: "コピーしました"
+
+- id: mainNavigation
+  translation: "メイン"
+
+- id: pagination
+  translation: "ページ送り"
+
+- id: postNavigation
+  translation: "記事ナビゲーション"
+
+- id: editSource
+  translation: "このページを編集"
+
+- id: table
+  translation: "表"
+
+- id: language
+  translation: "言語"
+
+- id: tags
+  translation: "タグ"
+
+- id: categories
+  translation: "カテゴリー"
+
+- id: notFoundTitle
+  translation: "ページが見つかりません"
+
+- id: alertNote
+  translation: "メモ"
+
+- id: alertTip
+  translation: "ヒント"
+
+- id: alertImportant
+  translation: "重要"
+
+- id: alertWarning
+  translation: "警告"
+
+- id: alertCaution
+  translation: "注意"
+
+- id: feedTitle
+  translation: "{{ .Site }} の {{ .Title }}"
+
+- id: feedDescription
+  translation: "{{ .Site }} の最新コンテンツ"
+
+- id: feedSectionDescription
+  translation: "{{ .Site }} の {{ .Title }} の最新コンテンツ"
+
+- id: projectRepo
+  translation: "リポジトリ"
+
+- id: projectDemo
+  translation: "デモ"
+
+- id: about
+  translation: "概要"
+
+- id: projects
+  translation: "プロジェクト"
+
+- id: llmsGenerator
+  translation: "Hugo のブログ・ポートフォリオテーマ {{ .Theme }} で生成。"
+
+- id: tagDescription
+  translation: "{{ .Site }} の {{ .Title }} タグが付いた記事。"
+
+- id: categoryDescription
+  translation: "{{ .Site }} の {{ .Title }} カテゴリーの記事。"
+
+- id: tagsDescription
+  translation: "{{ .Site }} のすべてのタグ。"
+
+- id: categoriesDescription
+  translation: "{{ .Site }} のすべてのカテゴリー。"
