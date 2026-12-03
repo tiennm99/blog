@@ -1,7 +1,7 @@
 ---
 title: Referral
 description: Referral links for AI tools, hosting, databases, and cloud storage.
-tags: ["Referral", "AI Tools", "AI Gateway", "LLM API", "OrcaRouter", "Hermes Agent", "Claude Code", "Cloud Storage", "Cloud Computing", "Alibaba Cloud", "Database", "Aiven", "NanoGPT", "Lovable", "Bolt", "Tripo", "Railway", "DigitalOcean", "Runpod"]
+tags: ["Referral", "AI Tools", "AI Gateway", "LLM API", "OrcaRouter", "Hermes Agent", "Claude Code", "Cloud Storage", "Cloud Computing", "Alibaba Cloud", "Database", "Aiven", "NanoGPT", "Lovable", "Bolt", "Tripo", "Railway", "DigitalOcean", "Runpod", "Kilo Code"]
 aliases:
   - invite
 menu:
@@ -60,6 +60,10 @@ Invitation code: `T8ESAY`.
 ### [LLM Gateway](https://llmgateway.io/?ref=jdsmz02j3nmaB9BqziZt)
 
 An open-source gateway that connects to multiple LLM providers through OpenAI- and Anthropic-compatible APIs. It supports your own API keys, pay-as-you-go usage, and DevPass plans.
+
+### [Kilo Pass](https://share.kilo.ai/mzbaajiR)
+
+Kilo Pass is a monthly credit subscription for Kilo Code, a coding agent for VS Code, JetBrains, and the CLI with a built-in AI gateway. Subscribe to a monthly plan through the referral link to get a **50% Kilo Pass credit bonus**; I get the same bonus, for up to five friends.
 
 ### [NanoGPT](https://nano-gpt.com/r/KRRRwQj4)
 
