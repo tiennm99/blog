@@ -1,0 +1,200 @@
+# UI strings for zh, with the same keys as the theme's i18n/en.yml (tiennm99/nocturne).
+# Keep [SEARCH_TERM], [COUNT] and {{ … }} placeholders as they are.
+
+- id: readingTime
+  translation: "阅读约 {{ .Count }} 分钟"
+
+- id: wordCount
+  translation: "{{ .Count }} 字"
+
+- id: updatedOn
+  translation: "更新于"
+
+- id: search
+  translation: "搜索"
+
+- id: searchPlaceholder
+  translation: "搜索文章..."
+
+- id: searchNoScript
+  translation: "搜索需要启用 JavaScript。"
+
+- id: searchDisabled
+  translation: "此页面暂时无法使用搜索。"
+
+- id: clearSearch
+  translation: "清除"
+
+- id: loadMore
+  translation: "加载更多"
+
+- id: filters
+  translation: "筛选"
+
+- id: zeroResults
+  translation: "没有找到 [SEARCH_TERM] 的结果"
+
+- id: oneResult
+  translation: "[SEARCH_TERM] 共 [COUNT] 条结果"
+
+- id: manyResults
+  translation: "[SEARCH_TERM] 共 [COUNT] 条结果"
+
+- id: searching
+  translation: "正在搜索 [SEARCH_TERM]..."
+
+- id: searchSuggestion
+  translation: "没有找到 [SEARCH_TERM] 的结果。试试：[DIFFERENT_TERMS]。"
+
+- id: altSearch
+  translation: "没有找到 [SEARCH_TERM] 的结果。以下是 [DIFFERENT_TERM] 的结果。"
+
+- id: recentPosts
+  translation: "最新文章"
+
+- id: relatedPosts
+  translation: "相关文章"
+
+- id: featuredProjects
+  translation: "精选项目"
+
+- id: viewAll
+  translation: "查看全部"
+
+- id: tableOfContents
+  translation: "目录"
+
+- id: prev
+  translation: "上一页"
+
+- id: next
+  translation: "下一页"
+
+- id: posts
+  translation: "篇文章"
+
+- id: archiveEmpty
+  translation: "暂无文章。"
+
+- id: archiveCategories
+  translation: "分类"
+
+- id: archiveTags
+  translation: "热门标签"
+
+- id: archiveTerms
+  translation: "分类和标签"
+
+- id: month
+  translation: "{{ .Number }}月"
+
+- id: archiveDateFormat
+  translation: "1月2日"
+
+- id: comments
+  translation: "评论"
+
+- id: toggleTheme
+  translation: "切换主题"
+
+- id: skipToContent
+  translation: "跳到正文"
+
+- id: poweredBy
+  translation: "技术支持"
+
+- id: pageNotFound
+  translation: "页面不存在。"
+
+- id: backHome
+  translation: "返回首页"
+
+- id: prevPost
+  translation: "上一篇"
+
+- id: nextPost
+  translation: "下一篇"
+
+- id: copyCode
+  translation: "复制"
+
+- id: copiedCode
+  translation: "已复制"
+
+- id: mainNavigation
+  translation: "主导航"
+
+- id: pagination
+  translation: "分页"
+
+- id: postNavigation
+  translation: "文章导航"
+
+- id: editSource
+  translation: "编辑此页"
+
+- id: table
+  translation: "表格"
+
+- id: language
+  translation: "语言"
+
+- id: tags
+  translation: "标签"
+
+- id: categories
+  translation: "分类"
+
+- id: notFoundTitle
+  translation: "页面不存在"
+
+- id: alertNote
+  translation: "注意"
+
+- id: alertTip
+  translation: "提示"
+
+- id: alertImportant
+  translation: "重要"
+
+- id: alertWarning
+  translation: "警告"
+
+- id: alertCaution
+  translation: "小心"
+
+- id: feedTitle
+  translation: "{{ .Site }} 上的 {{ .Title }}"
+
+- id: feedDescription
+  translation: "{{ .Site }} 的最新内容"
+
+- id: feedSectionDescription
+  translation: "{{ .Site }} 上 {{ .Title }} 的最新内容"
+
+- id: projectRepo
+  translation: "代码"
+
+- id: projectDemo
+  translation: "演示"
+
+- id: about
+  translation: "关于"
+
+- id: projects
+  translation: "项目"
+
+- id: llmsGenerator
+  translation: "由 {{ .Theme }} 生成，一个 Hugo 博客与作品集主题。"
+
+- id: tagDescription
+  translation: "{{ .Site }} 上标签为 {{ .Title }} 的文章。"
+
+- id: categoryDescription
+  translation: "{{ .Site }} 上 {{ .Title }} 分类中的文章。"
+
+- id: tagsDescription
+  translation: "{{ .Site }} 上的所有标签。"
+
+- id: categoriesDescription
+  translation: "{{ .Site }} 上的所有分类。"
