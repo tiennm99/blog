@@ -13,6 +13,9 @@ vi:
     # Vietnamese copies of the English strings in params.yml.
     description: Lập trình viên người Việt, viết về code, công việc và những chuyện nhỏ thường ngày.
     license: Cấp phép theo CC BY-NC-SA 4.0
+    footer:
+      since: 2020
+      customText: 'Được <a href="https://miti99.com">miti99</a> làm bằng cả ❤️'
     comments:
       giscus:
         lang: vi
@@ -23,6 +26,9 @@ zh:
   params:
     description: 越南开发者，写代码、工作，以及日常生活中的小事。
     license: 采用 CC BY-NC-SA 4.0 许可
+    footer:
+      since: 2020
+      customText: '由 <a href="https://miti99.com">miti99</a> 用 ❤️ 制作'
     comments:
       giscus:
         lang: zh-CN
@@ -33,6 +39,9 @@ ja:
   params:
     description: ベトナムの開発者。コード、仕事、そして日々のちょっとしたことについて書いています。
     license: CC BY-NC-SA 4.0 ライセンスの下で提供
+    footer:
+      since: 2020
+      customText: '<a href="https://miti99.com">miti99</a> が心を込めて制作 ❤️'
     comments:
       giscus:
         lang: ja
@@ -43,6 +52,9 @@ ko:
   params:
     description: 베트남 개발자. 코드, 일, 그리고 일상의 소소한 것들에 대해 씁니다.
     license: CC BY-NC-SA 4.0 라이선스에 따라 제공
+    footer:
+      since: 2020
+      customText: '<a href="https://miti99.com">miti99</a>가 정성을 담아 만들었습니다 ❤️'
     comments:
       giscus:
         lang: ko
