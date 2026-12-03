@@ -5,7 +5,7 @@ tags: ["VNGeoGuessr", "Web Game", "Vietnam", "Geography", "Side Project"]
 categories: ["Project"]
 ---
 
-Hey everyone! Today I'd like to introduce a little side project I just finished — **VNGeoGuessr**, a location-guessing game (like GeoGuessr) built specifically for Vietnam.
+Hey everyone! Today MiTi would like to introduce a little side project MiTi just finished — **VNGeoGuessr**, a location-guessing game (like GeoGuessr) built specifically for Vietnam.
 
 ## What is VNGeoGuessr?
 

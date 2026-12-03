@@ -46,6 +46,7 @@ Antirez 认为，用 AI 自动编程能提速，却要牺牲代码的结构质�
 ## [Nobody Pushed Back: Why Engineers Stay Silent Until It's Too Late](https://howtocenterdiv.com/beyond-the-div/nobody-pushed-back)
 
 文章指出，很多架构灾难发生时，工程师其实知道问题，只是觉得开口不安全。会议里，某项技术决定可以打着“达成一致”的旗号获批，尽管许多人并不认同。几个月后，系统垮掉了，大家都说自己早就料到了。这种情形反复出现：技术风险已经很明显，最接近系统的人也看得到，但提出异议在人际关系和职业上的代价比沉默更高。
+
 Nokia、TSB、Boeing 和 Microsoft 的例子表明，坏消息通常已经存在，只是传不到决策者那里。Nokia 有人知道 Symbian 不适合触屏时代，TSB 在大规模系统迁移之前收到过技术反对意见，Boeing 有工程师知道 MCAS 的风险，Microsoft 也曾收到信号，表明 Windows Phone 正走进死胡同。问题不在于缺乏勇气，而在于体制。反对意见被贴上消极的标签，职位最高者的意见（HiPPO）总是占上风，“绿色”指标则被用来结束争论，技术决策由此变成了人际决策。有效的反对意见不是说“错了”，而是把成本和风险说具体。可以问，这个决定在 18 个月后会带来什么代价？这些风险怎么测试？如果整个方案失败，如何回滚？
 
 ## [Loop Engineering](https://addyo.substack.com/p/loop-engineering)

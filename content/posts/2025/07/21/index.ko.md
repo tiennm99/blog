@@ -5,7 +5,7 @@ tags: ["AI-Assisted", "Claude Code", "AI Coding", "Windsurf", "Vibe Coding", "We
 categories: ["Newsletter"]
 ---
 
-*오랜만에 글을 쓰네요. 솔직히 지난 뉴스레터들은 좀 "KPI 채우기" 같았어요. ~~링크를 최대한 많이 넣고 나머지는 AI 에이전트에 맡겼거든요~~. 이번에는 글을 좀 더 신중하게 고를게요. ~~쓰는 건 여전히 AI한테 맡기겠지만요. 제가 게을러서요, 헤헤 =)))~~. 마음에 드셨으면 좋겠어요. Newsletter #31에 오신 걸 환영해요.*
+*오랜만에 글을 쓰네요. 솔직히 지난 뉴스레터들은 좀 "KPI 채우기" 같았어요. ~~링크를 최대한 많이 넣고 나머지는 AI 에이전트에 맡겼거든요~~. 이번에는 글을 좀 더 신중하게 고를게요. ~~쓰는 건 여전히 AI한테 맡기겠지만요. 제가 게을러서요, 헤헤 =)))~~. 마음에 드셨으면 좋겠어요. Newsletter #32에 오신 걸 환영해요.*
 
 ## [Claude Code: Best Practices for Agentic Coding](https://code.claude.com/docs/en/best-practices)
 
