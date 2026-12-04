@@ -1,7 +1,7 @@
 ---
 title: Ưu đãi giới thiệu
 description: Liên kết giới thiệu cho công cụ AI, dịch vụ triển khai, cơ sở dữ liệu và lưu trữ đám mây.
-tags: ["Referral", "AI Tools", "AI Gateway", "LLM API", "OrcaRouter", "Hermes Agent", "Claude Code", "Cloud Storage", "Cloud Computing", "Alibaba Cloud", "Database", "Aiven", "NanoGPT", "Lovable", "Bolt", "Tripo", "Railway", "DigitalOcean", "Runpod", "Kilo Code"]
+tags: ["Referral", "AI Tools", "AI Gateway", "LLM API", "OrcaRouter", "Hermes Agent", "Claude Code", "Cloud Storage", "Cloud Computing", "Alibaba Cloud", "Database", "Aiven", "NanoGPT", "Lovable", "Bolt", "Tripo", "Railway", "Fly.io", "DigitalOcean", "Runpod", "Kilo Code"]
 aliases:
   - invite
 menu:
@@ -97,15 +97,19 @@ Mã mời: `Z2IMIN`.
 
 ## Hạ tầng đám mây {#cloud-computing}
 
+### [DigitalOcean](https://m.do.co/c/2bff83fffe9a)
+
+DigitalOcean cung cấp máy chủ ảo (Droplets), cơ sở dữ liệu được quản lý, Kubernetes và App Platform.
+
 ### [Railway](https://railway.com?referralCode=otNjpD)
 
 Railway triển khai ứng dụng, cơ sở dữ liệu và tác vụ định kỳ từ kho GitHub hoặc Docker image. Đăng ký qua liên kết mời để nhận **20 USD** tín dụng.
 
 Mã giới thiệu: `otNjpD`.
 
-### [DigitalOcean](https://m.do.co/c/2bff83fffe9a)
+### [Fly.io](https://fly.io/r/jdduh8mh)
 
-DigitalOcean cung cấp máy chủ ảo (Droplets), cơ sở dữ liệu được quản lý, Kubernetes và App Platform.
+Fly.io chạy ứng dụng trong các máy ảo khởi động nhanh (Fly Machines) ở nhiều khu vực trên thế giới, gần người dùng của bạn. Đăng ký qua liên kết giới thiệu và thêm thẻ thanh toán để nhận **20 USD** tín dụng. Mình nhận 20 USD khi bạn thanh toán hóa đơn sử dụng từ 5 USD trở lên.
 
 ### [Runpod](https://runpod.io?ref=jpu0zh3f)
 

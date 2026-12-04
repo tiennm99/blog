@@ -1,7 +1,7 @@
 ---
 title: Referral
 description: Referral links for AI tools, hosting, databases, and cloud storage.
-tags: ["Referral", "AI Tools", "AI Gateway", "LLM API", "OrcaRouter", "Hermes Agent", "Claude Code", "Cloud Storage", "Cloud Computing", "Alibaba Cloud", "Database", "Aiven", "NanoGPT", "Lovable", "Bolt", "Tripo", "Railway", "DigitalOcean", "Runpod", "Kilo Code"]
+tags: ["Referral", "AI Tools", "AI Gateway", "LLM API", "OrcaRouter", "Hermes Agent", "Claude Code", "Cloud Storage", "Cloud Computing", "Alibaba Cloud", "Database", "Aiven", "NanoGPT", "Lovable", "Bolt", "Tripo", "Railway", "Fly.io", "DigitalOcean", "Runpod", "Kilo Code"]
 aliases:
   - invite
 menu:
@@ -97,15 +97,19 @@ Invite code: `Z2IMIN`.
 
 ## Cloud Computing
 
+### [DigitalOcean](https://m.do.co/c/2bff83fffe9a)
+
+DigitalOcean offers virtual servers (Droplets), managed databases, Kubernetes, and App Platform.
+
 ### [Railway](https://railway.com?referralCode=otNjpD)
 
 Railway deploys apps, databases, and cron jobs from a GitHub repo or Docker image. Sign up through the invite link to get **$20 in credits**.
 
 Referral code: `otNjpD`.
 
-### [DigitalOcean](https://m.do.co/c/2bff83fffe9a)
+### [Fly.io](https://fly.io/r/jdduh8mh)
 
-DigitalOcean offers virtual servers (Droplets), managed databases, Kubernetes, and App Platform.
+Fly.io runs apps in fast-starting virtual machines (Fly Machines) in regions around the world, close to your users. Sign up through the referral link and add a card to get **$20 in credit**. I get $20 when you pay a usage invoice of $5 or more.
 
 ### [Runpod](https://runpod.io?ref=jpu0zh3f)
 
