@@ -1,7 +1,7 @@
 ---
 title: 추천 혜택
 description: AI 도구, 배포 서비스, 데이터베이스, 클라우드 스토리지 추천 링크입니다.
-tags: ["Referral", "AI Tools", "AI Gateway", "LLM API", "OrcaRouter", "Hermes Agent", "Claude Code", "Cloud Storage", "Cloud Computing", "Alibaba Cloud", "Database", "Aiven", "NanoGPT", "Lovable", "Bolt", "Tripo", "Railway", "DigitalOcean", "Runpod", "Kilo Code"]
+tags: ["Referral", "AI Tools", "AI Gateway", "LLM API", "OrcaRouter", "Hermes Agent", "Claude Code", "Cloud Storage", "Cloud Computing", "Alibaba Cloud", "Database", "Aiven", "NanoGPT", "Lovable", "Bolt", "Tripo", "Railway", "Fly.io", "DigitalOcean", "Runpod", "Kilo Code"]
 aliases:
   - invite
 menu:
@@ -97,15 +97,19 @@ Tripo Studio는 텍스트 설명이나 이미지에서 3D 모델을 생성합니
 
 ## 클라우드 인프라 {#cloud-computing}
 
+### [DigitalOcean](https://m.do.co/c/2bff83fffe9a)
+
+DigitalOcean은 가상 서버(Droplets), 관리형 데이터베이스, Kubernetes, App Platform을 제공합니다.
+
 ### [Railway](https://railway.com?referralCode=otNjpD)
 
 Railway는 GitHub 저장소나 Docker 이미지에서 애플리케이션, 데이터베이스, 정기 작업을 배포합니다. 초대 링크로 가입하면 **20달러**의 크레딧을 받습니다.
 
 추천 코드: `otNjpD`.
 
-### [DigitalOcean](https://m.do.co/c/2bff83fffe9a)
+### [Fly.io](https://fly.io/r/jdduh8mh)
 
-DigitalOcean은 가상 서버(Droplets), 관리형 데이터베이스, Kubernetes, App Platform을 제공합니다.
+Fly.io는 빠르게 시작되는 가상 머신(Fly Machines)으로 전 세계 여러 리전에서 사용자와 가까운 곳에 앱을 실행합니다. 추천 링크로 가입하고 카드를 등록하면 **20달러**의 크레딧을 받습니다. 5달러 이상의 사용량 청구서를 결제하면 저도 20달러를 받습니다.
 
 ### [Runpod](https://runpod.io?ref=jpu0zh3f)
 

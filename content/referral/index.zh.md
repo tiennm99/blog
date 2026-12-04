@@ -1,7 +1,7 @@
 ---
 title: 推荐优惠
 description: AI 工具、部署服务、数据库和云存储的推荐链接。
-tags: ["Referral", "AI Tools", "AI Gateway", "LLM API", "OrcaRouter", "Hermes Agent", "Claude Code", "Cloud Storage", "Cloud Computing", "Alibaba Cloud", "Database", "Aiven", "NanoGPT", "Lovable", "Bolt", "Tripo", "Railway", "DigitalOcean", "Runpod", "Kilo Code"]
+tags: ["Referral", "AI Tools", "AI Gateway", "LLM API", "OrcaRouter", "Hermes Agent", "Claude Code", "Cloud Storage", "Cloud Computing", "Alibaba Cloud", "Database", "Aiven", "NanoGPT", "Lovable", "Bolt", "Tripo", "Railway", "Fly.io", "DigitalOcean", "Runpod", "Kilo Code"]
 aliases:
   - invite
 menu:
@@ -97,15 +97,19 @@ Tripo Studio 支持根据文字描述或图片生成 3D 模型。通过邀请链
 
 ## 云基础设施 {#cloud-computing}
 
+### [DigitalOcean](https://m.do.co/c/2bff83fffe9a)
+
+DigitalOcean 提供虚拟服务器（Droplets）、托管数据库、Kubernetes 和 App Platform。
+
 ### [Railway](https://railway.com?referralCode=otNjpD)
 
 Railway 支持从 GitHub 仓库或 Docker 镜像部署应用、数据库和定时任务。通过邀请链接注册可获 **20 美元**额度。
 
 推荐码：`otNjpD`。
 
-### [DigitalOcean](https://m.do.co/c/2bff83fffe9a)
+### [Fly.io](https://fly.io/r/jdduh8mh)
 
-DigitalOcean 提供虚拟服务器（Droplets）、托管数据库、Kubernetes 和 App Platform。
+Fly.io 在全球各地区的快速启动虚拟机（Fly Machines）中运行应用，让应用离用户更近。通过邀请链接注册并绑定银行卡可获 **20 美元**额度。你支付 5 美元或以上的用量账单后，我会获得 20 美元。
 
 ### [Runpod](https://runpod.io?ref=jpu0zh3f)
 

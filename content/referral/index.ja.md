@@ -1,7 +1,7 @@
 ---
 title: 紹介特典
 description: AI ツール、デプロイサービス、データベース、クラウドストレージの紹介リンクです。
-tags: ["Referral", "AI Tools", "AI Gateway", "LLM API", "OrcaRouter", "Hermes Agent", "Claude Code", "Cloud Storage", "Cloud Computing", "Alibaba Cloud", "Database", "Aiven", "NanoGPT", "Lovable", "Bolt", "Tripo", "Railway", "DigitalOcean", "Runpod", "Kilo Code"]
+tags: ["Referral", "AI Tools", "AI Gateway", "LLM API", "OrcaRouter", "Hermes Agent", "Claude Code", "Cloud Storage", "Cloud Computing", "Alibaba Cloud", "Database", "Aiven", "NanoGPT", "Lovable", "Bolt", "Tripo", "Railway", "Fly.io", "DigitalOcean", "Runpod", "Kilo Code"]
 aliases:
   - invite
 menu:
@@ -97,15 +97,19 @@ Tripo Studio は、説明文や画像から 3D モデルを生成します。招
 
 ## クラウドインフラ {#cloud-computing}
 
+### [DigitalOcean](https://m.do.co/c/2bff83fffe9a)
+
+DigitalOcean は仮想サーバー（Droplets）、マネージドデータベース、Kubernetes、App Platform を提供しています。
+
 ### [Railway](https://railway.com?referralCode=otNjpD)
 
 Railway では GitHub リポジトリや Docker イメージからアプリ、データベース、定期ジョブをデプロイできます。招待リンクから登録すると **20 米ドル**分のクレジットがもらえます。
 
 紹介コード：`otNjpD`。
 
-### [DigitalOcean](https://m.do.co/c/2bff83fffe9a)
+### [Fly.io](https://fly.io/r/jdduh8mh)
 
-DigitalOcean は仮想サーバー（Droplets）、マネージドデータベース、Kubernetes、App Platform を提供しています。
+Fly.io は、すばやく起動する仮想マシン（Fly Machines）上でアプリを実行し、ユーザーに近い世界各地のリージョンに配置できます。紹介リンクから登録してカードを追加すると **20 米ドル**分のクレジットがもらえます。5 米ドル以上の利用料金の請求書を支払っていただくと、私が 20 米ドルを受け取ります。
 
 ### [Runpod](https://runpod.io?ref=jpu0zh3f)
 
