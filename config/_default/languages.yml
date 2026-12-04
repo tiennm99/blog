@@ -5,11 +5,14 @@ en:
   languageName: English
   languageCode: en
   weight: 1
+  params:
+    flag: 🇺🇸
 vi:
   languageName: Tiếng Việt
   languageCode: vi
   weight: 2
   params:
+    flag: 🇻🇳
     # Vietnamese copies of the English strings in params.yml.
     description: Lập trình viên người Việt, viết về code, công việc và những chuyện nhỏ thường ngày.
     license: Cấp phép theo CC BY-NC-SA 4.0
@@ -21,6 +24,7 @@ zh:
   languageCode: zh-CN
   weight: 3
   params:
+    flag: 🇨🇳
     description: 越南开发者，写代码、工作，以及日常生活中的小事。
     license: 采用 CC BY-NC-SA 4.0 许可
     comments:
@@ -31,6 +35,7 @@ ja:
   languageCode: ja
   weight: 4
   params:
+    flag: 🇯🇵
     description: ベトナムの開発者。コード、仕事、そして日々のちょっとしたことについて書いています。
     license: CC BY-NC-SA 4.0 ライセンスの下で提供
     comments:
@@ -41,6 +46,7 @@ ko:
   languageCode: ko
   weight: 5
   params:
+    flag: 🇰🇷
     description: 베트남 개발자. 코드, 일, 그리고 일상의 소소한 것들에 대해 씁니다.
     license: CC BY-NC-SA 4.0 라이선스에 따라 제공
     comments:
