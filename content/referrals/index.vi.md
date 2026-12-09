@@ -30,6 +30,18 @@ Liên kết giới thiệu giảm **20%** cho lần mua đầu tiên. Mã giới
 
 ## Gói AI cho lập trình và API mô hình {#ai-coding-platforms--llm-apis}
 
+### [NanoGPT](https://nano-gpt.com/r/KRRRwQj4)
+
+NanoGPT cho phép dùng các mô hình AI theo mức sử dụng hoặc theo gói. Liên kết giới thiệu giảm **5%** cho lượt sử dụng đủ điều kiện.
+
+Mã giới thiệu: `KRRRwQj4`.
+
+### [Alibaba Cloud](https://www.alibabacloud.com/campaign/benefits?referral_code=A92LU5)
+
+Model Studio cung cấp Qwen và các mô hình khác qua API tương thích với OpenAI. Token Plan là gói thuê bao hằng tháng dành cho các công cụ lập trình.
+
+Mã giới thiệu: `A92LU5`.
+
 ### [OrcaRouter](https://www.orcarouter.ai/ref/ref_3976ba42abf37dc55c1d)
 
 OrcaRouter cho phép gọi nhiều mô hình qua một API tương thích với OpenAI, hỗ trợ tự động định tuyến và chuyển sang nhà cung cấp dự phòng. Xem [ưu đãi hiện hành](https://www.orcarouter.ai/offers) để biết mô hình miễn phí, tín dụng và điều kiện áp dụng.
@@ -65,18 +77,6 @@ Cổng API mã nguồn mở kết nối nhiều nhà cung cấp mô hình qua gi
 ### [Kilo Pass](https://share.kilo.ai/mzbaajiR)
 
 Kilo Pass là gói thuê bao tín dụng hằng tháng cho Kilo Code, công cụ coding agent cho VS Code, JetBrains và CLI, có sẵn cổng AI tích hợp. Đăng ký gói tháng qua liên kết giới thiệu để nhận **thêm 50% tín dụng Kilo Pass**; mình cũng nhận mức thưởng tương tự, tối đa cho năm người bạn.
-
-### [NanoGPT](https://nano-gpt.com/r/KRRRwQj4)
-
-NanoGPT cho phép dùng các mô hình AI theo mức sử dụng hoặc theo gói. Liên kết giới thiệu giảm **5%** cho lượt sử dụng đủ điều kiện.
-
-Mã giới thiệu: `KRRRwQj4`.
-
-### [Alibaba Cloud](https://www.alibabacloud.com/campaign/benefits?referral_code=A92LU5)
-
-Model Studio cung cấp Qwen và các mô hình khác qua API tương thích với OpenAI. Token Plan là gói thuê bao hằng tháng dành cho các công cụ lập trình.
-
-Mã giới thiệu: `A92LU5`.
 
 ## Tạo ứng dụng bằng AI {#ai-app-builders}
 

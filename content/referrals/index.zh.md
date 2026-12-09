@@ -30,6 +30,18 @@ AgentKit 原名 ClaudeKit，为 Claude Code、Codex 和 GitHub Copilot 等编程
 
 ## AI 编程套餐和模型 API {#ai-coding-platforms--llm-apis}
 
+### [NanoGPT](https://nano-gpt.com/r/KRRRwQj4)
+
+NanoGPT 支持按用量或按套餐使用 AI 模型。符合条件的用量通过推荐链接可享 **5% 折扣**。
+
+推荐码：`KRRRwQj4`。
+
+### [Alibaba Cloud](https://www.alibabacloud.com/campaign/benefits?referral_code=A92LU5)
+
+Model Studio 通过兼容 OpenAI 的 API 提供 Qwen 等模型。Token Plan 是面向编程工具的月度订阅套餐。
+
+推荐码：`A92LU5`。
+
 ### [OrcaRouter](https://www.orcarouter.ai/ref/ref_3976ba42abf37dc55c1d)
 
 OrcaRouter 让你通过一套兼容 OpenAI 的 API 调用多个模型，并支持自动路由和切换到备用供应商。请查看[当前优惠](https://www.orcarouter.ai/offers)，了解免费模型、额度和适用条件。
@@ -65,18 +77,6 @@ GLM Coding Plan 可搭配 Claude Code 和 Cline 等工具使用。打开邀请�
 ### [Kilo Pass](https://share.kilo.ai/mzbaajiR)
 
 Kilo Pass 是 Kilo Code 的月度额度订阅。Kilo Code 是一款适用于 VS Code、JetBrains IDE 和命令行的编程智能体，内置 AI 网关。通过推荐链接订阅月度套餐可获得 **额外 50% 的 Kilo Pass 额度**。我也会获得同等额度的奖励，最多可从五位朋友的订阅中获得奖励。
-
-### [NanoGPT](https://nano-gpt.com/r/KRRRwQj4)
-
-NanoGPT 支持按用量或按套餐使用 AI 模型。符合条件的用量通过推荐链接可享 **5% 折扣**。
-
-推荐码：`KRRRwQj4`。
-
-### [Alibaba Cloud](https://www.alibabacloud.com/campaign/benefits?referral_code=A92LU5)
-
-Model Studio 通过兼容 OpenAI 的 API 提供 Qwen 等模型。Token Plan 是面向编程工具的月度订阅套餐。
-
-推荐码：`A92LU5`。
 
 ## 用 AI 构建应用 {#ai-app-builders}
 
