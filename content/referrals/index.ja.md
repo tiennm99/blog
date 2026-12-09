@@ -30,6 +30,18 @@ AgentKit（旧 ClaudeKit）は、Claude Code、Codex、GitHub Copilot などの�
 
 ## AI コーディングプランとモデル API {#ai-coding-platforms--llm-apis}
 
+### [NanoGPT](https://nano-gpt.com/r/KRRRwQj4)
+
+NanoGPT では、AI モデルを従量課金またはプラン契約で利用できます。紹介リンクを使うと、対象の利用料金が **5% オフ**になります。
+
+紹介コード：`KRRRwQj4`。
+
+### [Alibaba Cloud](https://www.alibabacloud.com/campaign/benefits?referral_code=A92LU5)
+
+Model Studio は、OpenAI 互換 API で Qwen などのモデルを提供します。Token Plan はコーディングツール向けの月額プランです。
+
+紹介コード：`A92LU5`。
+
 ### [OrcaRouter](https://www.orcarouter.ai/ref/ref_3976ba42abf37dc55c1d)
 
 OrcaRouter では OpenAI 互換 API から複数のモデルを呼び出せます。自動ルーティングと予備のプロバイダーへの切り替えにも対応しています。無料モデル、クレジット、適用条件は[現在の特典](https://www.orcarouter.ai/offers)で確認できます。
@@ -65,18 +77,6 @@ OpenAI と Anthropic に互換性のあるインターフェースで複数の�
 ### [Kilo Pass](https://share.kilo.ai/mzbaajiR)
 
 Kilo Pass は、Kilo Code で使えるクレジットの月額プランです。Kilo Code は VS Code、JetBrains IDE、CLI 向けのコーディングエージェントで、AI ゲートウェイを内蔵しています。紹介リンクから月額プランに登録すると、**Kilo Pass クレジットが 50% 上乗せ**されます。私にも同額の特典が付与され、対象は友人 5 人までです。
-
-### [NanoGPT](https://nano-gpt.com/r/KRRRwQj4)
-
-NanoGPT では、AI モデルを従量課金またはプラン契約で利用できます。紹介リンクを使うと、対象の利用料金が **5% オフ**になります。
-
-紹介コード：`KRRRwQj4`。
-
-### [Alibaba Cloud](https://www.alibabacloud.com/campaign/benefits?referral_code=A92LU5)
-
-Model Studio は、OpenAI 互換 API で Qwen などのモデルを提供します。Token Plan はコーディングツール向けの月額プランです。
-
-紹介コード：`A92LU5`。
 
 ## AI でアプリを作る {#ai-app-builders}
 

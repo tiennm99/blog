@@ -30,6 +30,18 @@ The referral offers **20% off** your first purchase. Referral code: `BWA910UK`.
 
 ## AI Coding Platforms & LLM APIs
 
+### [NanoGPT](https://nano-gpt.com/r/KRRRwQj4)
+
+NanoGPT offers pay-as-you-go and subscription access to AI models. The referral offers **5% off** eligible usage.
+
+Referral code: `KRRRwQj4`.
+
+### [Alibaba Cloud](https://www.alibabacloud.com/campaign/benefits?referral_code=A92LU5)
+
+Model Studio offers Qwen and other models through an OpenAI-compatible API. The Token Plan bundles model access for coding tools in a monthly subscription.
+
+Referral code: `A92LU5`.
+
 ### [OrcaRouter](https://www.orcarouter.ai/ref/ref_3976ba42abf37dc55c1d)
 
 OrcaRouter provides a single OpenAI-compatible API for multiple models, with automatic routing and failover. Check the [current offers](https://www.orcarouter.ai/offers) for free models, credits, and eligibility.
@@ -65,18 +77,6 @@ An open-source gateway that connects to multiple LLM providers through OpenAI- a
 ### [Kilo Pass](https://share.kilo.ai/mzbaajiR)
 
 Kilo Pass is a monthly credit subscription for Kilo Code, a coding agent for VS Code, JetBrains, and the CLI with a built-in AI gateway. Subscribe to a monthly plan through the referral link to get a **50% Kilo Pass credit bonus**; I get the same bonus, for up to five friends.
-
-### [NanoGPT](https://nano-gpt.com/r/KRRRwQj4)
-
-NanoGPT offers pay-as-you-go and subscription access to AI models. The referral offers **5% off** eligible usage.
-
-Referral code: `KRRRwQj4`.
-
-### [Alibaba Cloud](https://www.alibabacloud.com/campaign/benefits?referral_code=A92LU5)
-
-Model Studio offers Qwen and other models through an OpenAI-compatible API. The Token Plan bundles model access for coding tools in a monthly subscription.
-
-Referral code: `A92LU5`.
 
 ## AI App Builders
 
