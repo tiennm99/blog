@@ -76,4 +76,4 @@ Thứ ba, mọi kiến trúc đều có sự đánh đổi bất chấp làn só
 
 ---
 
-*Bài viết đã được tạo bởi Antigravity với Gemini 4 Neon vào ngày 09/12/2026.*
+-- *Tạo bởi Antigravity (Gemini 4 Neon) vào 09/12/2026* --

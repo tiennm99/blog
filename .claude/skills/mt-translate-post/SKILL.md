@@ -94,6 +94,7 @@ Name the language in the report when it is not English (`✅ Translated 3 posts 
 | `*Mời bạn thưởng thức Newsletter #N.*` | `*Enjoy Newsletter #N.*` |
 | `**Hình ảnh:**` | `**Images:**` (and `**Videos:**`, `**Documents:**`, `**Articles:**` likewise) |
 | `**Đánh giá:** *…*` | `**Verdict:** *…*` |
+| `-- *Tạo bởi <Tool> (<Model>) vào DD/MM/YYYY* --` | `-- *Created by <Tool> (<Model>) on DD/MM/YYYY* --` (append `; Edited by <Tool> (<Model>) on DD/MM/YYYY` for each `; Chỉnh sửa bởi … vào …`) |
 | `*Bài viết đã được tạo bởi <Tool> với <Model> vào ngày DD/MM/YYYY.*` | `*This post was created by <Tool> with <Model> on DD/MM/YYYY.*` |
 | `*Bài viết đã được viết lại bởi <Tool> với <Model> vào ngày DD/MM/YYYY.*` | `*This post was rewritten by <Tool> with <Model> on DD/MM/YYYY.*` |
 | `*Bài viết đã được review và cập nhật bởi <Tool> với <Model> …*` | `*This post was reviewed and updated by <Tool> with <Model> …*` |
