@@ -42,6 +42,15 @@ Trust `route: article`; skip if `duplicate`; for `accessible: false` follow post
 ```
 The `📊` line uses the post-mechanics §4a (*Post tally*) format.
 
+Then show the Vietnamese summary exactly as written into `index.vi.md`, under the heading line, so the user can read it without opening the post. This is the one part of the report in Vietnamese; the rest stays English:
+```
+## [Original article title](clean_url)
+
+[the Vietnamese summary paragraphs]
+```
+
+When the user has finished adding URLs, suggest running `mt-finalize` on the post.
+
 ## Checklist
 
 - [ ] Valid Hugo front matter (if post was created) with correct date
@@ -54,3 +63,4 @@ The `📊` line uses the post-mechanics §4a (*Post tally*) format.
 - [ ] Vietnamese content ≥99%, grammar correct
 - [ ] Article inserted before the Bonus section
 - [ ] English entry mirrored, `translation-check` ok (post-mechanics §7)
+- [ ] Report shows the Vietnamese summary

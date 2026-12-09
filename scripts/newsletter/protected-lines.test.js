@@ -117,3 +117,13 @@ test("findMissing lets a code block leave its list indent", () => {
   const edited = dedented.replace("    run();", "    stop();");
   assert.equal(findMissing(edited, lines).length, 1, "code content still has to match");
 });
+
+test("classifyPost treats the creation note as a replaceable provenance note", () => {
+  const post = POST.replace(
+    "*Bài viết đã được review và cập nhật bởi Claude Code với Opus 4.7 (1M context).*",
+    "*Bài viết đã được tạo bởi Claude Code với Opus 5.5 vào ngày 09/12/2026.*",
+  );
+  const { note, lines } = classifyPost(post);
+  assert.match(note, /được tạo bởi Claude Code với Opus 5\.5/);
+  assert.ok(!lines.some((l) => l.text.includes("được tạo bởi")), "the creation note is not a handwritten line");
+});

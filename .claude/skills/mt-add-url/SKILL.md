@@ -83,6 +83,8 @@ Aggregate across all URLs:
    - [url] (route: [route]): [user decision]
 ```
 
+After the aggregate, repeat the Vietnamese summary of every article added in this batch, each under its `## [title](url)` heading, as `mt-add-article` reports it.
+
 The tally is report-only — never write it into `index.vi.md`. See *Post tally* in `docs/newsletter/post-mechanics.md`.
 
 ## Notes
