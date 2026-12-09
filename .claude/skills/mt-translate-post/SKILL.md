@@ -94,6 +94,7 @@ Name the language in the report when it is not English (`✅ Translated 3 posts 
 | `*Mời bạn thưởng thức Newsletter #N.*` | `*Enjoy Newsletter #N.*` |
 | `**Hình ảnh:**` | `**Images:**` (and `**Videos:**`, `**Documents:**`, `**Articles:**` likewise) |
 | `**Đánh giá:** *…*` | `**Verdict:** *…*` |
+| `*Bài viết đã được tạo bởi <Tool> với <Model> vào ngày DD/MM/YYYY.*` | `*This post was created by <Tool> with <Model> on DD/MM/YYYY.*` |
 | `*Bài viết đã được viết lại bởi <Tool> với <Model> vào ngày DD/MM/YYYY.*` | `*This post was rewritten by <Tool> with <Model> on DD/MM/YYYY.*` |
 | `*Bài viết đã được review và cập nhật bởi <Tool> với <Model> …*` | `*This post was reviewed and updated by <Tool> with <Model> …*` |
 | Handwritten Bonus headings (`## Bonus: Vài ảnh hay ho từ [ByteByteGo](…)`) | Translate the words, keep the link: `## Bonus: Interesting images from [ByteByteGo](…)` |

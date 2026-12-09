@@ -73,6 +73,7 @@ The newsletter workflow adds URLs (articles, YouTube videos, images) to the targ
 - `mt-add-video` — YouTube link → Bonus → Videos
 - `mt-add-image` — image → Bonus → Images (labels Substack images via source-post lookup)
 - `mt-add-tags` — add/update tags in post frontmatter
+- `mt-finalize` — finish a post before commit: runs `mt-add-tags`, then stamps a provenance note naming the tool and model that created the post, and syncs the English version
 - `mt-rewrite-newsletter` — rewrite existing newsletter summaries with a newer model, keeping handwritten lines and stamping a rewrite note
 - `mt-translate-post` — create or sync a post's English `index.md` from its Vietnamese `index.vi.md`; also lists untranslated and stale posts. The `mt-add-*` handlers and `mt-rewrite-newsletter` call it, so newsletters stay bilingual as they grow. With `--lang zh|ja|ko` it translates into the other site languages, on request only
 - `mt-translate-post-zh`, `mt-translate-post-ja`, `mt-translate-post-ko` — the Chinese, Japanese and Korean fixed forms and style that `mt-translate-post` follows for those languages

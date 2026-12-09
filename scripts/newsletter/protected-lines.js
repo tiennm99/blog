@@ -35,7 +35,7 @@ const SUBSECTION_RE = /^\*\*(Images|Videos|Documents):\*\*$/;
 // say "của mình" when paraphrasing — so the caller decides, not this script.
 const FIRST_PERSON_RE = /(^|[^\p{L}])(mình|MiTi)([^\p{L}]|$)/iu;
 // Machine-written provenance notes, replaced on every rewrite instead of kept.
-const NOTE_RE = /^\*Bài viết đã được (review và cập nhật|viết lại) bởi .*\*$/;
+const NOTE_RE = /^\*Bài viết đã được (tạo|review và cập nhật|viết lại) bởi .*\*$/;
 
 /**
  * @typedef {{line: number, kind: string, text: string}} Protected
