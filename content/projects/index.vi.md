@@ -24,9 +24,9 @@ Các kho mã nguồn có ít nhất một lượt sao trên GitHub, xếp theo s
 | [genshin-repository](https://github.com/tiennm99/genshin-repository) | Genshin Impact direct download links and Sophon build data for every version, updated daily by a Go fetcher | 4 | — |
 | [penny-pincher-provider](https://github.com/tiennm99/penny-pincher-provider) | Curated list of affordable + free LLM API providers — coding-plan subs, free-tier APIs. | 2 | [tiennm99.github.io/penny-pincher-provider](https://tiennm99.github.io/penny-pincher-provider/) |
 | [cheahjs-free-llm-api-resources](https://github.com/tiennm99/cheahjs-free-llm-api-resources) | A list of free LLM inference resources accessible via API | 2 | [free-llm-api-resources.pages.dev](https://free-llm-api-resources.pages.dev) |
+| [ghglance](https://github.com/tiennm99/ghglance) | Go CLI, GitHub Action and web UI that generate SVG cards summarizing a GitHub user's profile | 1 | [ghglance.miti99.dev](https://ghglance.miti99.dev) |
 | [claude-code-routine-trigger](https://github.com/tiennm99/claude-code-routine-trigger) | Fire Claude Code routines on a schedule via the /fire API from GitHub Actions, a Go daemon or a Cloudflare Worker | 1 | — |
 | [ai-labs](https://github.com/tiennm99/ai-labs) | Experiments with AI coding workflows such as ClaudeKit, Superpowers, BMAD and gstack, merged with full history | 1 | [tiennm99.github.io/ai-labs](https://tiennm99.github.io/ai-labs/) |
-| [ghglance](https://github.com/tiennm99/ghglance) | Go CLI, GitHub Action and web UI that generate SVG cards summarizing a GitHub user's profile | 1 | [ghglance.miti99.dev](https://ghglance.miti99.dev) |
 | [export-telegram-group-members](https://github.com/tiennm99/export-telegram-group-members) | Go tool that exports Telegram group members to CSV, keeping the login session in Redis | 1 | — |
 | [traefik-cloudflare-dns](https://github.com/tiennm99/traefik-cloudflare-dns) | Go daemon that syncs Cloudflare DNS records with the Traefik hosts of running Docker containers | 1 | — |
 | [gomoku](https://github.com/tiennm99/gomoku) | Multiplayer Gomoku with PvP, AI and spectator modes; Go server, Phaser 3 client, protobuf over WebSocket | 1 | — |
@@ -45,13 +45,15 @@ Dùng cột Liên kết để mở website, ứng dụng hoặc bot.
 
 | Tên | Mô tả | Liên kết |
 | --- | --- | --- |
+| [blog](https://github.com/tiennm99/blog) | Source of miti99.com, a Vietnamese and English personal blog built with Hugo and the nocturne theme | [miti99.com](https://miti99.com) |
+| [tiennm99](https://github.com/tiennm99/tiennm99) | Config files for my GitHub profile. | [github.com/tiennm99](https://github.com/tiennm99) |
+| [ghglance](https://github.com/tiennm99/ghglance) | Go CLI, GitHub Action and web UI that generate SVG cards summarizing a GitHub user's profile | [ghglance.miti99.dev](https://ghglance.miti99.dev) |
+| [penny-pincher-provider](https://github.com/tiennm99/penny-pincher-provider) | Curated list of affordable + free LLM API providers — coding-plan subs, free-tier APIs. | [tiennm99.github.io/penny-pincher-provider](https://tiennm99.github.io/penny-pincher-provider/) |
+| [awesome-ai-dev-tools](https://github.com/tiennm99/awesome-ai-dev-tools) | Top 100 open-source AI coding agents and developer tools, ranked by GitHub stars and refreshed daily, with a star-history dashboard | [awesome-ai-dev-tools.pages.dev](https://awesome-ai-dev-tools.pages.dev/) |
 | [exchange-rate-export](https://github.com/tiennm99/exchange-rate-export) | Next.js web app that exports BIDV and Techcombank exchange rates for a date range to Excel or CSV | [exchange-rate-export.vercel.app](https://exchange-rate-export.vercel.app/) |
 | [vngeoguessr](https://github.com/tiennm99/vngeoguessr) | GeoGuessr clone for Vietnamese locations — Mapillary panoramas, Turf.js boundaries, Upstash REST leaderboards | [vngeoguessr.vercel.app](https://vngeoguessr.vercel.app) |
-| [awesome-ai-dev-tools](https://github.com/tiennm99/awesome-ai-dev-tools) | Top 100 open-source AI coding agents and developer tools, ranked by GitHub stars and refreshed daily, with a star-history dashboard | [awesome-ai-dev-tools.pages.dev](https://awesome-ai-dev-tools.pages.dev/) |
 | [tiennm99bot](https://github.com/tiennm99/tiennm99bot) | Plug-n-play Telegram bot framework in Go, self-hosted on Coolify with MongoDB Atlas: games, schedules, paper trading | [t.me/tiennm99bot](https://t.me/tiennm99bot) |
 | [loto](https://github.com/tiennm99/loto) | Lô tô (Vietnamese fairground bingo) number caller as a SvelteKit web app and offline Android app | [tiennm99.github.io/loto](https://tiennm99.github.io/loto/) |
-| [tiennm99](https://github.com/tiennm99/tiennm99) | Config files for my GitHub profile. | [github.com/tiennm99](https://github.com/tiennm99) |
-| [blog](https://github.com/tiennm99/blog) | Source of miti99.com, a Vietnamese and English personal blog built with Hugo and the nocturne theme | [miti99.com](https://miti99.com) |
 | [demo-gitlab-mirror](https://github.com/tiennm99/demo-gitlab-mirror) | Push mirror target of gitlab.com/tiennm99/demo-gitlab-mirror. Do not commit here; changes come from GitLab. | [tiennm99.github.io/demo-gitlab-mirror](https://tiennm99.github.io/demo-gitlab-mirror/) |
 | [loldle](https://github.com/tiennm99/loldle) | LoLdle-style League of Legends daily champion guessing game: SvelteKit web app and weekly Go data scraper | [tiennm99.github.io/loldle](https://tiennm99.github.io/loldle/) |
 | [ai-labs](https://github.com/tiennm99/ai-labs) | Experiments with AI coding workflows such as ClaudeKit, Superpowers, BMAD and gstack, merged with full history | [tiennm99.github.io/ai-labs](https://tiennm99.github.io/ai-labs/) |
@@ -59,9 +61,7 @@ Dùng cột Liên kết để mở website, ứng dụng hoặc bot.
 | [anon-chat-bot](https://github.com/tiennm99/anon-chat-bot) | Anonymous group chat Telegram bot on Telegram Serverless (tgcloud): members chat under random nicknames | [t.me/MiTiAnonymousBot](https://t.me/MiTiAnonymousBot) |
 | [nocturne](https://github.com/tiennm99/nocturne) | Hugo blog and portfolio theme with Vietnamese-first typography, dark mode, Pagefind search and Giscus comments | [tiennm99.github.io/nocturne](https://tiennm99.github.io/nocturne/) |
 | [store-scraper-bot](https://github.com/tiennm99/store-scraper-bot) | Telegram bot that tracks App Store and Google Play app updates, on Vercel serverless with Upstash Redis | [t.me/MiTiStoreScraperBot](https://t.me/MiTiStoreScraperBot) |
-| [ghglance](https://github.com/tiennm99/ghglance) | Go CLI, GitHub Action and web UI that generate SVG cards summarizing a GitHub user's profile | [ghglance.miti99.dev](https://ghglance.miti99.dev) |
 | [cv](https://github.com/tiennm99/cv) | My CV as one YAML file, rendered to a Svelte landing site and a Typst PDF | [tiennm99.github.io/cv](https://tiennm99.github.io/cv/) |
-| [penny-pincher-provider](https://github.com/tiennm99/penny-pincher-provider) | Curated list of affordable + free LLM API providers — coding-plan subs, free-tier APIs. | [tiennm99.github.io/penny-pincher-provider](https://tiennm99.github.io/penny-pincher-provider/) |
 | [chonthenao](https://github.com/tiennm99/chonthenao) | Gợi ý thẻ tín dụng và ngân hàng tại Việt Nam theo nhu cầu chi tiêu (thông tin chỉ mang tính tham khảo) | [tiennm99.github.io/chonthenao](https://tiennm99.github.io/chonthenao/) |
 | [iammiti99](https://github.com/tiennm99/iammiti99) | Personal link-in-bio page — a self-hosted Linktree alternative built with Hugo and the banyan theme. | [tiennm99.github.io/iammiti99](https://tiennm99.github.io/iammiti99/) |
 | [christmas-2022](https://github.com/tiennm99/christmas-2022) | A small just-for-fun website built on Christmas Day 2022 | [tiennm99.github.io/christmas-2022](https://tiennm99.github.io/christmas-2022/) |
@@ -94,49 +94,50 @@ Các dự án của người khác đã chấp nhận pull request của mình.
 | Tên | Mô tả | PR đã hợp nhất | Lượt sao |
 | --- | --- | --- | --- |
 | [zfoo-project/zfoo](https://github.com/zfoo-project/zfoo) | 💡Extremely fast enterprise server framework, can be used in RPC,  game server,  web server. | 16 | 2005 |
-| [imfing/hextra](https://github.com/imfing/hextra) | 🔯 Modern, batteries-included Hugo theme for creating beautiful doc, blog and static websites | 6 | 2441 |
 | [datafaker-net/datafaker](https://github.com/datafaker-net/datafaker) | Generating fake data for the JVM (Java, Kotlin, Groovy) has never been easier! | 6 | 1826 |
-| [iluwatar/java-design-patterns](https://github.com/iluwatar/java-design-patterns) | Design patterns implemented in Java | 6 | 94925 |
+| [imfing/hextra](https://github.com/imfing/hextra) | 🔯 Modern, batteries-included Hugo theme for creating beautiful doc, blog and static websites | 6 | 2441 |
+| [iluwatar/java-design-patterns](https://github.com/iluwatar/java-design-patterns) | Design patterns implemented in Java | 6 | 94924 |
 | [tiennm99dev/dleague](https://github.com/tiennm99dev/dleague) | PvP -dle games: race opponents on Wordle-style puzzles in real time; Svelte/Phaser client, Go server | 5 | 0 |
-| [is-a-dev/register](https://github.com/is-a-dev/register) | Grab your own sweet-looking '.is-a.dev' subdomain. | 4 | 12012 |
-| [is-a-good-dev/register](https://github.com/is-a-good-dev/register) | Register for your is-a-good.dev domain! | 4 | 650 |
+| [is-a-dev/register](https://github.com/is-a-dev/register) | Grab your own sweet-looking '.is-a.dev' subdomain. | 4 | 12027 |
+| [is-a-good-dev/register](https://github.com/is-a-good-dev/register) | Register for your is-a-good.dev domain! | 4 | 651 |
 | [tiennm99dev/thethaomammo](https://github.com/tiennm99dev/thethaomammo) | Tournament management app built as an educational rewrite: Next.js 16, Supabase, Upstash | 4 | 0 |
-| [open-domains/register](https://github.com/open-domains/register) | Free subdomains for personal sites, open-source projects, and more. | 4 | 2611 |
-| [coollabsio/coolify](https://github.com/coollabsio/coolify) | An open-source, self-hostable PaaS alternative to Vercel, Heroku & Netlify that lets you easily deploy static sites, databases, full-stack applications and 360+ one-click services on your own servers. | 3 | 68081 |
+| [open-domains/register](https://github.com/open-domains/register) | Free subdomains for personal sites, open-source projects, and more. | 4 | 2615 |
+| [coollabsio/coolify](https://github.com/coollabsio/coolify) | An open-source, self-hostable PaaS alternative to Vercel, Heroku & Netlify that lets you easily deploy static sites, databases, full-stack applications and 360+ one-click services on your own servers. | 3 | 68120 |
+| [RayLabsHQ/gitea-mirror](https://github.com/RayLabsHQ/gitea-mirror) | Gitea Mirror auto-syncs GitHub repos to your self-hosted Gitea/Forgejo, with a sleek Web UI and easy Docker deployment. | 3 | 1593 |
 | [tiennm99dev/chambai](https://github.com/tiennm99dev/chambai) | Vietnamese multiple-choice exam auto-scoring web app — Next.js + OpenCV.js bubble-sheet recognition | 3 | 0 |
 | [tarampampam/domains](https://github.com/tarampampam/domains) |  | 3 | 807 |
-| [RayLabsHQ/gitea-mirror](https://github.com/RayLabsHQ/gitea-mirror) | Gitea Mirror auto-syncs GitHub repos to your self-hosted Gitea/Forgejo, with a sleek Web UI and easy Docker deployment. | 2 | 1591 |
+| [ohmyzsh/ohmyzsh](https://github.com/ohmyzsh/ohmyzsh) | 🙃 A delightful, community-driven framework for managing your zsh configuration. Built by 2,600+ contributors, with hundreds of plugins (git, rails, laravel, node, python, docker, kubectl, aws, and more), themes to spice up your terminal, and automatic updates to keep your command line feeling like home. | 2 | 191200 |
 | [tiennm99dev/toantot](https://github.com/tiennm99dev/toantot) | ToánTốt — Toán tương tác cho học sinh lớp 1-12 theo sách Kết nối tri thức với cuộc sống | 2 | 0 |
 | [bkfcduchoa/bkfcduchoa.github.io](https://github.com/bkfcduchoa/bkfcduchoa.github.io) |  | 2 | 0 |
 | [tiennm99dev/pikachu](https://github.com/tiennm99dev/pikachu) | Pikachu tile-matching puzzle game built with Phaser 3 and Next.js | 2 | 0 |
 | [tiennm99dev/rubik](https://github.com/tiennm99dev/rubik) | Interactive 3x3 Rubik's cube in the browser — drag faces, scramble, timer, undo. Three.js + Svelte 5 + Vite. | 2 | 0 |
-| [old-free-domains/register](https://github.com/old-free-domains/register) | Free subdomains for personal sites, open-source projects, and more. | 2 | 607 |
-| [ohmyzsh/ohmyzsh](https://github.com/ohmyzsh/ohmyzsh) | 🙃 A delightful, community-driven framework for managing your zsh configuration. Built by 2,600+ contributors, with hundreds of plugins (git, rails, laravel, node, python, docker, kubectl, aws, and more), themes to spice up your terminal, and automatic updates to keep your command line feeling like home. | 1 | 191238 |
-| [gohugoio/hugo](https://github.com/gohugoio/hugo) | The world’s fastest framework for building websites. | 1 | 90673 |
-| [ripienaar/free-for-dev](https://github.com/ripienaar/free-for-dev) | A list of SaaS, PaaS and IaaS offerings that have free tiers of interest to devops and infradev | 1 | 145155 |
-| [uutils/coreutils](https://github.com/uutils/coreutils) | Cross-platform Rust rewrite of the GNU coreutils | 1 | 24483 |
-| [sirmalloc/ccstatusline](https://github.com/sirmalloc/ccstatusline) | 🚀 Beautiful highly customizable statusline for Claude Code CLI with powerline support, themes, and more. | 1 | 13759 |
+| [old-free-domains/register](https://github.com/old-free-domains/register) | Free subdomains for personal sites, open-source projects, and more. | 2 | 608 |
+| [nextlevelbuilder/goclaw](https://github.com/nextlevelbuilder/goclaw) | GoClaw - GoClaw is OpenClaw rebuilt in Go — with multi-tenant isolation, 5-layer security, and native concurrency. Deploy AI agent teams at scale without compromising on safety. | 1 | 3730 |
+| [uutils/coreutils](https://github.com/uutils/coreutils) | Cross-platform Rust rewrite of the GNU coreutils | 1 | 24488 |
+| [gohugoio/hugo](https://github.com/gohugoio/hugo) | The world’s fastest framework for building websites. | 1 | 90682 |
+| [ripienaar/free-for-dev](https://github.com/ripienaar/free-for-dev) | A list of SaaS, PaaS and IaaS offerings that have free tiers of interest to devops and infradev | 1 | 145220 |
+| [sirmalloc/ccstatusline](https://github.com/sirmalloc/ccstatusline) | 🚀 Beautiful highly customizable statusline for Claude Code CLI with powerline support, themes, and more. | 1 | 13764 |
 | [tiennm99dev/nntv](https://github.com/tiennm99dev/nntv) | Night Ninja: Twilight Voyage — turn-based stealth puzzle. Ninja rabbit rescues carrot princess from veggie guards. | 1 | 0 |
-| [kaitranntt/ccs](https://github.com/kaitranntt/ccs) | Switch between Claude accounts, Gemini, Copilot, OpenRouter (300+ models) via CLIProxyAPI OAuth proxy. Visual dashboard, remote proxy support, WebSearch fallback. Zero-config to production-ready. | 1 | 2913 |
+| [kaitranntt/ccs](https://github.com/kaitranntt/ccs) | Switch between Claude accounts, Gemini, Copilot, OpenRouter (300+ models) via CLIProxyAPI OAuth proxy. Visual dashboard, remote proxy support, WebSearch fallback. Zero-config to production-ready. | 1 | 2912 |
 | [ngamtheproject/ngamtheproject.github.io](https://github.com/ngamtheproject/ngamtheproject.github.io) | Website for Ngăm - a charity organization founded by high school students. | 1 | 0 |
 | [survival2d/server](https://github.com/survival2d/server) |  | 1 | 0 |
-| [oraios/serena](https://github.com/oraios/serena) | A powerful MCP toolkit for coding, providing semantic retrieval and editing capabilities  - the IDE for your agent | 1 | 32067 |
+| [oraios/serena](https://github.com/oraios/serena) | A powerful MCP toolkit for coding, providing semantic retrieval and editing capabilities  - the IDE for your agent | 1 | 32094 |
 | [dhyeythumar/awesome-readme-tools](https://github.com/dhyeythumar/awesome-readme-tools) | A curated list of awesome readme tools. ✌ | 1 | 281 |
 | [youngmonkeys/ezyfox-server-js-client](https://github.com/youngmonkeys/ezyfox-server-js-client) | ezyfox server javascript client | 1 | 3 |
 | [tiennm99dev/tintuong](https://github.com/tiennm99dev/tintuong) | TinTưởng: learn data structures and algorithms by stepping through them in the browser | 1 | 0 |
-| [Bogdanp/awesome-advent-of-code](https://github.com/Bogdanp/awesome-advent-of-code) | A collection of awesome resources related to the yearly Advent of Code challenge. | 1 | 3238 |
+| [Bogdanp/awesome-advent-of-code](https://github.com/Bogdanp/awesome-advent-of-code) | A collection of awesome resources related to the yearly Advent of Code challenge. | 1 | 3237 |
 | [onyx-dot-app/documentation](https://github.com/onyx-dot-app/documentation) | Documentation for the Onyx Software | 1 | 34 |
-| [projectlombok/lombok](https://github.com/projectlombok/lombok) | Very spicy additions to the Java programming language. | 1 | 13481 |
+| [projectlombok/lombok](https://github.com/projectlombok/lombok) | Very spicy additions to the Java programming language. | 1 | 13482 |
 | [tienthieusac/tienthieusac.github.io](https://github.com/tienthieusac/tienthieusac.github.io) | Single static page that sends Tiên Thiếu Sắc readers to its Facebook page, deployed to six static hosts | 1 | 0 |
 | [tiennm99dev/artemis-demo-agent](https://github.com/tiennm99dev/artemis-demo-agent) | Vietnamese VNG hackathon demo agent for lost-and-found matching and an internal marketplace | 1 | 0 |
 | [tiennm99dev/sepay-playground](https://github.com/tiennm99dev/sepay-playground) | Playground for trying SePay payment gateway integration — Vietnamese VietQR + webhook flow | 1 | 0 |
 | [tiennm99dev/bsk](https://github.com/tiennm99dev/bsk) | Educational Next.js rewrite of a Vietnamese clinic management system with Supabase and Upstash | 1 | 0 |
 | [tiennm99dev/payos-playground](https://github.com/tiennm99dev/payos-playground) | Playground for trying PayOS payment gateway integration — Vietnamese fintech checkout link + webhook flow | 1 | 0 |
-| [HugoBlox/kit](https://github.com/HugoBlox/kit) | 🧱 Describe your site, AI builds it, you own it as Markdown. Snap together Tailwind blocks like Lego — landing pages, blogs, portfolios, docs & more. No AI slop. Free to deploy anywhere 👇 | 1 | 9818 |
+| [HugoBlox/kit](https://github.com/HugoBlox/kit) | 🧱 Describe your site, AI builds it, you own it as Markdown. Snap together Tailwind blocks like Lego — landing pages, blogs, portfolios, docs & more. No AI slop. Free to deploy anywhere 👇 | 1 | 9819 |
 | [tkowalcz/tjahzi](https://github.com/tkowalcz/tjahzi) | Java clients, log4j2 and logback appenders for Grafana Loki | 1 | 140 |
 | [tiennm99dev/guess-the-pass](https://github.com/tiennm99dev/guess-the-pass) | Telegram bot game where players guess a secret password, written in Go | 1 | 0 |
 | [tiennm99dev/chudaibi](https://github.com/tiennm99dev/chudaibi) | Chú đại bi, từ bộ Kinh Nhật Tụng của chùa Hoằng Pháp | 1 | 0 |
-| [upsetdev/thedev.id](https://github.com/upsetdev/thedev.id) | Identity for developers on the web. | 1 | 1841 |
+| [upsetdev/thedev.id](https://github.com/upsetdev/thedev.id) | Identity for developers on the web. | 1 | 1845 |
 | [is-amazing/register](https://github.com/is-amazing/register) | Register your is-amaz.ing project domain here! | 1 | 149 |
 | [DavidNiessen/SimpleGuicePlugin](https://github.com/DavidNiessen/SimpleGuicePlugin) | An example for dependency injection (Google Guice) in a Spigot plugin | 1 | 2 |
 
