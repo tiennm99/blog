@@ -3,6 +3,8 @@ name: Update projects list
 on:
   schedule:
     # Daily at 00:00 UTC (07:00 Asia/Saigon).
+    # GitHub starts scheduled runs late under load, often by hours around
+    # 00:00 UTC, and may drop one; nothing here depends on the exact time.
     - cron: "0 0 * * *"
   workflow_dispatch:
 
