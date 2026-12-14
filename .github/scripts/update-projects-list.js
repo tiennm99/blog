@@ -32,11 +32,6 @@ const pages = [
   { language: "ko", file: "content/projects/index.ko.md" },
 ];
 
-// Namespaces whose deployments are previews of work in progress, so linking to
-// them as a demo would misrepresent them. They still qualify for the other two
-// lists.
-const UNSTABLE_OWNERS = new Set(["tiennm99dev"]);
-
 /**
  * Most recently pushed first; a repo with no timestamp sorts last.
  * @param {import("./lib/github-api.js").Repo} a
@@ -67,9 +62,7 @@ async function main() {
     .sort((a, b) => b.stars - a.stars || byRecentPush(a, b));
 
   const demo = mine
-    .filter(
-      (r) => resolveUrl(r) !== "" && !UNSTABLE_OWNERS.has(r.owner.toLowerCase()),
-    )
+    .filter((r) => resolveUrl(r) !== "")
     .sort(byRecentPush);
 
   const contributed = contributions
