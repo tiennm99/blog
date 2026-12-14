@@ -97,21 +97,21 @@ Các dự án của người khác đã chấp nhận pull request của mình.
 | [imfing/hextra](https://github.com/imfing/hextra) | 🔯 Modern, batteries-included Hugo theme for creating beautiful doc, blog and static websites | 7 | 2441 |
 | [datafaker-net/datafaker](https://github.com/datafaker-net/datafaker) | Generating fake data for the JVM (Java, Kotlin, Groovy) has never been easier! | 6 | 1826 |
 | [iluwatar/java-design-patterns](https://github.com/iluwatar/java-design-patterns) | Design patterns implemented in Java | 6 | 94912 |
-| [tiennm99dev/dleague](https://github.com/tiennm99dev/dleague) | PvP -dle games: race opponents on Wordle-style puzzles in real time; Svelte/Phaser client, Go server | 5 | 0 |
+| [miti99com/dleague](https://github.com/miti99com/dleague) | PvP -dle games: race opponents on Wordle-style puzzles in real time; Svelte/Phaser client, Go server | 5 | 0 |
 | [is-a-dev/register](https://github.com/is-a-dev/register) | Grab your own sweet-looking '.is-a.dev' subdomain. | 4 | 12116 |
 | [is-a-good-dev/register](https://github.com/is-a-good-dev/register) | Register for your is-a-good.dev domain! | 4 | 651 |
-| [tiennm99dev/thethaomammo](https://github.com/tiennm99dev/thethaomammo) | Tournament management app built as an educational rewrite: Next.js 16, Supabase, Upstash | 4 | 0 |
+| [tiennm99/thethaomammo](https://github.com/tiennm99/thethaomammo) | Tournament management app built as an educational rewrite: Next.js 16, Supabase, Upstash | 4 | 0 |
 | [open-domains/register](https://github.com/open-domains/register) | Free subdomains for personal sites, open-source projects, and more. | 4 | 2616 |
 | [RayLabsHQ/gitea-mirror](https://github.com/RayLabsHQ/gitea-mirror) | Mirror repositories from GitHub, GitLab, Gitea, Forgejo and Codeberg into your self-hosted Gitea or Forgejo, with issues, pull requests, releases and wikis. Web UI, scheduled syncs, Docker. | 3 | 1598 |
 | [coollabsio/coolify](https://github.com/coollabsio/coolify) | An open-source, self-hostable PaaS alternative to Vercel, Heroku & Netlify that lets you easily deploy static sites, databases, full-stack applications and 360+ one-click services on your own servers. | 3 | 68243 |
-| [tiennm99dev/chambai](https://github.com/tiennm99dev/chambai) | Vietnamese multiple-choice exam auto-scoring web app — Next.js + OpenCV.js bubble-sheet recognition | 3 | 0 |
+| [tiennm99/chambai](https://github.com/tiennm99/chambai) | Vietnamese multiple-choice exam auto-scoring web app — Next.js + OpenCV.js bubble-sheet recognition | 3 | 0 |
 | [tarampampam/domains](https://github.com/tarampampam/domains) |  | 3 | 807 |
 | [ohmyzsh/ohmyzsh](https://github.com/ohmyzsh/ohmyzsh) | 🙃 A delightful, community-driven framework for managing your zsh configuration. Built by 2,600+ contributors, with hundreds of plugins (git, rails, laravel, node, python, docker, kubectl, aws, and more), themes to spice up your terminal, and automatic updates to keep your command line feeling like home. | 2 | 191165 |
 | [nextlevelbuilder/goclaw](https://github.com/nextlevelbuilder/goclaw) | GoClaw - GoClaw is OpenClaw rebuilt in Go — with multi-tenant isolation, 5-layer security, and native concurrency. Deploy AI agent teams at scale without compromising on safety. | 2 | 3730 |
-| [tiennm99dev/toantot](https://github.com/tiennm99dev/toantot) | ToánTốt — Toán tương tác cho học sinh lớp 1-12 theo sách Kết nối tri thức với cuộc sống | 2 | 0 |
+| [tiennm99/toantot](https://github.com/tiennm99/toantot) | ToánTốt — Toán tương tác cho học sinh lớp 1-12 theo sách Kết nối tri thức với cuộc sống | 2 | 0 |
 | [bkfcduchoa/bkfcduchoa.github.io](https://github.com/bkfcduchoa/bkfcduchoa.github.io) |  | 2 | 0 |
-| [tiennm99dev/pikachu](https://github.com/tiennm99dev/pikachu) | Pikachu tile-matching puzzle game built with Phaser 3 and Next.js | 2 | 0 |
-| [tiennm99dev/rubik](https://github.com/tiennm99dev/rubik) | Interactive 3x3 Rubik's cube in the browser — drag faces, scramble, timer, undo. Three.js + Svelte 5 + Vite. | 2 | 0 |
+| [mt2c/pikachu](https://github.com/mt2c/pikachu) | Pikachu tile-matching puzzle game built with Phaser 3 and Next.js | 2 | 0 |
+| [mtstd/rubik](https://github.com/mtstd/rubik) | Interactive 3x3 Rubik's cube in the browser — drag faces, scramble, timer, undo. Three.js + Svelte 5 + Vite. | 2 | 0 |
 | [old-free-domains/register](https://github.com/old-free-domains/register) | Free subdomains for personal sites, open-source projects, and more. | 2 | 608 |
 | [ripienaar/free-for-dev](https://github.com/ripienaar/free-for-dev) | A list of SaaS, PaaS and IaaS offerings that have free tiers of interest to devops and infradev | 1 | 145428 |
 | [gohugoio/hugo](https://github.com/gohugoio/hugo) | The world’s fastest framework for building websites. | 1 | 90704 |
@@ -120,24 +120,24 @@ Các dự án của người khác đã chấp nhận pull request của mình.
 | [kaitranntt/ccs](https://github.com/kaitranntt/ccs) | Switch between Claude accounts, Gemini, Copilot, OpenRouter (300+ models) via CLIProxyAPI OAuth proxy. Visual dashboard, remote proxy support, WebSearch fallback. Zero-config to production-ready. | 1 | 2915 |
 | [redis/RedisInsight](https://github.com/redis/RedisInsight) | Redis GUI by Redis | 1 | 8966 |
 | [sirmalloc/ccstatusline](https://github.com/sirmalloc/ccstatusline) | 🚀 Beautiful highly customizable statusline for Claude Code CLI with powerline support, themes, and more. | 1 | 13783 |
-| [tiennm99dev/nntv](https://github.com/tiennm99dev/nntv) | Night Ninja: Twilight Voyage — turn-based stealth puzzle. Ninja rabbit rescues carrot princess from veggie guards. | 1 | 0 |
+| [mtstd/night-ninja-twilight-voyage](https://github.com/mtstd/night-ninja-twilight-voyage) | Night Ninja: Twilight Voyage — turn-based stealth puzzle. Ninja rabbit rescues carrot princess from veggie guards. | 1 | 0 |
 | [ngamtheproject/ngamtheproject.github.io](https://github.com/ngamtheproject/ngamtheproject.github.io) | Website for Ngăm - a charity organization founded by high school students. | 1 | 0 |
 | [survival2d/server](https://github.com/survival2d/server) |  | 1 | 0 |
 | [dhyeythumar/awesome-readme-tools](https://github.com/dhyeythumar/awesome-readme-tools) | A curated list of awesome readme tools. ✌ | 1 | 281 |
 | [youngmonkeys/ezyfox-server-js-client](https://github.com/youngmonkeys/ezyfox-server-js-client) | ezyfox server javascript client | 1 | 3 |
-| [tiennm99dev/tintuong](https://github.com/tiennm99dev/tintuong) | TinTưởng: learn data structures and algorithms by stepping through them in the browser | 1 | 0 |
+| [tiennm99/tintuong](https://github.com/tiennm99/tintuong) | TinTưởng: learn data structures and algorithms by stepping through them in the browser | 1 | 0 |
 | [Bogdanp/awesome-advent-of-code](https://github.com/Bogdanp/awesome-advent-of-code) | A collection of awesome resources related to the yearly Advent of Code challenge. | 1 | 3238 |
 | [onyx-dot-app/documentation](https://github.com/onyx-dot-app/documentation) | Documentation for the Onyx Software | 1 | 34 |
 | [projectlombok/lombok](https://github.com/projectlombok/lombok) | Very spicy additions to the Java programming language. | 1 | 13480 |
 | [tienthieusac/tienthieusac.github.io](https://github.com/tienthieusac/tienthieusac.github.io) | Single static page that sends Tiên Thiếu Sắc readers to its Facebook page, deployed to six static hosts | 1 | 0 |
-| [tiennm99dev/artemis-demo-agent](https://github.com/tiennm99dev/artemis-demo-agent) | Vietnamese VNG hackathon demo agent for lost-and-found matching and an internal marketplace | 1 | 0 |
-| [tiennm99dev/sepay-playground](https://github.com/tiennm99dev/sepay-playground) | Playground for trying SePay payment gateway integration — Vietnamese VietQR + webhook flow | 1 | 0 |
-| [tiennm99dev/bsk](https://github.com/tiennm99dev/bsk) | Educational Next.js rewrite of a Vietnamese clinic management system with Supabase and Upstash | 1 | 0 |
-| [tiennm99dev/payos-playground](https://github.com/tiennm99dev/payos-playground) | Playground for trying PayOS payment gateway integration — Vietnamese fintech checkout link + webhook flow | 1 | 0 |
+| [tiennm99/artemis-demo-agent](https://github.com/tiennm99/artemis-demo-agent) | Vietnamese VNG hackathon demo agent for lost-and-found matching and an internal marketplace | 1 | 0 |
+| [tiennm99/sepay-playground](https://github.com/tiennm99/sepay-playground) | Playground for trying SePay payment gateway integration — Vietnamese VietQR + webhook flow | 1 | 0 |
+| [tiennm99/bsk](https://github.com/tiennm99/bsk) | Educational Next.js rewrite of a Vietnamese clinic management system with Supabase and Upstash | 1 | 0 |
+| [tiennm99/payos-playground](https://github.com/tiennm99/payos-playground) | Playground for trying PayOS payment gateway integration — Vietnamese fintech checkout link + webhook flow | 1 | 0 |
 | [HugoBlox/kit](https://github.com/HugoBlox/kit) | 🧱 Describe your site, AI builds it, you own it as Markdown. Snap together Tailwind blocks like Lego — landing pages, blogs, portfolios, docs & more. No AI slop. Free to deploy anywhere 👇 | 1 | 9822 |
 | [tkowalcz/tjahzi](https://github.com/tkowalcz/tjahzi) | Java clients, log4j2 and logback appenders for Grafana Loki | 1 | 140 |
-| [tiennm99dev/guess-the-pass](https://github.com/tiennm99dev/guess-the-pass) | Telegram bot game where players guess a secret password, written in Go | 1 | 0 |
-| [tiennm99dev/chudaibi](https://github.com/tiennm99dev/chudaibi) | Chú đại bi, từ bộ Kinh Nhật Tụng của chùa Hoằng Pháp | 1 | 0 |
+| [tiennm99/guess-the-pass](https://github.com/tiennm99/guess-the-pass) | Telegram bot game where players guess a secret password, written in Go | 1 | 0 |
+| [tiennm99/chudaibi](https://github.com/tiennm99/chudaibi) | Chú đại bi, từ bộ Kinh Nhật Tụng của chùa Hoằng Pháp | 1 | 0 |
 | [upsetdev/thedev.id](https://github.com/upsetdev/thedev.id) | Identity for developers on the web. | 1 | 1848 |
 | [is-amazing/register](https://github.com/is-amazing/register) | Register your is-amaz.ing project domain here! | 1 | 150 |
 | [DavidNiessen/SimpleGuicePlugin](https://github.com/DavidNiessen/SimpleGuicePlugin) | An example for dependency injection (Google Guice) in a Spigot plugin | 1 | 2 |
