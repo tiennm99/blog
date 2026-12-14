@@ -2,8 +2,8 @@ name: Update projects list
 
 on:
   schedule:
-    # 00:00 Asia/Saigon (UTC+7) = 17:00 UTC
-    - cron: "0 17 * * *"
+    # Daily at 00:00 UTC (07:00 Asia/Saigon).
+    - cron: "0 0 * * *"
   workflow_dispatch:
 
 permissions:
