@@ -7,7 +7,7 @@ description: 'Translate Hugo blog posts and newsletters from Vietnamese (index.v
 
 Japanese is the site language `ja` in `config/_default/languages.yml`. Run the whole [mt-translate-post](../mt-translate-post/SKILL.md) workflow with `--lang ja`: it owns the steps, the verbatim rules, the checks and the report. This file adds only what is specific to Japanese. Translate from the Vietnamese source, never from the English file.
 
-Japanese is translated on request only: `pending` means `stale` entries, and a missing post is translated only when the user names it.
+Released newsletters always have a Japanese version, which `mt-finalize` creates. Any other post is translated only on request: `pending` means `stale` entries, and a missing post is translated only when the user names it.
 
 ## Fixed forms
 
@@ -16,6 +16,9 @@ Japanese is translated on request only: `pending` means `stale` entries, and a m
 | `*Mời bạn thưởng thức Newsletter #N.*` | `*Newsletter #N をお楽しみください。*` |
 | `**Hình ảnh:**` | `**画像：**` (`**動画：**`, `**ドキュメント：**`, `**記事：**` likewise) |
 | `**Đánh giá:** *…*` | `**評価：** *…*` |
+| `-- *Tạo bởi <Tool> (<Model>) vào DD/MM/YYYY* --` | `-- *YYYY 年 M 月 D 日に <Tool> (<Model>) で作成* --` |
+| `; Chỉnh sửa bởi <Tool> (<Model>) vào DD/MM/YYYY` (same line) | `；YYYY 年 M 月 D 日に <Tool> (<Model>) で編集` |
+| `; Viết lại bởi <Tool> (<Model>) vào DD/MM/YYYY` (same line) | `；YYYY 年 M 月 D 日に <Tool> (<Model>) で書き直し` |
 | `*Bài viết đã được viết lại bởi <Tool> với <Model> vào ngày DD/MM/YYYY.*` | `*この記事は YYYY 年 M 月 D 日に <Tool> と <Model> で書き直されました。*` |
 | `*Bài viết đã được review và cập nhật bởi <Tool> với <Model> …*` | `*この記事は <Tool> と <Model> でレビュー・更新されました……*` |
 | `## Bonus: Vài ảnh hay ho từ [ByteByteGo](…)` | `## Bonus：[ByteByteGo](…) の面白い画像` |

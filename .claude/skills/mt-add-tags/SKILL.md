@@ -17,7 +17,7 @@ This skill analyzes Hugo blog post content and generates a relevant list of tags
 
 ### 1. Find the target post
 
-If the user specifies a post (date, path, or title), use that. If the session has been working on a pinned post (an unpublished draft from an earlier day), use that one. Otherwise, use today's post:
+If the user specifies a post (date, path, or title), use that. Otherwise resolve the target as `docs/newsletter/post-mechanics.md` §1 does: the pinned post, then the open draft newsletter, then today's post:
 ```
 content/posts/YYYY/MM/DD/index.vi.md  (today's date in Asia/Ho_Chi_Minh UTC+7)
 ```
@@ -42,18 +42,7 @@ Read the full post body. Identify:
 
 ### 4. Generate tags
 
-<!-- DISABLED: Tag normalization against existing repo tags is not yet active.
-     Existing posts do not have standardized tags, so scanning them would produce
-     inconsistent casing guidance. Re-enable this step once a tag standard is established.
-
-#### 4a. (Future) Normalize against existing tags
-
-Before generating, run:
-```bash
-node scripts/newsletter list-existing-tags
-```
-When a proposed tag matches an existing one case-insensitively, use the existing casing.
--->
+Run `node scripts/newsletter list-existing-tags` first and reuse the spelling of a tag it shows (`Go`, not `Golang`; `AI Agents`, not `AI-Agents`). Never add a second spelling of an existing tag.
 
 Produce **2-3 tags** for regular posts, **6-7 tags** for newsletter posts (title starts with "Newsletter #"). Follow these guidelines:
 
@@ -87,7 +76,7 @@ Suggested tags for "[post title]":
 Apply these tags? [Y/n]
 ```
 
-Wait for confirmation. If the user says no or wants changes, revise accordingly.
+Wait for confirmation, except when `mt-gmail-newsletter` runs this skill: it shows the tags in its own approval step. If the user says no or wants changes, revise accordingly.
 
 ### 6. Write tags to frontmatter
 
@@ -108,7 +97,7 @@ Before any git commit (the CLAUDE.md pre-commit rule), list every new or modifie
 git status --porcelain -uall -- 'content/posts/*/index.vi.md'
 ```
 
-Git's `*` matches across `/`, so this covers untracked new posts and modified ones. Check every listed post, not just one, so a batch of backfilled newsletters is covered.
+Git's `*` matches across `/`, so this covers untracked new posts and modified ones. Check every listed post, not just one, so a batch of backfilled newsletters is covered. Skip posts with `draft: true`: their tags are chosen at release.
 
 A post's tags are **minimal** when they are empty, only `AI-Assisted` and/or `Newsletter`, or below target (2-3 for regular posts, 6-7 for newsletters, `AI-Assisted` included). For each minimal post, say:
 

@@ -189,6 +189,101 @@ export async function fetchTextOk(target, timeoutMs, userAgent = "") {
   }
 }
 
+/** Newsletter click trackers: these hosts only redirect to the real page. */
+const TRACKING_LINK_RES = [
+  /^tracking\.tldrnewsletter\.com\/CL0\//,
+  /^links\.tldrnewsletter\.com\//,
+  /^link\.mail\.beehiiv\.com\//,
+  /^click\.mlsend\d*\.com\/link\//,
+  /^buttondown-\d+\.com\/c\//,
+  /^[\w-]+\.r\.[\w-]+\.awstrack\.me\/L0\//,
+  /^from\.faun\.to\/r\//,
+  /^redirect\.unzip\.dev\/c\//,
+  /^(www\.)?libhunt\.com\/ahoy\//,
+  /^programmingdigest\.net\/links\//,
+  /^golangweekly\.com\/link\//,
+  /^betterdev\.link\/links\//,
+  /^substack\.com\/redirect\//,
+];
+
+/**
+ * isTrackingLink reports a newsletter click-tracking link.
+ * @param {string} target
+ * @returns {boolean}
+ */
+export function isTrackingLink(target) {
+  let u;
+  try {
+    u = new URL(target);
+  } catch {
+    return false;
+  }
+  const key = u.host.toLowerCase() + u.pathname;
+  return TRACKING_LINK_RES.some((re) => re.test(key));
+}
+
+const ACTION_LINK_RE = /unsubscri|opt-?out|\/leave\b|(manage|update|edit)[-_]?(your[-_]?)?(subscri|preferences|profile)/i;
+
+/**
+ * isActionLink reports a mailing-list link that changes the subscription when
+ * opened. Such a link must never be requested, not even with HEAD.
+ * @param {string} target
+ * @returns {boolean}
+ */
+export function isActionLink(target) {
+  let decoded = target;
+  try {
+    decoded = decodeURIComponent(target);
+  } catch {
+    /* malformed escape — test the raw text */
+  }
+  return ACTION_LINK_RE.test(decoded);
+}
+
+/**
+ * embeddedTarget reads the destination out of trackers that carry it: percent-
+ * encoded as a path segment (TLDR's /CL0/, Amazon SES's /L0/) or in a url=
+ * parameter (LibHunt).
+ * @param {string} target
+ * @returns {string} "" when the link does not carry its destination
+ */
+export function embeddedTarget(target) {
+  const m = /\/C?L0\/(https?:?(?:%3A|%2F)[^/]+)/i.exec(target);
+  try {
+    const url = m === null ? (new URL(target).searchParams.get("url") ?? "") : decodeURIComponent(m[1]);
+    return /^https?:$/.test(new URL(url).protocol) ? url : "";
+  } catch {
+    return "";
+  }
+}
+
+/**
+ * unwrapTrackingLink returns the page a newsletter tracking link leads to.
+ * Other URLs come back unchanged; so does a tracker that cannot be resolved,
+ * which the caller detects with isTrackingLink.
+ * @param {string} target
+ * @returns {Promise<string>}
+ */
+export async function unwrapTrackingLink(target) {
+  let current = target;
+  // A tracker may point at another tracker, so allow a few hops.
+  for (let hop = 0; hop < 4 && isTrackingLink(current) && !isActionLink(current); hop++) {
+    let next = embeddedTarget(current);
+    if (next === "") {
+      try {
+        const res = await fetch(current, { redirect: "follow", signal: AbortSignal.timeout(15_000) });
+        await res.body?.cancel();
+        next = res.url;
+      } catch {
+        return current;
+      }
+    }
+    if (next === "" || next === current) return current;
+    current = next;
+  }
+  return current;
+}
+
 /**
  * checkAccessibility HEADs the URL and returns the final HTTP status code as a
  * string, or "000" on network error / timeout.

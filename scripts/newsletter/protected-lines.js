@@ -4,11 +4,12 @@
 // holds every one of them in the original order.
 // Usage: node scripts/newsletter protected-lines <path/to/index.md> [--against <snapshot.json>]
 // Outputs: JSON { post, newsletter, newsletter_post, note?, lines, candidates }
-//          with --against: JSON { post, ok, missing } — exit 1 when missing is non-empty
+//          with --against: JSON { post, ok, missing, notes } — exit 1 when a line is
+//          missing or the post holds more than one provenance note
 
 import { readFileSync } from "node:fs";
 import { printJson } from "./json-out.js";
-import { NEWSLETTER_NUM_RE } from "./find-newsletter-number.js";
+import { newsletterNumber } from "./find-newsletter-number.js";
 
 const FENCE_RE = /^---\s*$/;
 const NEWSLETTER_CATEGORY_RE = /^categories:.*\bNewsletter\b/;
@@ -35,7 +36,9 @@ const SUBSECTION_RE = /^\*\*(Images|Videos|Documents):\*\*$/;
 // say "của mình" when paraphrasing — so the caller decides, not this script.
 const FIRST_PERSON_RE = /(^|[^\p{L}])(mình|MiTi)([^\p{L}]|$)/iu;
 // Machine-written provenance notes, replaced on every rewrite instead of kept.
-const NOTE_RE = /^\*Bài viết đã được (tạo|review và cập nhật|viết lại) bởi .*\*$/;
+// The short "-- *Tạo bởi …; Viết lại bởi …* --" line is the current form; the
+// long sentences are on older posts.
+const NOTE_RE = /^(\*Bài viết đã được (tạo|review và cập nhật|viết lại) bởi .*\*|-- \*(Tạo|Viết lại|Chỉnh sửa) bởi .*\* --)$/;
 
 /**
  * @typedef {{line: number, kind: string, text: string}} Protected
@@ -129,6 +132,15 @@ export function classifyPost(content) {
 }
 
 /**
+ * countNotes counts provenance notes; a finished post holds at most one.
+ * @param {string} content
+ * @returns {number}
+ */
+export function countNotes(content) {
+  return content.split("\n").filter((row) => NOTE_RE.test(row.trim())).length;
+}
+
+/**
  * sameCodeLine accepts a code line re-indented as a whole block: the row must
  * end with the stored fence-relative text and differ only by leading space.
  * @param {string} row
@@ -207,16 +219,17 @@ export async function runProtectedLines(args) {
       process.exit(1);
     }
     const missing = findMissing(content, snapshot.lines ?? []);
-    printJson({ post: path, ok: missing.length === 0, missing });
-    if (missing.length > 0) process.exit(1);
+    const notes = countNotes(content);
+    const ok = missing.length === 0 && notes <= 1;
+    printJson({ post: path, ok, missing, notes });
+    if (!ok) process.exit(1);
     return;
   }
 
   const { newsletterPost, note, lines, candidates } = classifyPost(content);
-  const m = NEWSLETTER_NUM_RE.exec(content);
   printJson({
     post: path,
-    newsletter: m === null ? 0 : Number.parseInt(m[1], 10),
+    newsletter: newsletterNumber(content),
     newsletter_post: newsletterPost,
     ...(note === "" ? {} : { note }),
     lines,

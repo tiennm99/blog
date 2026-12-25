@@ -7,7 +7,7 @@ description: 'Translate Hugo blog posts and newsletters from Vietnamese (index.v
 
 Chinese is the site language `zh` (Simplified, `zh-CN`) in `config/_default/languages.yml`. Run the whole [mt-translate-post](../mt-translate-post/SKILL.md) workflow with `--lang zh`: it owns the steps, the verbatim rules, the checks and the report. This file adds only what is specific to Chinese. Translate from the Vietnamese source, never from the English file.
 
-Chinese is translated on request only: `pending` means `stale` entries, and a missing post is translated only when the user names it.
+Released newsletters always have a Chinese version, which `mt-finalize` creates. Any other post is translated only on request: `pending` means `stale` entries, and a missing post is translated only when the user names it.
 
 ## Fixed forms
 
@@ -16,6 +16,9 @@ Chinese is translated on request only: `pending` means `stale` entries, and a mi
 | `*Mời bạn thưởng thức Newsletter #N.*` | `*欢迎阅读 Newsletter #N。*` |
 | `**Hình ảnh:**` | `**图片：**` (`**视频：**`, `**文档：**`, `**文章：**` likewise) |
 | `**Đánh giá:** *…*` | `**评价：** *…*` |
+| `-- *Tạo bởi <Tool> (<Model>) vào DD/MM/YYYY* --` | `-- *由 <Tool> (<Model>) 于 YYYY 年 M 月 D 日创建* --` |
+| `; Chỉnh sửa bởi <Tool> (<Model>) vào DD/MM/YYYY` (same line) | `；由 <Tool> (<Model>) 于 YYYY 年 M 月 D 日编辑` |
+| `; Viết lại bởi <Tool> (<Model>) vào DD/MM/YYYY` (same line) | `；由 <Tool> (<Model>) 于 YYYY 年 M 月 D 日重写` |
 | `*Bài viết đã được viết lại bởi <Tool> với <Model> vào ngày DD/MM/YYYY.*` | `*本文由 <Tool> 使用 <Model> 于 YYYY 年 M 月 D 日重写。*` |
 | `*Bài viết đã được review và cập nhật bởi <Tool> với <Model> …*` | `*本文由 <Tool> 使用 <Model> 审阅并更新……*` |
 | `## Bonus: Vài ảnh hay ho từ [ByteByteGo](…)` | `## Bonus：来自 [ByteByteGo](…) 的一些有趣图片` |

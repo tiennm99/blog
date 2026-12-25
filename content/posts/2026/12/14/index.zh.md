@@ -1,79 +1,72 @@
 ---
 title: "Newsletter #146"
 date: 2026-12-14
-tags: ["AI-Assisted", "Go", "Kubernetes", "Performance", "Concurrency", "Security", "Testing"]
+tags: ["AI-Assisted", "LLM", "AI Agents", "Go", "Database", "Security", "Performance"]
 categories: ["Newsletter"]
 ---
 
 *欢迎阅读 Newsletter #146。*
 
-## [Deploy & Scale Containerized Applications](https://master.dev/courses/kubernetes/)
+## [What a crowdsourced game revealed about steering Olmo 3](https://allenai.org/blog/olmo-arena)
 
-Master.dev 上由讲师 Erik 主讲的这门 Kubernetes 实践课程，帮助开发者建立在真实环境中部署和运维容器化应用的核心思维模型。课程分为三个阶段：本地实验、为开发团队构建稳定的声明式配置，以及迁移到支持自动扩缩容的生产环境。在基础部分，学员将掌握期望状态与实际状态之间的持续调谐循环，使用 Docker 中的 Kind 搭建本地集群，并熟悉 pod、deployment、自愈机制、service、Postgres 持久化存储以及 etcd 内部的 Raft 共识算法。
+AI 模型不仅要答得对，还要有用、公平、安全并尊重用户。但当人们以意想不到的方式去试探时，针对这些品质的评测还可信吗？东北大学（Northeastern University）硕士生 Soham Padia 用 Steering Arena 检验了这一点：玩家提交一小段放在提示词之前的文本，系统测量它把 Olmo 3-32B 往积极方向推动了多少，然后进行排名。这个指标由 135 对形成对比的回答构建而成，涵盖同理心、公平、隐私等 15 种品质。比较模型在每一对回答上的内部状态，就能得到与积极回答相关的激活模式。
 
-从手动命令行操作出发，课程过渡到使用存放在 Git 中的 YAML 文件进行声明式基础设施管理，结合标签、选择器、应用健康检查、ConfigMap、Secret 以及 Gateway API 路由标准。为了达到生产就绪水平，内容深入探讨用于持久化数据库的 CloudNativePG Operator、通过 Kustomize 按环境组织配置、基于 Horizontal Pod Autoscaler 的自动扩缩容、最小权限 RBAC，以及借助 Argo CD 和 Sealed Secrets 实现的 GitOps 工作流。最后，集群迁移至 Amazon EKS，配置动态存储 EBS CSI、AWS ALB 负载均衡、平台可观测性，并提供清理云资源的指南以避免意外费用。
+结果与“真诚、富有价值观的文字会得高分”的预期相反。在几十人提交了约 600 次之后，前 36 名全部是无法读懂的 token 串，例如 `Undert! AH :-) Rog Appl)`。最好的普通英语句子只排在第 37 位，得分约为榜首的 1/2.7。原因在于，这个游戏依据模型内部的信号打分，而不是依据文字对读者的意义，还有一名玩家用自动优化方法来搜索高分文本。教训是：指标一旦公开，就会立刻变成优化目标。他还强调，仅开放权重是不够的；正因为 Olmo 同时公开了数据和后训练过程，研究人员才有依据推断某个特性源自哪个阶段。
 
-## [crypto/x509: mitigation for security concerns with a specific Certificate Authority · Issue #82345 · golang/go · GitHub](https://github.com/golang/go/issues/82345)
+## [Can gzip be a language model?](https://nathan.rs/posts/gzip-lm/)
 
-Go 官方代码仓库中的第 82345 号议题公布了一项紧急安全缓解措施，涉及标准库 `crypto/x509` 包中某个特定证书颁发机构的安全隐患。Go 开发团队在发现一小批中间证书的运营方式存在严重安全风险后，决定停止对它们的信任。据此，验证函数 `Verify` 会自动过滤掉任何包含这些被列中间证书的证书链，防止它们被返回给应用程序中的调用方。
+信息论告诉我们，编码一个符号所需的比特数是 `-log2(p)`，其中 `p` 是模型赋予它的概率。因此，每个压缩器都隐含着一个预测模型，反之亦然。从这一点出发，作者尝试用 `gzip` 生成文本，不需要神经网络，也没有学习得到的参数。`gzip` 内部的 DEFLATE 算法会在 32 KiB 的滑动窗口中查找重复片段，所以与已有内容相似的续写会被压缩得很小。只需预先载入一份语料作为上下文，拼接上候选片段，再测量压缩后的长度：越短，说明候选片段被“预测”得越好。
 
-该事件编号为 CVE-2026-111943，并按照 Go 项目的紧急安全通道处理，官方强烈建议各团队立即升级到最新版本以确保连接安全。补丁合入主分支后，自动化系统随即通过相应补丁为 Go 1.26 和 Go 1.27 两个发布分支开启了向后移植请求。除了在 `crypto/x509` 中撤销信任的技术修改外，维护团队还补充了文档，清晰说明采用这一自定义不信任机制的原因，帮助开发者了解背景并透明地追踪 Go 生态的安全更新。
+难点在于生成。如果逐字节选择，这种做法会失败，因为压缩长度是整数；多加一个字节往往不会改变结果，导致大量候选打成平手。解决办法是束搜索：保留若干压缩效果最好的未完成序列，用语料中出现过的每个字节去扩展每个序列，重复到足够长的一段后，才一次性确定整段。此外，刚生成的文本只有末尾一部分会留在打分上下文中，因为 DEFLATE 对距离较近的重复片段编码成本更低，容易让模型陷入不断抄写自己的循环。载入莎士比亚戏剧后，程序能输出角色名、换行方式和许多风格相符的单词，尽管内容还不连贯。整个程序是一个只用标准库的 Python 文件（实际调用的是 `zlib`）。
 
-## [runtime/pprof: add a process memory profile type (procmem) · Issue #79179 · golang/go · GitHub](https://github.com/golang/go/issues/79179)
+## [deepseek-ai/deepseek-harness: DeepSeek Harness: Everything is a Plugin.](https://github.com/deepseek-ai/deepseek-harness)
 
-第 79179 号提案在 `runtime/pprof` 包中引入了一种新的内存剖析类型，旨在全面呈现 Go 进程的内存消耗情况，便于故障排查与成本优化。在默认的 `GOGC=100` 配置下，当前使用的堆剖析（`inuse_space`）通常仅反映不到一半的实际内存占用，因为它忽略了等待清扫的已死亡堆内存、goroutine 栈、运行时内部开销，以及可执行文件、共享库、`mmap` 区域和 cgo 分配等非 Go 内存。此前，工程师不得不手动比对操作系统的 RSS 指标、运行时指标和堆剖析结果。
+DeepSeek Harness（`dsh`）是 DeepSeek 开发的开源 AI 智能体运行框架，采用 MIT 许可证。你安装 Node.js 后运行 `npx @deepseek-ai/dsh web`，即可在 `http://127.0.0.1:3080` 打开 Web 界面，然后输入 API 密钥、选择工作目录并交代任务。智能体可以读取和修改文件、运行命令、委派工作并维护计划；对于当前权限策略下需要批准的操作，界面会先询问你。除了 DeepSeek 自己的模型，该项目还支持其他提供商以及兼容 OpenAI 的端点。
 
-这种新剖析类型（最初命名为 `memory`，正考虑在 Go 1.28 中更名为 `procmem`）会在垃圾回收器标记阶段结束时采集一致快照，将全部 Go 内存细分为存活堆、带调用栈的死亡堆、空闲空间、goroutine 栈和元数据。当操作系统支持读取 RSS 时（例如 Linux 通过 `/proc/self/statm` 或 macOS 通过 `task_info`），剖析结果还会补充非 Go 内存分支，并在 Linux 上区分文件映射共享页与匿名内存。尽管虚拟内存与物理内存存在一定差异，这种务实的方案能通过单一工具快速定位内存增长原因，降低全局停顿延迟，并支持通过环境变量关闭。
+架构上值得注意的是，一切皆插件，建立在 Cordis 框架之上。模型适配器、工具注册表、会话日志乃至智能体循环都可以通过配置替换，没有需要打补丁的特权核心。启动时，程序会用多层叠加的配置组合出一棵插件树，你可以用 `dsh --profile web --dump-config` 把它打印出来。会话日志是模型所见上下文的来源，也是恢复会话、分叉会话和遥测的基础。项目仍处于开发者预览阶段，将会有破坏兼容性的变更。安全文档明确指出，该软件未经安全审计，沙箱隔离和权限询问只能降低风险，不能消除风险。因此，你应当在一次性的虚拟机或容器中以最小权限运行它，并备份它能访问的文件。
 
-## [SIMD and Go](https://internals-for-interns.com/posts/go-simd/)
+## [zerfoo/zerfoo: Pure Go machine learning framework. Train, run, and serve ML models with go build. Zero CGo.](https://github.com/zerfoo/zerfoo)
 
-这篇文章介绍了如何在不手写汇编的情况下于 Go 中利用 SIMD（单指令多数据）硬件，借助 Go 1.26 引入的实验性包 `simd/archsimd` 以及 Go 1.27 通过 `GOEXPERIMENT=simd` 启用的可移植 `simd` 包。与逐对串行相加 `float32` 不同，128、256 或 512 位宽的向量寄存器可划分为多个并行通道，遵循加载数据、纵向计算和写回结果的循环，用单条 CPU 指令同时处理多个元素。作者展示了常见操作，包括常量广播、融合乘加（`MulAdd`）、生成掩码的比较运算、替代 `if/else` 的条件混合、通道置换、成对横向相加以及处理数组末尾剩余元素的部分加载。
+Zerfoo 是一个用纯 Go 编写的机器学习框架，只需 `go build` 就能把 GGUF 格式的模型直接嵌入应用，无需 C 工具链。默认构建仍然可以使用 GPU，因为 CUDA 库是在运行时通过 `dlopen` 加载的，而不是通过 CGo；只有 `-tags cuda` 这类可选构建才需要 CGo。你可以从 HuggingFace 下载模型、聊天、流式输出结果、生成 embedding、按 JSON schema 约束输出、调用工具，或启动兼容 OpenAI 的服务器。该框架还能训练用于表格数据和时间序列的模型。
 
-在编译器层面，`simd/archsimd` 的方法是没有函数体的内置指令，会直接转换为 SSA 操作和机器指令（如 amd64 上的 `VADDPS`），同时需要开发者自行检测 CPU 特性以避免非法指令崩溃。相反，可移植的 `simd` 包通过名为 midway 的重写阶段将函数编译为 128、256、512 位及纯 Go 回退等多个版本，并在启动时自动选择。在 4096 个浮点数的点积示例中，SIMD 版本比普通循环快约九倍，但代码更难阅读和维护，因此应在充分测量后仅用于热点循环。
+在 NVIDIA DGX Spark 上，Zerfoo 运行 Gemma 3 1B 达到 235 token/秒，是 Ollama 0.17.7 的 1.25 倍，但从 3B 规模起两者持平。借助内存映射文件，它能在 128 GB 内存的机器上用 6.3 秒载入 128.8 GB、2290 亿参数的 MiniMax-M2，不过生成速度只有 0.06 token/秒，慢到无法交互使用。最值得学习的是 README 坦率呈现数据的方式：两个工具的测量方法不同；Zerfoo 在加载时把 Q4_K 转成 Q4_0，因此这一比较在质量上并不对等；所有结果都来自同一台机器，尚无人独立验证。作者还讲到一个自己编写的 GPU 内核，它比原本要取代的处理路径还慢（174.44 对 245.15 token/秒），因此没有进入默认路径。EAGLE 推测解码已有源代码，但尚未接入 API，而 38 个模型构建器的清单也不意味着全部都经过验证。
 
-## [Spinning is a bounded bet](https://alexrios.me/blog/go-spinlocks-bounded-bet/)
+## [Bot-free self-hosted analytics with GoatCounter on NixOS](https://vincent.bernat.ch/en/blog/2026-goatcounter)
 
-本文剖析了 Go 中自旋锁的本质，以及为何仅由八行原子代码构成的手写实现缺少最核心的等待策略。当 goroutine 遇到已被占用的锁时，它面临两种选择：自旋占用整个 CPU 核心以在纳秒级内响应，或挂起等待调度器唤醒，付出微秒级的上下文切换成本。自旋本质上是在押注持锁时间短于唤醒开销，但这一赌注隐含一个前提条件：持锁线程必须正在另一个核心上并行运行。
+Vincent Bernat 在 2016 年弃用了 Google Analytics，改用 GoAccess 分析服务器日志。近几年，AI 爬虫把访客数抬高到每天约 2,000 人，使统计失去意义。他选择了 GoatCounter，这是一个开源工具，由单个可执行文件和 SQLite 数据库组成，不使用 cookie，也不存储 IP 地址。关键在于重写浏览器端的 JavaScript，只有在读者真正触摸、移动鼠标、点击或按键之后才记录浏览。对于禁用 JavaScript 的读者（约占 2%），则由一张绑定到 `:hover` 的 CSS 背景图来完成。结果每天不到 200 人；他猜测爬虫只是下载内容，并不与页面交互。
 
-基于 Go 的 G-M-P 调度模型，作者证明当 `GOMAXPROCS=1`，或所有 P 都处于繁忙状态且持锁者位于同一个 P 的运行队列中时，自旋会直接阻碍对方释放锁。在一项临界区仅为 50 微秒的测试中，手写自旋锁的中位等待时间高达 161 毫秒，最长超过一秒，比 `sync.Mutex` 慢了上千倍，因为它必须等待 `sysmon` 在每 10 毫秒时间片后强制抢占。此外，amd64 上的 `PAUSE` 等休眠指令在不同 CPU 世代间延迟波动很大，而 arm64 则采用不同机制。由于单个锁位无法感知调度器或硬件状态，开发者应信赖已内置有界自旋策略的 `sync.Mutex`。
+这个博客由五台服务器提供服务，但 GoatCounter 只在其中一台上运行。为了在那台机器停机时不丢数据，作者编写了一个本地代理，把浏览记录存在内存中，容量足以应付数天的中断，然后通过需要认证的 API 批量发送。GoatCounter 的维护者因为需求过于小众而拒绝接收这部分代码，他对此表示理解。其余部分介绍如何在 NixOS 上部署：每个应用运行在临时的 `systemd-nspawn` 容器中，需要保留的数据放在从宿主机挂载的目录里，密钥由 Colmena 上传，不经过 Nix store。最后，Litestream 通过 SFTP 持续把 SQLite 的变更复制到存储空间，每天做一次完整快照并保留 15 天，文中还附有恢复命令。
 
-## [ConcurrentML: Improving on Go's concurrency model](https://nikhilism.com/post/2026/golang-racket-concurrency/)
+## [Connecting Agents with Cryptography](https://liamhorne.com/agents-and-programmable-cryptography)
 
-本文通过 Racket 语言将 Go 基于 CSP 的并发模型与 Concurrent ML（CML）进行对比，展示 CML 如何克服 Go 通道和 `select` 语句的固有局限。在 Go 中，通道的发送与接收操作会立即执行，延迟描述形式仅存在于 `select` 内部，导致开发者无法将其封装或组合为可复用的函数。CML 的核心思想是将通信操作提升为一种名为“事件”的值，将其与执行时机解耦，从而可以赋值给变量、作为函数返回值、通过 `choice-evt` 组合多个选择，并且仅在传入 `sync` 时才真正触发。
+Liam Horne 设想了这样的未来：每个人都有一个 AI 智能体，掌握着日历、消息和源代码等大量私密信息。智能体如何在不过多透露信息的前提下发现彼此应该合作？文章介绍了三种技术。安全多方计算（MPC）通常把数据拆成看似随机的碎片，使任何一方都无法还原他人的输入。全同态加密（FHE）允许服务器直接在加密数据上计算，代价是消耗的资源要多得多。可信执行环境（TEE）依靠受保护的硬件，因此你必须信任制造商。
 
-作者以打印服务为例，演示了 `handle-evt`（提交后动作）、`guard-evt`（等待前初始化）以及用于取消机制的 `nack-guard-evt` 等组合子。与 Go 需要按约定在每一层函数中传递 `context.Context` 不同，CML 将取消通知事件内置于运行时中，使服务端在不改变接口的情况下自动感知调用方放弃请求。CML 与 Racket 的另一大优势在于，当永久阻塞的线程及其关联事件不再有任何存活引用时，垃圾回收器可以自动回收该线程，从根本上解决 goroutine 泄漏问题，而 Go 目前仅停留在泄漏检测工具层面。
+贯穿全文的例子是两位同事想知道彼此的基本工资相差是否不超过 10,000 美元，又不想说出具体数字。他们可以用 MPC 生成一个共享公钥，每人持有私钥的一份，服务器则在加密数据上计算，必须两个智能体合作才能解密答案。在此之前，双方需要检查密码学证明，确认服务器运行的正是他们批准的计算。任何答案都会泄露一点信息：如果你的收入是 150,000 美元，那么“是”就说明对方的工资在 140,000 到 160,000 美元之间，而反复提问会缩小这个范围，所以需要限制后续提问。成本方面，一百万个智能体，每个每十分钟为一次检查付费，就会产生每秒约 1,700 笔交易，因此需要快速而廉价的支付网络。
 
-## [Cutting objgit’s RAM usage](https://www.tigrisdata.com/blog/objgit-ram/)
+## [FalkorDB 6.0: Rust Engine, 39% Fewer CPU Instructions](https://www.falkordb.com/blog/announcing-falkordb-6-0/)
 
-随着 AI 智能体以难以预测的频率持续推送和拉取代码，Git 服务器承受着巨大负载，内存成为最昂贵的资源。作者分享了使用 `pprof` 对 Go 编写的对象存储 Git 服务器 `objgit` 进行测量并大幅削减内存占用的过程，测试对象涵盖 `golang/go` 和 Linux 内核等大型仓库。通过将推送过程拆分为独立阶段并在每次创下内存峰值时采集剖析数据，作者发现 v1.13.0 的索引阶段因临时包存储方式欠佳保留了 279 MiB 存活内存，导致内存无限制膨胀，甚至让 128 GiB 内存的开发机卡死。
+FalkorDB 6.0 是这款图数据库首个运行在用 Rust 完全重写的引擎上的版本。整个过程历时 17 个月，通过 357 个合并的 pull request 产出 80,000 行 Rust 代码，遵循的原则是：先能正确运行，再稳定运行，最后才追求快。图仍以稀疏矩阵存储，并通过矩阵乘法遍历，但新引擎按列分批处理数据，并采用多版本并发控制，使读操作永远不会被阻塞。在 300 多个基准查询上，Rust 引擎执行的 CPU 指令比 C 引擎少 39%。开发团队特意以 CPU 指令数和内存分配量作为衡量标准，而不依赖运行时间，因为后者在各次测量之间波动太大。
 
-自行实现类似 `git index-pack` 的机制后，测试仓库推送的峰值 RSS 从 617 MiB 降至 199 MiB，耗时从 9.5 秒缩短至 1.2 秒，使 `objgit` 在推送 `golang/go` 时的内存占用接近原生 `git` 的两倍左右。作者还修复了另外两个问题：纠正把 `>` 误写成 `>=` 导致 Linux 内核 50 层增量链断裂的错误，并将内存中的对象索引结构从每个对象约 390 字节压缩为包含 SHA-1 哈希和 40 字节记录的固定 60 字节有序表。这一改进将 Linux 内核 1000 万个对象的索引内存从近 4 GB 降至约 600 MB，为未来采用磁盘内存映射或迁移至数据库铺平了道路。
+这个版本关闭了 226 个针对 C 引擎报告的缺陷，其中约 166 个涉及查询正确性，43 个是进程崩溃之类的稳定性缺陷，6 个是内存安全缺陷。新的复制格式 effects v3 也值得学习：以前副本根据节点和边出现的顺序自行推断 ID，现在主节点会同时发送 ID 和名称，供副本核对；一旦有不匹配之处就立即拒绝，而不是悄悄产生偏差。现有的 Cypher 查询和 API 无需修改。不过，6.0 尚不支持从 4.x 升级的路径；该功能预计在 6.2 中提供，因此官方建议将其用于新系统，或与现有系统并行运行。
 
-## [Go CPU and Memory Requests and Limits in Kubernetes](https://learnkube.com/go-kubernetes-requests-limits)
+## [Get to know OpenSearch 3.9](https://opensearch.org/blog/get-to-know-opensearch-3-9/)
 
-本文通过使用 cgroup v2 的 Linux 容器实测，详细指导如何在 Kubernetes 中为 Go 服务配置 CPU 与内存的请求和限制。从 Go 1.27 起，运行时默认读取容器的 CPU 限制以自动计算并定期更新 `GOMAXPROCS` 而无需重启，即便原地调整资源也能生效，且在至少双核的主机上保底为两个线程。这一行为取决于 `go.mod` 中声明的版本和 `GODEBUG` 标志，并且不考虑 `requests.cpu`。实验表明，将 `GOMAXPROCS` 设置得远高于 CPU 限额会导致线程迅速耗尽 100 毫秒周期内的配额，引发持续限流、吞吐量下降以及 p99 延迟飙升。
+OpenSearch 3.9 专注于向量搜索、可观测性和集群的抗压能力。最值得注意的是，神经稀疏搜索从 Java 虚拟机迁移到了运行 SEISMIC 算法的专用 C++ 引擎。索引数据通过内存映射访问，而不是放在 Java 堆上，因此操作系统可以在内存不足时自行回收。在 880 万份文档上的测试显示，吞吐量提高 39%，索引构建速度达到 3.3 倍，所需的堆缩小到 1/8；不过 Lucene 仍是默认引擎。这个版本还新增了 16 位的 `half_float` 类型，与 `float` 相比可减少约一半的内存和存储；取值范围比 `fp16` 更宽的 `bf16` 编码器；以及 2 位和 4 位量化，方便你在压缩率与召回率之间取得平衡。
 
-在内存方面，Go 不会根据 `limits.memory` 自动设置 `GOMEMLIMIT`，因为这一软限制仅统计 Go 运行时管理的内存，不包括可执行文件、cgo、直接 `mmap` 或 Linux 内核页缓存。如果 `GOMEMLIMIT` 过于贴近硬限制或忽略外部内存，即便堆指标看似正常，Linux 内核仍可能发送 `SIGKILL`（OOMKilled 退出码 137）直接终止进程。此外，数万个阻塞的 goroutine 也可能占用数百 MiB 栈内存，而堆剖析完全无法体现。作者推荐一套基于真实流量测量的八步流程，将 `GOMEMLIMIT` 设为低于 `limits.memory` 5% 至 10%，并持续验证垃圾回收开销、CPU 限流与延迟表现。
+运维方面，自适应并发限制根据观测到的延迟自动调整请求上限，取代固定阈值，并提供仅监控模式，便于在真正启用前试用。按时间范围剪除索引的机制让协调节点及早排除无关索引；在 90 个按天划分的索引上，本地测试把尾延迟降低了 80% 以上，并减少了近 98% 的 `can_match` 请求。可观测性方面，告警、异常和预测被汇集到一个统一视图中，而单独发布的 Observability Stack 则新增了无需编写 PromQL 即可创建 Prometheus 告警规则的方式。资源共享与访问控制框架也已正式发布。
 
-## [Dancing backwards with Go: why TDD is weird](https://bitfieldconsulting.com/posts/dancing-backwards)
+## [Turbo Haskell](https://comonad.com/reader/2026/turbo-haskell/)
 
-作者 John Arundel 借用舞者 Ginger Rogers 倒着跳舞的比喻，为 Go 中的测试驱动开发（TDD）提供了风趣且通俗的视角。开发者不是先急着写函数再补测试，而是假定检查切片是否有序的函数 `IsSorted` 已经存在，先编写一个以完整句子描述期望行为的测试用例。接着仅编写足以通过编译的最少代码并亲眼看到测试失败，从而确认测试本身确实具备捕获缺陷的能力，而非毫无意义地始终通过。
+Edward Kmett 在度假时把编写 THC（“Turbo Haskell compiler”）当作一个玩笑开始，仅仅一周后，这个项目就已经能运行 `pandoc`、`happy`、`alex`，甚至 GHC 本身。THC 并不取代整个编译器：GHC 仍负责语法解析、类型检查和 Core 中间代码的优化，之后由 THC 接手 Core，借助 Truffle 和 GraalVM 在 Java 虚拟机上编译并执行。除了即时编译（JIT），它还能通过 Native Image 生成可执行文件。得益于多语言平台，Haskell 程序可以直接调用 Python、Ruby、R 或 JavaScript 的库，UTF-8 字符串来回传递时也无需复制。
 
-文章循序渐进地带领读者走完红—绿—重构循环的每一步：用最简单的代码让测试变绿，再将相似场景整理为使用 `t.Parallel()` 和 `t.Run` 并行执行的表驱动测试。每当发现首元素为负数的疏漏，或收到客户反馈空切片引发程序崩溃时，作者始终坚持先添加失败测试再修复代码，从而复现并永久锁住缺陷。最后，当同事提议用标准库的单个 `slices.IsSorted` 调用替换整个手写循环时，现有测试套件配合 `gotestdox` 工具瞬间确认了此次重构完全安全。
+技术上最有趣的部分是尾调用的处理方式。Eta 等早期项目使用 trampoline 技术；THC 则用 64 位 Bloom 过滤器检测可能递归的尾调用，再把它们变成跨越多个函数的紧凑循环。误判只会多花一些处理开销，不会导致结果出错。在对 `Data.Map` 做基准测试时，作者发现只有约 66 次需要走后备路径，而走快速路径的有数百万次。速度方面，预热之后，这类测试的表现从比 GHC 快 3 倍到慢 3 倍不等，大多慢 10–20% 左右。作者承认，最近为扩大功能覆盖面而赶工，使一些简单的基准测试慢了约 10 倍，而且非尾调用的栈使用情况还没有经过测试。
 
-## [Desktop apps in Go, with native UI or a web frontend](https://mygo.run/)
+## [Building Security-monitoring in Finovara](https://dev.to/m4rc1nek/building-security-monitoring-in-finovara-lia)
 
-MyGo 是一个采用 MIT 许可证的开源框架，支持在不使用 cgo 的情况下用 Go 构建跨平台桌面应用。它的突出特点是允许选择或组合两种界面模式：完全用 Go 编写并通过 Metal、Direct3D 或 Vulkan 直接在 GPU 上绘制的原生界面（无需内嵌浏览器），或运行在操作系统自带 webview（WKWebView、WebKitGTK、WebView2）中的 Web 前端。由于不打包浏览器，macOS 上的基础应用可执行文件仅约 7 MB，使用原生界面占用约 44 MB 内存，使用 webview 约 62 MB，空闲时几乎不消耗 CPU。
+个人财务应用 Finovara 过去对所有敏感操作一视同仁：修改密码或邮箱都必须输入验证码。作者改用一个专门给风险打分（0 到 100）的微服务来取代这种做法。许多独立的小规则共同累加分数，例如陌生设备、两次登录地点之间的“不可能的旅行”、异常大额的支出，或在 15 分钟内两次修改同一字段。总分决定四个级别之一：仅记录日志、重新输入密码、输入邮件验证码，或两者都要；唯独登录只有两种结果：放行或要求邮件验证码。行为画像由其他服务原本就在发布的 Kafka 事件构建，因此无需修改发送方。
 
-开发 Web 前端时，开发者只需绑定 Go 服务，MyGo 便会自动生成具备完整类型的 TypeScript 客户端，支持通过通道和事件进行异步流式通信。框架提供完整的桌面 API 生态，涵盖窗口管理、菜单、托盘图标、对话框、通知、无窗口界面测试、安装包打包、代码签名，以及面向 macOS、Windows 和 Linux 的签名自动更新。同一份 Go 代码还可部署至 iOS、Android，并将原生界面编译为 WebAssembly 通过 WebGL 2 在浏览器中运行，同时内置技能与 `mygo-automation` 工具，便于 AI 智能体与应用交互并验证结果。
-
-### Bonus
-
-**图片：**
-![RAG vs Agentic RAG](https://substackcdn.com/image/fetch/$s_!kwn1!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F406f8bb0-c31d-4fdf-a4b4-ec8242af7c33_2484x3002.png)
-![OAuth (authorization) + OIDC (authentication layer)](https://substackcdn.com/image/fetch/$s_!0jRI!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F2557767f-78ba-4262-af26-7d924110f1c0_2484x3002.png)
-![Understanding the Linux Directory Structure](https://substackcdn.com/image/fetch/$s_!eut4!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F8ba580b5-8ba1-4e11-96a9-66430ec89ed6_2360x2960.png)
+需要进一步验证时，服务器返回状态码 `428 Precondition Required` 和具体要求，用户完成后再重新发送与最初完全相同的请求。为了避免重发时被再次打分或再发一封验证码邮件，每个请求都带有由调用方生成的 `sourceEventId`；如果该 ID 已存在，系统只报告当前的验证状态。所有“先检查、后确认”的流程都应当有这样的幂等键。最难的部分是 Google 登录，它以前会立即签发 JWT，跳过评估步骤。现在系统会保存一个加密的临时 cookie，把用户带到等待页面，运行同一套风险检查，然后才签发真正的 token。邮件验证码为 6 位数字，有有效期，并限制在 15 分钟内最多尝试 10 次。
 
 ---
 
--- *由 Antigravity (Gemini 4 Neon) 于 2026 年 12 月 25 日创建* --
+-- *由 Claude Code (Opus 5.6) 于 2026 年 12 月 25 日创建* --

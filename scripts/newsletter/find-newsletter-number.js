@@ -6,8 +6,9 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { contentDir } from "./url-utils.js";
 
-/** Matches the "Newsletter #N" heading a post is numbered by. @type {RegExp} */
-export const NEWSLETTER_NUM_RE = /Newsletter\s*#(\d+)/;
+const FRONTMATTER_RE = /^---\s*\n([\s\S]*?)\n---\s*(?:\n|$)/;
+/** Matches the frontmatter title a newsletter is numbered by. */
+const NEWSLETTER_TITLE_RE = /^title:\s*["']?Newsletter\s*#(\d+)/m;
 const YEAR_DIR_RE = /^\d{4}$/;
 const TWO_DIGIT_DIR_RE = /^\d{2}$/;
 
@@ -31,7 +32,19 @@ function listDirsDesc(dir, re) {
 }
 
 /**
- * extractNewsletterNumber reads the first "Newsletter #N" in a post.
+ * newsletterNumber reads N from a post's "Newsletter #N" title. Only the title
+ * counts: other posts may mention a newsletter in their text.
+ * @param {string} content
+ * @returns {number} 0 when the post is not a numbered newsletter
+ */
+export function newsletterNumber(content) {
+  const front = FRONTMATTER_RE.exec(content);
+  const m = front === null ? null : NEWSLETTER_TITLE_RE.exec(front[1]);
+  return m === null ? 0 : Number.parseInt(m[1], 10);
+}
+
+/**
+ * extractNewsletterNumber reads the newsletter number of the post at path.
  * @param {string} path
  * @returns {number}
  */
@@ -42,10 +55,7 @@ function extractNewsletterNumber(path) {
   } catch {
     return 0;
   }
-  const m = NEWSLETTER_NUM_RE.exec(content);
-  if (m === null) return 0;
-  const n = Number.parseInt(m[1], 10);
-  return Number.isNaN(n) ? 0 : n;
+  return newsletterNumber(content);
 }
 
 /**

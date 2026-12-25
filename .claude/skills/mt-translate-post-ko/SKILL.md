@@ -7,7 +7,7 @@ description: 'Translate Hugo blog posts and newsletters from Vietnamese (index.v
 
 Korean is the site language `ko` in `config/_default/languages.yml`. Run the whole [mt-translate-post](../mt-translate-post/SKILL.md) workflow with `--lang ko`: it owns the steps, the verbatim rules, the checks and the report. This file adds only what is specific to Korean. Translate from the Vietnamese source, never from the English file.
 
-Korean is translated on request only: `pending` means `stale` entries, and a missing post is translated only when the user names it.
+Released newsletters always have a Korean version, which `mt-finalize` creates. Any other post is translated only on request: `pending` means `stale` entries, and a missing post is translated only when the user names it.
 
 ## Fixed forms
 
@@ -16,6 +16,9 @@ Korean is translated on request only: `pending` means `stale` entries, and a mis
 | `*Mời bạn thưởng thức Newsletter #N.*` | `*Newsletter #N을 즐겨 주세요.*` |
 | `**Hình ảnh:**` | `**이미지:**` (`**동영상:**`, `**문서:**`, `**글:**` likewise) |
 | `**Đánh giá:** *…*` | `**평가:** *…*` |
+| `-- *Tạo bởi <Tool> (<Model>) vào DD/MM/YYYY* --` | `-- *YYYY년 M월 D일에 <Tool> (<Model>)로 작성* --` |
+| `; Chỉnh sửa bởi <Tool> (<Model>) vào DD/MM/YYYY` (same line) | `; YYYY년 M월 D일에 <Tool> (<Model>)로 편집` |
+| `; Viết lại bởi <Tool> (<Model>) vào DD/MM/YYYY` (same line) | `; YYYY년 M월 D일에 <Tool> (<Model>)로 다시 작성` |
 | `*Bài viết đã được viết lại bởi <Tool> với <Model> vào ngày DD/MM/YYYY.*` | `*이 글은 YYYY년 M월 D일에 <Tool>과 <Model>로 다시 작성되었습니다.*` |
 | `*Bài viết đã được review và cập nhật bởi <Tool> với <Model> …*` | `*이 글은 <Tool>과 <Model>로 검토하고 업데이트했습니다…*` |
 | `## Bonus: Vài ảnh hay ho từ [ByteByteGo](…)` | `## Bonus: [ByteByteGo](…)의 흥미로운 이미지` |

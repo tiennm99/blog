@@ -1,78 +1,72 @@
 ---
 title: "Newsletter #157"
 date: 2026-12-25
-tags: ["AI-Assisted", "AI Agents", "Software Engineering", "SaaS", "Testing", "Security", "SRE"]
+tags: ["AI-Assisted", "AI Agents", "LLM", "Software Engineering", "Performance", "PostgreSQL", "Security"]
 categories: ["Newsletter"]
 ---
 
 *欢迎阅读 Newsletter #157。*
 
-## [AI handles incidents, engineers lose touch with their systems](https://www.sylvainkalache.com/blog/ai-handles-incidents-engineers-lose-touch-with-their-systems)
+## [What TLA+ can and can't check](https://buttondown.com/hillelwayne/archive/what-tla-can-and-cant-check/)
 
-Rootly AI Labs 负责人、前 LinkedIn SRE 工程师 Sylvain Kalache 警示了 AI 故障响应工具普及带来的悖论。这些工具能自动检查告警、提出假设、查询监控数据、关联近期部署并自行修复故障。然而，把日常故障全部交给 AI 会让工程师失去培养系统运行与故障直觉的机会。基于 Lisanne Bainbridge 1983 年的论文 *The Ironies of Automation*，作者预测常规故障的平均恢复时间会下降，但 AI 束手无策的复杂故障处理时间将大幅飙升，因为人类已与系统脱节。
+Claude Code 的创造者 Boris Cherny 提到 Opus 能用 TLA+ 找出并发错误之后，许多人相信形式化方法会一劳永逸地解决 AI 智能体所写软件的问题。长期教授 TLA+ 的 Hillel Wayne 认为这是无稽之谈：想要验证，首先得能表达出要验证的属性。TLA+ 用行为来描述系统，每个行为是一串状态。它擅长处理不变式（在每个状态下都成立的事）、动作属性（相邻两个状态之间的约束）和活性（好事最终会发生）。
 
-为弥补这一认知鸿沟，作者借鉴航空业的经验：尽管自动驾驶完成了大部分飞行，飞行员仍须每六个月在模拟器中训练一次。在软件行业，团队需要将故障模拟纳入值班准备流程，例如 Rootly Academy 与 Uptime Labs 合作的项目，让工程师在模拟宕机中担任故障指挥官，并在 Slack 上与由 LLM 扮演的相关方协作。作者强调，光听 AI 解释诊断过程远远不够，工程师必须在压力下亲自动手演练，才能保持应对重大故障的能力。
+TLA+ 无法直接表达的东西包括：还不能写成逻辑公式的概念、跨越两步或更多步的属性（例如删除后再撤销）、浮点运算以及真实时间。更重要的是，每个 TLA+ 属性都必须对每一个单独的行为成立。因此，我们不能说存在一种赢得游戏的方法，也不能把多个行为相互比较，例如省电模式总是比普通模式耗电更少。这类比较性的属性涵盖了许多安全要求，以及所有统计属性，例如第 95 百分位延迟。变通的技巧是有的，例如辅助变量、规约的自组合，或新的 `REACHABLE` 关键字，但它们很难想出来，而且会让模型不再像真实的系统。PRISM 之类的工具可以处理概率属性，代价是在 TLA+ 擅长的事情上表现较差。
 
-## [The bitter lesson for agent memory](https://hatchery.build/blog/the-bitter-lesson-for-agent-memory)
+## [Handling hot shards](https://planetscale.com/blog/hot-shards-hotter-tenants)
 
-Hatchery 的 Arjun Kumar 将 Richard Sutton 的 *The Bitter Lesson* 应用于 AI Agent 记忆问题。作者没有像 Mem0、Supermemory 或 Mastra 那样构建复杂的专用记忆系统来预先提取或压缩信息，而是测试了一种极简架构：在 SQLite 中保留不可变的事件日志，让 Agent 在查询时直接用 SQL 和 FTS5 检索。在 DolphinBench、LongMemEval V1、LongMemEval V2、BEAM 和 Continual Learning Bench 五大基准测试中，直接查询原始日志达到或超越了当前最优水平，且成本低数倍，例如在 DolphinBench 上以 4.73 美元取得 85.7%，而 Mem0 以 96.21 美元仅得 70.7%。
+按 `tenant_id` 分片听起来很合理，直到少数大客户占据了大部分数据和查询。PlanetScale 用 Slack 的故事来说明：最初消息和频道按工作区分片，前提是假设没有任何客户会超出最大的数据库。当出现超过 100,000 名用户的工作区，又有了跨工作区发消息的需求时，这种划分就不再合适。Slack 转向 Vitess，把消息表按频道分片，其他每张表则使用最适合自己的列。
 
-研究还表明，查询原始日志的能力随模型智能水平提升而增强，尤其是在历史记录扩展到 1000 万 token 时。值得注意的是，空闲时反思并整理 wiki 仅对中小型模型带来明显增益，而对 Opus 5.5 或 GPT-6.1 Terra 等最强模型几乎没有提升，因为它们直接从原始日志中重建上下文更准确。从信息论和主动推理视角出发，作者提出三层记忆架构：存放高频数据的 L0 热缓存、提供快速搜索线索的 L1 索引，以及作为完整真相来源的不可变 L2 事件日志。
+文章介绍了在 Neki 上的三种处理方法，Neki 是由 Vitess 维护团队打造的分片 PostgreSQL 系统。第一种是只给过载的分片增加资源，因为每个分片都是独立的 PostgreSQL 集群。第二种是声明一段非常窄的哈希键范围，把大客户隔离到单独的分片；这需要把数据复制到新的分片。这两种方法只能争取时间。第三种才能从根本上解决问题：重新审视查询模式，然后用更合适的键对有需要的表重新分片。在 Slack，消息总是按频道查询，而频道 ID 本来就在主键里，所以读取一个频道及其消息只会触及一个分片。用户表则保持原来的划分。最后的建议是不要等待完美的设计：先给今天让你头疼的表分片，其他表等需要时再处理。
 
-## [Has evaluating engineering performance changed in 2026?](https://lethain.com/eval-eng-perf-2026/)
+## [How did AMD Ryzen get 50% faster in two years?](https://lemire.me/blog/2026/09/18/how-did-amd-ryzen-get-50-faster-in-two-years/)
 
-Will Larson 分享了 Imprint 技术管理团队关于 2026 年如何评估软件工程师绩效的讨论，同时回答了在 AI 接管大量传统工作后，初级工程师该如何培养独立技术判断力的问题。随着 AI 让执行速度飙升，且绩效评估本身也容易沦为 AI 生成的空洞套话，衡量优秀工程师的标准变得更加模糊。他的团队围绕三大支柱达成共识：对齐、判断力与规模化影响力。
+针对“CPU 已经没什么变化”的说法，Daniel Lemire 比较了三款同级别的 AMD Ryzen 7 芯片，它们都有 8 个核心和 3D V-Cache：5800X3D（Zen 3，2022 年）、7800X3D（Zen 4，2023 年）和 9800X3D（Zen 5，2024 年）。在 Geekbench 6 上，单核得分从 2,016 升到 2,969，即快了 47%；多核得分从 11,832 升到 18,751，即快了 58%。时钟频率解释不了这样的提升，因为最高频率只从 4.5 GHz 升到 5.2 GHz，约 15%。
 
-在对齐方面，方向偏离的高速执行会伤害整个团队；初级工程师应主动拟定优先级清单并征求反馈，而不是被动发问。在判断力方面，作者建议通过三种方式练习：撰写 RFC 设计草稿以获取坦诚反馈、长期深耕某一领域以掌握现实边界情况，以及长期维护几个个人项目以从运维痛点中学习。最后，规模化并非加班加点，而是构建自动化机制或选择高杠杆问题，但初级工程师在夯实前两大支柱前切勿直接跳到这一步。
+答案在于晶体管数量：从大约 110 亿增加到 160 亿，增幅约 50%，而且新增的大部分用在了核心上，而不是缓存。核心变得更宽：每周期最大分派指令数从 6 增加到 8，整数运算单元从 4 个增加到 6 个，重排序缓冲区从 256 项增加到 448 项，以便更好地调度。每核心的 L2 缓存翻倍到 1 MB，L1 数据缓存从 32 KB 增加到 48 KB。在数据并行处理（SIMD）方面，Zen 5 完全是另一台机器：四个 256 位单元换成了四个 512 位单元，内存的读取和写入也相应加宽。下一步是 Zen 6，其中有 256 核的 Epyc Venice 服务器芯片和 1 GB 的 L3 缓存。
 
-## [LLMs Won’t Kill SaaS. Or Developers](https://blog.luap.info/llms-wont-kill-saas-or-developers.html)
+## [Should the agent even look that up?](https://blog.mikegchambers.com/posts/decider-gated-memory/)
 
-一家 SaaS 创业公司的 CTO Paul 反驳了 LLM 将淘汰 SaaS 软件和开发者的流行观点。他认为 LLM 只改变了人们使用软件的方式，并未改变企业为软件付费的原因。写代码从来不是核心价值：开发者的价值在于架构判断、理解上下文和承担责任，而 SaaS 的价值在于权限、安全、业务规则和审计日志等一致的结构。近期的裁员只是疫情期间过度招聘后的回调，美国软件岗位增长中仍有 71% 来自高级工程师职位。
+在 Strands 智能体框架中，使用 AWS AgentCore 长期记忆的会话管理器会对用户的每条文本消息执行语义搜索，哪怕只是一句问候。结果用固定阈值过滤，但在 Mike Chambers 用 19 条记录做的实验中，所有得分都落在 0.356 到 0.496 之间，相关与不相关的记录混在一起。他尝试使用 `strands-decider`，一个 20 亿参数的开源决策模型，它不生成文本，只返回概率，并用它设置两道关卡：是否需要查询记忆，以及哪些记录值得放进提示词。
 
-在 SaaS 方面，对话界面可以取代传统屏幕，但无法取代后端处理层，因为企业不希望 LLM 每次请求都临时编造新流程。未来的方向是由软件供应商拥有并嵌入对话中的业务微件，就像 MCP Apps 或 ChatGPT 中的 Salesforce 应用一样。按席位计费仍会延续，因为企业付费购买的是每位用户的身份与权限。作者以 Duolingo 的用户增长作为佐证，并列出四项足以证伪自己的具体条件，但目前尚未出现任何迹象。
+提问的措辞几乎决定了全部质量。对于第一道关卡，简单的问题在 20 条样本上只有 65% 的正确率；同一个问题加上明确的真假判断标准后，达到了 100%。在一段八轮的对话中，检索次数从 8 次降到 3 次，注入的记录从 147 条降到 25 条，注入的上下文减少了 85%，而回答仍然保持了质量。作者也说明了局限：总耗时几乎没有变化（29.9 秒对 29.3 秒），因为模型是远程调用的，而且阈值就是在这份数据集上调出来的。此外，两道关卡在出错时都会放行，所以系统可能悄无声息地失去全部优化；因此需要统计错误，并显示在容易看到的地方。他建议先构建查询关卡，因为它更便宜也更容易，并且始终要测量多种提问方式。
 
-## [Testing for coding agents](https://addyo.substack.com/p/testing-for-coding-agents)
+## [When code is cheap, judgement becomes the job](https://swizec.com/blog/when-code-is-cheap-judgement-becomes-the-job)
 
-Addy Osmani 指出，提升 AI 编程 Agent 能力最有效的方法是赋予它们自我验证工作成果的机制。有了自动化验证循环，Agent 就能通过失败信息自行发现并修复错误，无需人工介入，使开发者能够同时运行多个 Agent 而非逐一审查每次改动。面向 Agent 的优质检查应能通过单条命令运行、给出明确的通过或失败结果、提供有用的错误信息、保持确定性且不偶发抖动，并足够快以支持高频运行，应从类型检查、静态分析和构建开始。
+Swizec Teller 讲述了 Plasmidsaurus 的 21 人工程团队的工作方式：每周提交几百个合并请求，其中 16% 自动批准，而他自己的代码有 97% 由 AI 编写。基础是责任文化：代码怎么写都行，但谁把它发布到生产环境，谁就要保证它持续运行。在他看来，AI 最大的影响不在公司的首要目标上，而在长尾部分，也就是以前没人会优先处理的小错误和内部工具。另一面是，开始太容易，而完成依然困难，所以每天应该留出一小份预算给临时冒出来的事，对其余的则说“还不是时候”。
 
-文章剖析了各层测试的互补作用。单元测试运行快，但如果不提供明确输入输出，Agent 很容易让代码和测试同步写错。集成测试应尽量使用容器中的真实 PostgreSQL 等服务而非模拟，以捕获交互问题。端到端测试是 Agent 最难作弊的契约，前提是投入预置数据、稳定选择器和隔离环境以消除不稳定因素。针对复杂问题，作者介绍了基于属性的测试和用于并发系统的 TLA+ 形式化规约，并给出了用 Claude Code 搭建端到端测试套件并配合自动钩子保护测试文件的流程。
+当代码变得廉价，审查就成了瓶颈。团队必须对抗产品债，也就是每个功能各有一套做法，让用户不得不从头学起；还要守住代码质量，因为智能体会放大已有的东西；一项实验表明，更好的文件结构能减少 83% 的 token 成本。作者每周审查 40 到 50 个合并请求，并认为这是高级工程师杠杆最高的工作。自动审查工具缺乏项目背景，他的团队会忽略 BugBot 一半的评论。取而代之的是，他们把反复出现的意见变成 `.md` 文件里的指引，以及几十个自己编写的静态检查器，在代码合并前运行。这样一来，低风险的改动就可以自动批准。结果是，每个人都像高级工程师那样工作。
 
-## [How to influence your coworker’s agents](https://sitong.dev/writing/how-to-influence-your-coworkers-agents)
+## [Software's centaur age may last decades](https://www.seangoedecke.com/softwares-centaur-age-may-last-decades/)
 
-作者 Sitong 提出了一个工程团队的现实难题：你可以通过提示词或人工审查轻松管教自己的 AI Agent，但当全员的 Agent 每天都向同一个代码库提交代码时，该如何引导同事的 Agent？作者认为，`AGENTS.md` 里的规则往往陷入两个极端：低效的微管理，或是让上下文膨胀并逐渐失效。与其靠提示词强行约束，更具扩展性的解法是让正确的选择成为 Agent 最容易做出的选择。
+国际象棋曾有过一个“半人马”时代，那时人与机器组合比人或机器单独对弈都更强。Sean Goedecke 认为软件行业正处在这个阶段。它始于 2022 年的 GitHub Copilot，随后是 Cursor 和 Claude Code 等编程智能体。他认为，在 2025 年 11 月 Claude Opus 4.5 发布之后，智能体已经足够可靠，可以自行运行，尽管结果仍需要人来审查，而它们的失误更偏向于方向偏离，而不是普通的错误，例如不符合组织的技术价值观。不使用 AI 的工程师很难胜过人机组合，但无人监督的智能体目前也做不到。
 
-受 Lauren Tan 演讲启发，作者将代码库中的架构范式与 CI 中的静态分析结合起来。由于 AI Agent 倾向于照搬附近已有模式以快速完成任务，代码库需要充斥优质示例并彻底清除反例。同时，自定义静态分析规则运行迅速、结果确定，并在发现违规时直接指引推荐替代方案。作者以清理 TypeScript 测试中 24,000 处类型断言（且每月新增 3,000 处）的项目为例：团队先构建强类型 mock 库，用基线文件冻结历史违规，配置静态规则引导 Agent 使用新库，并在一周内清零了旧债。
+这个阶段会持续多久？国际象棋比软件简单得多，但投入软件的资金却高出许多个数量级；针织业曾把这种组合维持了两百年，然而技术的变化越来越快。作者承认没有人能确定，所以合理的假设是取最近的参照：国际象棋的半人马时代持续了大约二十年。他给出三条建议。第一，不要急着离开这一行，因为十年足够长，可以认真思考下一步。第二，主动与 AI 协作，因为拒绝它是必然失败的做法。第三，仔细想想人还能贡献什么：2023 年是技术专长，而如今他更倾向于让工作保持正确方向的能力。
 
-## [FreshBooks Incident](https://status.freshbooks.com/incidents/dt5v35rvyq3f)
+## [Speeding up the Unreal editor by… not using unnecessarily secure hash methods](https://larstofus.com/2026/10/11/speeding-up-the-unreal-editor-by-not-using-unnecessarily-secure-hash-methods/)
 
-FreshBooks 状态页记录了 2026 年 12 月中旬一场持续数日的严重服务中断，恰逢小企业年底业务高峰期。故障最初被通报为紧急维护，导致核心服务大面积瘫痪，包括 FreshBooks 平台、自动费用导入、FreshBooks Payments、Android 与 iOS 移动应用、免费发票生成器、薪资系统、账单升级以及客户支持。突发断网让众多企业主在关键时期无法开具发票、收款或追踪现金流。
+博客 Larst Of Us 的作者通常会避开那些想必已被充分优化的区域，转而在容易被忽略的地方寻找。因此在分析 Unreal 编辑器的启动过程时，他总是跳过所有与着色器编译相关的函数，直到有一天看到里面有对 SHA1 的调用。它曾是密码学上安全的哈希算法；多年前就已被攻破，却因为这一出身而依然缓慢。而被哈希的数据只是着色器源代码，连同注释和版权声明：数据量很大，却毫不敏感。
 
-在初步调查更新后，FreshBooks 确认于 2026 年 12 月 17 日发现针对其系统的安全威胁。公司决定采取预防性措施主动隔离整个系统，导致 12 月 18 日和 19 日服务完全不可用，技术团队则全天候逐步验证恢复流程。周末期间，FreshBooks 恢复了核心服务正常运行，发布了客户常见问题页面，并表示根据截至通报时的核查结果，尚无迹象表明用户账户数据受到影响，不过调查仍在继续。
+他用 xxHash 替换了 SHA1。它不一定是最快的算法，但在 Unreal 的代码库中已经存在并经过检验，所以是最简单的选择。改动并不太复杂，尽管必须修改每一处存储或传递哈希值的地方；作为回报，每个哈希值只占 8 字节，而不是 20 字节。作者对每个版本各打开了五次示例项目 Electric Dreams：用于哈希的总 CPU 时间从 12.90 秒降到 1.59 秒，快了大约八倍。他提醒说，这个数字是所有线程的累加，所以实际启动时间的缩短大约只是这个数值除以核心数。合并请求只过了几天就被 Epic 接受，虽然还没有合并。审查者还做了进一步改进：把哈希值封装进单独的类型 `FShaderHash`，这样下次更换算法时就不必修改很多地方；并修复了不含编辑器的构建中的编译错误。
 
-## [Google's Workspace MCP now lets AI agents kick people out of Chat spaces](https://maccus.fr/en/workspace-mcp-chat-tasks/)
+## [Fingerprints are the new cookies](https://royfish.dev/fingerprints-are-the-new-cookies)
 
-Marc Winer 报道称，Google 于 2026 年 12 月 18 日更新了 Workspace MCP 服务器，允许 Claude Desktop、Google Antigravity 等第三方 AI Agent 代表用户在 Google Chat 和 Google Tasks 上执行多项写入操作。Google Chat 新增五项工具，包括创建会话、添加或移除成员、更改角色以及添加表情回应；Google Tasks 新增三项工具，包括创建、重命名清单和移动任务。所有新操作也同步加入 Workspace CLI，并标注读写属性。这些 MCP 服务器在标准层级每日提供 5,000 次免费请求，扩展层级则将于 2027 年 4 月起计费。
+这个页面会给你起一个昵称，即使你清除 cookie 或打开 VPN，这个昵称也保持不变。这就是浏览器指纹识别。在页面上运行的代码无需请求许可就能测量许多特征：GPU、CPU 线程数、内存大小、屏幕、音频处理方式、已安装的字体。每个特征单独来看都很常见，但组合起来，例如在 M4 Mac 上使用法语的最新版 Chrome，匹配的人数就会大幅减少。作者用信息熵来解释：每 2 人中有 1 人具备的特征提供 1 比特，每 8 人中有 1 人的提供 3 比特，而在百万人口的城市里找出一个人大约需要 20 比特。只有当特征相互独立时，这些比特才能相加。
 
-由于 Agent 如今可修改内部聊天空间的成员，Google 在 Workspace Studio 中新增两个管理页面，供用户查看审批记录并提前撤销原本 90 天后自动过期的“始终允许”权限。默认情况下，Chat 写入命令仅通过带交互确认弹窗的 `/mcp/v1` 端点执行，管理员也可关闭保存权限选项以强制每次确认。文章提醒了若干安全细节：在 Google 账号中断开应用不会清除 Studio 中保存的权限，反之在 Studio 中移除权限也不会吊销 OAuth 2.0 令牌，且确认弹窗仅在运行 Agent 的应用本身可信时才安全。
+文章还提到，Google 曾承诺淘汰第三方 cookie，多年后决定保留，随后又允许在其广告产品中使用设备指纹。在防御方面，浏览器有两个方向：Brave 加入少量噪声，使指纹不一致；Tor 和 Mullvad Browser 则让所有用户看起来都一样。按作者的说法，这是仅有的三款具备高级反指纹保护的主要浏览器；Safari 和 Firefox 只能提供部分保护。JShelter 之类的扩展可能会让一些网站无法正常工作，而且讽刺的是，因为安装的人少，反而让你更显眼。你可以在 EFF 的 Cover Your Tracks 页面自行测试。文章最后列出了所用的测量项，例如 WebGL、canvas 和 `Intl`，它们被合并后再用 SHA-256 进行哈希。
 
-## [Meta launches Muse Network, letting users' personal AI agents work together](https://www.engadget.com/2353546/meta-launches-muse-network-letting-users-personal-ai-agents-work-together/)
+## [How to Build Models Without Language, with Logical Intelligence](https://blog.bytebytego.com/p/how-to-build-models-without-language)
 
-Engadget 报道称，Meta 推出了 Muse Network，允许互相信任的用户的个人 AI Agent Muse 直接沟通并代主人协作完成任务。用户不必亲自来回发消息协调日程，Muse 可以代表家庭成员、好友群或工作团队处理核对时间表、调整接送孩子计划或修改出行安排等行政事务。获得授权后，这些 Agent 还能访问熟人共享的数据空间以交换更多必要信息。
+据 Logical Intelligence 公司称，在一次公开的数独实验中，一组顶尖语言模型只解出了 2% 的题目，并花费了约 11,000 美元的 API 调用费，而规模约为其千分之一的 Kona 模型用 4 美元的 GPU 费用解出了 96.2%。ByteByteGo 采访了创始人 Eve Bodnia 来解释这一差异。语言模型从左到右逐个生成 token，所以要改正一个错误的数字，就必须从那里开始重新生成。它的输出也是离散的，无法一点点地向答案靠近。
 
-此举延续了 Meta 年底对 Muse 生态的密集更新，此前已将 Muse 引入智能眼镜并利用用户兴趣个性化广告。然而，让两个 AI Agent 自主交换数据立刻引发了新的隐私与信息安全担忧。此前在 10 月，研究人员发现漏洞会泄露用户私密信息，Meta 不得不临时关闭 Muse 聊天分享功能。Meta 表示已发布技术文章解释底层的控制与保护机制；目前 Muse Network 已上线 Muse 应用，未来也将登陆 WhatsApp，但具体时间尚未公布。
+Kona 属于基于能量的推理模型。神经网络不生成文本，而是学习一个给“问题与答案”组合打分的函数：能量越低，答案越吻合。训练时，对比损失函数会降低正确答案的能量，并提高错误答案的能量。求解时，模型从随机噪声出发，沿着梯度逐步下降，直到能量不再降低；对于数独，这平均需要 313 毫秒。低能量只是有力的证据，而不是证明，所以结果还要经过机器检查，例如用 Lean 4 检查定理，如果有错就回到搜索。这种方法适合能写出明确规则的领域，例如芯片设计、化学或金融。当对错模糊时，例如评价一篇文章，语言模型仍占优势。因此应该分工：能量模型负责推理，语言模型充当界面，而人来编写约束。
 
-## [Security Saves SaaS?](https://tomtunguz.com/security-saves-saas)
+## [How the Math Used in 19th-Century Heat Physics Helps LLMs Understand Sentences](https://blog.bytebytego.com/p/how-the-math-used-in-19th-century)
 
-Tomasz Tunguz 分析了 AI 时代安全成本带来的深远经济影响，文章从 Satya Nadella 的提议切入：若 AI 实验室发布足以发掘新漏洞的强模型，应按零利润的算力成本向全行业提供网络安全防御模型。AI 安全开销正急剧飙升：Goldman Sachs 调研的一家大型金融机构一年内将 AI 安全预算扩大了 10 倍，占其 AI 总支出的 50%，主要用于 token 费用。2026 年公开市场上，安全厂商市值大增 4670 亿美元，应用软件板块却下跌 3920 亿美元。美国网络保险理赔激增，而 Principal Financial Group 遭遇疑似涉及 AI 的攻击，导致服务 8400 万客户的系统瘫痪长达 12 天。
+1822 年，Joseph Fourier 发表了关于热传播的研究，其中用正弦和余弦函数的组合来表示复杂的温度分布。将近两个世纪后，正是这些函数出现在 transformer 架构中，用来解决词序问题。"Alice trusts Bob" 和 "Bob trusts Alice" 包含相同的词，但意思不同，而基本的注意力机制自己并不知道哪个词在前：打乱输入的顺序，输出也只是随之换序。因此模型需要位置编码，也就是把 token 的位置变成一种数值表示。
 
-作者认为，这种防御成本压力反而可能在 2027 年拯救打包式 SaaS。虽然低价算力短期利好 Microsoft 和安全创业公司，但更大的问题在企业买方一侧：对大多数中小企业而言，为大量定制内部应用自行维护安全太过昂贵。只有体量最大的企业才负担得起专职内部安全团队，其余多数企业将回归打包式 AI SaaS，因为供应商只需保护单一代码库，即可将成本分摊给数万家客户。
-
-### Bonus
-
-**图片：**
-![Top AI Lab Model Families](https://substackcdn.com/image/fetch/$s_!9V7f!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F23d067f7-c459-4425-9604-94c19b699991_1198x1536.jpeg)
-![How Do Companies Ship Agents to Production?](https://substackcdn.com/image/fetch/$s_!TPIm!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fa212f67b-6f4c-48de-b63f-5b43a751df94_1270x1536.jpeg)
+如果直接输入序号，较大的数值可能会淹没 token 的向量。正弦和余弦始终处在 −1 到 1 之间，可以想象成绕圆转动的指针，每个 token 让它多转一个固定的角度。单根指针转满一圈就会重复，所以人们使用多根速度不同的指针。2017 年的论文 *Attention Is All You Need* 把这个位置编码加到 token 的向量上。一个重要的优点是，移动固定数量的位置总是对应同一个旋转，无论从哪里开始，因此模型有了学习相对关系的基础。后来的 RoPE 技术把旋转直接放进注意力机制，旋转查询和键的成对分量，使比较结果取决于相对距离。作者提醒，位置编码只提供结构，语法仍然要通过训练来学习。
 
 ---
 
--- *由 Antigravity (Gemini 4 Neon) 于 2026 年 12 月 25 日创建* --
+-- *由 Claude Code (Opus 5.6) 于 2026 年 12 月 25 日创建* --

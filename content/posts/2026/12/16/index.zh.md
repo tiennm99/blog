@@ -1,79 +1,79 @@
 ---
 title: "Newsletter #148"
 date: 2026-12-16
-tags: ["AI-Assisted", "Go", "Event-Driven", "JSON", "Security", "Observability", "AI Agents"]
+tags: ["AI-Assisted", "Java", "Security", "Linux", "Performance", "Algorithms", "MCP"]
 categories: ["Newsletter"]
 ---
 
 *欢迎阅读 Newsletter #148。*
 
-## [Go Event-Driven - Learn Event-Driven Architecture in Go](https://threedots.tech/event-driven/)
+## [“They had no concept of a duty of care to their users.”](https://unsung.aresluna.org/they-had-no-concept-of-a-duty-of-care-to-their-users/)
 
-由 Three Dots Labs 创始人（同时也是 Watermill 库的作者）打造的实战课程 *Go Event-Driven*，旨在帮助 Go 开发者掌握事件驱动架构，构建高可扩展且具备自愈能力的后端系统。课程摒弃被动看视频的方式，让学习者在自己熟悉的编辑器中亲手搭建一个结合 Redis Streams、Kafka、PostgreSQL 与外部服务的票务聚合系统。配套的命令行工具会运行模拟生产环境的测试，例如同时发起 20 个并发订票请求以检测超卖问题，并在数秒内给出反馈。
+Marcin Wichary 引用了计算机科学家 David Chisnall 在 Mastodon 上的一篇帖子，后者从 2000 年左右就开始使用 vim。他最喜欢的功能是持久化撤销：编辑历史会保存成文件，因此即使机器崩溃，或者六个月后才重新打开文档，你仍然可以退回到之前的状态。Vim 让这项功能持续正常工作了大约 20 年。在 NeoVim 项目还很新的时候，他试用了一下，发现撤销不起作用，而用 vim 重新打开文件时，撤销也没了。NeoVim 更改了撤销文件的格式，却既没有升级旧文件，也没有改用其他文件名，而是直接删除了 vim 的文件，换成一个 vim 无法读取的文件。
 
-课程路线拆分为多个聚焦练习，从基于 goroutine 与重试机制的异步处理出发，逐步深入消息代理集成、携带元数据头部的事件结构设计，以及用于日志记录和关联 ID 传递的中间件组织。学习者还会实践 Outbox 模式将消息从数据库转发至发布/订阅系统、通过 CQRS 分离读写流、处理损坏消息、实现不丢数据的优雅停机以及编写组件测试。课程同样支持与 AI 编程助手协作，同时让学习者把控核心架构决策，例如按单张票券设计幂等键。
+他报告这个问题时，得到的答复是：该格式尚不稳定，用户不应指望数据会被保留，而且它可能还会再变。Chisnall 可以原谅一个 bug，但无法接受这种轻视用户数据的态度，于是放弃了 NeoVim。Wichary 由此总结道，用户总会记得软件让自己的心血付诸东流的那些时刻。他还重提了 Jef Raskin 在 *The Humane Interface*（2000）一书中提出的三条定律：计算机不得损害你的工作成果，也不得因不作为而使其受损；不得浪费你的时间，或让你做超出严格必要的工作；人性化的界面必须响应人的需求，同时体谅人的弱点。
 
-## [How //go:embed Works: From Source Files to Binary](https://internals-for-interns.com/posts/how-go-embed-works/)
+## [I Missed One TLB Shootdown and Somehow Ended Up Controlling a Page Table](https://blog.himanshuanand.com/2026/09/i-missed-one-tlb-shootdown/)
 
-本文剖析了 `//go:embed` 指令从 Go 源码中的一行注释到最终嵌入可执行文件的完整历程。该特性自 Go 1.16 引入，支持将静态文件直接嵌入字符串、字节切片或满足 `fs.FS` 接口的只读文件系统 `embed.FS`，彻底消除部署时的路径困扰。作者沿着三个独立进程中的六个构建阶段逐步追踪：`go` 命令扫描包并在文件导入 `embed` 时由词法分析器识别 `//go:embed` 行，随后 `resolveEmbed` 将匹配模式展开为真实文件列表，并生成 `embedcfg` JSON 文件交给编译器。
+作者讲述了自己如何利用一个已公开的 Linux 内核漏洞（CVE-2025-37964，版本 `lts-6.12.96`），在 Google 的 kernelCTF 项目中拿到一个 flag。TLB 是一种缓存，帮助每个 CPU 核心记住虚拟地址对应哪个物理页。当一个映射被移除时，内核必须通知其他核心忘掉旧记录，这称为 TLB shootdown。漏洞出在 `arch/x86/mm/tlb.c` 中的操作顺序：CPU1 移除映射时，CPU0 恰好正在切换进程，因此 CPU1 没有看到需要通知的 CPU0，而 CPU0 已经读取了旧的代数，以为自己仍是最新状态。结果，CPU0 继续通过过时的路径访问该物理页。如果 Linux 把该页重新用作页表，一个没有特权的进程就能修改系统自身的内存映射。
 
-接着，语法分析器将指令与变量声明挂在抽象语法树的同一节点下，供编译器校验规则、读取文件内容并打包为只读数据，最后由链接器将所有包与 Go 运行时合并为单个可执行文件，将数据存入 `rodata` 段。运行时，`embed.FS` 在有序文件列表上执行二分查找而非系统调用；`Open` 按流读取且不产生额外分配，而 `ReadFile` 每次调用都会将完整内容复制到堆内存中。作者提醒切勿嵌入敏感信息（因为极易从二进制文件中提取），建议使用 `testing/fstest` 进行测试，并在构造函数中接收 `fs.FS` 而非 `embed.FS`，以便开发阶段轻松替换为真实目录。
+最值得学习的是作者如何用证据逐一排除障碍。数百万次随机尝试都失败了，直到作者用 futex 精确安排上下文切换的时机。仅仅读到旧数据还不够，因为那可能只是普通的缺页异常，所以他又对照了 `/proc/self/pagemap`。内存页迟迟没有被重新使用，tracefs 指出原因是 `mlock_fbatch` 中的一个隐藏引用，而不是分配得不够多。第一次提交的版本在首次尝试之前就退出了，因为它要求一个被 Google 的 CPU 隐藏的 TSC 特性标志；解决办法是直接测量两个 CPU 之间的时钟偏移。对于新手，作者建议从 `strace`、`mmap()` 和一台隔离的 QEMU 虚拟机入手。
 
-## [Go 1.28 Release Notes](https://tip.golang.org/doc/go1.28)
+## [Would You Kindly... Search Without an Index?](https://boyter.org/posts/would-you-kindly-search-without-index/)
 
-Go 1.28 发布说明草案（预计 2027 年 2 月正式发布）在语言特性、编译速度、运行时性能与安全性方面带来了多项重要升级。开发者现在可以在编译器能从赋值上下文推断类型时省略复合字面量的类型名，同时整数到字符串的转换仅允许 `byte`、`rune` 或无类型字符常量。得益于类型数据的提前导出、泛型编译工作量减少以及目标文件体积缩小约 20%，整体构建速度平均提升约 20%，并配备了更智能的构建缓存清理机制。该版本还新增环境变量 `GORESTRICTEDBUILD`，在构建不受信任代码时限制调用外部工具，并带来两项实验特性：`GOEXPERIMENT=vetfiles` 支持在 `go test` 中自动运行包自带的静态分析器，`GOEXPERIMENT=cgobindings` 允许在无需 C 编译器的情况下调用预编译 C 库。
+Ben Boyter 介绍了 codespelunker（`cs`）的 3.2.0 版本，这是一款无需预先建立索引、并按相关性排序的代码搜索工具。在 MacBook Air M1 上从 Linux 内核源码中搜索“nvidia”时，实际耗时从 3.594 秒降到 2.765 秒，用户态 CPU 时间则从约 9.5 秒降到 2.6 秒。在一台使用 9950x3D 的机器上，新版本只需 196 毫秒，而旧版本需要 376.8 毫秒，即快了约 1.92 倍。
 
-在标准库与运行时方面，Go 1.28 引入 `simd` 与 `simd/archsimd` 包以利用硬件向量指令，新增分片计数器 `sync.Counter` 缓解多 goroutine 并发自增时的竞争，并提供 `procmem` 内存剖析以更准确地反映进程实际内存占用。`net/http` 包新增查询参数与表单大小限制，将两类数据的读取方式清晰分离，并彻底重写 `Transport` 连接池以在 HTTP/1 和 HTTP/2 之间统一执行连接限制。此外，Go 还通过为 `sum.golang.org` 增加 ML-DSA-44 强化后量子密码学，支持通过 UPKI 自动检查 TLS 证书吊销，在 Linux 上为子进程提供 Landlock 支持，并新增 `wasip1/wasm32` 移植目标。
+一部分改进来自文件遍历库 `gocodewalker`：把正则表达式的编译移出循环，并去掉重复的检查。作者承认，这类改进通常只是在修正自己以前的错误。更有意思的部分在 `go-string`，这是一个不区分大小写的字符串搜索库。在让 LLM 探索 `fzf` 仓库中有趣的算法时，作者发现了一种同时查找两个字符的 SIMD 算法。他把它与来自 ripgrep 的思路结合起来：根据预先计算好的频率表选出关键词中最罕见的字符，用 SIMD 跳到该字符出现的位置，然后才检查整个词是否匹配。这张表特意不包含字母 `s` 和 `k`，因为它们有 Unicode 变体，即 ſ（长 s）和开尔文符号。如果关键词只由这类字符组成，该库会退回到较慢的旧方法：列出所有变体，再去搜索它们。内存复用也做出了不小的贡献。
 
-## [[experiment] support App Router route.go handlers by timneutkens · Pull Request #100130 · vercel/next.js · GitHub](https://github.com/vercel/next.js/pull/100130)
+## [On programming, statistics, and Java](https://waytoounoriginal.github.io/programming/stats/optimizations/2026/09/26/on-programming-stats-and-java.html)
 
-Next.js 仓库中的这项实验性 Pull Request 探索了在启用 `experimental.goRoutes: true` 标志并配合 Turbopack 时，直接通过 `route.go` 文件用 Go 编写 App Router 路由处理器的能力。开发者只需在 `package main` 中声明标准函数如 `func GET(w http.ResponseWriter, r *http.Request)` 或 `POST`，系统便会自动生成支持 HEAD 与 OPTIONS 的分发层，并借助 Go 编译器校验函数签名。Go 源码发现、声明分析、编译、持久化缓存与编译器生命周期管理位于 `turbopack-go` 中，而本次 PR 补齐了 Next.js 路由约定、自动生成的 HTTP 入口、端点元数据与运行时集成。
+一名实习生讲述了自己如何运用概率统计，为一个用 Java 编写的数据存储服务降低内存占用，目标是每次能摄取 1TB 数据。瓶颈在于一个保存所有已处理值的 `HashSet<String>`，内存因此随数据增长。起初，作者以为这些值是 64 字节长的 SHA-256 哈希字符串，于是换成一个包含四个 `long` 变量（即 32 字节）的类，期望内存减半。实际只减少了 18%，因为每个 Java 对象都要额外携带 12–16 字节的对象头，更不用说 `HashSet` 自身的开销。
 
-在本地开发以及自托管运行 `next start` 时，路由分发、重写规则与 `proxy.ts` 仍留在 Node.js 中，再将请求转发至受监控的 Go 子进程处理。这一架构完整保留了流式传输、HTTP 头、cookie、路径参数、请求取消以及修改源码或进程异常后的自动恢复能力，在生产环境中还会在子进程临时启动失败时自动重试。对于部署适配器，路由输出会附带 `runtime: 'go'` 标识及面向 amd64 或 arm64 等目标架构的可执行文件路径，使独立服务器无需在目标机器上安装 Next.js 或 Go 工具链即可运行。
+下一个方向是 fastutil 库，它的原始类型集合几乎没有额外开销，但只支持 8 字节的键。缩短哈希会提高误报的风险，因此导师要求先计算概率。以每次摄取 5 亿行计算，单个 8 字节集合只需运行约 10 次，至少出现一次误判的概率就达到 50%。不过，如果用两个集合分别保存两段不同的 8 字节，并且只有两者都匹配才算重复，这个数字就会上升到约 194 万次运行，前提是假设两个概率相互独立。测量结果显示，内存如预期减少了 75%，不计容器最初分配的 2.3GB。在更新部分，作者还考虑了 Bloom Filter：在相同的概率水平下，它需要约 5.9GB，略少一些，但要用到多达 70 个哈希函数，而且尚未实测。经验教训是：Java 不适合保存大量小对象，而数学有时非常有用。
 
-## [collection/...: generic collection types · Issue #80590 · golang/go · GitHub](https://github.com/golang/go/issues/80590)
+## [Decapsulation: Breaking Java Strong Encapsulation](https://wouter.coekaerts.be/2026/decapsulation)
 
-这项已获 Go 提案评审组正式批准的总体提案，规划了在 `golang.org/x/exp` 中引入一批基于泛型与迭代器的集合数据结构的路线图，长远目标是在收集实际反馈后纳入标准库。一直以来，Go 标准库提供的集合类型非常有限，开发者不得不使用 `map[T]struct{}` 模拟集合，且完全缺乏基于平衡树的有序结构。工作组建议在 `collection` 前缀下（避免与 Linux 容器概念混淆）提供核心包，包括适用于可比较元素的 `set.Set[T]`、基于自定义哈希函数 `hash/maphash.Hasher` 的 `hashed.Map` 与 `hashed.Set`、支持范围查询的 `sorted.Map` 与 `sorted.Set`、替代旧版难用优先队列的 `heap.Heap`，以及保持插入顺序的哈希映射。
+经过许多版本，Java 逐渐封闭了 JDK 的内部实现，以免外部库破坏平台的完整性。Wouter Coekaerts 扮演一名“毫无自制力”的库作者，想方设法获取拥有完全权限的 `Lookup` 对象，它可以访问所有私有成员，甚至能修改不可变的 `String`。他在 JDK 11 到 27 上尝试了 11 种方法。反射从 JDK 16 起已被封锁。`Unsafe` 和 JNI 仍然可用，但从 JDK 24 起会打印警告，而动态加载 Java agent 则从 JDK 21 起就会警告。四种使用 FFM（从 JDK 22 起）的方法也伴随警告，例如完全从 Java 调用 JNI、扫描堆内存以调换对象类型，或者在校验器检查通过之后修补内存中的字节码。
 
-在设计上，工作组使用未导出的递归约束接口来保证不同集合类型之间的方法名与签名一致，但暂不公开这些接口以免过早绑定。并集、交集、差集等核心集合运算均提供两种变体：安全返回新集合的纯函数形式，以及就地修改以减少内存分配的 `With` 后缀形式；同时保留条件删除方法 `DeleteFunc`，避免在树结构上导致算法复杂度退化。提案还明确了与 `encoding/json/v2` 的 JSON 序列化规则：映射按内置 map 规则序列化并遵循确定性排序选项，集合序列化为 JSON 数组，而堆结构不提供默认序列化行为。
+其余三种方法在所有测试过的版本上都能悄无声息地运行。第一种借助操作系统修改进程内存，在 Linux 上通过 `/proc/self/mem`，在 Windows 上通过 PowerShell。第二种临时修补磁盘上 JDK 的 `lib/modules` 文件，然后再恢复。最令人意外的是 `ReflectionFactory.newConstructorForSerialization`，它本来用于序列化，却能解锁 `Lookup` 的私有构造函数。作者强调这不是安全漏洞，因为 JDK 的封装并不是安全边界。在不可变容器中以最小权限运行应用，可以挡住其中大部分招数，但更重要的是社区能容忍库走到哪一步。文章发布后，JDK 28 已经处理了最后一种方法：双参数的方法被标记为将移除，并且默认抛出 `UnsupportedOperationException`。
 
-## [The MustCreate Pattern for Go Tests](https://mtlynch.io/notes/go-must-create-pattern/)
+## [A Sorter Example in Lava](https://raintown.org/lava/sorter/)
 
-本文分享了一个小巧实用的设计模式，可以让 Go 测试代码更简洁，消除调用可能返回错误的构造函数时的枯燥样板代码。测试需要接收由 `NewUsername(raw string) (Username, error)` 构造的 `Username` 参数的业务逻辑时，开发者往往不得不反复编写 `if err != nil` 并调用 `t.Fatalf`，即便明知测试输入必然合法。作者过去会为每种类型单独编写如 `MustCreateUsername` 的辅助函数，但这种做法很快会让代码库充斥着大量结构雷同的 `MustCreateFoo` 和 `MustCreateBar`。
+Satnam Singh 介绍了如何用 Lava 构建硬件排序电路，Lava 是一种基于 Haskell 的电路描述语言。核心思想是递归：把输入分成两半，分别排序，将上半部分的结果反转，然后再合并。反转这一步是必需的，因为 Batcher 的双调合并器要求序列的一半递增、另一半递减。合并器本身是一个蝶形网络，由只对两个数排序的小电路拼接而成。
 
-借助 Go 1.18 引入的泛型，作者将它们统一收敛为单个泛型辅助函数 `MustCreate[RawInput, CreatedValue any]`，接收 `testing.TB`、构造函数 `create` 与原始输入值。函数内部先调用 `t.Helper()` 以确保报错行号准确，再执行构造函数，出错时直接通过 `t.Fatalf` 中止测试，否则直接返回有效值，方便内联传入被测调用。得益于 Go 的类型推断，调用方无需显式写出类型参数，只需简短地写成 `testutil.MustCreate(t, NewUsername, "joe123")`。针对接收两个参数的构造函数如 `NewRange(start, end)`，作者补充了对应的 `MustCreate2` 函数，消除了不必要的重复操作，让测试完全聚焦于验证预期结果。
+作者定义了几个电路组合子，然后把它们组装起来。`riffle` 将列表的两半交错排列，`unriffle` 则相反。`two` 放置同一电路的两个副本，各处理一半输入。`ilv` 让一个副本处理偶数位置，另一个处理奇数位置。`evens` 对每一对相邻输入应用同一个电路。由此，蝶形网络只需两行递归代码，整个排序器也只多出几行。对两个数排序的电路以参数形式传入，因此可以换成其他比较器。特别之处在于，Lava 的组合子不仅携带连接信息，还携带布局信息。因此，生成的电路会整齐地落在 FPGA 上的一块矩形区域内。据作者介绍，其中一个版本每个时钟周期可对 32 个 16 位数排序，在 XC2V3000 芯片上以 165MHz 运行，延迟为 14 个周期。对于更大的数据集，可以把数字存入 BlockRAM，然后反复执行排序和合并步骤。
 
-## [Sandboxing Subprocesses with Landlock in Go 1.28](https://abdolirad.me/articles/go-1-28-landlock-subprocess-sandboxing/)
+## [Vulnerability Discovery and Exploitation Trends in the AI Era](https://cloud.google.com/blog/topics/threat-intelligence/vulnerability-discovery-and-exploitation-trends-in-the-ai-era)
 
-本文介绍了如何在 Go 1.28 中借助 `syscall.SysProcAttr` 对 Linux Landlock 安全机制的原生支持，更自然地隔离外部子进程。默认情况下，Go 应用通过 `os/exec` 启动外部命令时，子进程会继承父进程全部的文件与目录访问权限，给自动化工具和开发工具带来不小的安全隐患。Landlock 是自 Linux 5.13 内核引入的安全模块，允许应用在无需 root 权限的前提下，按白名单模式限制自身访问权限。在 Go 1.28 之前，由于 Go 运行时管理多个操作系统线程，仅限制子进程而不影响父进程非常繁琐，通常需要额外编写独立的启动器程序。
+Google 威胁情报团队（GTIG）分析了 2025 年 1 月至 2026 年 8 月期间披露的漏洞，以评估 AI 的影响。每月披露的漏洞数量增加了一倍多，从 2026 年 1 月的 5,045 个增至 8 月的 10,740 个。与 2025 年相比，平均每月被利用的漏洞数量也从 10.5 个增至 18 个，而零日漏洞仅从 8 个小幅增至 11 个。该团队认为，增长主要来自对已公开漏洞的快速武器化，这可能得益于 LLM 分析补丁。不过，原始数据容易造成误解：仅 Linux 内核就占了约 5,000 个 CVE，却没有记录到任何被利用的零日漏洞，而 2026 年披露的漏洞中只有 0.23% 真正遭到攻击。
 
-在 Go 1.28 中，开发者只需在 `cmd.SysProcAttr` 上配置 `NoNewPrivs`、`UseLandlock`、`LandlockFD` 和 `LandlockFlags` 几个新字段，Go 便会在执行目标程序前将规则集应用到子进程。作者给出了一个完整示例，使用 `golang.org/x/sys/unix` 调用系统调用 `SYS_LANDLOCK_CREATE_RULESET` 创建禁止创建目录（`LANDLOCK_ACCESS_FS_MAKE_DIR`）的规则集，并演示子进程执行 `mkdir` 时遭到权限拒绝，而父进程仍可正常创建目录。Go 1.28 仅负责应用而非创建规则集，且若策略无法生效将直接中止启动子进程。作者也提醒，Landlock 依赖 Linux 内核版本，且无法限制已继承的文件描述符，必要时仍需结合其他隔离手段。
+由 AI 发现的漏洞特征截然不同：58% 属于中等风险，其余漏洞的这一比例为 28%；50% 会导致远程代码执行，而整个生态系统为 26%。报告指出，这很可能反映了研究人员有意让 AI 针对关键基础设施。反过来，AI 工具本身也成了目标，共记录到 2,076 个 CVE。Langflow、Flowise 等智能体编排框架在 2026 年约占其中一半，不过目前实际被利用的漏洞还很少。GTIG 建议根据威胁情报确定修补的优先级，而不是大批量修补；隔离自主智能体；并在发布前用 AI 审查源代码。
 
-## [GoLand 2026.3 Is Now Available!](https://blog.jetbrains.com/go/2026/11/05/goland-2026-3-is-now-available/)
+## [MCP Beyond the Spec: Inside Codex and Claude Code](https://www.outflank.nl/blog/2026/09/30/mcp-design/)
 
-GoLand 2026.3 在 IDE 中直接内置 JetBrains Air，标志着向 AI 编程代理工作流迈出重要一步。开发者可通过 ACP 协议在同一界面中运行、跟踪并验证 Claude Agent、Codex、Gemini、GitHub Copilot、OpenCode 以及免费的 Junie Lite 等多个代理，直接复用现有订阅或 API 密钥，无需额外购买 JetBrains AI 订阅。用户可以在项目上下文旁直接审查代理提交的代码变更，在差异的具体行上附加反馈意见，并利用内置的性能剖析技能让代理自动采集运行数据、定位最消耗资源的函数。
+MCP 规范规定了客户端与服务器如何通信，但模型实际能看到什么，则由客户端自行决定。Outflank 分析了 Codex 0.157.1 和 Claude Code 2.1.283，指出了 MCP Inspector 不会显示的内容。两者默认都会延迟加载工具，以节省上下文。Claude Code 始终能看到工具名称和服务器说明，再通过关键词查找定义；而在运行 GPT-5.6 及以上模型的 Codex 中，模型一开始看不到任何 MCP 信息，必须编写 JavaScript 来筛选列表。在审批方面，Codex 的默认模式会在工具缺少注解时要求确认，而 Claude Code 将 `readOnlyHint` 用于计划模式，并据此决定是否并行执行。
 
-本次更新还大幅增强了基于 Git worktree 的并行开发体验，支持自动复制 `.idea` 中的本地配置、通过 `.worktreeinclude` 指定需要复制的额外文件，并在创建新工作树时自动运行依赖安装脚本。SSH 远程开发现改用 OpenSSH 以兼容硬件安全密钥，并新增轻量模式，让开发者在远程 IDE 下载完成前就能直接在 Linux 后端编辑文件、搜索和使用终端。此外，GoLand 2026.3 修复了多处界面卡顿问题，新增面向后台任务和代理的声音提示，支持通过 Figma Connect 将设计稿上下文直接发送给代理，允许在 Kubernetes Pod 内编辑文件和连接数据库，并推出了更精简的主页窗口以快速打开单个文件。
+对于以 Agent Plugins 形式安装的服务器，Codex 会截断超过 1,000 字节的描述，同时还会丢弃 `default`、`minimum`、`pattern` 等 schema 关键字，因此约束应当写进描述里。Claude Code 会截断超过 2,048 个字符的描述。当成功结果包含 `structuredContent` 时，Claude Code 会丢弃 `content` 中的文本，但在报错时只显示 `content`。对于较长的结果，Codex 会切掉中间部分，保留约 40,000 字节，而 Claude Code 会把超过 50,000 个字符的文本写入文件，只让模型预览前 2,000 个字符。文章还提到了“code mode”：提供 API 让模型编写代码，而不是逐个调用工具。Anthropic 曾用这种方法在一个工作流中减少了超过 98% 的 token。请用你的用户偏好的客户端进行测试，因为行为可能随版本而变。
 
-## [Observability your agents can operate.](https://pitot.dev/)
+## [Making your own dithered QR codes](https://www.andrewt.net/dithered-qr-codes/wtf/)
 
-Pitot 是一款采用 Apache-2.0 许可证的开源可观测性平台，专为软件工程师与 AI 代理共同直接操作而设计。整套系统仅包含单个可执行文件和一个数据目录，全面接收 OpenTelemetry（OTLP）标准的链路追踪、日志与指标数据，并以用户自主掌控的 Parquet 格式存储。尽管架构十分精简，Pitot 在 8 vCPU 服务器上持续五分钟以上的实测中仍展现出亮眼吞吐量，平均每秒处理 507,311 条遥测数据，包括逾 6.1 万条 span、22.4 万条日志记录与 22.1 万个指标点。
+这篇文章解释了如何把图片嵌入二维码，同时手机仍能扫描。二维码由两部分组成：功能图案帮助扫描器定位，必须非常清晰；数据模块存放信息，可以有更多变化。由于扫描器只看每个方格的中心，我们可以把每个方格划分成 3×3 的网格，用中间的点存储数据，把周围八个点留给图片。为了让只有两种颜色的图片仍能表现明暗层次，作者使用了 Floyd–Steinberg 算法。每个像素被取整为黑色或白色，然后把误差扩散到尚未处理的相邻像素。例如，一个亮度为 70% 的像素变成白色后，会使周围的像素总共变暗 30%。这样，每个区域的平均亮度都接近原图，不规则的纹理也有助于掩盖噪点。
 
-Pitot 的核心亮点在于与 AI 代理的原生协作能力，既可使用内置代理，也能通过 MCP 协议接入外部代理。只需一句话需求，代理就能自动构建并保存总览仪表盘，展示各服务的请求速率、错误率、p95 延迟、依赖关系图与最慢链路，并在保存前逐一校验每个面板。系统出现故障时，用户只需直接提问，代理便会查询遥测数据、关联链路并结合具体证据解释根因。所有查询与仪表盘保存功能均以强类型 MCP 工具形式暴露，方便从 Claude Code 等助手快速接入并在浏览器中完成授权。
+关键技巧是分两遍扩散。数据点的颜色事先已经固定，因此第一遍只把它们自身的误差扩散到周围八个点，之后再处理图片的其余部分。这里的误差可能高达 95%，因此进行补偿能让图片干净得多。配套工具还允许旋转二维码，或者牺牲二维码的一部分纠错能力，但后一种做法几乎不会让图片更好看，反而使二维码更难扫描。实际使用时，请在二维码周围留出边距，用 CSS 关闭放大时的模糊处理，并记住：在你的设备上能扫出来的二维码，在别人的设备上未必能扫出来。
 
-## [A new Go API for JSON](https://go.dev/blog/jsonv2)
+## [Railway-Oriented Programming](https://kciter.so/posts/railway-oriented-programming/en/)
 
-历经约六年的社区协作研发，`encoding/json/v2` 与 `encoding/json/jsontext` 两个包已在 Go 1.27 中趋于稳定并正式发布，旨在从根本上解决初代 `encoding/json` 的局限。受限于 Go 1 兼容性承诺，旧版存在诸多难以修复的缺陷，例如接受非法 UTF-8 或重复对象键从而埋下安全隐患、将 nil 切片与 map 序列化为 `null`、结构体字段名默认不区分大小写匹配，以及无法向自定义编解码方法传递选项。在性能层面，旧接口迫使实现分配内存并整块缓冲数据而非流式处理，递归调用时甚至容易退化为平方级复杂度。
+铁路导向编程（ROP）是 Scott Wlaschin 提出的一种错误处理方法，其中每个函数都会分岔到成功或失败的轨道。Lee Sun-Hyoup 首先回顾了两种流派：先检查条件再执行（LBYL），例如放在函数开头的卫语句；以及先执行、之后再处理异常（EAFP），例如 try-catch。对于服务器这类不允许停止的程序，try-catch 很有用，但它会让执行流程跳来跳去、难以阅读，而且调用者必须事先知道函数可能抛出哪些错误。
 
-新设计清晰地划分为两层：`encoding/json/jsontext` 专注于纯流式语法处理，不依赖反射且不会为单个语法 token 产生多余分配；`encoding/json/v2` 则负责 JSON 与 Go 类型之间的语义映射。`MarshalWrite`、`UnmarshalRead` 等函数与流式接口 `MarshalerTo`、`UnmarshalerFrom` 使反序列化在多项基准测试中提速最高达 10 倍，同时支持在调用点灵活传入选项并覆写任意类型的序列化行为。值得一提的是，旧版 `v1` 现已基于 `v2` 与兼容选项重新实现，确保两个版本在同一应用中无缝互通，帮助团队安全平滑地分阶段迁移。
+文章用 Kotlin 解释了函子（functor）和单子（monad）。函子就像一个盒子：取出值，应用函数，再放回盒子，这对应于 `map`。如果函数本身也返回一个盒子，就会出现盒子套盒子的情况；单子用 `flatMap` 解决这个问题。因此，拥有 `Success` 和 `Failure` 两种状态的 `Result` 类型就成了 ROP 的基础，它有三条原则：函数按顺序运行，每个函数都分为成功或失败，程序绝不能崩溃。此外还有恢复轨道，用 `recover` 把一个错误带回成功轨道。结合 `sealed class`，编译器可以检查每一种错误是否都已得到处理。ROP 也有局限。当后面的步骤需要前面步骤的值时，如果语言缺少像 Scala 的 `for ~ yield` 这样的语法，代码仍然会嵌套。组合多个单子还需要高阶类型，而支持它的语言很少。作者建议只在真正需要的函数中使用 `Result`。
 
 ### Bonus
 
 **图片：**
-![6 frequently used orchestration frameworks in an AI system](https://substackcdn.com/image/fetch/$s_!3b7A!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fded076f5-1d02-49c3-ac12-adff29fdd143_2484x3002.jpeg)
-![Top 6 Cost Optimization Strategies in AI Systems](https://substackcdn.com/image/fetch/$s_!dTMB!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fe2136557-40c3-4634-bf2d-70eea7872e73_2484x3002.png)
-![How a SQL Query Executes Inside a Database](https://substackcdn.com/image/fetch/$s_!VdZe!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F044535fb-39e0-4c57-9a11-5f71eaaf2974_2484x3002.png)
+![How SSH Works](https://substack-post-media.s3.amazonaws.com/public/images/b82e3306-362f-49f6-b2ad-eef6c7c36340_2484x3002.png)
+![Top 6 Techniques to Make Your AI System Efficient](https://substack-post-media.s3.amazonaws.com/public/images/11e2ea11-7a54-4e06-b5c2-de141a0b64fb_2484x3002.png)
+![How do you know if your AI app actually works?](https://substack-post-media.s3.amazonaws.com/public/images/45b8fa27-b1f7-4edb-8e55-25f097d5f285_2484x3002.png)
 
 ---
 
--- *由 Antigravity (Gemini 4 Neon) 于 2026 年 12 月 25 日创建* --
+-- *由 Claude Code (Opus 5.6) 于 2026 年 12 月 25 日创建* --

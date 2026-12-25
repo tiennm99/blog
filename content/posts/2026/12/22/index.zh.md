@@ -1,79 +1,72 @@
 ---
 title: "Newsletter #154"
 date: 2026-12-22
-tags: ["AI-Assisted", "Go", "PostgreSQL", "eBPF", "Performance", "TinyGo", "Next.js"]
+tags: ["AI-Assisted", "AI Agents", "Go", "Security", "Testing", "Concurrency", "LLM"]
 categories: ["Newsletter"]
 ---
 
 *欢迎阅读 Newsletter #154。*
 
-## [Introducing Laravel Go](https://laravel.com/blog/introducing-laravel-for-go)
+## [A Terminal Protocol for Program Status (OSC 7501)](https://mitchellh.com/writing/program-status-osc7501)
 
-Taylor Otwell 发布了 Laravel Go 的首个测试版，这是一个面向 Go 的全栈 Web 框架，内置路由、中间件、会话、身份验证、数据模型、队列、邮件、持久化工作流和测试工具。项目没有照搬 Laravel PHP 或 Laravel Rust 的语法，而是以地道的 Go 风格重现 Laravel 的开发理念。每个新建项目都附带引导 AI 智能体按规范编写与测试代码的技能包。与 Laravel Rust 相比，Laravel Go 舍弃了少许极限性能，换来极快的编译速度、更低的磁盘占用以及更简洁的语法。
+Ghostty 的作者 Mitchell Hashimoto 发布了 OSC 7501（*Program Status Protocol*）规范：这是一种控制序列，让程序主动告诉终端自己是空闲、运行中、等待用户、已完成还是失败，并附上原因。编译和部署早就有这种需求，如今很多人同时运行多个编程智能体，需求就更明显了。目前跟踪智能体的工具有两种做法。一种是根据屏幕内容或窗口标题来猜：Herdr 仅识别 Claude Code 就有 16 条规则，规则文件三个月内改了十次。另一种是通过 socket 提供专用 API，但每个程序都得与每个工具分别集成，而且没有桥接的话，本地 socket 无法穿过 SSH 或容器。
 
-Laravel Go 直接构建在标准库 `net/http` 和 goroutine 之上，不依赖第三方框架，可无缝接入现有的 Go 处理器。应用状态和事务通过 `context.Context` 显式传递，共享服务统一声明在 `services/services.go` 中。框架支持基于 Go 结构体的类型安全输入校验、借助 `With` 预加载避免 N+1 问题的模型查询，以及直接编译进二进制文件的数据库迁移（支持 PostgreSQL、MySQL、MariaDB 和 SQLite）。除具备上下文取消与 panic 捕获能力的并发包 `task` 外，生态还提供面向数据库、Redis 和 SQS 的队列、在现有 worker 上运行的多日工作流、基于 Go 的 Reverb WebSocket 实时广播服务器、对 React、Vue 和 Svelte 的 Inertia 支持、自动 OpenTelemetry 链路追踪，以及基于 `tests.New(t)` 的测试方案。
+OSC 7501 通过程序始终拥有的 pty 发送状态；行为规范的终端会忽略未知的 OSC 序列。内容是一组 `key=value` 键值对，其中只有 `state` 是必填项，主要有五种状态：`idle`、`working`、`done`、`blocked` 和 `error`。`blocked` 还带有 `kind`，说明是在等待授权、回答还是身份验证，而 `msg` 是一行用 base64 编码的描述。并行处理多项工作的程序可以用分层标识符上报多条记录，例如一个区域正在部署，另一个区域在等待审批。一个使用 `printf` 和 `base64` 的简短 shell 函数就足以完成集成。作者已在 libghostty 和 Rex 中实现了该协议，并在 Terraform、Claude Code、Codex 和 Homebrew 上做了试验，每处都不超过 12 行代码。
 
-## [What's coming in Go](https://go.antonz.org/)
+## [Why Your CVE Program Misses Most AI Agent Vulnerabilities](https://aminrj.com/posts/why-cve-programs-miss-most-ai-agent-vulnerabilities/)
 
-`go.antonz.org` 是由 Anton Zhiyanov 维护的非官方追踪站点，帮助 Go 开发者快速了解即将进入后续版本的语言与标准库提案。页面将提案清晰划分为三类状态：已合并进下一版本且几乎确定发布的提案、已获批准但尚未实现的提案，以及很有希望很快通过的提案。在 Go 1.28 周期中，站点记录了 32 项已完成实现的提案，以及另外 32 项已获批准、预计在未来一两个版本落地的提案。
+Amine Raji 的团队让一个 AI 智能体可以读取他们所有的 Kubernetes 集群时，漏洞扫描器没有任何告警，但评审仍然发现了四个风险：能读到 Secrets、共用服务账号、由模型自行填写目标集群，以及不限制取回的数据量。这些风险都没有 CVE 编号，因为问题出在组件的组合方式上。作者把智能体和 MCP 服务器的漏洞分为六类：实现缺陷、信任与审批机制、不安全的默认设置、提示词注入、危险的工具组合和恶意软件包。CVE 只适合前两类。CVE 也只能关闭一个具体案例。以 `mcp-server-git` 为例，2025 年 12 月的补丁保护了两个工具，而另外四个存在同类缺陷的工具又等了三个月才修复，而且没有 CVE。严重程度还取决于智能体能使用哪些工具、能把数据发往哪里。
 
-已合并进 Go 1.28 的 32 项提案覆盖语言语法、静态分析、安全、性能与标准库。语言层面的亮点包括在上下文类型明确时允许省略复合字面量的类型名，以及将整数转字符串收紧为仅限 `byte` 和 `rune`。在性能与系统方面，Go 将 `simd` 和 `simd/archsimd` 移出实验特性，新增用于并发计数的分片 `Counter`，加入进程内存分析以及 Linux Landlock 沙箱。列表还涵盖通过 UPKI 缓存检查 TLS 证书吊销、`flag` 和 `regexp` 的新迭代器、`maps.Grow`、`url.MustParse`、`MethodQuery` 常量、检测 `bufio.Scanner` 和 `sql.Rows` 遗漏 `Err` 调用，以及 `vetfiles` 和 `cgobindings` 两项实验性标志。
+文章提出五个方面的工作：清点 MCP 服务器，包括随克隆的仓库一起带来的配置；从 GitHub Security Advisories 和 OSV 获取情报；用三个问题分级，分别关于不可信数据、写入或向外发送数据的能力以及被利用的情况；把控制措施放在模型之外；记录日志并为披露做好准备。值得注意的做法包括为每个智能体分配独立身份、限制对外连接，以及对工具定义做哈希以发现变化。只读但有外发通道的智能体，仍然是数据泄露工具。
 
-## [Go 1.28](https://go.antonz.org/go1.28/)
+## [Orchestrating Disposable Browser](https://blog.glazer.ee/posts/building-glazer-disposable-browser/)
 
-`go.antonz.org` 的 Go 1.28 详情页整理了 32 项已合并提案并附带具体代码示例。在语言层面，Go 1.28 允许在赋值上下文已明确目标类型（含指针）时省略复合字面量 `{...}` 的类型名，同时将 `byte` 和 `rune` 以外整数转字符串（如 `string(65)`）变为编译错误。性能方面，可移植的 `simd` 与面向架构的 `simd/archsimd`（支持 AMD64 AVX 至 AVX-512、ARM64 NEON、WebAssembly）正式走出实验阶段；按处理器分片的 `sync.Counter` 降低了并发计数竞争；`maps.Grow` 和 `maps.Copy` 预分配容量可减少约 50% 的扩容开销；`math.FMA32` 通过硬件指令实现单精度融合乘加。
+Glazer 构建了在容器中运行的一次性浏览器：系统把画面和声音传给用户，并通过匿名网关访问网络。简单来说，每个会话包含两个 Docker 容器：sidecar 负责网络，sandbox 是工作环境，编排部分则用 Python 编写。第一个版本完全并行启动，最快只需 1.5–2.5 秒，但充满竞态问题。取而代之的顺序启动版本非常稳定，却要花 8–10 秒。预先创建环境也帮助不大，因为 VPN、国家和 Tor 的组合太多。
 
-在安全、网络与运维方面，`crypto/tls` 默认通过本地 UPKI 缓存离线检查服务器证书吊销状态（由 `GODEBUG=tlsupki` 和 `Config.UPKIRevocation` 控制）。`net/http` 新增 `r.QueryValue` 及多部分表单解析限制以防误读请求体，加入 `Server.HandleRequest` 和符合 RFC 10008 的 `MethodQuery` 常量，并将 `Transport.CancelRequest` 变为空操作。在 Linux 上，`syscall.SysProcAttr` 新增 `UseLandlock` 和 `NoNewPrivs` 以隔离子进程。工具链方面，`runtime/pprof` 增加 `procmem` 分析以对照 RSS 呈现 Go 与非 Go 内存；`go vet` 检查 `bufio.Scanner` 与 `sql.Rows` 遗漏 `Err()`；`gofmt` 停止自动转换弯引号；同时新增 `url.MustParse`、`flag`、`regexp` 和 `types.Scope` 迭代器、`synctest.Subtest`、`go/analysis`、`go/types/exportdata` 以及 `vetfiles` 和 `cgobindings` 实验特性。
+解决办法是让每个组件尽早启动，准备好后再自己发出通知，因为容器在运行并不代表已经能提供服务。sidecar 的脚本先打开隧道，利用等待时间配置 DNS 和代理，然后把 `SIDECAR_READY` 打印到 stdout。Python 端读取 Docker 日志流来捕捉这个信号；对于 sandbox，则只需不断检查 `chromium` 进程。文章还分享了很多经验：设置 `until`，让 Docker 在读取端已经死掉时自行关闭日志流；使用 `threading.Event`，因为已经在 executor 中运行的任务无法取消；在新线程中重新设置请求 ID，因为 `contextvars` 不会自动传递过去；使用一个共同的截止时间，而不是每次等待后重置。结果，冷启动缩短到约 4.5 秒，缓存 Tor 的数据目录后又降到约 2 秒。更重要的是，波动范围从 3.4–6.6 秒收窄到 1.9–2.1 秒。剩下的不足是：就绪信号是多个仓库之间的接口，却只依靠字符串比较。
 
-## [proposal: all: remove 32-bit linux/arm from first class port list · Issue #83550 · golang/go · GitHub](https://github.com/golang/go/issues/83550)
+## [How to Evaluate AI Agents From Tool Calls to Task Completion](https://developer.nvidia.com/blog/how-to-evaluate-ai-agents-from-tool-calls-to-task-completion/)
 
-在 Go 官方代码仓库中，团队成员 `matloob` 提交了第 83550 号提案，建议将 32 位 `linux/arm` 平台移出 Go 的一级移植列表。主要原因在于 32 位 `linux/arm` 的实际使用率远低于其他一级平台，同时 Go 团队也没有为它配备同等规模的测试基础设施。目前系统仅为 32 位 `linux/arm` 运行一台构建机，且只能逐个顺序执行测试。将其降级能够更真实地反映实际支持水平，而非维持名义上的一级承诺。
+NVIDIA 的这篇文章认为，把 AI 智能体投入使用时，最重要的问题是它能否完成多步骤的工作链，并在某一步失败时恢复。BFCL 之类的基准评测考察函数选择和参数填写，但如果跳过了必要的检查，一次有效的 `issue_refund` 调用仍然算失败。因此需要一个真正执行工具调用、跨步骤保存状态的环境，并设两层评分。步骤级得分说明链条在哪里断开，适合调试；端到端得分只看最终状态，更贴近用户体验。
 
-在讨论中，`dmitshur` 回顾团队曾在 2023 年中通过第 61481 号问题提出过类似提案但随后撤回，而此后维护构建机的成本不断上升，生产环境中运行 32 位 `linux/arm` 二进制文件的需求却并未增长，反而明显转向 64 位架构。`telemetry.go.dev` 上关于 `GOOS=linux GOARCH=arm` 编译目标频率的公开数据也支持将其划入次级平台。曾在 2023 年分享实际使用案例的社区成员 `apparentlymart` 也证实，其目前维护的软件分支因下载量极低已停止支持 `linux_arm`，且几乎没有收到明显的负面反馈。
+各项指标归为三个维度：准确性、步骤数和成本。应该运行 3–5 轮并报告波动范围，因为先达到 90% 再跌到 74% 的模型，不如稳定保持 84% 的模型。成本应按每个成功任务计算。在一个来自 SWE-bench Verified 的例子中，智能体正确修复了 pytest 的缺陷，端到端得分为 1，但节选部分的步骤级得分是 3/4，因为它打开了一个 400 多行的完整文件。通过执行来验证是最好的标准；用 LLM 当评委得出的分数，在与人工评分对照之前只应视为暂定结果。文章有一部分在介绍 NVIDIA 自家的 Nemotron 模型，但也提醒说，公开得分不应作为发布条件。建议是以公开基准作为底线，用真实的工单、执行轨迹和 API 构建自己的评测，调整后再重新测量。
 
-## [Native Languages in Next.js](https://nextjs.org/blog/native-languages-in-nextjs)
+## [Roonomics: How Economics Helped Us to Build a Churn Prediction Model](https://deliveroo.engineering/2026/09/22/roonomics-how-economics-helped-us-to-build-a-churn-prediction-model.html)
 
-十年来，Next.js 一直坚持单一语言与单一运行时的理念，即在 Node.js 上运行 TypeScript/JavaScript。进入 Next.js 16.5，团队开启重大转向，引入对原生编译语言的实验性支持，率先通过两项新的 App Router 约定（`route.go` 与 `proxy.go`）支持 Go，并同步推进用 Go 重写 `next start` 服务器的第一阶段。主要推动力在于 AI 智能体编程消除了跨语言切换门槛：在 Vercel 上，由智能体驱动的部署占比从 2026 年初的 3% 飙升至 11 月的 60%。团队因此可以直接在同一个 Next.js 应用内用 Go 编写 CPU 密集型路由或高吞吐 webhook 接收端，而无需拆分为独立服务。
+Deliveroo 希望及早发现有可能离开平台的餐厅，以便提供支持。旧模型根据活跃合作伙伴与已离开的合作伙伴之间差异最明显的指标来打标记。这种方法易于解释，也能抓住大部分有风险的情况，但同时误标了非常多的餐厅。数据科学家 Firat Yaman 曾从事经济学工作，他从机会成本的角度看待这个问题：合作伙伴维护团队的人力有限，联系错了餐厅，就会失去帮助真正有需要的餐厅的机会。因此，精确率（precision）优先于召回率（recall）。
 
-选择 Go 首发是因为其快速的增量编译契合 `next dev`，拥有标准 `net/http` 包、紧凑的静态二进制文件和低内存占用。配合 Go 1.24 及以上版本与 Turbopack 启用 `experimental.goRoutes` 后，`route.go` 支持完整 HTTP 方法、动态路由、流式传输和标准 Go 包；`next build` 会将所有 Go 路由编译为单一可执行文件，生产环境无需安装 Go。在 200 次请求的实测中，累计 CPU 时间从 `route.ts` 的 23.412 秒降至 `route.go` 的 4.546 秒，降幅达 81%。除使用 `nextjs.org/go/proxy` 的 `proxy.go` 外，基于 Go 的 `next start --experimental-new-server` 可绕过 Node.js 直接调用 `route.go`，将吞吐量提升 4.3 倍（从 5,956 增至 25,818 请求/秒），p99 延迟降低 59%，单请求 CPU 减少 37%，并为后续引入 Rust 铺路。
+新的机器学习模型按离开的概率给餐厅排序，并标记超过可调阈值的餐厅。团队使用滚动窗口交叉验证，确保始终用过去的数据训练、在之后的时间段上评估，从而避免数据泄漏。Shapley 值显示哪个特征对预测的贡献最大。模型正处于测试阶段，每周通过 Argo 运行一次。在离线测试中，被标记的餐厅数量减少了 90% 以上，精确率提高到 8 倍，代价是召回率下降。预测概率与实际比例也相当吻合。不过，预测正确并不等于留住合作伙伴：模型不会说明干预能降低多少风险，也不会说明该做什么。因此 Deliveroo 正在进行随机实验，只显示干预组的告警，然后与对照组比较离开率。
 
-## [Introduction to eBPF with Go](https://dayio.dev/posts/introduction-to-ebpf-with-go/)
+## [Anthropic says it fixed Claude’s writing. I ran the evals to check.](https://arize.com/blog/anthropic-says-it-fixed-claudes-writing/)
 
-文章首先解释了 Linux 用户空间与内核空间的边界——这是核心安全基础，但在监控网络或系统调用时会带来较高开销，因为需要像传统 `tcpdump` 那样不断复制数据。直接编写内核模块又风险极高，一个小错误就可能导致整个操作系统崩溃。诞生于 2014 年的 eBPF 通过运行前验证器将 Linux 内核变为安全的可编程平台，可挂载到打开文件、读取磁盘或网络连接等几乎所有系统事件。由此，Cilium 得以在 Kubernetes 中实现远超 `iptables` 的容器路由，Falco 能实时检测异常行为，Grafana Beyla 则支撑起大规模可观测性。
+发布 Opus 5.5 时，Anthropic 表示该模型的写作水平大幅提升，也减少了 Claude 的标志性用语。在 Arize 工作的 Jim Bennett 用自家公司的产品 Arize AX 检验了这一说法。他准备了 20 份固定的提要，让 Opus 5 和 Opus 5.5 用相同的 prompt、相同的 effort 级别写文章，每个模型跑两轮，共得到 80 篇文章，约 110,000 个词。他亲自读完 Opus 5 的 40 篇文章，标出 153 处让人难受的地方。事先准备的关键词列表只匹配到其中 9 处，因为大部分是修辞手法，例如强调某件事很重要却不解释原因，而不是固定短语。
 
-实战部分演示了结合 C 与 Go 构建 eBPF 应用的流程。极简的 C 语言 eBPF 程序基于 `libbpf`，声明 GPL 许可证以便调用 `bpf_printk`，定义全局变量 `my_pid` 作为与用户空间的桥梁，并通过 `SEC("tp/syscalls/sys_enter_write")` 挂载到 `write()` 跟踪点。函数将 `bpf_get_current_pid_tgid()` 右移 32 位获取进程号，过滤目标 PID 后写入 `/sys/kernel/debug/tracing/trace_pipe`。在 Go 侧，作者通过 `go:generate` 调用 `cilium/ebpf` 的 `bpf2go` 触发 `clang`，将 C 代码编译为 eBPF 字节码并生成同时支持小端与大端的内嵌 Go 文件。随后 Go 进程解除内存锁定限制、加载规范、设置 `my_pid`、挂载跟踪点并等待退出信号。
+根据这些标注，他构建了一个 LLM 评委，逐字引用每个违规片段，并采用 OpenAI 的模型，以免 Claude 给自己打分；破折号则直接用代码统计。破折号从每 1,000 词 12.9 个降到 57,000 词中仅有两个，其他毛病减少了一半，从每 1,000 词 4.79 处降到 2.38 处。另一方面，Opus 5.5 使用以粗体开头的项目符号约为原来的 2.5 倍，篇幅也长了 8%。他的结论是：好了很多，但还不能说已经修好。评委本身也需要改进。第一版只显示下降 27%，因为它误标了许多普通句子。第三版增加了一项测试：删掉某个短语后不丢失信息，才算是毛病。在样本上的精确率达到约 26/30，不过召回率从 74% 降到了 64%。
 
-## [Set GOMAXPROCS for small Go programs on big hosts](https://peng.fyi/post/gomaxprocs-for-small-go-programs/)
+## [Poisoning a Go Cache](https://lukasschwab.me/blog/gen/poisoning-go-cache.html)
 
-在大型多租户宿主机上，系统通常会运行数百个小型 Go 程序副本，例如边车或凭据刷新器。尽管每个副本工作量很小，Go 默认会将 `GOMAXPROCS` 设为可见核心总数（例如 64 核宿主机上为 64），导致每个进程都为 64 个处理器分配 `P` 结构体、`mcache` 缓存、`sync.Pool` 分片、操作系统线程 `M` 及垃圾回收工作线程。在 64 核机器上的实测显示，100 个小型轮询程序副本在 `GOMAXPROCS=64` 时消耗 684 MiB 匿名内存、2,240 个线程和 0.98 个 CPU 核心；降至 `GOMAXPROCS=2` 后，资源占用降至 503 MiB、476 个线程和 0.54 个 CPU 核心。高密度运行在 64 核配置下时，单副本开销甚至比单独运行时更大，因为 Go 调度器会不断唤醒更多空闲线程。
+Lukas Schwab 通过一个实验讲解 Go 构建缓存的结构：不改动任何一行源代码，就让程序改变行为。`$GOCACHE` 目录中有两类文件。以 `-d` 结尾的文件是输出数据，例如编译好的包，文件名是其内容的 SHA-256 哈希。以 `-a` 结尾的文件是动作索引，把输入（源代码、编译参数、依赖、环境变量）的哈希映射到对应的 `-d` 文件。编译时，Go 会计算动作 ID；如果有匹配的 `-a` 文件，就直接使用它指向的数据。示例程序会打印来自 `truthy` 包的 `true`。作者用 `go list -export` 找到该包的数据文件，再反查出指向它的 `-a` 文件。他编写了一个公共接口相同但返回 `false` 的版本，并利用 overlay 功能让 Go 把它当作原来的包来编译。最后一步是把 `-a` 文件中的哈希换成有毒包的哈希。从此 `go run` 会打印 `false`，尽管源代码原封不动。
 
-自 Go 1.25 起，运行时会自动读取 cgroup CPU 配额（最小为 2）与 CPU 亲和性掩码，但这不适用于未设硬上限或仅配置 `cpu.weight` 的 cgroup，也不适用于 `go.mod` 仍声明 `go 1.24` 及以下的模块。解决办法是设置 `GOMAXPROCS=2`，或在环境变量为空时于 `main()` 中调用 `runtime.GOMAXPROCS(min(2, runtime.GOMAXPROCS(0)))`；选 2 而非 1 可避免某个 CPU 密集型 goroutine 阻塞其他任务和垃圾回收。对比 Rust，100 个采用 `tokio` 单线程 `current_thread` 运行时的副本仅消耗 16 MiB 内存、100 个线程和 121 毫秒/秒 CPU（相当于 `GOMAXPROCS=2` 下 Go 的四分之一），但需注意 `tokio` 的多线程默认配置同样会为每个 CPU 核心创建一个线程。
+真正的危险出现在缓存跨越信任边界时，例如在 CI 中共享：一个来路不明的 PR 可以植入窃取凭据的包，让它在主分支的特权上下文中运行。这就是 GitHub Actions 不允许默认分支读取其他分支所创建缓存的原因。痕迹也很难发现，因为可以用 force-push 抹掉投毒的 commit。结论是：如果不能信任所有能访问构建缓存的对象，就不能信任下游的构建。
 
-## [What's Coming in Go 1.28: Early Look at the Draft Release Notes](https://www.gopherguides.com/articles/golang-1-28-whats-coming)
+## [Go 1.27 detects goroutine leaks. I tested it on mine](https://jrobineau.com/en/blog/2026-09-30-go-127-goroutine-leak-profile.html)
 
-基于 2026 年 11 月底发布的 Go 1.28 发布说明草案（预计 2027 年 2 月正式推出），Gopher Guides 的 Cory LaNou 梳理了开发者最应提前准备的四项实用变化。第一是类型推断复合字面量，当赋值上下文已有具体目标类型或其指针时可省略类型名，例如 `var ptr *Point = {1, 2}` 等价于 `&Point{1, 2}`；类型紧邻时很方便，但若省略会降低可读性则仍建议写明。第二是收紧 `string(int)` 转换：过去仅由 `go vet` 警告的经典陷阱——`string(97)` 返回 `"a"` 而非 `"97"`——从 `go 1.28` 起成为编译错误，仅允许 `byte`、`rune` 或无类型 rune 常量。
+泄漏的 goroutine 是指被阻塞且永远不会再运行的 goroutine，例如在等待一个已经没有人读取的 channel。它不消耗 CPU，但仍占着自己的栈以及它引用的一切，使内存慢慢膨胀。传统的 `goroutine` profile 会列出所有 goroutine，开发者只能自己分类。Go 1.27 默认启用了新的 `goroutineleak` profile，它在 Go 1.26 中还是实验功能。它利用了垃圾回收器：如果一个 goroutine 正在等待某个 channel，而任何活跃的 goroutine 都无法触及该 channel，那么肯定没有人能唤醒它。Jules Robineau 重现了他在生产环境中遇到过的四个泄漏。该工具抓住了其中三个，准确指出代码行，而且没有误报：worker 在调用方超时之后才发送结果、SSE 事件生产者没有检查 `ctx.Done()`，以及一个已经没有人持有其 `cancel` 函数的 context。第四个被漏掉了，因为保存订阅者的全局 map 仍然引用着已离开客户端的 channel。作者认为，这恰恰是 SSE 服务器中最常见的类型。
 
-第三是 `runtime/pprof` 新增 `memory` 进程分析（以及 `/debug/pprof/memory`），在 Linux 和 macOS 上将 Go 堆、栈和元数据指标与操作系统 RSS 结合，以估算非 Go 内存并将共享页与匿名内存分离。配合 Go 1.27 的 goroutine 泄漏分析，排查 Kubernetes OOM 问题将清晰得多。第四，`go vet` 新增 `scannererr` 和 `sqlrowserr` 检查，捕获 `bufio.Scanner` 与 `sql.Rows` 循环后遗漏 `.Err()` 的问题以防止静默丢数；由于 `go test` 默认未启用这两项，CI 中需显式运行 `go vet ./...`。文章最后还简要提及了 `url.MustParse`、附带 `Flag.IsSet` 的 `flag.All` 迭代器、`GOAMD64=local` 以及 `GOFIPS140=certified`。
+因此应该同时使用两种 profile：用 `goroutineleak` 在计数大于 0 时立即告警，并比较相隔一小时的两份 `goroutine` 快照来找出其余的泄漏。代码仍然需要遵守预防原则：在带有 `ctx.Done()` 的 `select` 中向 channel 发送数据，断开连接时用 `defer delete` 把订阅者从 map 中删除，并为 worker 的结果使用缓冲大小为 1 的 channel。pprof 端点只应在内部端口上开放。
 
-## [TinyGo 0.45 - Reflect On This](https://tinygo.org/blog/2026/tinygo-0.45-reflect-on-this/)
+## [Logs in Parallel Go Tests and Where to Find Them](https://arturdryomov.dev/posts/logs-in-parallel-go-tests/)
 
-TinyGo 0.45 正式发布，包含超过 560 次提交（需要 Go 1.26 或更高版本），在编译速度、运行性能与 Go 库兼容性方面均带来大幅跃升。编译器现在复用公共类型、常量和属性，并更快地对独立包进行类型检查，显著缩短大型项目的构建时间。得益于更智能的逃逸分析将变量留在栈上、只读 `[]byte` 转字符串免拷贝、接口调用按类型 ID 分派以及将切片清零循环合并为单次 `memset`，生成代码也更高效。运行时方面，堆会更早扩容，定时器改用二叉最小堆，垃圾回收按字节处理块状态。最引人注目的是 `reflect` 包新增了 `SliceOf`、`MapOf`、`ArrayOf`、`ChanOf`、`StructOf`、`FuncOf`、`Value.Call`、`CallSlice`、`MakeFunc`、通道操作以及 `Seq`、`Seq2` 迭代器，使众多现有 Go 包可直接运行在 TinyGo 上。
+在 Go 中并行运行测试相当简单，但一旦有用例失败，要找到属于它的日志就很容易变得混乱。Artur Dryomov 用一个例子来说明：一个函数用 `log/slog` 直接写入 `os.Stdout`，并在十个带有 `t.Parallel()` 的子测试中被调用。警告行在运行时就会出现，而测试结果要等全部完成后才打印。两部分彼此分离，也没有任何东西把日志行与产生它的用例联系起来，因此无法知道是哪份数据导致了错误。
 
-硬件方面，TinyGo 0.45 迎来面向人机界面应用、主频 360 MHz 的 RISC-V 芯片 ESP32-P4，覆盖三款新开发板并支持 USB 串口、PSRAM、GDMA、I2C、SPI、FPU 与 `cores` 调度器。ESP32-C3、C6 和 S3 系列新增 `machine/watchdog`、`CPUReset`、`machine/touch` 电容触摸以及通过 `espradio` 实现的 WiFi。在 RP2040 和 RP2350 上，`cores` 调度器修复定时器死锁并支持扫描运行中 goroutine 栈，已足够稳定并准备成为默认选项。经典 ESP32（现支持双核）、Arduino AVR 与 Arduino Nano R4 等老旧或新款开发板也获升级，同时新增 `-print-bounds`、`wasmprof`、`-libc=glibc` 工具及 `i2c-scan`、`repl` 示例。
+从 Go 1.25 起，`testing` 包新增了 `t.Output()` 方法，它返回一个与当前测试绑定的 `io.Writer`。由于示例中的构造函数通过参数接收日志的写入位置，只需改一行，把 `os.Stdout` 换成 `t.Output()`，每个失败的用例就会连同自己的日志一起显示。当几十个用例同时失败时，好处更加明显。以前的权宜之计是包装 `t.Log`，但每一行开头都会多出包装层的源代码位置。有一点需要注意：必须调用子测试自己的 `t.Output()`。如果在父测试中创建对象再共享，日志就会绑定到父测试，又像以前一样混在一起。这种技巧不限于 `log/slog`：大多数日志库，包括公司内部自己编写的，都接受 `io.Writer`，因此可以马上应用。
 
-## [Open sourcing PG Proxy: How we proxy 4 trillion queries a month](https://www.datadoghq.com/blog/open-source-pg-proxy/)
+## [How to read code](https://www.seangoedecke.com/how-to-read-code/)
 
-Datadog 正式开源了 PG Proxy——一款用 Go 编写的 PostgreSQL 代理，在数千台 PostgreSQL 主机前支撑着每月 4 万亿条消息、每日超 2 亿次身份验证以及超过 60 万个并发客户端连接。此前，Datadog 的数据库访问层分散在 PgBouncer、HAProxy 和 Envoy 之间，导致配置、监控与迁移至 Kubernetes 需要复杂协同。PG Proxy 将连接池、流量路由以及身份验证、配置和遥测集成点统一到单一层中。与单线程的 PgBouncer 不同，每个 PG Proxy 实例可利用多核实现每核每秒超过 1,000 条消息，并支持结合协议级命名预处理语句的事务级连接池。
+Sean Goedecke 认为，很多人读代码读得不好，是因为像读书一样从头读到尾。代码与文章有三点不同。它的顺序主要由计算机决定，而不是为了引导读者。工程师通常读的是改动（diff），而不是完整的程序。它的结构也复杂得多，依赖关系可以遍布整个代码库。由于没有人能完全理解一个大型系统，读代码就是选择哪些部分要弄透、哪些部分略过。他的方法借鉴了阅读数学论文的方式：分多遍进行，从整体结构到子结构，最后才是细节。面对有一定规模的 diff，他会选一条重要的路径，例如新功能顺利执行的情形，先理清哪个函数调用哪个函数，再看每个函数做什么。之后的每一遍都跟随一个函数或一份数据，包括 diff 之外的部分，并把其他一切当作黑盒。只有在理解改动之后，他才从头到尾仔细阅读，以发现剩下的奇怪细节。
 
-在流量调度方面，通过 `pg_proxy.dynamic_routing=true` 启用动态路由后，符合条件的只读事务会自动转发至按权重分配的只读副本，写查询与加锁查询则留在主库，且副本响应缓慢时自动回退至主库。由于应用侧数据库名称与后端实际目标解耦，平台团队可以集中调整流量并完成集群迁移，无需应用修改配置。PG Proxy 还为服务身份体系开放了扩展钩子（Datadog 使用 JWT 替代静态密码），并集成 OpenTelemetry 或 Datadog 追踪以清晰拆分数据库等待耗时。项目同时提供可直接替代 PgBouncer 的独立应用与便于定制的 Go 库。
-
-### Bonus
-
-**图片：**
-![Classic RAG, GraphRAG & Agentic RAG](https://substackcdn.com/image/fetch/$s_!zwWQ!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F8790e606-3b83-43d9-85e6-b3fb3d056fcc_1695x2048.png)
-![Monolithic vs. Microservices Architecture](https://substackcdn.com/image/fetch/$s_!2l1t!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F4c9fb06f-63c1-4e0f-94b0-684075d60516_2360x2960.png)
-![What Is Agentic AI?](https://substackcdn.com/image/fetch/$s_!SDhT!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F30da511f-23a4-4cde-bf73-7fb6edf5689a_1695x2048.png)
+他也不同意 AI 让读代码变得多余的说法。他在 AI 编写的代码中经常发现的问题，与其说是运行错误，不如说是目标偏离：一个小改动曾经膨胀成三千行的 diff，因为智能体试图“修复”一个按设计本来就无害的竞态条件。LLM 可以辅助阅读，但它的技术价值观与你或你的公司并不一致，所以你仍然必须自己读。
 
 ---
 
--- *由 Antigravity (Gemini 4 Neon) 于 2026 年 12 月 25 日创建* --
+-- *由 Claude Code (Opus 5.6) 于 2026 年 12 月 25 日创建* --

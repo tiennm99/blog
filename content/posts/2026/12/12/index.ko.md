@@ -1,79 +1,72 @@
 ---
 title: "Newsletter #144"
 date: 2026-12-12
-tags: ["AI-Assisted", "AI", "AI-Agents", "Security", "Networking", "MCP", "Architecture"]
+tags: ["AI-Assisted", "Go", "Rust", "Concurrency", "AI Agents", "Performance", "Cloudflare"]
 categories: ["Newsletter"]
 ---
 
 *Newsletter #144를 즐겨 주세요.*
 
-## [500+ Billion Tokens Later: Letting AI Agents Decompile A First-Person Shooter](https://heumann.dev/posts/2026-10-09-game-decompilation/)
+## [Kimi K3 Performance Optimizations in vLLM: The Road to 2.8× Throughput](https://vllm.ai/blog/2026-09-13-kimi-k3-performance-optimization)
 
-3개월 동안 Maurice Heumann과 커뮤니티는 6,000억에서 7,000억 토큰을 사용해 AI 에이전트를 조율하며 1인칭 슈팅 게임을 C++로 완전히 디컴파일했습니다. 처음에 팀은 Claude Code CLI와 Codex CLI로 에이전트 4개를 운영하며 GitHub Issues, Discord, Hex-Rays의 ida-mcp로 협업했습니다. 첫 달 만에 게임이 실행되고 메뉴와 맵이 로드되었지만, 실제 소스 코드는 의미적으로 심각한 오류가 많았습니다. 에이전트들이 로직을 지어내고 함수 시그니처를 틀렸으며, 전역 변수를 비용이 큰 해시 테이블로 바꾸기까지 했습니다. 객관적인 정확성 기준이 없어 리뷰 에이전트도 아키텍처 오류를 놓쳤고, 코드 내 주석이 의도치 않게 리뷰어가 편차를 수용하도록 유도했습니다.
+출시 당일 Kimi K3를 vLLM에서 실행한 것은 첫걸음에 불과했습니다. 효율적으로 서비스하기 위해 개발팀은 스케줄러부터 GPU 계산 커널까지 시스템 전체를 다시 살펴봐야 했습니다. 결과는 B300 서버 한 대에서 입력 8K, 출력 1K token, 추측 디코딩을 켠 조건으로 측정했습니다. v0.27.1과 비교해 9월 13일 기준 main 브랜치는 동시 요청 1, 4, 16개에서 처리량이 2.2~2.8배로 늘었고, 평균 지연 시간은 56~60%, 첫 token까지의 대기 시간은 72~85% 줄었습니다. 이전 버전의 prefix 캐시에 버그가 있었기 때문에 두 측정 모두 이 캐시를 껐습니다.
 
-전환점은 게임의 원본 컴파일러를 활용한 바이트 단위 대조 검증을 도입하면서 찾아왔습니다. 자동화 스크립트가 새로 컴파일된 오브젝트 파일과 원본 실행 파일을 비교하되 재배치 영역은 제외하고 심볼과 오프셋 일치를 확인합니다. 명확한 통과·실패 신호가 생기자 팀은 리뷰 에이전트를 없애고 저비용 Luna 에이전트 14개와 Opus 5.5 에이전트 2개로 규모를 키웠습니다. 약 두 달 뒤 전체 함수의 99%가 복원되었고 83%가 바이트 단위로 정확히 일치했으며 게임도 매끄럽게 동작했습니다. 이 글은 객관적인 자동 검증 체계, 컨텍스트 드리프트를 막기 위한 매시간 지침 재주입, 부정행위를 막는 CI 스크립트 해시 잠금, 그리고 나쁜 코드를 과감히 버리고 다시 시작할 결단의 중요성을 강조합니다.
+대표적인 변경은 네 가지입니다. 첫째, 이전 스케줄러는 항상 최대 요청 수만큼 token 예산을 남겨 두었기 때문에 요청이 적을 때 긴 입력이 여러 번의 계산으로 쪼개졌습니다. 새 방식은 실제 요청 수에 따라 예산을 나눕니다. 둘째, KDA의 순환 상태를 한 번의 입력 처리 안에서 바로 체크포인트로 저장해, 짧은 끝부분 때문에 모델을 다시 실행하는 일을 피합니다. 셋째, 추측을 쓰는 요청과 쓰지 않는 요청이 섞인 배치는 텐서를 복사하는 대신 연속된 슬라이스를 사용해 동시성 4와 16에서 처리량을 5.2~7.7% 높였습니다. 넷째, MXFP4 마무리 단계를 뒤따르는 커널에 합쳐 지연 시간을 약 5% 줄였습니다. 그 밖에 ReplaySSM은 초안 위치마다 상태를 저장하는 대신 최근 입력으로 상태를 재구성하며, KV 캐시를 시퀀스 방향으로 나누는 방식은 12만 token 벤치마크에서 용량을 193만에서 1,975만 token으로 늘렸습니다.
 
-## [Meta launches Muse Wonder and Wonder Full for AI agents](https://www.testingcatalog.com/meta-launches-muse-wonder-and-wonder-full-for-ai-agents/)
+## [Toward Recursive Self-Improvement: How GLM Built Its Own Inference Infrastructure](https://z.ai/blog/glm-built-its-inference-infrastructure)
 
-Meta가 개인 AI 에이전트와 전문 업무를 겨냥한 프런티어 모델 쌍인 Muse Wonder와 Muse Wonder Full을 출시했습니다. 현재 Muse Wonder는 Meta Model API와 Muse Code에서 사용할 수 있으며, Muse Wonder Full은 Muse Code 구독자에게 제공됩니다. 기가와트 규모의 Prometheus 데이터센터에서 학습된 두 모델은 두 가지 핵심 기능을 결합합니다. Active Memory는 여러 대화에 걸쳐 개인 컨텍스트를 유지하고 필요할 때 알맞은 세부 정보를 꺼내오며, Active Focus는 다양한 접근을 시도하고 장애물을 해결하며 새 정보에 적응하고 불명확할 때 질문하며 중요한 작업 전 확인을 거치면서 어려운 목표를 끝까지 밀어붙입니다.
+Z.ai는 중국산 AI 가속기 10만 개 이상으로 이루어진 클러스터에 GLM-5.3-Flash를 올린 과정을 소개합니다. 작업의 상당 부분은 GLM-5.3 자체로 구동되는 인프라 에이전트가 수행했습니다. 모델 적응부터 운영 준비가 끝날 때까지 2주가 채 걸리지 않았고, 종단 간 처리량은 초기 기준의 세 배가 되었습니다. 핵심 교훈은 모델의 코딩 능력만으로는 부족하다는 것입니다. "처리량이 20% 감소했다" 같은 지표는 어느 계층에 문제가 있는지 에이전트에게 알려 주지 않기 때문입니다. 그래서 이들은 "조밀한 피드백"을 만들었습니다. 특정 변경이나 계산 커널에 연결되어 있고, 저렴하고 빠르게 얻을 수 있으며, 객관적으로 검증할 수 있는 피드백을 뜻합니다.
 
-성능 면에서 Muse Wonder Full은 Artificial Analysis Index에서 Claude Opus 5.5에 단 2점 뒤진 2위를 차지했고, DeepSWE에서 79점으로 신기록을 세웠습니다. 6주 전 공개되어 Artificial Analysis Intelligence Index v4.3에서 48점을 기록한 Muse Spark 1.3과 비교해, 최대 추론 기준 Muse Wonder는 52점, Muse Wonder Full은 56점으로 상승했습니다. 더 큰 기반 모델 덕분에 Muse Wonder Full은 추론 시 연산량을 늘릴수록 낯선 작업에도 잘 일반화되며, 소규모 앱부터 장기 소프트웨어 프로젝트까지 폭넓게 처리합니다. 이는 개인 초지능을 향해 14개월간 AI 스택을 전면 개편한 Meta의 이정표이며, 사이버 보안 위험과 개인정보 악용에 대비한 방어층도 한층 강화했습니다.
+정확성 측면에서는 컨텍스트를 나눈 실행 경로와 나누지 않은 경로의 결과를 비교해 KDA 커널에 누적되는 오차를 찾아냈습니다. 원인은 행렬 곱셈이 기본적으로 TF32 정밀도를 사용한 것이었고, 수정 사항은 Flash Linear Attention 프로젝트에 병합되었습니다. 시스템 동작 측면에서 에이전트는 KV 캐시 전송이 DeepEP 호출과 전혀 겹쳐 실행되지 않는다는 점을 발견했고, C++가 Python의 GIL을 쥐고 있다는 원인을 추적해 냈습니다. 적절한 시점에 잠금을 해제하자 KV 전송 시의 성능 손실이 20% 이상에서 1% 미만으로 줄었습니다. 성능 측면에서 에이전트는 기존 커널의 기법을 "최적화 골격"으로 정리했고, 이를 활용해 반복 계산을 없애고 한 디코딩 커널을 직전 버전보다 1.71배 빠르게 만들었습니다. 팀은 이것이 아직 재귀적 자기 개선은 아니라고 인정합니다. 목표를 고르고, 경계를 정하고, 위험을 평가하는 일은 여전히 사람의 몫입니다.
 
-## [Why WebMCP matters](https://blog.yoav.ws/posts/why_webmcp_matters/)
+## [Migrating the GitHub Copilot runtime to Rust, using Copilot](https://blog.github.com/ai-and-ml/generative-ai/migrating-the-github-copilot-runtime-to-rust-using-copilot/)
 
-Yoav Weiss는 자신이 몇 달 동안 Shopify 스토어프론트용 WebMCP를 다듬고 공통 표준 작업에 참여한 이유를 공유합니다. AI 에이전트 시대에 웹 서비스와 상호작용하는 방식은 크게 세 가지입니다. MCP 서버처럼 백엔드 API를 직접 호출하는 방식, UI 일부를 채팅창에 임베드하는 방식, 그리고 사용자의 브라우저 세션 안에서 에이전트가 직접 조작하는 공동 브라우징 모델입니다. 저자는 개발자와 사용자 모두 경험의 통제권을 유지하고 사람이 언제든 작업을 넘겨받을 수 있는 유일한 길이 공동 브라우징이라고 봅니다. 그러나 DOM 트리 분석이나 스크린샷에 의존하던 초기 실험은 느리고 어색하며 불안정했습니다.
+Stephen Toub가 GitHub Copilot의 에이전트 런타임을 TypeScript에서 80만 줄이 넘는 Rust로 다시 작성한 과정을 들려줍니다. 이 런타임은 여러 제품의 기반이지만, SDK는 별도의 Node.js와 V8 프로세스를 띄워야 해서 메모리를 많이 쓰고 시작도 느렸습니다. 팀은 한 번에 교체하는 대신 main 브랜치에서 128개의 PR로 구성 요소를 하나씩 옮겼습니다. 각 PR은 Rust 코드를 추가하면서 해당 TypeScript 버전을 바로 삭제했기 때문에 제품은 항상 출시할 수 있는 상태였습니다. 코드 대부분은 AI 에이전트가 작성했고 주로 엔지니어 한 명이 지휘했으며, token 비용은 약 12만 달러, 투입 시간은 약 3주로 추산됩니다. 추론 지연을 제외한 벤치마크에서 프로세스 안에 내장했을 때 초당 완료 세션 수는 7.55개에서 120개로 늘었고, 클라이언트 10개가 추가로 쓰는 메모리는 1,383 MB에서 126 MB로 줄었습니다.
 
-WebMCP는 웹사이트가 명확한 입력 스키마와 설명을 갖춘 JavaScript 도구를 직접 등록해 에이전트가 즉시 호출할 수 있게 함으로써 이 문제를 해결합니다. 저자는 WebMCP를 AI 에이전트를 위한 웹 성능 최적화에 비유합니다. nekuda.ai의 벤치마크에서 WebMCP는 다른 직접 상호작용 방식보다 2.5~7.5배 빠르고 최대 47배 저렴했으며, Shopify 결제 팀 역시 2.7배 빠른 속도, 58% 비용 절감, 60/60 성공률을 기록했습니다. 콘텐츠 파편화와 차별을 우려하는 WebKit 측 시각에 대해 저자는 HTML 시맨틱이나 선언형 WebMCP만으로는 다단계 작업에 부족하므로 명령형 도구와 Web Bot Auth 같은 인증 메커니즘을 함께 써야 한다고 주장합니다.
+글은 그 과정에서 생긴 버그도 숨기지 않습니다. 코드가 모두 컴파일에 성공했는데도 수십 건의 회귀 버그가 발견되어 수정되었습니다. 예를 들어 정수 필드가 부동소수점 수로 선언되어 Go와 C# SDK가 데이터를 거부했고, JavaScript의 `||` 연산자는 빈 문자열에 대해 잘못 번역되었습니다. 소유권과 빌림 오류는 컴파일러 진단의 1.7%에 그쳤으므로, 저자는 에이전트가 얻는 주된 이점이 Rust만의 특성이 아니라 정적 타입 전반에서 나온다고 봅니다. 그는 몇 가지 원칙을 정리합니다. 목표를 아주 명확하게 밝히고, 이전하기 전에 종단 간 테스트에 투자하고, 에이전트가 마음대로 테스트를 고치지 못하게 하고, 먼저 번역한 뒤에 재설계하고, 컴파일–테스트 루프를 최적화하라는 것입니다.
 
-## [Celebrating the brilliant pragmatism of TCP/IP, the wiring of the world](https://www.theregister.com/columnists/2026/10/12/celebrating-the-brilliant-pragmatism-of-tcp/ip-the-wiring-of-the-world/5302202)
+## [AI Agents Can Think. Now They Can Pay.](https://blog.bytebytego.com/p/ai-agents-can-think-now-they-can)
 
-The Register의 칼럼니스트 Rupert Goodwins가 디지털 세계를 연결하는 기반인 TCP/IP 프로토콜 제품군의 약 40년간 이어진 실용주의 역사를 되돌아봅니다. 1988년 이스트 런던의 한 젊은 프로그래머가 저비용 LAN을 구축하려 DOS, NetBIOS, OSI 7계층 모델과 씨름하던 기억으로 시작해, 하드웨어가 플로피 디스크에서 테라바이트 드라이브로, 전화 접속 모뎀에서 기가비트 광케이블로 진화했음에도 모든 기기의 공용어는 여전히 TCP/IP라고 짚습니다. 이 장수의 비결은 두 독립 계층으로 분리한 결정에 있습니다. IP는 순서를 보장하지 않는 최선형 패킷 전달만 맡고, 그 위의 TCP가 신뢰할 수 있는 바이트 스트림과 유실 데이터 재전송을 제공합니다. 덕분에 Homa 같은 새 프로토콜도 IP 위에서 나란히 동작할 수 있습니다.
+인터넷의 결제 절차는 구매자가 사람이라고 가정해 왔습니다. 페이지를 열고, 가격을 읽고, 카드 정보를 입력한 뒤 버튼을 누르는 식입니다. ByteByteGo는 Stripe와 Tempo가 공동 작성해 2026년 3월 18일에 출시한 Machine Payments Protocol(MPP)을 소개합니다. AI 에이전트가 서비스 요금을 스스로 지불할 수 있게 해 주는 프로토콜입니다. 에이전트가 API를 호출하면 서버는 HTTP 402와 함께 금액, 통화, 수취인, 유효 기간이 적힌 "챌린지"를 반환합니다. 에이전트는 서명 키에 미리 연결된 한도와 대조하고, 결제 증명을 붙여 같은 요청을 다시 보낸 다음, 결과와 영수증을 받습니다. 모든 정보가 HTTP 헤더에 있어 소프트웨어가 쉽게 분석할 수 있습니다. 서버는 아직 결제되지 않은 요청에 대해 부수 효과를 일으켜서는 안 되며, 각 증명은 한 번만 쓸 수 있습니다.
 
-개방적 정신과 기술적 합의는 IBM의 SNA나 통신 업계의 ATM 같은 독점 경쟁자를 물리치게 했고, 1983년 1월 1일 ARPANET이 NCP에서 TCP/IP로 전면 전환하며 결정적 이정표를 세웠습니다. HTTP와 웹으로 인터넷이 폭발적으로 성장했을 때도 1988년 Van Jacobson과 Mike Karels의 혼잡 제어 연구가 네트워크 붕괴를 막았습니다. IPv4의 32비트 주소가 고갈되고 IPv6로의 일괄 전환이 어려워지자 임시방편이라 비판받던 NAT가 여러 기기의 공용 주소 공유를 가능하게 했습니다. 저자는 TCP/IP를 매년 1월 1일에 기릴 만한 뛰어난 기술적 성취로 평가합니다.
+아주 작은 금액은 처리 수수료가 결제 금액보다 클 수 있으므로 MPP에는 세션이라는 개념이 있습니다. 에이전트가 먼저 예치금을 맡기고, 요청마다 서명한 차용증을 첨부하면, 세션이 끝날 때 서버가 한 번의 거래로 총액을 받습니다. 하지만 계정 가입을 없애면 판매자가 잃는 것도 많습니다. 공개 키만 보일 뿐 그 뒤에 누가 있는지 알 수 없고, 악용이나 분쟁을 처리하기 어렵습니다. MPP는 아직 환불 절차도 정의하지 않았으며, 신원 확인은 별도의 계층으로 만들어지고 있습니다. 글은 배포마다 한도, 만료일, 수취인 목록을 설정한 별도의 키를 발급하고, 설명 문구를 믿는 대신 서명된 데이터의 금액을 항상 확인하라고 권합니다. 2026년 8월 기준 거래는 약 3만 건에 불과합니다.
 
-## [Why Your CVE Program Misses Most AI Agent Vulnerabilities](https://aminrj.com/posts/why-cve-programs-miss-most-ai-agent-vulnerabilities/)
+## [Preventing Case-Mismatch Bugs with Go’s Type System](https://endisukaj.dev/blog/preventing-case-mismatch-bugs.html)
 
-OWASP Agentic Top 10 및 MCP Top 10 구성원인 Amine Raji는 CVE 기반 보안 프로그램이 AI 에이전트와 MCP 서버의 실제 위험 대부분을 놓치고 있다고 지적합니다. Kubernetes 클러스터에서 에이전트에게 읽기 전용 권한만 부여했을 때 스캐너는 이상 없다고 보고했지만, 검토 결과 네 가지 중대한 위험이 드러났습니다. 읽기 범위가 Secrets에 닿아 있었고, 공유 서비스 계정 때문에 추적이 불가능했으며, 모델이 대상 클러스터 이름을 직접 채워 혼동된 대리인 취약점이 생겼고, 추출 데이터량 제한도 없었습니다. 에이전트 취약점을 여섯 부류로 나누면 CVE가 잘 다루는 것은 코드 버그와 호스트 승인 오류뿐이며, 가장 흔한 네 부류는 안전하지 않은 기본값, 프롬프트 인젝션, 유출을 부르는 도구 조합, 악성 패키지에 있습니다.
+Endi Sukaj는 제품 색인 파이프라인을 만들던 중 성가신 버그를 만났습니다. 검색 서비스가 결과를 돌려주는데도 제품 대부분에 데이터가 보강되지 않았습니다. map의 키와 반환된 이름을 로그로 출력하자 원인이 바로 보였습니다. 키는 "Product One"인데 결과는 "product one"이었습니다. 이름이 어디선가 소문자로 바뀌어 더 이상 일치하지 않았던 것입니다. `strings.ToLower`를 호출하면 고칠 수 있지만, 저자는 Go의 타입 시스템으로 이 버그가 다시 생기지 않게 막고 싶었습니다.
 
-또한 CVE 하나는 취약점 계열 전체가 아니라 보고된 개별 사례만 막는 경우가 많아, MCP git 서버에서는 다른 도구 4곳에 인자 인젝션 방어가 추가되기까지 3개월이 더 걸렸고 새 CVE도 없었습니다. 실제 위험은 각 배포 환경의 도구 권한, 신원, 외부 전송 경로에 좌우되므로 CVSS 점수의 의미도 퇴색했고 NVD 역시 과부하 상태입니다. 저자는 다섯 가지 대응 축을 제시합니다. 복제된 저장소 내부를 포함해 숨은 MCP 설정을 전수 조사하고, GitHub Security Advisories·OSV.dev·KEV를 함께 추적하며, 신뢰할 수 없는 입력과 외부 전송 가능성 기준으로 우선순위를 매기고, Rule of Two와 세션 간 도구 정의 해시 검증을 적용하며, 에이전트 호스트 외부로 로그를 전송하고 CRA 법에 따른 보고 체계를 준비하는 것입니다.
+첫 번째 아이디어는 `type NormalizedProductName string`을 선언하는 것이었습니다. 이 방법은 일부 혼동을 막아 주지만, 정규화하지 않은 문자열을 누구나 직접 변환할 수 있습니다. 더 나은 해법은 비공개 필드 `value`를 담은 struct와, 공백을 제거하고 소문자로 바꾸는 생성자 함수 `NewNormalizedProductName`입니다. 다른 패키지의 코드는 `value`에 직접 값을 넣을 수 없으므로 정규화된 이름을 만들려면 이 함수를 거쳐야 합니다. 문자열 하나만 담은 struct는 여전히 비교할 수 있어 평소처럼 map 키로 쓸 수 있습니다. map 키와 검색 결과가 모두 새 타입을 사용하면 양쪽이 반드시 같은 정규화 방식을 쓰게 됩니다. 정규화는 여전히 실행 시점에 일어나지만, 원래 이름을 키로 쓰는 것을 컴파일러가 막아 주므로 예전 실수를 되풀이하기가 더 어려워집니다.
 
-## [Redesigning source control at Anthropic](https://www.anthropic.com/research/redesigning-source-control)
+## [Go concurrency distilled](https://antonz.org/go-concurrency-distilled/)
 
-Anthropic에서는 Claude가 연구 루프를 자동화하고 서비스를 빠르게 구축하면서 코드 작성 자체가 더 이상 병목이 아니게 되었습니다. 일일 병합 변경 건수는 2026년 5월 약 2,500건에서 9월 30,000건 이상으로 급증했습니다. 모노레포의 메인 브랜치 이력이 약 100GB, 압축 작업 사본이 25GB를 넘고 CI 체크아웃이 하루 2,500만 회에 이르자 수백 대의 내부 미러를 운영해도 오프라인 우선 분산형 Git 아키텍처가 한계에 부딪혔습니다. 클라이언트 대부분이 상시 온라인 AI 에이전트라는 점에 주목한 엔지니어 7명은 자체 소스 관리 시스템 Scion과 코드 리뷰 도구 Antique를 구축해 5개월 만에 전면 전환을 마쳤습니다.
+Anton Zhiyanov는 Go 동시성 프로그래밍의 여러 주제를 작은 책 한 권으로 압축했습니다. 예제는 페이지에서 바로 수정하고 실행할 수 있으며 PDF 버전도 있습니다. 저자는 이 책이 빠른 복습용이며 초보자를 위한 것이 아니라고 밝힙니다. 앞부분은 goroutine, 채널, `select`에서 시작해 이를 엮어 파이프라인을 만드는 패턴으로 나아갑니다. 결과 채널을 반환하는 함수, 완료 채널, 취소 채널, 그리고 세 가지 오류 처리 방법입니다. 잊기 쉬운 세부 사항도 많이 짚어 줍니다. 채널을 두 번 닫거나 닫힌 채널에 쓰면 panic이 발생하고, nil 채널을 읽거나 쓰면 영원히 멈추며, 채널은 데이터가 끝났다는 사실을 읽는 쪽이 알아야 할 때만 닫으면 됩니다. `context`에서는 부모와 자식 중 더 짧은 제한 시간이 항상 이깁니다.
 
-Scion은 Google의 Piper와 Meta의 Sapling을 참고해 상시 온라인 클라이언트와 클라이언트-서버 비대칭 원칙으로 설계되었습니다. 작업 단위는 서버의 선행 기록 로그로 저장되는 변경 집합이며 클라우드 스토리지의 불변 콘텐츠 블록을 가리키고, 파일 이력 같은 파생 데이터는 재귀적으로 계산해 Spanner에 저장합니다. scion-daemon, scion-cache, scion-server로 구성된 3계층 캐시는 99% 이상의 적중률을 달성해 기존 Git 클러스터 대비 CPU와 메모리 자원을 200배 줄였고, CI 체크아웃 시간을 수 분에서 수 초로 단축하며 CI CPU 여력을 25% 확보했습니다. Claude가 데이터 수집 파이프라인을 다시 작성해 메모리를 20배 줄였지만, 아키텍처 설계와 시스템 제약 관리, 변경 의도 검토에서는 여전히 엔지니어가 핵심 역할을 맡습니다.
+다음 부분은 자주 혼동되는 두 개념을 구분합니다. 데이터 경쟁은 여러 goroutine이 같은 데이터에 접근하고 그중 적어도 하나가 쓸 때 발생하며, `-race` 플래그로 찾을 수 있습니다. 반면 두 번의 출금이 모두 잔액 확인을 통과하는 것처럼 실행 순서 때문에 생기는 버그는 개별 연산이 모두 안전하더라도 이 도구를 빠져나갈 수 있습니다. 보통은 일련의 연산 전체를 mutex로 감싸야 합니다. 마찬가지로 원자적 연산 여러 개를 합친다고 하나의 원자적 연산이 되지는 않습니다. 책은 세마포어, `sync.Cond`, `sync.Once`, `sync.Pool`, 그리고 가짜 시계로 시간에 의존하는 코드를 거의 즉시 테스트하게 해 주는 `synctest` 패키지도 소개합니다. 마지막으로 스케줄러가 goroutine을 운영체제 스레드에 배분하는 방식과, 운영 환경에서 문제를 진단하기 위한 메트릭, 프로파일링, 트레이싱을 다룹니다.
 
-## [Claude, don’t touch my lump](https://www.experimental-history.com/p/claude-dont-touch-my-lump)
+## [Rethinking Classical Concurrency Patterns — the Bil Edition](https://bil-lang.org/blog/rethinking-classical-concurrency-patterns-bil-edition/)
 
-심리학자 Adam Mastroianni는 AI가 정말로 인간의 일자리를 모두 빼앗을 것인가라는 익숙한 질문을 던집니다. 미국 성인의 71%가 향후 20년 내 AI로 일자리가 줄어들 것이라 믿지만, 수 세기 동안 자동화가 이어졌음에도 현재 실업률은 80년 전과 비슷한 수준입니다. 저자는 이를 사회에 필요한 일의 목록이 유한하고 계속 줄어든다는 잘못된 믿음인 '고정 노동량 오류'로 설명합니다. 동화책 *If You Give a Mouse a Cookie*를 빌려 인간의 욕구는 무한하고 조건적이어서 하나의 욕구가 충족될 때마다 새로운 욕구가 잇따라 생겨난다고 짚습니다. 이 쾌락 쳇바퀴 덕분에 오늘날 대부분은 1940년에는 없던 직업에 종사하며 완전히 대체되기 어렵습니다.
+이 글은 Bryan C. Mills가 GopherCon 2018에서 고전적인 동시성 패턴을 다룬 발표를 다시 살펴보며, 각 패턴을 Go와 Bil로 비교합니다. Bil은 Go 툴체인 위에 만든 확장으로, `go` 키워드와 버퍼 채널을 없애고 occam 언어 스타일의 `par`, `seq`, `alt` 블록으로 대체합니다. 발표의 두 가지 조언인 "동시에 할 일이 있을 때만 goroutine을 시작하라"와 "통신으로 공유하라"를 여기서는 컴파일러가 강제합니다. `par` 블록은 항상 모든 분기가 끝나기를 기다린 뒤에 제어를 돌려주므로 비동기 콜백은 아예 작성할 수 없고, 고정 크기 워커 풀에는 `WaitGroup`이 필요 없습니다. Future와, 보내는 쪽과 받는 쪽이 하나씩인 큐는 거의 그대로 옮겨집니다.
 
-현재 노동시장 데이터에서도 예측된 대규모 해고 물결은 나타나지 않았습니다. 영상의학과 의사 급여는 사상 최고치를 기록했고, 인도 IT 기업 인력도 우려만큼 줄지 않았으며, ATM과 스마트폰이 보급된 미국에도 은행 창구 직원이 여전히 32만 9,000명 넘게 남아 있습니다. 저자는 우리가 늘 "이번에는 다를 것"이라 믿는 이유가 컴퓨터와 대화하고 여행을 예약하는 현재를 살기보다 뇌가 불투명한 미래를 끊임없이 투사하는 상상 기계로 진화했기 때문이라고 봅니다. 우리가 인간 심리를 아직 다 이해하지 못한 만큼, 인류의 영리함과 예측 불가능성은 오래전부터 모든 완전 대체 예측을 무너뜨려 왔습니다.
+읽을 만한 부분은 장단점을 꽤 솔직하게 밝힌다는 점입니다. 조건 변수를 버퍼 프로세스로 바꾸면 거짓 깨어남과 신호 유실은 사라지지만, 일부러 `pri alt`를 쓰지 않으면 기아 상태는 여전히 남습니다. Go의 세마포어는 버퍼 채널 하나일 뿐이지만, Bil에서는 프로세스 하나를 통째로 작성하고 클라이언트마다 채널을 하나씩 두어야 합니다. `close`로 여러 곳에 신호를 보내는 방식은 직접 옮길 수 없습니다. 각 채널은 최대 하나의 `par` 분기에서만 읽을 수 있으므로, 기다리는 쪽의 수를 미리 알고 각각에 따로 보내야 합니다. `errgroup` 방식의 일괄 취소도 비슷한 이유로 품이 더 듭니다. 그 대신 통신 구조가 정적으로 검사되고, 메모리를 공유하지 않는 프로세스는 물리적으로 분리된 프로세서에 안전하게 배치할 수 있습니다.
 
-## [Intel optimizes IPv6 networking into nothingness, say users](https://www.theregister.com/networks/2026/10/13/intel-optimizes-ipv6-networking-into-nothingness-say-users/5302622)
+## [We're building multiplayer AI. Here's what we've learned so far](https://newsletter.posthog.com/p/were-building-multiplayer-ai-heres)
 
-The Register 보도는 무선 연결 최적화를 명목으로 PC 제조사가 기본 설치하는 경우가 많은 Intel Connectivity Performance Suite(ICPS)와 관련된 기이한 네트워크 장애를 전합니다. 한 Samsung Galaxy Book 사용자는 앱에서 동기화 완료로 표시되는데도 OneDrive와 OneNote 전자 필기장이 계속 비어 보이고, 여러 웹사이트에서 무작위로 연결 재설정 오류가 발생하는 문제를 겪었습니다. Microsoft 지원팀조차 원인을 찾지 못할 만큼 진단이 까다로웠던 이유는 IPv4 연결이 완벽히 정상이어서 웹 버전과 스마트폰 앱에는 아무 영향이 없었기 때문입니다. 네트워크 계층을 직접 추적한 끝에 기본 설치된 ICPS 빌드가 IPv6 패킷을 망가뜨리고 있음이 드러났고, 40.25.926.0을 삭제하고 일반 배포판 50.26.623.243을 설치하자 오류가 즉시 사라졌습니다.
+여러 사람이 함께 AI로 일할 때 흔한 방법은 Slack에서 봇을 부르는 것입니다. PostHog는 여러 앱의 풍부한 정보가 평면적인 텍스트로 눌리기 때문에 이 방식이 병목을 만든다고 봅니다. 그래서 PostHog Desktop에서 사람, 에이전트, 작업 결과물을 담는 방인 "Space"라는 다른 방향을 시도하고 있습니다. 첫 번째 교훈은 공유 컨텍스트가 있어야 한다는 것입니다. 그렇지 않으면 두 사람 사이의 작은 차이가 에이전트를 통해 증폭될 수 있습니다. 사용자에게 `CONTEXT.md` 파일을 직접 쓰게 한 방법은 실패했습니다. 90일 동안 파일을 만든 사람은 64명, 수정한 적이 있는 사람은 14명뿐이었습니다. 팀은 하루 동안 있었던 일을 버전 관리되는 Markdown wiki에 기록하는 야간 작업으로 바꾸었고, 잘못된 추론을 피하기 위해 출시되었거나 병합되었거나 결정된 일만 근거로 삼습니다.
 
-이 문제는 삼성 노트북에만 국한되지 않고 Intel 커뮤니티 포럼의 여러 사용자도 같은 현상을 확인했습니다. Intel BE201 무선 어댑터를 탑재한 ASUS 사용자는 ICPS 40.25.725.165 환경에서 Chrome, Edge, Windows curl의 AWS CloudFront 대상 IPv6 HTTPS 연결 중 약 40~60%가 재설정되는 반면 IPv4는 완전히 안정적이었다고 보고했습니다. Intel 기술 지원 담당자는 무선 드라이버와 ICPS가 별도 독립 패키지임을 확인해 주었으며, 따라서 ICPS를 제거해도 기본 연결에는 지장이 없습니다. 우려스러운 점은 결함 빌드가 여전히 Microsoft Update Catalog에 올라와 있고 Intel이 공식 권고를 내지 않았다는 사실입니다. 기사는 IPv6가 불안정한 Windows 사용자에게 최신 일반판 ICPS로 업데이트하거나 아예 제거해 점검해 보라고 권합니다.
+두 번째 교훈은 협업 대부분이 코드를 작성하기 전과 후에 일어난다는 것입니다. 초기 데이터에 따르면 사람들은 주로 혼자 코딩합니다. 아마도 다른 사람이 에이전트의 방향을 바꾸는 것을 원하지 않기 때문일 것입니다. 논의는 여전히 GitHub의 리뷰 단계에서 이루어집니다. 가장 뚜렷한 기회는 계획, 조사, 인수인계 단계에 있으며, 여기서는 에이전트가 만든 대화형 페이지 덕분에 원래 세션을 다시 열지 않고도 결과를 공유할 수 있습니다. 마지막 교훈은 협업 범위가 사람의 문제라는 것입니다. PostHog 직원들은 팀별로, 또 제품 영역, 장애, 작업 유형별로 Space를 만들었고, 예상과 달리 비공개로 시작하는 것을 더 선호했습니다. 팀은 Space를 만들 때 바로 목표를 묻는 방식을 실험하고 있습니다.
 
-## [Broadcom Introduces VMware HyperArmor, Expanding Hypervisor Security and Protections for VMware Cloud Foundation](https://investors.broadcom.com/news-releases/news-release-details/broadcom-introduces-vmware-hyperarmor-expanding-hypervisor)
+## [Introducing Forge: the open source pipeline for generating SDKs, CLIs, docs, and more](https://blog.cloudflare.com/forge-open-source-generation-pipeline/)
 
-Broadcom이 VMware Cloud Foundation(VCF) 내 VMware ESX 하이퍼바이저의 선제적 보안을 강화하는 솔루션 VMware HyperArmor를 공개했습니다. AI를 동원한 사이버 공격이 규모, 속도, 정교함 면에서 급증하면서 사후 탐지와 패치만으로는 대응이 어려워졌습니다. 가상화 계층 침해의 대부분은 루트 관리자 자격 증명 탈취와 미패치 취약점에서 비롯됩니다. VMware ESX 8.x 이상을 지원하는 HyperArmor는 호스트 재부팅이나 긴급 업그레이드, 게스트 가상 머신 내부 에이전트 설치 없이 이 두 위험에 직접 대응합니다.
+Cloudflare의 API에는 3,500개가 넘는 작업이 있으며, 여러 언어로 작성된 수백 개의 서비스가 이를 제공합니다. 이전에 쓰던 외부 호스팅 코드 생성 도구에서는 한 팀이 실수로 생성 파이프라인을 망가뜨려도 릴리스 시점에야 다른 팀이 알게 되는 일이 있었고, 아예 운영을 중단한 서비스도 있었습니다. 그래서 Cloudflare는 API 정의에서 SDK, 명령줄 도구, 문서를 생성하는 Apache 2.0 라이선스의 오픈 소스 파이프라인 Forge를 직접 만들었습니다. Forge는 각 팀의 저장소에 있는 CI에서 실행됩니다. 변경마다 규칙을 검사한 다음, 병합하기 전에 설치해 볼 수 있는 CLI, 문서, SDK 미리보기 빌드를 만듭니다. 아직 새로운 도구이지만 이미 `cf` 명령의 출력을 생성하고 있습니다.
 
-이 솔루션은 세 가지 기술 기둥으로 구성됩니다. 첫째는 ESX 호스트 계층의 가상 패치로, 취약점이 악용되기 전에 공격을 탐지·차단해 VMware vDefend의 네트워크 계층 가상 패치를 보완하며 운영팀이 중단 없이 공식 패치를 검증하게 해 줍니다. 둘째는 긍정적 호스트 보안 가드레일로, ESX 호스트가 고정된 프로세스 집합만 실행한다는 특성을 활용해 정상 실행 파일과 스크립트 목록을 만들고 미승인 파일을 최소한의 성능 부담으로 자동 차단합니다. 셋째는 SSH 로그인 경로에 직접 통합된 다중 인증으로, 시간 기반 일회용 비밀번호를 요구해 유출된 루트 비밀번호를 무력화합니다. 데이터 암호화, vSphere 라이브 패치, vDefend, Avi Load Balancer와 결합해 프라이빗 클라우드의 심층 방어를 완성합니다.
+차별점은 끼워 넣고 연결할 수 있는 변환기입니다. 현재 Forge는 OpenAPI 입력을 받으며, 앞으로 AsyncAPI, GraphQL, Protobuf도 지원할 수 있게 설계되었습니다. 한 단계의 출력은 다른 단계의 입력이 될 수 있습니다. OpenAPI에서 TypeScript SDK를 생성하고, 다시 그 SDK에서 CLI와 Cloudflare의 원격 프로시저 호출 시스템인 Cap'n Web의 명세를 생성하는 식입니다. Go SDK에서 CLI를 만드는 것처럼 다른 도구들도 단계를 연결하는 경우가 많지만, 사용자가 순서를 직접 정하게 해 주지는 않습니다. Cloudflare는 `cf dev`처럼 손으로 작성한 명령을 문서에 다시 넣는 방법도 추가하고 있습니다. 이런 명령은 어떤 API에서도 나오지 않기 때문입니다. 장기적으로 팀은 10년 동안 메이저 버전이 v4 하나뿐이었던 API에서, Forge를 활용해 기존 클라이언트를 망가뜨리지 않고 새 메이저 버전을 출시하고자 합니다.
 
-## [Can we change an AI model’s architecture without retraining it from scratch?](https://www.amazon.science/blog/can-we-change-an-ai-models-architecture-without-retraining-it-from-scratch)
+## [The road to the agentic browser: A Kitesurf update](https://blog.cloudflare.com/kitesurf-update/)
 
-Amazon Web Services 연구팀이 사전 학습된 Transformer 모델을 처음부터 다시 학습하지 않고 더 효율적인 하이브리드 아키텍처로 전환하는 'priming' 기법을 발표했습니다. AI 에이전트의 세션이 길어지고 추론 사슬이 깊어질수록 순수 Transformer의 KV 캐시는 토큰 수에 비례해 선형으로 커집니다. 어텐션 계층과 상태 공간 모델(SSM)을 결합한 하이브리드 아키텍처는 메모리와 속도의 균형이 뛰어나지만, 기존에는 각 변형을 시험할 때마다 수조 토큰과 수십만 GPU 시간이 필요했습니다. 어텐션과 SSM이 혼합 행렬이라는 공통점을 지닌다는 점에 착안한 priming은 지역 처리 계층 선택, 짧은 증류를 동반한 가중치 이전, 전체 모델 미세 조정의 세 단계로 기존 Transformer의 투영 가중치를 재사용합니다. 이 과정은 원래 토큰 예산의 0.5% 미만을 사용해 비용을 99% 이상 줄이며 Qwen, Llama, Mistral과 호환됩니다.
+Kitesurf는 AI 에이전트를 위한 브라우저로, 전적으로 Cloudflare Workers에서 실행되며 지난 8월에 공개되었습니다. 이번 업데이트에는 WebMCP가 추가되었습니다. 웹사이트가 `searchFlights()` 같은 함수를 공개해, 느리고 깨지기 쉬운 클릭 흉내 대신 에이전트가 직접 호출할 수 있게 하는 표준입니다. Kitesurf는 CSS 레이아웃, CSSOM, 사용자 정의 요소, JSON 모듈, import map도 새로 지원하고 iframe도 개선했습니다. 팀은 빠르게 개발하면서도 품질을 유지하기 위해 오픈 소스 테스트 모음인 Web Platform Tests를 사용합니다. 현재 73만 개가 넘는 하위 테스트를 통과하며, 이는 공개 당시보다 50만 개 많은 수치입니다.
 
-세 가지 SSM 계열을 비교한 결과 Gated KalmaNet(GKA)이 가장 앞섰고 Gated DeltaNet과 Mamba-2가 뒤를 이었으며, 모든 SSM이 메모리를 두 배 준 슬라이딩 윈도우 어텐션을 능가했습니다. GKA는 재학습 없이 추론 시 반복 횟수를 조절할 수 있어 30회에서 10회로 줄이면 정확도 손실 약 1%만으로 디코딩 속도를 10% 높입니다. 320억 매개변수와 128,000 토큰 컨텍스트에서 하이브리드 GKA 모델은 AIME 2025 품질을 유지하면서 처리량을 두 배로 늘리고 KV 메모리를 절반으로 줄였으며, 상태 합성을 통해 256,000 토큰까지 확장했습니다. AWS는 8B·32B 모델, 학습 코드, Triton 커널, vLLM 플러그인을 Apache 2.0 라이선스로 오픈소스 공개했습니다.
-
-### Bonus
-
-**이미지:**
-![8 Chunking strategies for RAG-based agents](https://substackcdn.com/image/fetch/$s_!9-Hk!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F88462ca4-b0a1-4441-9537-59dae9d5ef65_2484x3002.png)
-![Google Translate: The Ideas Behind Neural Translation](https://substackcdn.com/image/fetch/$s_!PWTF!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc83631a3-ecd6-41ea-94a0-541f02b8908f_2484x3002.png)
-![Agent Skills, Clearly Explained](https://substackcdn.com/image/fetch/$s_!YWY0!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F7f3431f7-a501-473e-9ad0-5dfd0861d3c3_2360x2960.png)
+에이전트에게 중요한 것은 페이지 로딩 속도만이 아니라 루프 전체의 지연 시간입니다. 그래서 `getAttribute`나 `parentNode` 같은 흔한 읽기 작업은 이제 JavaScript 엔진 Boa와 DOM 사이를 여러 번 오가는 대신 Wasm으로 작성된 DOM 안에서 바로 처리됩니다. 글꼴도 필요할 때만 불러옵니다. 덕분에 더 많은 표준을 지원하면서도 실행 시간과 CPU 사용량은 공개 당시와 거의 같습니다. Kitesurf는 이제 Browser Run의 모든 API를 지원하며 CDP, Playwright, Puppeteer 또는 MCP와 함께 쓸 수 있습니다. 페이지 코드를 실행하는 부분과 화면을 그리는 부분을 분리한 아키텍처 덕분에 그리는 작업을 외부로 옮길 수도 있습니다. 팀은 Kitty 그래픽 프로토콜로 터미널 창 안에 웹 페이지를 바로 표시하는 버전을 만들었으며, 순수 ANSI 텍스트로도 표시할 수 있습니다. Kitesurf는 베타 기간 동안 무료이고 계정별 한도가 있으며, Cloudflare는 오픈 소스로 공개하겠다는 약속을 유지하고 있습니다.
 
 ---
 
--- *2026년 12월 25일에 Antigravity (Gemini 4 Neon)로 작성* --
+-- *2026년 12월 25일에 Claude Code (Opus 5.6)로 작성* --

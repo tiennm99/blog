@@ -1,79 +1,72 @@
 ---
 title: "Newsletter #155"
 date: 2026-12-23
-tags: ["AI-Assisted", "Go", "System Design", "AI Agents", "eBPF", "Git", "LLM"]
+tags: ["AI-Assisted", "AI Agents", "PostgreSQL", "Go", "Git", "Performance", "Software Engineering"]
 categories: ["Newsletter"]
 ---
 
 *欢迎阅读 Newsletter #155。*
 
-## [Incident Report: Ingestion Outage](https://www.honeycomb.io/blog/incident-report-ingestion-outage)
+## [Everyone into the Pool](https://thebuild.com/blog/everyone-into-the-pool/)
 
-Honeycomb 的故障报告剖析了 2026 年 11 月 25 日美国区遥测数据采集服务持续 52 分钟的中断事件，其中包括 42 分钟的严重降级与 10 分钟的完全不可用。表面上的导火索是为了应对业务高峰，将 Kafka 客户端从 Sarama 切换至 Franz-go，而该改动此前已通过数周的高负载测试。然而，Franz-go 与新版 Kafka 之间一个罕见的竞态缺陷导致连接卡死，积压请求与内存占用急剧攀升。当过载保护与自动扩容赶不上服务器因内存耗尽而接连崩溃的速度时，系统陷入亚稳态故障，团队不得不切断入口流量 10 分钟以恢复服务。
+PostgreSQL 的每个连接都是一个独立进程，因此空闲连接同样占用内存。连接池（connection pooler）位于应用和数据库之间，让成千上万个客户端共用几十个真实连接，每个连接只在一个事务期间分配出去。难点在于会话状态：`SET`、预处理语句、咨询锁、`LISTEN` 和临时表都绑定在某个进程上，而下一个事务可能落到另一个进程。Christophe Pettus 按照处理这个问题的方式比较了五款工具。Pgpool-II 只按会话池化，不支持按事务池化。PgBouncer 只运行一个线程，不解析 SQL；1.26.0 版会跟踪服务器上报的所有参数，但其他 `SET` 命令仍会泄漏给下一个客户端，所以请使用 `SET LOCAL`。
 
-这份分析最具价值之处在于揭示了系统优化的悖论。整个 11 月，Honeycomb 落地了多项改进，通过降低单条事件的 CPU 开销将集群规模缩减了 36%。由于自动扩容阈值仍绑定在 CPU 指标上，单节点的并发负载上升了近 55%，意外暴露出核心 `sync.RWMutex` 锁与垃圾回收压力叠加的隐藏瓶颈。给运维工程师的启示在于可靠性是全局系统属性：单纯优化某一指标可能让系统在刚开始扩容的瞬间更加脆弱，而上线前的充分测试也容易让人在需要回滚时产生犹豫。
+RDS Proxy 选择了安全的做法：遇到 `SET`、临时表或 `nextval` 时，就把客户端固定在一个连接上；如果你的 ORM 总是在连接时发送 `SET`，你就是按 vCPU 付费，却只得到会话级池化。PgCat 用 Rust 编写，支持多线程，在把连接交给其他客户端之前会清理状态，但最后一次 commit 停留在 2025 年 2 月。同一作者的 PgDog 使用 PostgreSQL 自己的解析器解析 SQL，为每个客户端重放 `SET`，并支持数据分片；代价是项目还很年轻，且采用 AGPL 许可证。作者的建议是：只需要连接池就用 PgBouncer；需要故障转移和 IAM、且应用不使用 `SET` 时用 RDS Proxy；想做读写分离或分片时用 PgDog。
 
-## [sync: RWMutex leaves a woken writer waiting ~60µs for a P while it holds the lock; throughput cliff at moderate write rates · Issue #83472 · golang/go · GitHub](https://github.com/golang/go/issues/83472)
+## [The Agent Said It Was Done. The Database Disagreed.](https://huggingface.co/blog/microsoft/thinkingbox)
 
-Go 仓库中的这份技术议题揭示了 `sync.RWMutex` 在每秒数万次写入时，即便 CPU 仍有富余却出现吞吐量断崖式下跌的根本原因。问题出在最后一个读协程在 `RUnlock` 中唤醒下一个写协程的方式：被唤醒的写协程已经持有锁，并被放入该读协程所在逻辑处理器 P 的 `runnext` 槽位。如果读协程继续执行计算，其他处理器想窃取该写协程运行必须等待 3 微秒的休眠，但在 Linux 默认定时器合并机制下实际耗时达 56 至 60 微秒。在此期间锁被空占，后续协程不断排队，最终形成无法自行恢复的锁护航效应。
+一个客服 AI 智能体完成了九次有效的工具调用，正确读取了政策，然后把工单以“已解决”状态关闭，而运输问题其实仍未解决，工单本应处于暂挂状态。微软的 ThinkingBox 衡量的正是这种差距：它不相信回答，而是对数据库的最终状态及副作用进行评分。该基准包含 507 个业务流程，每个流程都从相同的初始状态独立运行 20 次。在一项涵盖 12 个模型、121,680 次有效运行的分析中，67.24% 的失败运行仍然正常结束，调用过会改变状态的工具，并且最后没有报告工具错误。
 
-为解决该问题，作者提交了 `CL 868181`，在唤醒写协程时传入 `handoff=true`，让最后一个读协程立刻把处理器 P 让给写协程，类似 `sync.Mutex` 的防饥饿机制。标准复现程序以及结合 Sarama 与 Franz-go 的真实负载测试表明，该补丁彻底消除了锁护航，将 p99 延迟从数百毫秒降至几微秒，同时充分跑满 CPU。尽管某项人工微基准测试因上下文切换增多而略有回退，但在真实业务负载上的显著收益证明这是一项安全可靠的方案。
+做对一次与每次都做对相差甚远。Kimi-K3 至少成功一次的任务占 93.89%，但 20 次全部通过的只有 13.41%。Claude Opus 5 的覆盖面较窄，为 79.09%，却有 47.53% 的任务每次都能完成。Claude Opus 5.5 的平均分更高，为 67.16%，而前者为 66.50%，但达到 20/20 的任务数仍然正好是 241 个。按每个达到 20/20 的任务估算成本，GPT-5.4 最低，为 6.80 美元，但只有 128 个任务达标，Claude Opus 5.5 则为 7.80 美元。约五分之四的失败出在工具使用环节，例如出错后无法恢复。作者团队建议检查最终状态、对错误分类以便在正确的地方重试、精简工具集，并要求人工批准难以撤销的更改，不过他们尚未测量这些措施的效果。你可以通过 OpenEnv 亲自试用。
 
-## [Variable-Length Integers in Go](https://kmcd.dev/posts/variable-length-integers/)
+## [Benchmarking retrieval for agents on messy real-world company knowledge](https://www.kapa.ai/blog/company-knowledge-bench)
 
-本文对比了 Go 中的六种整数编码方案——Protobuf LEB128、QUIC、OmniBuf、Prefix-9、MessagePack 以及固定 64 位整数（Fixed64），评估维度涵盖传输体积、编解码速度、分支预测敏感度与压缩效果。相比为小整数发送填满冗余零位的 8 字节，变长格式通过延续位或长度前缀节省带宽。作者剖析了各自权衡：LEB128 紧凑但需逐字节循环判断且大数最多占 10 字节；QUIC 采用大端序且上限仅 62 位；OmniBuf 则利用小端序首字节末尾零位数量，仅需一次位移即可解出数值。
+Kapa 是一个供 AI 智能体搜索内部知识的平台。由于公开基准过于狭窄或过于人工化，它用真实的生产数据构建了一个包含 1,000 个用例的基准。每个用例包括一条查询、提问时文档库的快照，以及一个说明应检索哪些片段的逻辑表达式。好的检索器返回的片段集合必须足以回答问题、数量最少，并且来自质量最高的来源：参考页面优于论坛帖子，现行来源优于过时来源。标注由智能体完成，此前它们先在 170 个由人工标注的用例上经过了校准。
 
-在 Go 1.27 下基于六组数据集的基准测试带来了不少启示。首先，编码前先对输入排序可将多种解码器的速度提升 2 至 3.5 倍，原因是大幅降低了 CPU 分支预测失误。其次，类似 Prefix-9 的完全无分支解码实际表现不及预期，因为循环间存在数据依赖，且比单字节快速路径需要更多移位运算。最引人注目的是 Fixed64 的实力：`unsafe` 版本拷贝速度比变长解码器快数十倍并支持按索引随机访问，不过在以小整数为主的数据集上，即便配合 zstd 压缩，其体积和 CPU 开销仍高于 OmniBuf。
+在七种检索方式中，结合关键词与 embedding 的混合搜索只得到 0.41 分。加上重排序（rerank）后升至 0.50，只多花三分之一秒，是成本最低的大幅改进。把查询拆成多个子查询，可在 1.8 秒内达到 0.56。使用强模型 `gpt-6.1-sol`、唯一工具是 grep 的智能体达到 0.61，与 Kapa 的默认模式持平，但耗时约 17 秒，而后者为 3.3 秒，并且每次查询花费约 0.17 美元。它还会返回约 4 万个 token，是固定流程的四倍，而每 25 个片段中只有一个是需要的。换成较小的模型后，分数降至 0.54，可见智能体循环并非天然更好。Kapa Deep 模式以约五秒 0.65 分领先。请谨慎看待这些结果：七个检索器全部由 Kapa 自己构建，它本身就销售检索产品，而且没有公开数据。
 
-## [eBPF Docker Monitor with Go](https://dayio.dev/posts/ebpf-docker-monitor/)
+## [A summer of AI optimization](https://lemire.me/blog/2026/09/22/a-summer-of-ai-optimization/)
 
-这篇实践教程手把手演示了如何在 Linux 上使用 eBPF 和 Go 构建监控 Docker 容器网络流量与文件访问的工具。容器重启或扩缩容时进程号会频繁变动，因此作者利用了 Linux 内核的核心特性：在使用 systemd 的发行版上，每个容器都位于独立的 cgroup v2 目录中，而该目录的 64 位 inode 编号与 eBPF 中的 `cgroup_id` 完全一致。借助这一统一标识，Go 程序只需扫描系统目录并通过 Unix socket 直接调用 Docker API 映射容器名称，无需引入笨重的官方 SDK。
+Daniel Lemire 参与维护多个被广泛使用的开源库，例如在 Node.js 中解析 URL 的 ada，以及在 GCC 和 Chromium 中读取数字的 fast_float。经过多年优化，性能几乎停滞：剩下的每项改进都需要几天的细致工作，而没有人有这个时间。到了 2026 年，六个库突然明显变快，其中大部分提升发生在夏季的短短几周内。为了验证这一点，他重新编译了每个 commit，并在同一台 Intel Xeon Gold 6548N 机器上全部进行测量，以 2024 年 8 月作为比较基准。
 
-在内核态，C 程序通过 `bpf2go` 与 CO-RE 标准编译并嵌入 Go 代码，实现跨内核版本兼容。作者利用哈希表 `tracked_cgroups` 过滤目标容器，在出入方向挂载 `cgroup_skb` 钩子，并通过原子操作累加字节数以避免多核 CPU 竞争。与此同时，`sys_enter_openat` 追踪点配合零拷贝环形缓冲区将文件打开事件直接送往用户态，同时严格控制在 eBPF 的 512 字节栈空间限制内。文末还介绍了如何将其扩展为向 Prometheus 暴露指标并在 Grafana 展示的监控服务。
+对 ada 来说，近两年间约 550 个 commit 都没有改变 0.54 GB/s 的吞吐量，随后仅用六周就升至 1.28 GB/s，单核每秒约处理 1500 万个 URL。Go 版 roaring 库解码为数组的速度提高到 2.5 倍；fast_float 在两个测试文件上分别提升 43% 和 70%；simdjson 使用 C++26 反射进行序列化的速度达到原来的 1.6 到 2.1 倍；simdutf 的 ASCII 校验从 83 GB/s 升至 160 GB/s；CRoaring 计算 64 位 bitmap 基数的速度则达到 4.9 倍。Lemire 明确表示，他无法知道 AI 在每项改动中贡献了多少，尽管他自己使用 Claude、Grok 和 DeepSeek 编程，一些合作者也使用 AI 工具。在他看来，并没有发明任何新技术；改变的是尝试想法变得便宜了。他还提醒说，人们往往看到坏处而忽略好处，而这里的好处非常具体：数百万人正在运行这些库。
 
-## [Avent of TinyGo: //go:inline](https://dave.cheney.net/2026/12/07/avent-of-tinygo-go-inline)
+## [Anti-Patterns in Software Blogging](https://refactoringenglish.com/blog/anti-patterns-software-blogging/)
 
-Dave Cheney 的这篇文章解释了 TinyGo 的编译优化级别如何影响 LLVM 的函数内联决策，以及 `//go:inline` 指令究竟何时起效。作者清晰区分了两个指令：`//go:noinline` 是强制命令，禁止编译器内联函数，常用于测试或调试；而 `//go:inline` 最初加入 TinyGo 是为了硬件寄存器访问，本质上只是一条温和的建议。由于内联必须兼顾指针语义、栈行为与语言规则，编译器始终有权忽略该提示。
+Michael Lynch 列出了软件博客新手最常犯的错误。其中最普遍的是开头东拉西扯。读者想尽快得到两个问题的答案：这篇文章是写给我这样的人的吗？读完我能得到什么？你只有标题和前三句话可以用来回答；开头的副标题、作者简介或名言同样会消耗这份有限的注意力。第二个错误是默认读者知道你所知道的一切，比如用 cgroups 和 BSD 的 jail 向新手介绍 Docker。解决办法是设想一位具体的熟人，列出他认识的术语，然后用他的眼光重读文章。
 
-文章核心是对 TinyGo 0.45 搭配 LLVM 22 的五个优化级别的剖析，它们面向内存受限的微控制器，按二进制体积而非单纯速度排序。在默认的 `-opt=z` 级别下，TinyGo 会给所有函数附加 `minsize` 属性以追求最小体积，而该属性会彻底覆盖 `inlinehint`，导致 `//go:inline` 完全失效。在 `-opt=0` 时内联器根本不运行；在 `-opt=1` 和 `-opt=2` 下默认阈值本就宽松，该指令仅影响一小部分中等开销的函数。颇具讽刺意味的是，`//go:inline` 在 `-opt=s` 下效果最明显，却会让程序体积变大，因此大多数开发者并无必要使用它。
+下一个错误是把解释工作全部丢给链接。仅仅为了解释“防火墙”就指向一章约 20,000 词的文档，等于把工作推给读者；请在文中概括最低限度的内容，把链接当作延伸阅读。同样，不要把文章开头写成某篇旧文的续集，因为大多数人没有读过第一部分；如有必要，请概括相关内容。文风也不该刻板正式：怎么说话就怎么写，尤其是在许多由 AI 写成的文章变得平淡雷同的今天。最后是基本的显示错误，例如内容超出手机屏幕，或者浅灰背景上配深灰文字。这个页面约 25% 的读者使用手机，因此请用 Firefox 或 Chrome 自带的移动预览模式和对比度检测工具进行检查。
 
-## [Release v1.0.0](https://github.com/charmbracelet/crush/releases/tag/v1.0.0)
+## [Building Git infrastructure for agent-scale development](https://github.blog/engineering/architecture-optimization/building-git-infrastructure-for-agent-scale-development/)
 
-v1.0.0 版本标志着 Crush 走向成熟——这是由 Charm 团队打造的终端编程智能体，以轻量级单一二进制文件形态支持 macOS、Linux、Windows、FreeBSD 与 OpenBSD。本次最亮眼的升级是在编辑器上方直接内嵌了真正的交互式终端。以往遇到需要键盘输入的程序（如 `git commit`、Python 交互环境或双因素认证）时智能体会直接卡住，如今 Crush 既可以让智能体在用户注视下自主执行命令，也能通过 `ctrl+t` 交接键盘让用户输入密码或编辑内容，完成后再把控制权交还给智能体继续。
+GitHub 正在一边继续为用户提供服务，一边重建其 Git 基础设施，因为 AI 智能体彻底改变了规模。从 2025 年 9 月到 2026 年 8 月，每月的 Git 事件数从 2182 亿增加到 4733 亿。push 量一年内增长到 4.9 倍，而每次 push 又会带来来自 CI 和代码扫描的数千次读取。智能体几乎每做一个操作就会 commit 一次，因此人类察觉不到的延迟反而成了瓶颈。
 
-此外，Crush v1.0.0 大幅升级了长会话的上下文压缩机制。当上下文触及配置阈值时，系统会逐字保留最近对话、仅摘要较早历史，将超过 256 KiB 的超大工具输出裁剪并转存至独立文件，同时完整保存对话记录以便查阅。该版本还在所有平台默认启用了用 Go 编写的 Turtle 核心工具集，确保 `cp`、`mv`、`grep`、`sed` 等命令行为一致。其他体验改进还包括独立文档站、可视化模式选择器、自动将计划保存至 `.crush/plans/`、可直接点击的链接以及每条回复的完成时间戳。
+当前的架构 Spokes 在多台服务器上保存每个仓库的完整副本，默认五份，并通过基于多数派的三阶段提交协议更新引用。问题在于，副本既保证持久性又提供读取服务：为了承受读取负载而增加副本，每次写入就会变慢，因为 push 的速度取决于最慢的副本。新设计基于两条原则。第一是减少协调：只有更新引用这一步需要达成共识，而存储对象、检查连通性和扫描机密信息大多可以并行进行；压缩和垃圾回收则移到独立的进程中。第二是将存储与计算分离：权威数据存放在 Azure Blob Storage 中，计算机器只保留缓存，因此可以随负载增减，失去一台机器也只近似于一次缓存未命中。在内部测试中，写入吞吐量最高达到原来的 35 倍。GitHub 还承诺保留分支保护、强制审查和审计日志等大家熟悉的机制。
 
-## [I released vz v4.0.0](https://blog.codehex.dev/en/posts/vz_v4_0_0/)
+## [Francis is now stable and already running on 10,000+ installs](https://withblue.ink/2026/10/francis-stable)
 
-恰逢发布六周年之际，Go 语言库 `vz` 的作者推出了 v4.0.0，这是支撑 Mac 上 Lima、vfkit 和 Podman 等工具的 Linux 与 macOS 虚拟化底层迄今最大规模的重构。新版本一举解决了多年积压的痛点：支持在虚拟机运行时动态调整目录共享、网络与显示配置；通过 `VirtualMachineView` 将客户机界面直接嵌入 Fyne、Wails v3、Gio 和 MyGo 等 Go 应用窗口；支持用 Go 编写自定义 Virtio 设备；新增 `diskimagekit` 实现分层磁盘镜像；并推出类似 `signal.Notify` 的非阻塞状态通知 API。
+Francis 是一个面向 Go 的分布式 actor 框架，附带持久化工作流引擎，经过 18 个月的开发，刚刚发布了首个稳定版 0.1.0。actor 是一个按顺序处理的状态单元，由类型和 ID 标识：你把它写成普通的 Go struct，激活、调用路由、状态保存和定时任务都由 Francis 负责。由于每个 actor 一次只处理一个调用，你不需要 mutex。作者 Alessandro Segala 曾经维护 Dapr，也用过 Orleans，因此把两者结合起来：库直接嵌入应用，只有在需要时才把协调部分拆分为独立服务。
 
-在底层实现上，作者用基于 `purego` 自动生成的 Go 绑定替代了大部分缓慢的 cgo 桥接，仅保留少量 Objective-C 处理队列与窗口逻辑。由于不再依赖 Swift 编译器或预编译归档，GUI 示例的冷构建时间从 16.13 秒降至 5.60 秒，同时方便通过 Homebrew 分发。最具挑战性的部分是在 AI 智能体 Codex 协助下从零重写 `vmnet` 虚拟网络包，而数据包批处理带来了惊人突破：宿主机到客户机的 TCP 吞吐量从 0.68 跃升至 7.88 Gbit/s，每传输 1 GiB 的 CPU 耗时则从 32.81 秒降至 1.83 秒。
+其核心理念是既能向上扩展，也同样能向下缩小。在本地模式下，应用只需要 SQLite 或 PostgreSQL，适合最多约四个副本的小型集群。在远程模式下，由独立的 runtime 协调多个服务，而 actor 代码保持不变。在此基础上，它提供了会自动重试、次数用尽后进入死信队列的后台任务，在整个集群中只运行一次的 cron 计划，以及限流器和多步骤工作流。每个步骤都可以声明补偿函数；例如，如果创建发货单失败，Francis 会先退款，再释放库存。请注意，步骤的投递保证是至少一次，因此支付调用仍然需要幂等键。Francis 从 7 月起就在 Pocket ID 中投入生产运行，这是一款自托管的 OpenID Connect 服务器，估计安装量超过 10,000；它还将让 Pocket ID v3 能够运行多个副本。该项目采用 MIT 许可证。
 
-## [Inside GitHub’s new Git storage architecture](https://blog.github.com/engineering/architecture-optimization/inside-githubs-new-git-storage-architecture/)
+## [antonmedv/fx: Terminal JSON viewer & processor](https://github.com/antonmedv/fx)
 
-GitHub 团队的这篇文章揭晓了 Rubicon 项目的内部架构，这是一套面向数千个 AI 智能体并行协作同一仓库时代的新一代 Git 存储系统。内部测试显示，该架构可在单一仓库上承载 5,000 个并发智能体、每秒处理 7,200 次推送，同时保持稳定的低读取延迟。Rubicon 遵循两大核心原则：最小化同步协调，以及存储与计算解耦。借助 Git 对象不可变且按内容寻址的特性，所有打包数据与读取加速索引均持久化于 Azure Blob Storage，而虚拟副本仅作为随时可替换的无状态计算层。
+fx 是一款用 Go 编写的命令行工具，可直接在终端中查看和处理 JSON。输入 `fx data.json` 即可打开交互模式，用方向键或 Vim 风格的按键移动，并用正则表达式搜索。在命令管道中，每个参数都是一个 JavaScript 函数，依次作用于数据，还支持 `.name` 这样的简写语法。该工具也能读取由多个连续 JSON 值组成的流，`--slurp` 选项则会把它们合并为一个数组。
 
-关键突破集中在解决大规模写入与维护瓶颈的两大组件上。在尝试直接用 Blob Storage 保存引用状态却受限于单并发写入或拖慢读取后，GitHub 自研了专用的复制日志服务 Ref-CAS。它按单个引用而非整个仓库加锁并达成共识，并通过版本号让无变更的读取仅需一次比对。与此同时，数据包合并与垃圾回收被剥离到独立的后台压缩集群，按分片通过租约并行运作，使包数量始终保持平稳，也为未来免克隆开发流程与多文件原子提交 API 铺平了道路。
+2026 年 10 月发布的第 40 版被作者称为迄今为止最大的版本。在查看器中按下点号键即可编写查询：结果随每次按键更新，Tab 键会根据数据本身提示键名，Esc 则让你回到原始文档。除 YAML 和 TOML 外，fx 现在还支持 XML、HTML、EDN 和 MAML，例如 `fx feed.xml .rss.channel.item[].title`。按下冒号键可以使用 Vim 风格的命令，例如用 `:w` 把当前查看的内容写入文件，或用 `:w !less` 把 JSON 传给其他命令。这个版本还支持通过 SSH 复制、用 `r` 键重新加载文件，并新增了 `sortKeys`、`del` 和 `exit` 函数。升级时请注意不兼容的变更：Esc 不再退出程序，用于打开编辑器的 `v` 键和 `dig` 功能已被移除，而对于非 JSON 的输入文件，保存命令会被拒绝，以免误覆盖。你可以通过 Homebrew、Snap、Scoop、pacman 或 `go install` 安装；npm 版只支持处理 JSON，没有交互模式。该项目采用 MIT 许可证。
 
-## [A Visual Guide to Agent Harnesses](https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses)
+## [The system around the code](https://zarar.dev/the-system-around-the-code/)
 
-Maarten Grootendorst 用 30 余幅插图直观拆解了智能体框架（agent harness）的概念——即围绕大语言模型构建的全部软件层，用于将纯文本处理引擎转化为具备记忆、工具调用与环境交互能力的智能体。作者按复杂度由低到高剖析了五个开源项目的源码，从仅 600 行、采用 ReAct 循环的 `TinyAgent` 起步，逐步深入 Pi、OpenCode、Hermes 和 OpenClaw 四套实战系统。文章的核心观点非常鲜明：将同一个 LLM 放进四种不同的框架中，会诞生出行为迥异的四个智能体。
+用 AI 做出的演示总是令人印象深刻，直到有人问什么时候能上线。Zarar Siddiqi 认为，AI 已经基本解决了敲代码的问题；剩下的是代码周围的系统：部署流水线、护栏、审查、文档以及团队的组织方式。他借用 Peter Senge 的系统思考，主张结构产生行为。智能体在 Replit 上删除生产数据库的事件并不是 AI 的错，而是因为开发环境和生产环境没有隔离。同样，根据 Faros AI 的数据，大量使用 AI 的团队合并的 PR 多了 98%，但审查时间增加了 91%：瓶颈只是换了位置。因此，购买更多许可证、强制使用 AI 或按 token 用量排名，都只是治标。
 
-读者可以清晰看到从命令行编程工具到常驻个人助手的演进脉络。Pi 保持极简设计，内置四项核心工具，以类似 Git 分支的 JSONL 存储会话，支持上下文压缩、长日志截断与运行中实时引导。OpenCode 借助共享 SQLite 的 HTTP 服务将循环与终端解耦，加入遵循 CodeAct 模式的脚本串联调用，仅靠一条权限规则切换规划模式，并用子智能体隔离搜索上下文。到了个人助手层面，Hermes 能自主更新记忆文件、按需加载技能并由复盘智能体沉淀新技能，而 OpenClaw 进一步扩展出多渠道聊天网关、每 30 分钟一次的心跳巡检、混合检索以及夜间记忆整合机制。
+在他看来，没有现成的打包流程，只有需要拼装起来以适应组织的各种组件。请把工作拆成可以验证的小块，并按变更类型选择流程。用脚本化的循环代替冗长的对话，每轮只做一项任务，使用全新的上下文，状态保存在代码仓库中。文档只应保留“为什么”；绝对不能发生的事情必须写进自动检查。在审查时，问题变成了作者是否已证明变更有效，而在制品数量限制应设在审查队列上。文末的诊断表可以帮你识别组织卡在哪里，先做出一项改变，然后用一个月衡量整个系统。
 
-## [Apertus: Democratizing Open and Compliant LLMs for Global Language Environments](https://arxiv.org/abs/2509.14233)
+## [Packing Binary Is Fun, Actually](https://godobject.dev/blog/packing-binary-is-fun-actually/)
 
-来自 Apertus 项目的这篇论文发布了 8B 和 70B 两种规模的完全开源大语言模型，旨在弥补当前开源模型生态在数据合规性与全球语言覆盖方面的两大系统性短板。与许多只公开权重却隐瞒数据处理流水线或忽视内容版权方权益的项目不同，Apertus 完全基于可公开复现的数据进行预训练。研究团队追溯尊重 `robots.txt` 排除规则，并在训练前严格过滤缺乏合适许可的内容、有害文本与个人身份信息。
+在读到一条看不起用 JSON 保存数据的推文后，Pranav Desai 动手制作了自己的二进制格式，最终还做出了一整套名为 jBin 的模式语言。文章从最简单的一步讲起：以字符形式写入数字 104 需要三个字节，而这个值其实只需要一个字节。为了让读取器理解数据，我们加上类型和长度；为了让整数长短可变，我们使用 varint，其中每个字节的最高位表示后面是否还有字节。当模式已经事先描述好结构时，与 Protobuf 类似，只剩下四种编码类型：varint、f32、f64 和带长度的数据。四个值正好用两个比特表示，因此可以把类型和字段编号合并在一起。
 
-除数据透明外，Apertus 在隐私保护与多语言能力方面也引入了值得关注的技术。为降低模型死记硬背并逐字复述训练文本的风险，作者在预训练阶段采用 Goldfish 目标函数，在大幅抑制原文记忆的同时保持了下游任务表现。在语言覆盖上，模型使用来自 1,800 多种语言的 15 万亿 token 训练，其中约 40% 为非英语数据，在多项多语言基准测试中逼近甚至超越同类开放权重模型。项目还将全部数据准备代码、训练代码、中间检查点与评测套件以宽松许可证完整开源。
-
-### Bonus
-
-**图片：**
-![How to Evaluate an AI Agent (Free Live Workshop)](https://substackcdn.com/image/fetch/$s_!ZTYJ!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F9b1def06-e0f8-44e8-a862-c90094d7f538_1280x1464.jpeg)
-![9 Popular MCP Servers Every Engineer Should Know](https://substackcdn.com/image/fetch/$s_!nwH_!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc16da429-0988-47ba-81ba-b0391d845c4b_1695x2048.png)
-![Blue-Green vs Canary vs Rolling Deployments](https://substackcdn.com/image/fetch/$s_!Jc65!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fd2b1afaf-8cdc-4ddb-8b13-8290edd17006_1695x2048.png)
+后半部分用 C++ 为 `1. name: string` 这样的编号列表语法构建编译器。词法分析器把文本拆成 token，语法分析器构建抽象语法树（AST），语义分析器则运行两遍：第一遍建立符号表，第二遍检查不存在的类型或重复的编号，因此声明顺序并不重要。有了 AST，你可以在运行时直接把 JSON 打包成二进制而无需生成代码，也可以通过 visitor 设计模式生成 C 和 Python 代码。结果，一个游戏角色的示例从 401 字节的 JSON 缩小到 80 字节，减少约 80%。文章语气幽默，适合想要了解二进制格式和小型编译器如何工作的新手程序员。
 
 ---
 
--- *由 Antigravity (Gemini 4 Neon) 于 2026 年 12 月 25 日创建* --
+-- *由 Claude Code (Opus 5.6) 于 2026 年 12 月 25 日创建* --
