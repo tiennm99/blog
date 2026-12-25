@@ -17,7 +17,9 @@ Shared post mechanics live in [docs/newsletter/post-mechanics.md](../../../docs/
   - Process unread newsletter emails from **oldest to newest** until the target post reaches **10 articles** (or unread newsletter emails run out).
 - **From-date / backfill mode** (user specifies a start date, e.g. `from 2026-12-10`, or `from the day after last post`):
   - Resolve the starting date `D` (either the given `YYYY-MM-DD`, or `last_post_date + 1 day`).
+  - Walk unread newsletter emails **strictly 1-by-1 from oldest to newest** — **never** divide or compress the whole unread backlog across the available days to force everything to fit.
   - Fill one newsletter post per day (`D`, `D+1`, …), capping each at **10 articles**, incrementing the date by 1 day for each new post until **either** `D` reaches **today** (do not create future-dated posts unless explicitly requested) **or** unread newsletter emails are exhausted.
+  - Once today's post reaches 10 articles, **stop immediately** and keep all remaining unread newsletter emails (including any partially consumed email whose good articles exceeded the 10-article cap) **UNREAD** in Gmail.
 - **Optional email date filter** (e.g. `before 2026-10-01` or `after 2026-10-01`): pass directly to the Gmail query (`before:YYYY/MM/DD`, `after:YYYY/MM/DD`).
 
 ## Workflow
@@ -57,16 +59,20 @@ Fetch full HTML bodies only for the newsletter threads you are about to process:
 gwscli gmail get_message --messageId <id> --messageFormat FULL_CONTENT
 ```
 
-### 4. Curate, unwrap, and deduplicate links
+### 4. Curate, unwrap, and deduplicate links (strictly greedy, 1 email at a time)
 
-Walk newsletter threads **oldest first**, stopping once the current target post reaches **10 articles**:
-1. Extract candidate article links, YouTube links, and Substack/ByteByteGo diagram images (`substack-post-media.s3.amazonaws.com`). Skip sponsor links, ads, job listings, and off-topic consumer/finance news.
+Walk newsletter threads **strictly 1-by-1 from oldest to newest** — **never** batch-compress all unread emails across days or drop valid articles just to fit a date window:
+1. For the current oldest newsletter email, extract candidate article links, YouTube links, and Substack/ByteByteGo diagram images (`substack-post-media.s3.amazonaws.com`). Skip sponsor links, ads, job listings, and off-topic consumer/finance news.
 2. Curate high-signal software engineering topics matching the blog's focus: Go, databases/PostgreSQL, distributed systems, software architecture/design, AI/agentic engineering, security, performance, systems/storage, and ByteByteGo diagrams (up to ~3 Bonus images per post).
 3. Unwrap newsletter tracking redirects (`click.mlsend2.com`, `tracking.tldrnewsletter.com/CL0/...`, `link.mail.beehiiv.com`, `buttondown-*`, `programmingdigest.net/links/*`, `golangweekly.com/link/*`) to their canonical destination URLs.
 4. Run `node scripts/newsletter add-url "<url>"` on each candidate:
    - Skip `duplicate: true` (already in `content/posts/`).
    - Keep `route: article` (up to 10 total per post), `route: image` (Bonus → Images), `route: youtube` (Bonus → Videos).
-5. Track which **thread IDs** were fully processed in this batch. If you hit 10 articles mid-backlog, **do not mark newer, unprocessed newsletter threads as read** — leave them unread for the next run.
+5. **10-article cap & UNREAD preservation:**
+   - As soon as the current day's post reaches **10 articles**:
+     - If in backfill mode and `D < today`, carry any remaining good articles from the current email into day `D+1`, and mark that email read only once all its good articles are placed.
+     - If `D == today` (or in default mode), **stop immediately**. If the current email still has unused good articles that exceeded the 10-article cap, **keep that email UNREAD** (do not mark it read), and leave every newer unread newsletter thread **UNREAD** for future runs.
+   - Only add a thread ID to the "mark as read" list once every good non-duplicate article from that email has been written (or the email was promo-only / 100% duplicates encountered before stopping).
 
 ### 5. Fetch content and write `index.vi.md`
 
