@@ -1,79 +1,72 @@
 ---
 title: "Newsletter #154"
 date: 2026-12-22
-tags: ["AI-Assisted", "Go", "PostgreSQL", "eBPF", "Performance", "TinyGo", "Next.js"]
+tags: ["AI-Assisted", "AI Agents", "Go", "Security", "Testing", "Concurrency", "LLM"]
 categories: ["Newsletter"]
 ---
 
 *Newsletter #154를 즐겨 주세요.*
 
-## [Introducing Laravel Go](https://laravel.com/blog/introducing-laravel-for-go)
+## [A Terminal Protocol for Program Status (OSC 7501)](https://mitchellh.com/writing/program-status-osc7501)
 
-Taylor Otwell이 라우팅, 미들웨어, 세션, 인증, 데이터 모델, 큐, 이메일, 내구성 워크플로, 테스트 기능을 기본 내장한 Go용 풀스택 웹 프레임워크 Laravel Go의 첫 베타를 공개했습니다. 이 프로젝트는 Laravel PHP나 Laravel Rust의 문법을 그대로 옮기기보다 Go다운 스타일로 Laravel의 철학을 재현합니다. 모든 새 프로젝트에는 AI 에이전트가 규범에 맞게 코드를 작성하고 테스트하도록 안내하는 스킬 세트가 함께 제공됩니다. Laravel Rust와 비교하면 최고 속도를 조금 양보하는 대신 매우 빠른 컴파일 속도, 적은 디스크 사용량, 더 간결한 문법을 얻었습니다.
+Ghostty를 만든 Mitchell Hashimoto가 OSC 7501(*Program Status Protocol*) 명세를 공개했습니다. 프로그램이 유휴, 실행 중, 사용자 대기, 완료, 실패 중 어떤 상태인지를 이유와 함께 터미널에 직접 알리는 제어 시퀀스입니다. 빌드나 배포에서는 오래전부터 이런 요구가 있었고, 많은 사람이 여러 코딩 에이전트를 동시에 실행하면서 더욱 뚜렷해졌습니다. 에이전트를 추적하는 도구는 현재 두 가지 방법을 씁니다. 하나는 화면 내용이나 창 제목을 보고 추측하는 것입니다. Herdr에는 Claude Code를 식별하는 데만 16개의 규칙이 있고, 규칙 파일은 석 달 동안 열 번 수정되었습니다. 다른 하나는 소켓으로 별도의 API를 여는 것인데, 프로그램마다 각 도구와 따로 연동해야 하고 로컬 소켓은 중계 수단 없이는 SSH나 컨테이너를 통과하지 못합니다.
 
-Laravel Go는 서드파티 프레임워크 없이 표준 `net/http` 패키지와 goroutine 위에서 직접 동작해 기존 Go 핸들러를 손쉽게 연결할 수 있습니다. 상태와 트랜잭션은 `context.Context`로 명시적으로 전달하고, 공용 서비스는 `services/services.go`에 선언합니다. Go 구조체 기반 타입 안전 입력 검증, `With` 사전 로드로 N+1 문제를 막는 모델 쿼리, PostgreSQL·MySQL·MariaDB·SQLite용으로 바이너리에 직접 컴파일되는 스키마 마이그레이션을 지원합니다. 컨텍스트 취소와 패닉 복구를 갖춘 동시 실행 패키지 `task` 외에도 데이터베이스·Redis·SQS용 큐, 기존 워커에서 실행되는 수일 단위 워크플로, Go로 작성된 Reverb WebSocket 서버 기반 이벤트 브로드캐스팅, React·Vue·Svelte용 Inertia, 자동 OpenTelemetry 트레이싱, `tests.New(t)` 테스트를 제공합니다.
+OSC 7501은 프로그램이 항상 가지고 있는 pty로 상태를 보내며, 제대로 만든 터미널은 모르는 OSC 시퀀스를 무시합니다. 내용은 `key=value` 쌍으로 이루어지고 필수 항목은 `state`뿐이며, 주요 상태는 `idle`, `working`, `done`, `blocked`, `error` 다섯 가지입니다. `blocked`에는 권한, 답변, 인증 중 무엇을 기다리는지 알려 주는 `kind`가 추가로 있고, `msg`는 base64로 인코딩한 한 줄 설명입니다. 여러 작업을 병렬로 처리하는 프로그램은 계층형 식별자로 여러 레코드를 보고할 수 있습니다. 예를 들어 한 리전은 배포 중이고 다른 리전은 승인을 기다리는 식입니다. `printf`와 `base64`를 쓰는 짧은 셸 함수 하나면 연동하기에 충분합니다. 작성자는 libghostty와 Rex에 프로토콜을 구현했고 Terraform, Claude Code, Codex, Homebrew에서도 시험했는데, 각각 12줄을 넘지 않았습니다.
 
-## [What's coming in Go](https://go.antonz.org/)
+## [Why Your CVE Program Misses Most AI Agent Vulnerabilities](https://aminrj.com/posts/why-cve-programs-miss-most-ai-agent-vulnerabilities/)
 
-`go.antonz.org`는 Anton Zhiyanov가 운영하는 비공식 추적 사이트로, Go 개발자가 다음 릴리스에 포함될 언어 및 표준 라이브러리 제안을 빠르게 파악할 수 있게 돕습니다. 제안은 다음 릴리스에 병합되어 출시가 거의 확실한 항목, 승인되었지만 아직 구현되지 않은 항목, 곧 통과될 가능성이 높은 항목의 세 상태로 명확히 구분됩니다. Go 1.28 주기 기준으로 구현이 완료된 제안 32건과 향후 1~2개 릴리스에 반영될 예정인 승인 제안 32건이 등록되어 있습니다.
+Amine Raji의 팀이 AI 에이전트에 자신들의 모든 Kubernetes 클러스터를 읽을 권한을 주었을 때 취약점 스캐너는 아무것도 보고하지 않았지만, 검토에서는 네 가지 위험이 발견되었습니다. Secrets를 읽을 수 있고, 서비스 계정을 공유하고, 대상 클러스터를 모델이 직접 채우고, 가져오는 데이터의 양에 제한이 없다는 점입니다. 문제가 구성 요소를 조합한 방식에 있기 때문에 어느 위험에도 CVE가 없습니다. 저자는 에이전트와 MCP 서버의 취약점을 구현 버그, 신뢰 및 승인 메커니즘, 안전하지 않은 기본값, 프롬프트 인젝션, 위험한 도구 조합, 악성 패키지의 여섯 그룹으로 나눕니다. CVE는 앞의 두 그룹에만 맞습니다. CVE는 또한 구체적인 사례 하나만 해결합니다. `mcp-server-git`의 경우 2025년 12월 패치가 두 도구를 보호했지만, 같은 유형의 결함이 있는 네 도구는 CVE도 없이 석 달을 더 기다려야 했습니다. 심각도는 에이전트가 어떤 도구를 쓸 수 있고 데이터를 어디로 보낼 수 있는지에 따라서도 달라집니다.
 
-Go 1.28에 병합된 32건의 제안은 언어 문법과 정적 분석부터 보안, 성능, 표준 라이브러리까지 폭넓게 아우릅니다. 언어 차원에서는 문맥상 타입이 명확할 때 복합 리터럴의 타입명을 생략할 수 있게 하고, 정수의 문자열 변환을 `byte`와 `rune`으로 제한하는 변화가 눈에 띕니다. 성능과 시스템 영역에서는 `simd`와 `simd/archsimd`가 실험 플래그에서 졸업하고, 동시 카운팅용 샤딩 `Counter`, 프로세스 메모리 프로파일, Linux Landlock 샌드박스가 추가됩니다. 이 밖에도 UPKI 캐시를 통한 TLS 인증서 해지 검사, `flag`와 `regexp`용 새 이터레이터, `maps.Grow`, `url.MustParse`, `MethodQuery` 상수, `bufio.Scanner`와 `sql.Rows` 이후 `Err` 호출 누락 경고, `vetfiles`와 `cgobindings` 실험 플래그가 포함됩니다.
+글은 다섯 가지 작업을 제안합니다. 내려받은 저장소에 들어 있는 설정까지 포함해 MCP 서버 목록을 파악하고, GitHub Security Advisories와 OSV에서 정보를 얻고, 신뢰할 수 없는 데이터, 쓰기 또는 데이터 전송 능력, 악용 여부에 관한 세 가지 질문으로 분류하고, 모델 바깥에 통제 장치를 두고, 로그를 기록하며 공개를 준비하는 것입니다. 눈여겨볼 점은 에이전트마다 고유한 ID를 부여하고, 외부 연결을 제한하고, 도구 정의를 해시해 변경을 감지하는 것입니다. 읽기 전용이라도 외부로 보낼 경로가 있는 에이전트는 여전히 데이터 유출 도구입니다.
 
-## [Go 1.28](https://go.antonz.org/go1.28/)
+## [Orchestrating Disposable Browser](https://blog.glazer.ee/posts/building-glazer-disposable-browser/)
 
-`go.antonz.org`의 Go 1.28 상세 페이지는 병합된 32건의 제안을 구체적인 코드 예제와 함께 정리합니다. 언어 계층에서는 할당 문맥에 대상 타입(포인터 포함)이 분명하면 복합 리터럴 `{...}`의 타입명을 생략할 수 있으며, `string(65)`처럼 `byte`나 `rune`이 아닌 정수를 문자열로 변환하면 컴파일 오류가 발생합니다. 성능 면에서는 이식 가능한 `simd`와 아키텍처별 `simd/archsimd`(AMD64 AVX~AVX-512, ARM64 NEON, WebAssembly 지원)가 공식적으로 실험 단계를 벗어나며, 프로세서별 샤딩 `sync.Counter`가 동시 카운팅 경합을 줄이고, `maps.Grow`와 `maps.Copy`는 사전 할당으로 확장 비용을 약 50% 절감하며, `math.FMA32`는 하드웨어 명령어로 단정밀도 융합 곱셈-덧셈을 수행합니다.
+Glazer는 컨테이너에서 실행되는 일회용 브라우저를 만들었습니다. 영상과 소리를 사용자에게 전송하고 익명 게이트웨이를 통해 네트워크에 접속하는 시스템입니다. 간단히 말해 세션마다 Docker 컨테이너가 두 개 있습니다. sidecar는 네트워크를 맡고 sandbox는 작업 환경이며, 오케스트레이션은 Python으로 작성했습니다. 첫 버전은 완전히 병렬로 시작해 가장 빠를 때 1.5~2.5초밖에 걸리지 않았지만 경쟁 상태 오류로 가득했습니다. 이를 대체한 순차 버전은 매우 안정적이었지만 8~10초가 걸렸습니다. VPN, 국가, Tor의 조합이 너무 많아 환경을 미리 만들어 두는 방법도 큰 도움이 되지 않았습니다.
 
-보안·네트워킹·운영 분야에서는 `crypto/tls`가 로컬 UPKI 캐시로 서버 인증서 해지 여부를 기본 오프라인 검사합니다(`GODEBUG=tlsupki`와 `Config.UPKIRevocation`으로 제어). `net/http`는 요청 본문 오독을 막는 `r.QueryValue`와 멀티파트 폼 파싱 제한, `Server.HandleRequest`, RFC 10008의 `MethodQuery` 상수를 추가하고 `Transport.CancelRequest`를 빈 함수로 바꿉니다. Linux에서는 `syscall.SysProcAttr`에 자식 프로세스를 격리하는 `UseLandlock`과 `NoNewPrivs`가 추가됩니다. 도구 영역에서는 Go 메모리와 비-Go 메모리를 RSS와 대조하는 `runtime/pprof`의 `procmem` 프로파일, `bufio.Scanner`와 `sql.Rows`의 `Err()` 누락을 잡는 `go vet`, `gofmt`의 스마트 따옴표 변환 제거와 함께 `url.MustParse`, `flag`·`regexp`·`types.Scope` 이터레이터, `synctest.Subtest`, `go/analysis`, `go/types/exportdata`, `vetfiles`·`cgobindings` 실험이 추가되었습니다.
+해결책은 각 구성 요소를 최대한 일찍 시작하고 준비가 되면 스스로 알리게 하는 것입니다. 컨테이너가 실행 중이라고 해서 반드시 서비스할 수 있는 것은 아니기 때문입니다. sidecar의 스크립트는 먼저 터널을 열고, 기다리는 시간에 DNS와 프록시를 설정한 다음 `SIDECAR_READY`를 stdout에 출력합니다. Python 쪽은 Docker 로그 스트림을 읽어 이 신호를 잡고, sandbox는 `chromium` 프로세스를 계속 확인하기만 하면 됩니다. 글에는 여러 경험도 담겨 있습니다. 읽는 쪽이 죽었을 때 Docker가 스스로 스트림을 닫도록 `until`을 설정하고, executor에서 이미 실행 중인 작업은 취소할 수 없으므로 `threading.Event`를 사용하고, `contextvars`가 자동으로 전달되지 않으므로 새 스레드에서 요청 ID를 다시 설정하고, 기다릴 때마다 초기화하는 대신 공통 마감 시한 하나를 쓰는 것입니다. 그 결과 콜드 스타트는 약 4.5초로 줄었고, Tor의 데이터 디렉터리를 캐시하자 약 2초가 되었습니다. 더 중요한 것은 변동 폭이 3.4~6.6초에서 1.9~2.1초로 좁아졌다는 점입니다. 남은 한계는 준비 신호가 여러 저장소 사이의 인터페이스인데도 문자열 비교에만 의존한다는 것입니다.
 
-## [proposal: all: remove 32-bit linux/arm from first class port list · Issue #83550 · golang/go · GitHub](https://github.com/golang/go/issues/83550)
+## [How to Evaluate AI Agents From Tool Calls to Task Completion](https://developer.nvidia.com/blog/how-to-evaluate-ai-agents-from-tool-calls-to-task-completion/)
 
-Go 공식 저장소에서 팀원 `matloob`이 32비트 `linux/arm` 플랫폼을 Go의 1급 포트 목록에서 제외하자는 제안 #83550을 올렸습니다. 주된 이유는 32비트 `linux/arm`의 실제 사용량이 다른 1급 플랫폼보다 훨씬 낮은 반면, Go 팀에 그에 상응하는 테스트 인프라가 없기 때문입니다. 현재 시스템은 32비트 `linux/arm`용 빌더 1대만 운영하고 있으며 테스트도 한 번에 하나씩 순차 실행할 수밖에 없습니다. 따라서 등급을 낮추는 편이 형식적인 1급 약속을 유지하는 것보다 실제 지원 수준을 정직하게 반영합니다.
+NVIDIA의 글에 따르면 AI 에이전트를 실제로 투입할 때 가장 중요한 질문은 여러 단계로 이어진 작업을 완수하고, 한 단계가 실패했을 때 복구할 수 있는가입니다. BFCL 같은 벤치마크는 함수 선택과 인자 입력을 채점하지만, 필요한 확인 단계를 건너뛰었다면 유효한 `issue_refund` 호출도 실패입니다. 따라서 도구 호출을 실제로 실행하고 단계마다 상태를 유지하는 환경과 두 층의 채점이 필요합니다. 단계별 점수는 사슬이 어디서 끊어졌는지 알려 주어 디버깅에 유용하고, 종단 간 점수는 최종 상태만 보므로 사용자 경험에 가깝습니다.
 
-토론에서 `dmitshur`는 2023년 중반 이슈 #61481에서도 비슷한 제안을 검토했다가 철회한 바 있으나, 그사이 빌더 유지 비용은 커졌고 프로덕션 환경에서 32비트 `linux/arm` 바이너리를 실행하려는 수요는 늘지 않은 채 64비트 아키텍처로 크게 이동했다고 짚었습니다. `telemetry.go.dev`에 공개된 `GOOS=linux GOARCH=arm` 컴파일 빈도 데이터 역시 보조 포트 분류를 뒷받침합니다. 2023년에 실제 사용 사례를 공유했던 커뮤니티 구성원 `apparentlymart`도 자신이 현재 유지 관리하는 포크에서 매우 낮은 다운로드 수 때문에 `linux_arm` 지원을 중단했으며 눈에 띄는 부정적 피드백은 거의 없었다고 확인했습니다.
+지표는 정확도, 단계 수, 비용의 세 축으로 묶입니다. 3~5회 실행하고 변동 폭을 보고하는 것이 좋습니다. 90%를 기록했다가 74%로 떨어지는 모델은 84%를 꾸준히 유지하는 모델보다 나쁜 선택이기 때문입니다. 비용은 성공한 작업당으로 계산해야 합니다. SWE-bench Verified의 예에서 에이전트는 pytest의 버그를 올바르게 고쳐 종단 간 점수 1을 받았지만, 400줄이 넘는 파일을 통째로 열었기 때문에 발췌한 구간의 단계별 점수는 3/4였습니다. 실행을 통한 검증이 가장 좋은 기준이며, LLM을 심사자로 쓴 점수는 사람의 평가와 대조하기 전까지 잠정적인 것으로 보아야 합니다. 글에는 NVIDIA 자사의 Nemotron 모델을 소개하는 부분이 있지만, 공개 점수가 출시 조건이 되어서는 안 된다고도 일러 줍니다. 조언은 공개 벤치마크를 최저선으로 삼고, 실제 지원 티켓과 실행 트레이스, API로 자체 평가를 만들고, 조정한 뒤 다시 측정하라는 것입니다.
 
-## [Native Languages in Next.js](https://nextjs.org/blog/native-languages-in-nextjs)
+## [Roonomics: How Economics Helped Us to Build a Churn Prediction Model](https://deliveroo.engineering/2026/09/22/roonomics-how-economics-helped-us-to-build-a-churn-prediction-model.html)
 
-지난 10년간 Next.js는 Node.js 위에서 TypeScript/JavaScript만 쓰는 단일 언어·단일 런타임 철학을 고수해 왔습니다. Next.js 16.5에서는 큰 전환점으로 네이티브 컴파일 언어의 실험적 지원을 시작하며, 우선 App Router의 새 규약인 `route.go`와 `proxy.go`로 Go를 지원하고 `next start` 서버를 Go로 재작성하는 1단계 작업을 병행합니다. 배경에는 언어 전환 장벽을 허문 AI 에이전트 코딩의 확산이 있으며, Vercel에서 에이전트가 주도한 배포 비중은 2026년 초 3%에서 11월 60%로 급증했습니다. 덕분에 팀은 별도 서비스를 분리하지 않고도 CPU 집약적 라우트나 대용량 webhook 수신기를 같은 Next.js 앱 안에서 Go로 작성할 수 있습니다.
+Deliveroo는 플랫폼을 떠날 위험이 있는 식당을 일찍 찾아내 지원하고자 했습니다. 기존 모델은 활동 중인 파트너와 떠난 파트너 사이에 차이가 가장 뚜렷한 지표를 바탕으로 플래그를 표시했습니다. 이 방법은 설명하기 쉽고 위험한 경우를 대부분 잡아냈지만, 잘못 표시한 식당도 매우 많았습니다. 경제학자로 일한 적이 있는 데이터 과학자 Firat Yaman은 이 문제를 기회비용으로 바라보았습니다. 파트너 관리 팀의 인력은 한정되어 있으므로, 엉뚱한 식당에 연락하면 정말 도움이 필요한 곳을 도울 기회를 잃습니다. 따라서 재현율(recall)보다 정밀도(precision)를 우선했습니다.
 
-Go가 첫 번째 언어로 선택된 이유는 `next dev`에 맞는 빠른 증분 컴파일, 표준 `net/http` 패키지, 가벼운 정적 바이너리, 낮은 메모리 사용량 때문입니다. Go 1.24 이상과 Turbopack 환경에서 `experimental.goRoutes`를 켜면 `route.go`가 모든 HTTP 메서드, 동적 라우트, 스트리밍, 표준 Go 패키지를 지원하며, `next build` 시 모든 Go 라우트가 단일 실행 파일로 묶여 프로덕션에는 Go 설치가 필요 없습니다. 200건 요청 측정에서 누적 CPU 시간은 `route.ts`의 23.412초에서 `route.go`의 4.546초로 81% 줄었습니다. `nextjs.org/go/proxy`를 쓰는 `proxy.go`와 더불어 Go 기반 `next start --experimental-new-server`는 Node.js를 거치지 않고 `route.go`를 직접 호출해 처리량을 초당 5,956건에서 25,818건으로 4.3배 높이고 p99 지연 시간을 59%, 요청당 CPU를 37% 줄여 향후 Rust 도입의 발판을 마련했습니다.
+새 머신러닝 모델은 식당을 이탈 확률 순으로 정렬하고, 조정 가능한 임계값을 넘는 곳에 플래그를 표시합니다. 팀은 롤링 윈도 교차 검증을 사용해 항상 과거 데이터로 학습하고 이후 기간으로 평가함으로써 데이터 누수를 피했습니다. Shapley 값은 어떤 특성이 예측에 가장 크게 기여했는지 알려 줍니다. 모델은 현재 테스트 단계이며 Argo로 매주 실행됩니다. 오프라인 테스트에서 플래그가 표시된 식당 수는 90% 넘게 줄고 정밀도는 8배가 되었지만, 그 대가로 재현율은 낮아졌습니다. 예측 확률도 실제 비율과 꽤 잘 맞습니다. 하지만 정확히 예측한다고 해서 파트너를 붙잡을 수 있는 것은 아닙니다. 모델은 개입이 위험을 얼마나 줄일지, 무엇을 해야 하는지 알려 주지 않습니다. 그래서 Deliveroo는 처치군의 알림만 표시한 뒤 이탈률을 대조군과 비교하는 무작위 실험을 진행하고 있습니다.
 
-## [Introduction to eBPF with Go](https://dayio.dev/posts/introduction-to-ebpf-with-go/)
+## [Anthropic says it fixed Claude’s writing. I ran the evals to check.](https://arize.com/blog/anthropic-says-it-fixed-claudes-writing/)
 
-이 글은 먼저 Linux의 사용자 공간과 커널 공간 경계를 설명합니다. 이는 핵심 보안 기반이지만, 고전적인 `tcpdump`처럼 네트워크나 시스템 콜을 감시할 때 데이터를 계속 복사해야 해 비용이 큽니다. 커널 모듈을 직접 작성하면 작은 버그 하나로 운영체제 전체가 멈출 위험이 있습니다. 2014년 등장한 eBPF는 실행 전 검증기를 통해 Linux 커널을 안전한 프로그래밍 가능 플랫폼으로 바꾸어 파일 열기, 디스크 읽기, 네트워크 연결 등 거의 모든 시스템 이벤트에 프로그램을 붙일 수 있게 합니다. 이를 바탕으로 Cilium은 `iptables`를 크게 앞서는 Kubernetes 컨테이너 라우팅을 구현하고, Falco는 실시간 이상 탐지를, Grafana Beyla는 대규모 관측성을 제공합니다.
+Opus 5.5를 출시하면서 Anthropic은 이 모델이 글을 훨씬 잘 쓰고 Claude 특유의 표현도 줄었다고 말했습니다. Arize에서 일하는 Jim Bennett은 자사 제품인 Arize AX로 이 주장을 확인했습니다. 그는 고정된 브리프 20개를 준비하고 Opus 5와 Opus 5.5에 같은 prompt, 같은 effort 수준으로 글을 쓰게 했으며, 모델마다 두 번씩 실행해 80편, 약 110,000단어를 얻었습니다. Opus 5의 글 40편을 직접 읽고 거슬리는 곳 153군데를 표시했습니다. 미리 만들어 둔 문구 목록과 일치한 것은 9군데뿐이었습니다. 대부분이 고정된 문구가 아니라, 이유를 설명하지 않고 무언가가 중요하다고 강조하는 것 같은 수사 기법이었기 때문입니다.
 
-실습에서는 C와 Go를 결합해 eBPF 애플리케이션을 만드는 과정을 안내합니다. 최소한의 C eBPF 프로그램은 `libbpf`를 사용해 `bpf_printk` 호출을 위한 GPL 라이선스를 선언하고, 사용자 공간과의 연결 고리인 전역 변수 `my_pid`를 둔 뒤 `SEC("tp/syscalls/sys_enter_write")`로 `write()` 트레이스포인트에 연결합니다. 함수는 `bpf_get_current_pid_tgid()`를 오른쪽으로 32비트 시프트해 프로세스 ID를 얻고, 대상 PID만 걸러 `/sys/kernel/debug/tracing/trace_pipe`에 기록합니다. Go 측에서는 `go:generate`로 `cilium/ebpf`의 `bpf2go`를 실행해 `clang`으로 C 코드를 eBPF 바이트코드로 컴파일하고 리틀 엔디안과 빅 엔디안용 내장 Go 파일을 생성합니다. 이후 Go 프로세스는 메모리 잠금 제한을 해제하고 스펙을 로드한 뒤 `my_pid` 설정, 트레이스포인트 연결, 종료 신호 대기를 수행합니다.
+그는 이 라벨을 바탕으로 문제가 되는 구절을 원문 그대로 인용하는 LLM 심사자를 만들었고, Claude가 스스로를 채점하지 않도록 OpenAI의 모델을 썼습니다. em 대시만은 코드로 셌습니다. em 대시는 1,000단어당 12.9회에서 57,000단어 전체에 단 두 번으로 줄었고, 다른 버릇은 1,000단어당 4.79에서 2.38로 절반이 되었습니다. 반면 Opus 5.5는 굵은 글씨로 시작하는 글머리 기호를 약 2.5배 많이 쓰고 글도 8% 더 깁니다. 그의 결론은 훨씬 나아졌지만 아직 고쳤다고 할 수는 없다는 것입니다. 심사자 자체도 개선해야 했습니다. 첫 버전은 평범한 문장에 라벨을 잘못 붙인 경우가 많아 감소 폭이 27%에 그쳤습니다. 세 번째 버전에는 문구를 지워도 정보가 사라지지 않을 때만 결함으로 세는 검사를 추가했습니다. 표본에서 정밀도는 약 26/30에 이르렀지만 재현율은 74%에서 64%로 낮아졌습니다.
 
-## [Set GOMAXPROCS for small Go programs on big hosts](https://peng.fyi/post/gomaxprocs-for-small-go-programs/)
+## [Poisoning a Go Cache](https://lukasschwab.me/blog/gen/poisoning-go-cache.html)
 
-대형 멀티테넌트 호스트에서는 사이드카나 자격 증명 갱신기 같은 작은 Go 프로그램의 복사본 수백 개를 띄우는 일이 흔합니다. 각 복사본이 하는 일은 매우 적지만, Go는 기본적으로 `GOMAXPROCS`를 보이는 전체 코어 수(예: 64코어 호스트에서 64)로 설정해 프로세스마다 64개 프로세서 분량의 `P` 구조체, `mcache`, `sync.Pool`, OS 스레드 `M`, 가비지 컬렉션 워커를 할당합니다. 64코어 호스트 측정에서 작은 폴링 프로그램 100개는 `GOMAXPROCS=64`일 때 익명 메모리 684 MiB, 스레드 2,240개, CPU 0.98코어를 소비했으나, `GOMAXPROCS=2`로 낮추자 503 MiB, 476스레드, 0.54코어로 크게 줄었습니다. 64로 밀집 실행하면 Go 스케줄러가 유휴 스레드를 계속 깨워 단독 실행 때보다 복사본당 비용이 오히려 더 커집니다.
+Lukas Schwab은 소스 코드를 한 줄도 고치지 않고 프로그램의 동작을 바꾸는 실험으로 Go 빌드 캐시의 구조를 설명합니다. `$GOCACHE` 디렉터리에는 두 종류의 파일이 있습니다. `-d`로 끝나는 파일은 컴파일된 패키지 같은 출력 데이터이며, 이름은 내용의 SHA-256 해시입니다. `-a`로 끝나는 파일은 액션 인덱스로, 입력(소스 코드, 빌드 플래그, 의존성, 환경 변수)의 해시를 해당 `-d` 파일에 연결합니다. 빌드할 때 Go는 액션 ID를 계산하고, 일치하는 `-a` 파일이 있으면 그 파일이 가리키는 데이터를 그대로 씁니다. 예제 프로그램은 `truthy` 패키지에서 얻은 `true`를 출력합니다. 저자는 `go list -export`로 패키지의 데이터 파일을 찾은 뒤 그것을 가리키는 `-a` 파일을 거꾸로 추적합니다. 그리고 공개 인터페이스는 같지만 `false`를 반환하는 버전을 작성하고, overlay 기능을 이용해 Go가 이를 원래 패키지처럼 빌드하게 합니다. 마지막 단계는 `-a` 파일의 해시를 오염된 패키지의 해시로 바꾸는 것입니다. 그때부터 소스 코드는 그대로인데도 `go run`은 `false`를 출력합니다.
 
-Go 1.25부터 런타임이 cgroup CPU 쿼터(최소 2)와 CPU 어피니티 마스크를 자동 반영하지만, 하드 제한이 없거나 `cpu.weight`만 둔 cgroup과 `go.mod`에 `go 1.24` 이하를 선언한 모듈에는 적용되지 않습니다. 해법은 `GOMAXPROCS=2`를 지정하거나 환경 변수가 비어 있을 때 `main()`에서 `runtime.GOMAXPROCS(min(2, runtime.GOMAXPROCS(0)))`를 호출하는 것입니다. CPU 부하가 큰 goroutine이 다른 작업과 가비지 컬렉션을 막지 않도록 1 대신 2가 권장됩니다. Rust와 비교하면 `tokio`의 단일 스레드 `current_thread` 런타임을 쓴 100개 복사본은 메모리 16 MiB, 스레드 100개, CPU 121 ms/초(`GOMAXPROCS=2` Go의 4분의 1)만 사용했지만, `tokio`의 멀티스레드 기본값 역시 코어당 스레드 1개를 생성한다는 점은 유의해야 합니다.
+진짜 위험은 CI에서 공유할 때처럼 캐시가 신뢰 경계를 넘을 때 나타납니다. 낯선 PR이 인증 정보를 훔치는 패키지를 심어 메인 브랜치의 특권 컨텍스트에서 실행되게 할 수 있습니다. GitHub Actions가 기본 브랜치에서 다른 브랜치가 만든 캐시를 읽지 못하게 하는 이유가 바로 이것입니다. force-push로 오염을 일으킨 commit을 지울 수 있어 흔적을 찾기도 어렵습니다. 결론은 빌드 캐시에 접근할 수 있는 모든 것을 신뢰하지 못한다면 그 이후의 빌드도 신뢰할 수 없다는 것입니다.
 
-## [What's Coming in Go 1.28: Early Look at the Draft Release Notes](https://www.gopherguides.com/articles/golang-1-28-whats-coming)
+## [Go 1.27 detects goroutine leaks. I tested it on mine](https://jrobineau.com/en/blog/2026-09-30-go-127-goroutine-leak-profile.html)
 
-2026년 11월 말 기준 Go 1.28 릴리스 노트 초안(2027년 2월 출시 예정)을 토대로 Gopher Guides의 Cory LaNou가 개발자가 미리 대비해야 할 실용적인 변화 네 가지를 짚어 줍니다. 첫째는 타입 추론 복합 리터럴로, 할당 문맥에 구체적인 대상 타입이나 포인터가 있으면 `var ptr *Point = {1, 2}`가 `&Point{1, 2}`와 같아지듯 타입명을 생략할 수 있습니다. 타입이 바로 옆에 있을 때는 편리하지만 생략으로 가독성이 떨어지면 명시하는 편이 좋습니다. 둘째는 `string(int)` 변환 강화로, `string(97)`이 `"97"` 대신 `"a"`를 반환하는 고전적 함정이 그동안 `go vet` 경고에 그쳤으나 `go 1.28`부터는 컴파일 오류가 되며 `byte`, `rune`, 타입 없는 rune 상수만 허용됩니다.
+누수된 goroutine이란 블록된 채 다시는 실행되지 않는 goroutine입니다. 예를 들어 더 이상 아무도 읽지 않는 channel을 기다리는 경우입니다. CPU는 쓰지 않지만 스택과 참조하는 모든 것을 계속 붙들고 있어 메모리가 서서히 불어납니다. 기존의 `goroutine` 프로파일은 모든 것을 나열하므로 개발자가 직접 분류해야 했습니다. Go 1.27은 Go 1.26에서 실험 기능이었던 새 `goroutineleak` 프로파일을 기본으로 활성화합니다. 이 프로파일은 가비지 컬렉터를 활용합니다. goroutine이 기다리는 channel에 활성 goroutine 중 어느 것도 도달할 수 없다면, 그것을 깨울 수 있는 주체는 확실히 없습니다. Jules Robineau는 운영 환경에서 겪었던 누수 네 건을 재현했습니다. 도구는 그중 세 건을 오탐 없이 잡아내고 정확한 코드 줄까지 짚었습니다. 호출자가 타임아웃된 뒤에 결과를 보내는 worker, `ctx.Done()`을 확인하지 않는 SSE 이벤트 생성자, 그리고 `cancel` 함수를 아무도 갖고 있지 않은 context입니다. 네 번째는 구독자를 담은 전역 map이 이미 떠난 클라이언트의 channel을 계속 참조하고 있어 놓쳤습니다. 저자에 따르면 SSE 서버에서 가장 흔한 유형이 바로 이것입니다.
 
-셋째는 `runtime/pprof`의 새 `memory` 프로세스 프로파일(및 `/debug/pprof/memory`)로, Linux와 macOS에서 Go 힙·스택·메타데이터 지표와 OS RSS를 결합해 비-Go 메모리를 추정하고 공유 페이지와 익명 메모리를 분리합니다. Go 1.27의 goroutine 누수 프로파일과 함께 쓰면 Kubernetes OOM 진단이 훨씬 투명해집니다. 넷째는 `go vet`에 추가된 `scannererr`와 `sqlrowserr`로, `bufio.Scanner`와 `sql.Rows` 루프 뒤 `.Err()` 확인 누락을 잡아 조용한 데이터 유실을 막아 줍니다. `go test`에서는 기본 비활성 상태이므로 CI에서 명시적으로 `go vet ./...`를 실행해야 합니다. 글 말미에는 `url.MustParse`, `Flag.IsSet`가 추가된 `flag.All` 이터레이터, `GOAMD64=local`, `GOFIPS140=certified`도 간략히 소개합니다.
+따라서 두 프로파일을 모두 써야 합니다. `goroutineleak`은 카운터가 0보다 커지는 즉시 알리는 데 쓰고, 나머지는 한 시간 간격으로 뜬 `goroutine` 스냅샷 두 개를 비교해 찾습니다. 코드에는 여전히 예방 원칙이 필요합니다. channel 전송은 `ctx.Done()`이 있는 `select` 안에서 하고, 연결이 끊기면 `defer delete`로 구독자를 map에서 지우고, worker의 결과에는 버퍼 크기가 1인 channel을 사용합니다. pprof 엔드포인트는 내부 포트에서만 열어야 합니다.
 
-## [TinyGo 0.45 - Reflect On This](https://tinygo.org/blog/2026/tinygo-0.45-reflect-on-this/)
+## [Logs in Parallel Go Tests and Where to Find Them](https://arturdryomov.dev/posts/logs-in-parallel-go-tests/)
 
-560건 이상의 커밋을 담은 TinyGo 0.45가 출시되었으며(Go 1.26 이상 필요), 컴파일 속도, 실행 성능, Go 라이브러리 호환성이 크게 높아졌습니다. 컴파일러는 공통 타입·상수·속성을 재사용하고 독립 패키지의 타입 검사를 가속해 대형 프로젝트 빌드 시간을 눈에 띄게 줄였습니다. 생성 코드도 변수를 스택에 남기는 영리한 이스케이프 분석, 읽기 전용 `[]byte`의 문자열 복사 제거, 타입 ID 기반 인터페이스 호출, 슬라이스 초기화 루프의 단일 `memset` 통합으로 최적화되었습니다. 런타임은 힙을 더 일찍 확장하고, 타이머에 이진 최소 힙을 쓰며, 가비지 컬렉터가 블록 상태를 바이트 단위로 처리합니다. 가장 주목할 점은 `reflect` 패키지에 `SliceOf`, `MapOf`, `ArrayOf`, `ChanOf`, `StructOf`, `FuncOf`, `Value.Call`, `CallSlice`, `MakeFunc`, 채널 연산과 `Seq`·`Seq2` 이터레이터가 추가되어 수많은 기존 Go 패키지가 TinyGo에서 바로 동작한다는 것입니다.
+Go에서 테스트를 병렬로 실행하기는 꽤 간단하지만, 실패한 테스트가 있을 때 그 테스트의 로그를 제대로 찾는 일은 엉키기 쉽습니다. Artur Dryomov는 `log/slog`로 `os.Stdout`에 바로 쓰는 함수를 `t.Parallel()`이 있는 하위 테스트 열 개에서 호출하는 예로 이를 보여 줍니다. 경고 줄은 실행 중에 바로 나타나지만 테스트 결과는 모두 끝난 뒤에야 출력됩니다. 두 부분이 서로 떨어져 있고 로그 줄을 그것을 만든 테스트와 이어 주는 것이 없어, 어떤 데이터가 오류를 일으켰는지 알 수 없습니다.
 
-하드웨어 측면에서는 HMI용 360 MHz RISC-V 칩 ESP32-P4를 새로 지원해 3종의 보드에서 USB 시리얼, PSRAM, GDMA, I2C, SPI, FPU, `cores` 스케줄러를 쓸 수 있습니다. ESP32-C3, C6, S3 계열에는 `machine/watchdog`, `CPUReset`, 정전식 터치 `machine/touch`, `espradio` 기반 WiFi가 더해졌습니다. RP2040과 RP2350에서는 타이머 데드락 수정과 실행 중인 goroutine 스택 스캔으로 `cores` 스케줄러가 한층 안정되어 기본값 전환을 앞두고 있습니다. 초기 ESP32(듀얼 코어 지원), Arduino AVR, Arduino Nano R4도 개선되었으며 `-print-bounds`, `wasmprof`, `-libc=glibc` 도구와 `i2c-scan`, `repl` 예제가 추가되었습니다.
+Go 1.25부터 `testing` 패키지에는 현재 테스트에 연결된 `io.Writer`를 반환하는 `t.Output()` 메서드가 추가되었습니다. 예제의 생성 함수는 로그를 쓸 곳을 매개변수로 받으므로, `os.Stdout`을 `t.Output()`으로 한 줄만 바꾸면 실패한 테스트마다 자신의 로그가 함께 표시됩니다. 수십 개의 테스트가 한꺼번에 실패하면 장점이 더 뚜렷합니다. 이전의 임시방편은 `t.Log`를 감싸는 것이었지만, 줄마다 앞에 래퍼의 소스 위치가 붙었습니다. 주의할 점이 하나 있습니다. 반드시 하위 테스트 자신의 `t.Output()`을 호출해야 합니다. 상위 테스트에서 객체를 만들어 공유하면 로그가 상위 테스트에 연결되어 예전처럼 다시 뒤섞입니다. 이 기법은 `log/slog`에만 국한되지 않습니다. 회사에서 직접 만든 것을 포함해 대부분의 로깅 라이브러리가 `io.Writer`를 받으므로 바로 적용할 수 있습니다.
 
-## [Open sourcing PG Proxy: How we proxy 4 trillion queries a month](https://www.datadoghq.com/blog/open-source-pg-proxy/)
+## [How to read code](https://www.seangoedecke.com/how-to-read-code/)
 
-Datadog이 수천 대의 PostgreSQL 호스트 앞에서 월 4조 건의 메시지, 일 2억 건 이상의 인증, 60만 개가 넘는 동시 클라이언트 연결을 처리하는 Go 기반 PostgreSQL 프록시 PG Proxy를 오픈소스로 공개했습니다. 이전까지 Datadog의 데이터베이스 접근 계층은 PgBouncer, HAProxy, Envoy로 분산되어 설정·모니터링과 Kubernetes 마이그레이션에 복잡한 협업이 필요했습니다. PG Proxy는 커넥션 풀링, 트래픽 라우팅, 인증·설정·텔레메트리 연동을 단일 계층으로 통합합니다. 단일 스레드인 PgBouncer와 달리 각 PG Proxy 인스턴스는 멀티코어를 활용해 코어당 초당 1,000건 이상의 메시지를 처리하며, 프로토콜 수준의 이름 지정 준비된 문(named prepared statements)을 결합한 트랜잭션 풀링을 지원합니다.
+Sean Goedecke는 많은 사람이 코드를 잘 읽지 못하는 이유가 책처럼 처음부터 끝까지 읽기 때문이라고 말합니다. 코드는 글과 세 가지 점에서 다릅니다. 순서는 주로 컴퓨터가 결정하며 독자를 이끌기 위한 것이 아닙니다. 엔지니어는 완성된 프로그램보다 변경 사항(diff)을 더 자주 읽습니다. 구조도 훨씬 복잡해서 의존성이 코드베이스 전체에 퍼져 있을 수 있습니다. 큰 시스템을 온전히 이해하는 사람은 없으므로, 코드를 읽는다는 것은 깊이 파악할 부분과 훑고 지나갈 부분을 고르는 일입니다. 그의 방법은 수학 논문을 읽는 방식에서 빌려 온 것으로, 전체 구조에서 하위 구조로, 그다음에야 세부 사항으로 여러 차례에 걸쳐 읽습니다. 규모가 있는 diff라면 새 기능의 정상 실행 경로처럼 중요한 흐름을 하나 골라, 각 함수가 무엇을 하는지 보기 전에 어떤 함수가 어떤 함수를 호출하는지 따라갑니다. 이후에는 매번 diff 바깥까지 포함해 함수 하나나 데이터 하나를 따라가고, 나머지는 모두 블랙박스로 취급합니다. 변경 내용을 이해한 뒤에야 남아 있는 이상한 세부 사항을 잡기 위해 처음부터 끝까지 꼼꼼히 읽습니다.
 
-운영 면에서는 `pg_proxy.dynamic_routing=true` 기반 동적 라우팅이 적합한 읽기 전용 트랜잭션을 가중치가 적용된 레플리카로 자동 전달하고, 쓰기나 잠금 쿼리는 프라이머리로 유지하며 레플리카가 느릴 때 자동으로 프라이머리로 폴백합니다. 애플리케이션 측 데이터베이스 이름을 실제 백엔드 대상과 분리한 덕분에 플랫폼 팀은 앱 설정 변경 없이 중앙에서 트래픽을 조절하고 클러스터를 마이그레이션할 수 있습니다. 또한 서비스 신원 체계용 확장 훅(Datadog은 정적 비밀번호 대신 JWT 사용)과 OpenTelemetry·Datadog 연동 트레이싱으로 데이터베이스 대기 시간을 명확히 구분합니다. 프로젝트는 PgBouncer를 바로 대체하는 애플리케이션과 맞춤 확장을 위한 Go 라이브러리를 함께 제공합니다.
-
-### Bonus
-
-**이미지:**
-![Classic RAG, GraphRAG & Agentic RAG](https://substackcdn.com/image/fetch/$s_!zwWQ!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F8790e606-3b83-43d9-85e6-b3fb3d056fcc_1695x2048.png)
-![Monolithic vs. Microservices Architecture](https://substackcdn.com/image/fetch/$s_!2l1t!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F4c9fb06f-63c1-4e0f-94b0-684075d60516_2360x2960.png)
-![What Is Agentic AI?](https://substackcdn.com/image/fetch/$s_!SDhT!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F30da511f-23a4-4cde-bf73-7fb6edf5689a_1695x2048.png)
+그는 AI 덕분에 코드를 읽을 필요가 없어졌다는 의견에도 동의하지 않습니다. AI가 작성한 코드에서 그가 자주 발견하는 문제는 실행 오류라기보다 목표에서 어긋나는 것입니다. 한번은 설계상 원래 무해한 경쟁 상태를 에이전트가 "고치려" 하는 바람에 작은 변경이 3천 줄짜리 diff로 불어났습니다. LLM이 읽기를 도울 수는 있지만 그 기술적 가치관은 자신이나 회사의 것과 일치하지 않으므로, 여전히 직접 읽어야 합니다.
 
 ---
 
--- *2026년 12월 25일에 Antigravity (Gemini 4 Neon)로 작성* --
+-- *2026년 12월 25일에 Claude Code (Opus 5.6)로 작성* --
