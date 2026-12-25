@@ -1,72 +1,72 @@
 ---
 title: "Newsletter #152"
 date: 2026-12-20
-tags: ["AI-Assisted", "Go", "AI", "System Design", "Data Structures", "Performance", "Networking"]
+tags: ["AI-Assisted", "AI Agents", "LLM", "Go", "Java", "Networking", "Performance"]
 categories: ["Newsletter"]
 ---
 
 *欢迎阅读 Newsletter #152。*
 
-## [Harvard researchers find AI coding agents shifted the bottleneck to code review](https://complexdiscovery.com/harvard-researchers-find-ai-coding-agents-shifted-the-bottleneck-to-code-review/)
+## [Celebrating the brilliant pragmatism of TCP/IP, the wiring of the world](https://www.theregister.com/columnists/2026/10/12/celebrating-the-brilliant-pragmatism-of-tcp/ip-the-wiring-of-the-world/5302202)
 
-哈佛大学两位博士生 Fiona Chen 和 James Stratton 基于 Jellyfish 平台覆盖 718 家企业、725,938 名员工的数据开展研究，揭示了关于 AI 编程代理的发人深省的现实。尽管工程师编写的代码行数增加了约 30%，提交次数增长了 20%，合并请求增长了 23%，但最终上线生产的已完成工作量并未显著提升。已解决的 Jira 任务数几乎持平，而且通过大语言模型进行的验证也确认，任务规模和合并请求体积都并未比此前更大。
+1988 年，Rupert Goodwins 是东伦敦一家三人创业公司的年轻程序员，用三个月为全新的硬件自己写出了 TCP/IP 协议栈。将近 40 年后，技术早已面目全非，唯独 TCP/IP 依然是所有设备相互通信的方式。在他看来，一个天才的决定是把最初的协议拆成两部分：IP 只尽力在两个地址之间发送数据包，不保证顺序或结果；TCP 则在其上构建可靠、有序的字节流。谁不喜欢 TCP 的做法，都可以另写一个协议，在 IP 上与它并行运行，最近的 Homa 就是如此。凭借开放、灵活以及基于共识的建设方式，TCP/IP 战胜了 IBM 的 SNA 和电信业的 ATM。
 
-原因在于代码评审阶段出现了新的瓶颈。合并请求从提交到合并的耗时增加了 49%，从约 7 天拉长到 10 天以上。被打回修改的请求比例几乎翻倍，评审评论数也增长了 35%，说明 AI 生成的代码不仅让评审者不堪重负，还暗藏草稿质量问题。尽管近 80% 的企业已经引入了 AI 评审工具，但瓶颈依然存在，因为许多团队在经历 AI 代码引发的故障后不得不收紧审核流程。文章还将这一教训延伸到法律科技领域，强调组织应当衡量产出获批成品的总耗时，并为人工复核环节准备充足的能力。
+从 Vint Cerf 和 Bob Kahn 1974 年的论文，到 1983 年 1 月 1 日 ARPANET 全面切换到 TCP/IP，一共用了九年。此后，TCP/IP 最大的对手反而是它自身的成功。许多人担心 Web 会让互联网因拥塞而崩溃，但就在 Web 诞生前不久，Van Jacobson 和 Mike Karels 1988 年的论文已经提出了对 TCP 的一些调整，让这个问题至今仍受到控制。当 43 亿个 IPv4 地址不再够用时，IPv6 于 1995 年问世，但数十亿台设备不可能在一天之内完成切换。NAT 是一种丑陋的权宜之计，它让许多设备共用一个公网地址，使 IPv4 得以继续运行。作者提议把 1 月 1 日定为 TCP/IP 的纪念日。
 
-## [An Overview of Go's Tooling: Version 2](https://www.alexedwards.net/blog/an-overview-of-go-tooling-v2)
+## [dlab Open Source Week: Frontier AI on Your Own Hardware](https://timdettmers.com/2026/09/21/dlab-open-source-week/)
 
-Alex Edwards 的这篇文章是对 2019 年经典 Go 工具链指南时隔七年的全面更新。作者区分了现代运行第三方工具的三种方式：`go install` 用于全局安装工具，`go run` 用于临时一次性执行，而 `go tool` 配合 `go get -tool` 则可在 `go.mod` 中为整个团队锁定工具版本。开发部分重点介绍了官方语言服务器 `gopls` 所带来的智能补全、导航和重构能力，以及 Go 1.26 中用于自动现代化代码的全新 `go fix` 命令、实现热重载的 `air`，还有面向 AI 编程助手的 `gopls` MCP 服务器。
+当 Tim Dettmers 问谁害怕毕业后找不到工作时，150 名学生中约有 80% 举起了手。他认为，这种悲观情绪，以及“研究属于拥有最多 GPU 的地方”这种看法，都是错的。当 AI 智能体让每个单独的项目都变得容易时，研究的单位就不再是论文，而是由相互补充的部分组成的整个生态系统。为了证明这一点，他的小实验室同时发布两个开源项目和四篇论文，围绕推理、智能体和自动化研究展开。
 
-文章后半部分系统梳理了代码质量保障、依赖管理、测试与性能优化流程。在安全与正确性方面，作者介绍了 `govulncheck`、`gosec`、`go vet`、`staticcheck`、`nilaway`、`errcheck`，以及用于保持代码整洁的 `revive`、`deadcode` 和 `wrapcheck`。依赖管理部分更新了针对多本地模块的 `go.work` 用法以及交互式升级工具。在测试与构建方面，内容涵盖 `-race` 竞态检测、覆盖率分析、使用 `hey` 进行负载测试、使用 `stress` 进行压力测试、`-fuzz` 模糊测试、交叉编译、用 `go version -m` 查看二进制元信息、借助 `benchstat` 与 `pprof` 分析性能，以及基于剖析的优化（PGO）。
+据作者介绍，只用一条命令，智能体就自行优化了 Mac 上的 Metal 实现，以每个权重 1.5 比特、每秒 450 个 token 的速度运行 Qwen 3.6 35B-A3B 模型。这个推理框架还能在单块 24 GB GPU 上运行 1250 亿参数的 Qwen 3.8 Flash Next，或在配备 128 GB 内存的机器上运行 5500 亿参数的 DeepSeek V4.1。自动压缩上下文的技术 CliffCompaction 让会话可以延续数百万个 token，并降低约 50% 的成本；一家合作伙伴测得其 AI 总预算减少了 45%。在一次生物信息学实验中，研究系统工作了约两个小时，得出四项成果，其中包括发现整个领域都在使用的评估数据源存在问题，不过尚未达到目前的最佳水平。这些都是该团队自行公布的数据。他建议学生先着手解决问题，再在解题过程中逐步学习。
 
-## [An Overview of Go's Tooling](https://www.alexedwards.net/blog/an-overview-of-go-tooling)
+## [How To Write With An LLM](https://sockpuppet.org/blog/2026/09/17/how-to-write-with-an-llm/)
 
-这是 Alex Edwards 于 2019 年撰写的原版文章，介绍 Go 1.12 中内置于 `go` 命令的工具体系，曾是 Go Weekly 最受关注的文章之一。尽管许多操作如今已有更新的替代方案，但该文对刚接触 Go 统一工具链理念、想了解常用命令演进背景的开发者依然很有价值。作者按照软件项目的实际生命周期展开：用 `go env` 查看环境信息、用 `go run` 快速运行程序、通过 `go list -m all`、`go mod why` 和 `go mod graph` 管理与追踪依赖，以及用 `go doc` 在命令行离线查阅标准库文档。
+Thomas 和 Erin Ptacek 博客上的这篇文章认为，哪怕只混入极少量 LLM 的文字，而且已经改得“像人写的”，读者也能认出来。所以要自己写，然后把 LLM 当作审稿编辑，而不是代笔。规则一：不要使用模型建议的任何一个词，哪怕你确信它更好。模型非常擅长挑选悦耳的说法，但一篇每句话都像杂志标题的文章会显得很别扭。规则二：避开鼓励。初稿通常充满糟糕的段落，模型却从结构一路夸到比喻，使你跳过那些重新思考和改写，而正是它们造就了你自己的文风。要禁止模型夸奖，并始终对夸奖保持警惕。
 
-紧接着开发阶段，文章详细讲解了使用 `gofmt -r` 重写规则进行代码重构、启用 `-race` 竞态检测运行测试、控制测试结果缓存、通过 `go tool cover` 的 HTML 界面查看覆盖率，以及使用 `stress` 进行并行压力测试。在提交代码变更前，作者建议使用 `gofmt`、`go vet`、`golint`、`go mod tidy` 和 `go mod verify` 这套检查组合。在构建与优化阶段，文章解释了 `GOCACHE` 构建缓存、通过 `GOOS` 和 `GOARCH` 进行交叉编译、使用 `-ldflags="-X ..."` 或 `-s -w` 缩减二进制体积，以及用 `benchcmp`、`pprof` 和 `go tool trace` 进行性能诊断。
+LLM 的强项是不知疲倦地找毛病：滥用被动语态、把动词名词化、重复用词、到处撒“very”或“actually”之类的赘词，或者段落放错位置。作者建议阅读 *Style: Lessons in Clarity and Grace* 一书，从中整理出一份提示词清单，再逐条用在自己的文章上。流程分三步：让模型指出问题，自己改写，然后把两个版本都交给一个不了解修改过程的模型，问它哪个更好，以免它揣摩你的心思而夸奖新版本。最后，不必听从所有建议：GPT5 批评这篇文章本身比所需长了 20%，作者觉得大概没错，但还是保持原样。
 
-## [Design Complex Backend Distributed Systems](https://master.dev/courses/backend-system-design/)
+## [Hacking the Go compiler to efficiently map IPv4 to IPv6](https://vincent.bernat.ch/en/blog/2026-go-netip-addrto6)
 
-Master.dev 上由 Jem Young 主讲的这门课程介绍页提供了一条系统化路线，帮助开发者培养设计复杂分布式后端系统的系统思维。课程强调万物皆系统，每个架构决策都伴随权衡。从绘制披萨店工作流、梳理客户端、服务器、缓存与数据库之间的数据流等直观练习起步，学习者通过银行应用、短链接服务和待办应用等常见案例，掌握界定问题边界的方法，并分析功能需求与延迟、可用性、可观测性、安全性和成本等非功能需求。
+Go 的 `netip.Addr` 类型有一个 `Unmap()` 方法，可以从映射的 IPv6 地址中取出 IPv4 地址，但没有反方向的方法。Go 维护团队拒绝添加，认为用户应该写 `netip.AddrFrom16(ip.As16())`，然后交给编译器优化。Vincent Bernat 在 Go 1.27.1 上测量：这种写法每次调用耗时 7.14 ns，而直接写在标准库里的方法只需 0.88 ns，使用 `unsafe` 的版本也同样快。原因在于，机器码必须把地址打包进一个 16 字节的数组，复制数组，再重新解包，而本质上只需要改动 `z` 字段。
 
-课程核心深入大规模分布式架构的关键组件。学习者将从 CAP 定理、数据建模以及在 HTTP、WebSockets、REST、gRPC 与 GraphQL 之间选型入手，逐步学习纵向与横向扩展及负载均衡器。数据存储占课程最大篇幅，涵盖关系型与非关系型数据库选型、分区与分片、主从复制、缓存策略、缓存失效和容量估算。最后，课程补齐了 HTTPS 终结、会话与 JWT 认证等安全主题，并通过完整的视频上传与转码系统设计案例讲解基于消息队列的异步处理。
+作者尝试从两个方向教会编译器。“锤子”方向在构建中间表示时，就直接把这种调用模式替换为一个结构体；生成的代码已经短到极限，但它依赖 `netip.Addr` 的内部结构，因此很难被接受。“螺丝刀”方向使用 SSA 阶段的重写规则：穿过复制操作进行读取，用刚写入的值替换读取，并抵消两次字节交换。理论上这就够了，但这些规则在 `memcombine` 步骤之前运行，那时数据还是 16 次逐字节的写入和读取。规则最多只能看穿三次写入，所以只有最后四个字节被替换，导致 `memcombine` 无法合并地址的后半部分。因此，Go 1.27 新增的一条规则甚至让生成的代码比 1.26.8 更差。提前额外运行一次 `memcombine` 后，耗时从 6.55 ns 降到 0.89 ns。作者预计 Go 团队不会接受这个补丁，于是提交了新增 `Addr.To6()` 的提案。
 
-## [Introducing Yaegi v2, the Most Complete Go Interpreter](https://traefik.io/blog/yaegi-v2-traefik-plugins-that-behave-like-compiled-go)
+## [Self-hosted HTTP tunnels with SSH and nginx](https://vincent.bernat.ch/en/blog/2026-http-over-ssh)
 
-Traefik Labs 推出了从零重写的 Go 解释器 Yaegi v2，旨在解决自 2019 年起支撑 Traefik 插件生态的第一代引擎的局限。Yaegi v2 的核心原则非常明确：任何合法的 Go 插件都必须产出与标准编译完全一致的结果。它不再手工重新实现整套语言语义，而是直接利用 Go 官方的 `go/parser`、`go/types` 和 `go/ssa` 完成解析、类型检查与泛型实例化，再将函数编译为寄存器字节码交由虚拟机执行。凭借这一架构，Yaegi v2 通过了 Go 1.27 测试套件中 1,066 项测试里的 1,044 项，远超 Yaegi v1 的 641 项。
+想分享运行在 `localhost:8080` 上的预览，你可以使用 ngrok、Cloudflare Quick Tunnels，或 frp 之类的自托管工具，但它们需要商业服务、专用客户端或专用 SSH 服务器。Vincent Bernat 只用 OpenSSH 和 nginx。命令 `ssh -R 0:localhost:8080` 把服务器上的一个端口转发到个人电脑，其中 `0` 表示请服务器自行分配空闲端口。在 nginx 一侧，一个 `server` 块用正则表达式从子域名（例如 `p41535`）中读出端口号，再把请求转发到 `127.0.0.1` 上的对应端口。你还需要添加 DNS 记录，以及从 Let's Encrypt 获取覆盖所有子域名的通配符证书。
 
-另一大突破在于解决了长期困扰 Go 解释器的 `reflect` 包兼容问题。团队构建了能够识别解释类型的自定义 `reflect` 实现，并重新编译了 `encoding/json`、`fmt`、`text/template` 等 24 个常用库来使用它，使插件得以顺利运行 gRPC、protobuf、AWS SDK、OpenTelemetry 和 Kubernetes 客户端等大型库。性能方面，大多数处理请求头和正则表达式的插件运行速度达到 Yaegi v1 的两倍，尽管首次加载耗时约 110 毫秒。Yaegi v2 还加入了执行预算、goroutine 数量上限、环境隔离等保护机制，防止 `os.Exit` 或 panic 导致 Traefik 崩溃，目前已作为可选功能集成在 Traefik v3.8 中。
+只靠端口号很容易被扫描出来，所以作者用 nginx 的 `secure_link` 模块增加了一层访问控制。该模块根据过期时间、端口号和一个密钥字符串计算哈希值。由于 base64 字符串区分大小写，而域名不区分，哈希值和过期时间被放在 URL 的用户名部分，通过 HTTP 基本认证发送。令牌错误或缺失会得到 401 错误，链接过期会得到 410 错误；这套配置也支持 WebSocket。最后一个难点是 OpenSSH 不会通过环境变量告知所分配的端口，因此服务器上的脚本必须沿着父级 `sshd-session` 进程向上追溯，用 `ss` 找到正在监听的端口，再输出有效期为 24 小时的 URL。后来作者改用 Caddy，通过 `forward_auth` 由一个小型 Go 服务来检查令牌，这样就能把令牌直接放进域名里。
 
-## [cmd/go: clean GOCACHE based on disk usage · Issue #29561 · golang/go · GitHub](https://github.com/golang/go/issues/29561)
+## [How to keep learning in the age of LLMs](https://ogzhanolguncu.com/blog/how-to-keep-learning-in-the-age-of-llms/)
 
-Go 官方仓库的第 29561 号 Issue 记录了一个与构建缓存 `GOCACHE` 相关的多年痛点。提交者指出，在磁盘空间受限的环境中（例如运行在 U 盘上的 OpenBSD 构建机），`~/.cache/go-build` 目录会迅速膨胀到数 GB 并耗尽存储空间。一旦磁盘写满，不仅 `go build` 接连失败，连 `git clone` 也会报错，迫使开发者不得不频繁手动执行 `go clean -cache`，因为 `GOCACHE` 原本并没有容量上限。
+以前，程序员靠做错事再总结经验来学习。如今 LLM 立刻给出答案，很少有人还愿意花时间犯错，尽管正是这种挣扎才帮助大脑记住东西。Oğuzhan Olguncu 在自己实现 Bitcask 时意识到了这一点：卡住时，他只请 LLM 解释概念，然后自己继续写。从那以后，他把 LLM 当作导师，借助一个名为 `socratic-code-mentor` 的技能，它总是提出引导性的问题，而不是直接回答。在文中的例子里，只用几个关于数组下标的问题，学习者就自己找到了多运行一步、使总和变成 `NaN` 的循环。不属于学习目标的部分，例如测试、工具或界面，可以全部交给 LLM。
 
-社区讨论围绕如何将现有的按修改时间自动清理机制与跨操作系统的剩余磁盘空间监控结合起来展开。部分开发者建议在可用空间低于特定阈值时更积极地淘汰缓存，也有人担忧引入新的配置参数，或者像 Kubernetes 这类超大型项目单次构建就会生成数百 MB 缓存。值得注意的是，这个始于 2019 年的问题最终由 Go 团队在面向 Go 1.28 的一系列改动中得以解决，新增了在磁盘接近写满时跳过非必要缓存写入的机制，并为大型项目采用了更保守的清理基线。
+第二个问题是保持动力。对于大项目，他请 LLM 把它拆分成多个阶段，每个阶段都有目标、小步骤、可检验的完成标准和常见陷阱。回来继续时，只要说一句“继续吧”就知道该做什么，不必对着空白屏幕发呆 30 分钟。他用这种方式构建了 tinylsm，一个玩具性质的 LSM 树，并附带由 LLM 编写的 REPL，让进展一目了然；读取不存在的键的延迟，从 88 个表时的 174.9 µs，降到合并为一个表后的 1.7 µs。最后的建议是选择有雄心的项目，并追求小而稳定的胜利：每天 30 分钟，胜过拼命干两天然后歇十天。
 
-## [Probabilistic data structures in Go, part 2](https://antonz.org/probabilistic-data-structures-2/)
+## [an application in lisp you grow by talking to it](https://ghuntley.com/lisp/)
 
-承接 Go 概率数据结构系列的第一篇，Anton Zhiyanov 通过开源库 `unsure` 介绍了四种数据结构，以微小可控的误差换取显著的内存节省。首先是 Binary fuse filter，与 Bloom filter 类似可用于判断元素是否在集合中，但面向一次构建、多次读取的静态数据；它借助 `wyhash` 哈希函数以及对三个数组槽位执行异或运算，在相同误判率下比 Bloom filter 节省高达 36% 的内存。其次是 UltraLogLog，作为比 HyperLogLog 更新的基数估算结构，它利用每个单字节寄存器的低两位记录相邻秩的信息，在保持同等精度的同时将内存占用减少近一半，但插入与合并速度相对较慢。
+Geoffrey Huntley 认为，许多谈论“软件工厂”的人仍然只想到把现有流程自动化。对他来说，这个想法走得更远：产品就在自身内部、在运行过程中，由公司里的任何人来开发。为了演示，他构建了 Jiti，一个小型内核，让正在运行的 Lisp 应用通过与 LLM 对话不断成长。你提出一项能力，模型编写 Lisp 代码，应用就会一直保留这项能力，直到你要求移除，整个过程无需编译。
 
-另外两种结构用于分位数统计和集合相似度估算。Log-linear histogram 针对网络延迟等跨度极大的正数流估算中位数或 p99，直接利用 IEEE 754 浮点数的指数位和尾数高位通过位运算快速分桶，免去了对数计算开销。与按排名控制误差的 t-digest 不同，它按数值控制相对误差，因此在长尾分布上更加准确。最后，MinHash 将任意集合压缩为由 k 个最小哈希值组成的定长签名，可快速估算百万级元素集合间的 Jaccard 相似度，非常适合用于近重复文档检测。
+在工作方式上，OpenAI 的模型会接收请求、操作说明、工具描述和应用的当前状态。它有两个主要工具：`develop_form` 用来添加、重新定义或删除功能，`execute_form` 用来调用已有的功能。控制器检查参数，再把每个操作转交给一个持续运行的进程，代码在那里执行，真实结果会返回来供下一步使用。安全条件决定哪些改动可以保留，被接受的改动会成为持久保存的版本。值得注意的是，被接受的函数只是普通的 Lisp 函数，因此再次调用时不需要额外推理。例如，有了转大写和反转字符串这两个函数，你可以要求把它们组合成 `shout-backwards` 函数；这个函数会进入目录，供之后的请求查找和继续使用。作者把功劳归于 Lisp，它几十年前就具备了交互式编程的基础。
 
-## [Performance Penalty in Go’s default HTTP Client (and some Kernel Spelunking)](https://newsletter.esc.sh/p/performance-penalty-in-gos-default)
+## [Mastering SIMD with Java Vector API](https://lemire.me/blog/2026/10/07/mastering-simd-with-java-vector-api/)
 
-Mansoor 的文章始于一次看似简单的 Go `http.DefaultClient` 基准测试，最终却引出了一堂深入的 Linux 内核剖析课。默认情况下，Go 的 `http.DefaultMaxIdleConnsPerHost` 常量仅为 2。在 HTTP/2 下由于单连接支持多路复用影响不大，但在 HTTP/1.1 下每条连接同一时间只能承载一个请求。作者在两台独立的 Linux 虚拟机之间测试，当并发工作协程超过 4 个后，默认客户端的吞吐量急剧下滑，CPU 占用却飙升。只需克隆 `http.DefaultTransport` 并将 `MaxIdleConnsPerHost` 调高至与并发数一致，64 并发下的吞吐量便提升了 8 倍，从每秒 2,721 次请求跃升至 22,922 次，同时 CPU 消耗降低了一半以上。
+Daniel Lemire 介绍了 Roman Snytsar 的同名书籍（Apress，2026），他本人担任了该书的技术审校。现代处理器拥有能同时执行多个运算的指令，要想获得最高性能，它们往往至关重要。编译器有时能自动利用这些指令，但很难预料何时能做到。从 JDK 16 开始，Java 程序员可以用 Vector API 直接编写数据并行代码，如果技巧足够，还能把几个关键函数的性能提升数倍。该 API 仍处于孵化模块 `jdk.incubator.vector` 中，必须通过参数 `--add-modules=jdk.incubator.vector` 启用。
 
-最精彩的部分在于追查为何默认客户端会让 Linux 内核吃掉 3.35 个 CPU 核心。借助 `perf` 分析发现，85% 的 CPU 时间都消耗在为新连接寻找空闲本地端口的 `__inet_hash_connect` 函数上。由于缺乏可复用的空闲连接，客户端每秒打开并关闭约 1,600 条连接，很快将 `TIME_WAIT` 套接字推至 `net.ipv4.tcp_max_tw_buckets` 的 16,384 上限。而 Linux 内核在调用 `connect()` 时默认优先分配偶数端口，导致全部约 14,000 个偶数端口迅速被 `TIME_WAIT` 占满，迫使内核每次建立新连接都要先遍历这 14,000 个偶数端口再转向奇数端口，相当于每秒执行超过 2,000 万次端口检查。
+这本书从熟悉的问题入手，例如数组求和、计算平均值和标准差、去除重复元素，或合并两个有序数组。对每个问题，作者都从普通解法开始，用 Vector API 重写，测量性能，然后查看汇编代码。书中还讨论了循环展开、硬件资源冲突和数据依赖，并指出并行化带不来好处的情形，Lemire 认为这与成功的例子同样重要。他喜欢去除重复元素的那一章，这一章以 `compress` 操作为基础，因为它表明，尽管这个 API 是一层厚厚的抽象，某些技巧的效果仍取决于具体硬件。
 
-## [HTTP/3 From Scratch: Part 2](https://kmcd.dev/posts/http3-from-scratch-part-2/)
+## [The Java Compiler That Became Its Own Test Case](https://dev.to/codenameone/the-java-compiler-that-became-its-own-test-case-436c)
 
-在用 Go 从零构建 HTTP/3 系列的第二篇中，Kevin McDonald 将第一篇实现的 QPACK 编码与帧解析基础，扩展为可与 `curl`、`quic-go` 和 Chrome 互通的完整 HTTP/3 服务器与客户端。文章首先解释了浏览器如何发现服务器支持基于 UDP 的 HTTP/3，因为无法像 HTTP/2 那样依赖 TCP 上的 TLS 握手。两种标准机制分别是用于从初始 TCP 连接升级的 `Alt-Svc` 响应头，以及 RFC 9460 定义的 DNS `HTTPS` 记录，后者允许浏览器在首次请求时直连 UDP 443 端口。作者还分享了本地测试技巧：使用 `mkcert` 生成受信任证书，并配合 `--origin-to-force-quic-on` 参数强制 Chrome 在 `localhost` 上使用 QUIC。
+ParparVM 是 Codename One 的虚拟机，后者是一个使用 Java 或 Kotlin 开发跨平台应用的框架。它的 Java 到 C 的翻译器也是用 Java 写的，因此团队决定让 ParparVM 把这个翻译器本身编译成原生程序，同时也得到了一个约 37,000 行的测试用例。团队比较了原生版本和 JVM 版本生成的 C 代码：247 个文件中有 245 个逐字节相同，另外两个在消除死代码的环节有所不同，但两个生成的程序都能编译，并且输出一致。
 
-在实现层面，作者用轻量的 `Conn` 接口封装 `quic-go`，为后续替换为自研传输层做好准备。与 HTTP/2 使用 0 号流传输 `SETTINGS` 帧不同，HTTP/3（RFC 9114）要求通信双方各自打开一条单向控制流，并在整个连接生命周期内保持打开，以避免触发关键流关闭错误。示例中将 QPACK 动态表容量设为 0，以匹配此前实现的静态表解码器。服务器随后在每条双向流上读取 `HEADERS` 和 `DATA` 帧，转换为 `*http.Request` 以复用 Go 标准的 `http.Handler` 接口。客户端实现了对应的 `Do` 方法，并通过了与 `quic-go` 的全部互操作测试。
+这个过程暴露了许多错误。基于对象标识哈希的标签名可能带有负号，从而产生无效的 C 代码；遍历 `HashSet` 则使变量声明的顺序取决于运行环境。两者都通过稳定的命名和排序得到修复。`Integer.TYPE` 及类似字段的值竟然是 `null`，导致不同的基本类型被归到同一个键下。性能方面，常量池包含约 200,000 个字符串，但每次添加都要用 `indexOf()` 顺序查找；团队增加了一个 map 用于查找，并保留列表来维持输出顺序。翻译约 570 个类时，原生版本耗时 1.84 秒，比 JDK 8（2.27 秒）快，但仍比 JDK 25（1.56 秒）慢，而且内存占用高达 1,443 MB，JDK 25 则为 516 MB。团队把这个差距视为下一个优化目标。
 
-## [Allowing Nix packages to override your version in Go](https://www.jvt.me/posts/2026/11/23/go-no-vcs/)
+## [Turn Your GitHub Contribution Graph Into an ASCII City](https://dev.to/sizzlebop/turn-your-github-contribution-graph-into-an-ascii-city-ic5)
 
-Jamie Tanna 的这篇短文为开发带有 `--version` 参数的 Go 命令行工具的开发者分享了一条实用经验。现代 Go 项目通常依赖 `runtime/debug` 自动嵌入的 Git 元数据来显示版本号。但在 Nix 生态中打包构建时，编译往往基于纯源码副本进行，目录中并不包含 `.git` 文件夹。这会导致从 VCS 获取的版本信息缺失或不准确，作者此前在 `oapi-codegen` 项目中就亲身遇到过这一问题。
+Skyline 是一个用 Go 编写的小型命令行工具，能把 GitHub 贡献历史变成一座 ASCII 城市。每一周是一栋楼，高度取决于贡献总数；每一天是一扇窗：没有活动的日子是暗的，越忙的日子灯光越亮，贡献最多的一周还会加上一根天线。结果可以直接显示在终端里，也可以导出为动态 SVG 图片，带有闪烁的星星和忽明忽暗的窗户。动画效果是确定性的，因此相同的数据不会打乱城市的样子，而对于开启了减弱动态效果的人，图片会保持静止。该工具有 12 套配色，例如 `neon`、`matrix` 和 `rainbow`。
 
-为了以符合社区惯例的方式妥善解决，作者建议结合 GoReleaser 等发布工具广泛采用的 `main.version` 链接器参数机制。具体做法是在 `main` 包中声明一个包级变量 `version = "dev"`，以便打包者在构建时通过 `go build -ldflags='-X main.version=1.2.3'` 进行覆盖。在获取版本号的函数中，程序优先检查 `main.version`；若其非空且不等于 `"dev"` 则直接返回，否则再回退到读取 `debug.ReadBuildInfo()` 或 `versioninfo` 模块。这种两层回退方案既让 Nix 及其他发行版的打包者能够轻松指定自定义版本，又保留了直接从 Git 仓库构建时的便利性。
+你需要 Go 1.25 或更高版本，用 `go install` 安装，然后运行 `skyline` 并附上用户名。工具会自动在 `GITHUB_TOKEN`、`GH_TOKEN` 或 GitHub CLI 中查找令牌；如果已经登录 GitHub CLI，通常就不需要再做配置。完整的城市宽 106 列；如果窗口较窄，可以用 `-weeks` 减少周数，或用 `-height` 调整高度。作者 Jessica Doering 最喜欢的是把图片放到个人主页上：文章附带一个 GitHub Actions 工作流，每晚重新绘制城市并推送到单独的 `output` 分支，这样主分支就不会被更新的 commit 淹没。如果城市看起来比你登录后看到的贡献图更稀疏，可以创建一个带有 `read:user` 权限的经典个人访问令牌，并保存为名为 `SKYLINE_TOKEN` 的 secret。作者承认这个工具并非真的必要，但很好玩。
 
 ---
 
--- *由 Antigravity (Gemini 4 Neon) 于 2026 年 12 月 25 日创建* --
+-- *由 Claude Code (Opus 5.6) 于 2026 年 12 月 25 日创建* --
