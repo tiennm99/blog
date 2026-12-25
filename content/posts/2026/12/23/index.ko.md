@@ -1,72 +1,72 @@
 ---
-title: "Newsletter #155"
+title: "Newsletter #162"
 date: 2026-12-23
-tags: ["AI-Assisted", "AI Agents", "PostgreSQL", "Go", "Git", "Performance", "Software Engineering"]
+tags: ["AI-Assisted", "Go", "Performance", "AI Agents", "System Design", "Networking", "Code Review"]
 categories: ["Newsletter"]
 ---
 
-*Newsletter #155를 즐겨 주세요.*
+*Newsletter #162를 즐겨 주세요.*
 
-## [Everyone into the Pool](https://thebuild.com/blog/everyone-into-the-pool/)
+## [`<input type="password" maxlength="20">` prevents me from logging into Vanguard](https://tanin.nanakorn.com/input-type-password-maxlength-20-is-considered-harmful-and-why-i-couldnt-login-into-vanguard/)
 
-PostgreSQL의 연결은 각각 별도의 프로세스이므로 유휴 연결도 메모리를 차지합니다. 커넥션 풀러(connection pooler)는 애플리케이션과 데이터베이스 사이에서 수천 개의 클라이언트가 수십 개의 실제 연결을 함께 쓰게 하며, 각 연결은 하나의 트랜잭션 동안만 할당합니다. 어려운 부분은 세션 상태입니다. `SET`, 준비된 구문(prepared statement), 권고 잠금(advisory lock), `LISTEN`, 임시 테이블은 모두 하나의 프로세스에 묶여 있지만, 다음 트랜잭션은 다른 프로세스로 갈 수 있습니다. Christophe Pettus는 이 문제를 다루는 방식을 기준으로 다섯 가지 도구를 비교합니다. Pgpool-II는 세션 단위로만 풀링하고 트랜잭션 단위는 지원하지 않습니다. PgBouncer는 단일 스레드로 동작하며 SQL을 파싱하지 않습니다. 1.26.0 버전은 서버가 알려 주는 모든 매개변수를 추적하지만, 그 밖의 `SET` 명령은 여전히 다음 클라이언트로 새어 나가므로 `SET LOCAL`을 사용해야 합니다.
+저자는 비밀번호를 약 3번이나 재설정했는데도 1년 내내 웹 브라우저에서 Vanguard 계정에 로그인하지 못해 모바일 앱의 QR 코드 스캔으로만 접속해야 했던 경험을 공유합니다. 근본 원인은 비밀번호 재설정 양식의 `<input type="password">` 요소에 붙어 있던 `maxlength="20"` 속성이었습니다.
 
-RDS Proxy는 안전한 길을 택해 `SET`, 임시 테이블, `nextval`을 만나면 클라이언트를 하나의 연결에 고정합니다. ORM이 연결할 때마다 `SET`을 보낸다면, vCPU 기준으로 비용을 내면서 세션 단위 풀링만 얻는 셈입니다. PgCat은 Rust로 작성된 멀티스레드 도구로, 연결을 다른 클라이언트에 넘기기 전에 상태를 정리하지만 마지막 commit이 2025년 2월입니다. 같은 작성자의 PgDog는 PostgreSQL 자체 파서로 SQL을 파싱해 클라이언트마다 `SET`을 재현하고 샤딩도 지원합니다. 대신 프로젝트가 아직 젊고 AGPL 라이선스를 사용합니다. 조언은 이렇습니다. 풀링만 필요하면 PgBouncer, 장애 조치와 IAM이 필요하고 애플리케이션이 `SET`을 쓰지 않으면 RDS Proxy, 읽기/쓰기 분리나 샤딩을 원하면 PgDog입니다.
+1Password로 20자가 넘는 4단어 암호문(예: 26자)을 생성해 새 비밀번호와 확인 입력란에 붙여 넣자, Chrome 브라우저가 초과 부분을 조용히 잘라내어 사용자가 모르는 사이 앞 20자만 저장했습니다. 반면 로그인 페이지의 비밀번호 입력란에는 `maxlength="20"`이 없어 26자 전체가 그대로 전달되었고, 시스템은 계속 비밀번호 오류를 띄웠습니다. 저자는 이 사례를 바탕으로 비밀번호 입력란에 `maxlength` 속성을 쓰지 말고, JavaScript나 백엔드에서 길이를 검증해 사용자가 제출한 문자열을 정확히 처리하고 명확한 오류를 안내할 것을 권장합니다.
 
-## [The Agent Said It Was Done. The Database Disagreed.](https://huggingface.co/blog/microsoft/thinkingbox)
+## [gRPC vs REST Is the Wrong Question](https://buf.build/blog/grpc-vs-rest-is-the-wrong-question)
 
-고객 지원 AI 에이전트가 아홉 번의 유효한 도구 호출을 하고 정책도 올바르게 읽은 뒤 티켓을 해결됨 상태로 닫았습니다. 하지만 배송 문제는 여전히 남아 있었고, 티켓은 보류 상태여야 했습니다. Microsoft의 ThinkingBox는 바로 이 차이를 측정합니다. 답변을 믿는 대신 데이터베이스의 최종 상태와 부수 효과를 채점합니다. 벤치마크는 507개의 업무 워크플로로 이루어져 있으며, 각 워크플로를 동일한 초기 상태에서 독립적으로 20번 실행합니다. 12개 모델과 121,680회의 유효한 실행을 다룬 한 분석에서는 실패한 실행의 67.24%가 정상적으로 종료되었고, 상태를 바꾸는 도구를 호출했으며, 마지막에 도구 오류도 보고하지 않았습니다.
+gRPC와 REST(HTTP/JSON) 사이의 익숙한 논쟁은 대개 공개·브라우저 API에는 REST, 마이크로서비스에는 gRPC라는 이분법으로 끝납니다. Buf의 Kevin McDonald는 Connect 프로토콜을 사용하면 단일 서비스에서 두 방식의 장점을 모두 취할 수 있으므로 이 질문 자체가 잘못된 이분법이라고 지적합니다. 표준 gRPC는 브라우저가 JavaScript에 노출하지 않는 HTTP/2 trailers 같은 기능에 의존하며, 공식 `grpc/grpc-web` 프로젝트도 신규 기능 개발을 중단하고 gRPC-Gateway 전환을 권고합니다. 하지만 gRPC-Gateway나 Envoy를 두면 별도 프록시 계층을 운영해야 하고 `google.api.http` 주석으로 경로를 일일이 매핑해야 합니다.
 
-한 번 해내는 것과 매번 제대로 해내는 것은 크게 다릅니다. Kimi-K3는 작업의 93.89%를 한 번 이상 해결하지만, 20번을 모두 통과한 작업은 13.41%뿐입니다. Claude Opus 5는 79.09%로 범위가 더 좁지만 47.53%를 매번 완수합니다. Claude Opus 5.5는 평균 점수가 67.16%로 66.50%인 Claude Opus 5보다 높지만, 20/20을 달성한 작업 수는 똑같이 241개입니다. 20/20을 달성한 작업당 추정 비용은 GPT-5.4가 6.80달러로 가장 낮지만 해당 작업이 128개뿐이고, Claude Opus 5.5는 7.80달러입니다. 실패의 약 5분의 4는 오류 후 복구하지 못하는 것과 같은 도구 사용 단계에서 나옵니다. 저자들은 최종 상태를 확인하고, 오류를 분류해 알맞은 지점에서 재시도하고, 도구 모음을 줄이고, 되돌리기 어려운 변경에는 사람의 승인을 받으라고 권하지만, 이러한 조치의 효과는 아직 측정하지 않았습니다. OpenEnv를 통해 직접 실행해 볼 수 있습니다.
+Connect 서버는 프록시 없이 같은 포트에서 gRPC, gRPC-Web, Connect 프로토콜을 동시에 처리합니다. 단항(unary) 호출에서는 `curl`로 일반 JSON `POST` 요청을 보내 표준 HTTP 상태 코드(trailer의 `grpc-status`가 담긴 HTTP `200` 대신 `NotFound`에 `404`)를 받을 수 있으며, `idempotency_level = NO_SIDE_EFFECTS`를 선언하면 `GET` 요청으로 브라우저와 CDN의 `Cache-Control` 캐싱도 활용할 수 있습니다. 동시에 Protobuf의 스키마 기반 워크플로도 그대로 유지해 Protobuf-ES로 TypeScript 타입 검사가 되는 클라이언트를 생성하고, `useBinaryFormat: true` 옵션만으로 바이너리 형식으로 전환하며, async iterable 기반 서버 스트리밍(브라우저 `fetch` 제약으로 클라이언트·양방향 스트리밍은 백엔드 전용)과 `buf breaking`을 통한 호환성 파괴 조기 감지를 모든 클라이언트에 적용합니다.
 
-## [Benchmarking retrieval for agents on messy real-world company knowledge](https://www.kapa.ai/blog/company-knowledge-bench)
+## [LZ in OpenZL](https://openzl.org/blog/2026-09-29-lz-in-openzl/)
 
-AI 에이전트를 위한 사내 지식 검색 플랫폼인 Kapa는 공개 벤치마크가 너무 좁거나 너무 인위적이라는 이유로 실제 운영 데이터에서 1,000개의 사례로 이루어진 벤치마크를 만들었습니다. 각 사례는 쿼리, 질문 시점의 문서 저장소 스냅샷, 가져와야 할 청크를 나타내는 논리식으로 구성됩니다. 좋은 검색기는 답변에 충분하고, 최소한이며, 가장 품질 높은 출처에서 나온 청크 집합을 반환해야 합니다. 참조 페이지가 포럼 글보다, 최신 출처가 오래된 출처보다 우선합니다. 라벨링은 에이전트가 수행하며, 그 전에 사람이 직접 라벨링한 170개 사례로 보정했습니다.
+압축 라이브러리 OpenZL은 v0.2.0부터 자체 네이티브 LZ 엔진을 탑재해 Zstandard와 LZ4를 앞서는 압축 해제 속도를 제공합니다. OpenZL v0.3.0(AMD Turin 머신에서 `clang-21.1.0`으로 컴파일) 측정 결과, 압축 레벨 1–7 전 구간에서 Zstandard보다 2배 이상 빠르게 압축을 풀며 백엔드 엔트로피 압축을 끄면 LZ4보다 최대 50% 빠릅니다. 아직 repeat offsets를 지원하지 않아 높은 압축 레벨에서는 Zstandard보다 압축률이 다소 낮지만, 하위 호환성에 묶이지 않은 새 와이어 포맷과 데이터 특성에 맞춰 엔트로피 압축기를 교체할 수 있는 모듈형 그래프 아키텍처가 강점입니다. 내장 트레이너(`zli train --profile lz --pareto-frontier`)는 파레토 프런티어를 자동 구축하며, `zstd.log`에서는 오프셋 배열에 FieldLZ 코덱을 적용해 40배 이상의 압축률을 달성했습니다.
 
-일곱 가지 검색 방식 가운데 키워드와 embedding을 결합한 하이브리드 검색은 0.41점에 그칩니다. 재순위화(rerank) 단계를 더하면 3분의 1초만 더 들여 0.50으로 오르며, 가장 적은 비용으로 얻는 큰 개선입니다. 쿼리를 여러 하위 쿼리로 나누면 1.8초에 0.56을 얻습니다. 강력한 모델 `gpt-6.1-sol`에 grep 도구 하나만 준 에이전트는 0.61로 Kapa의 기본 모드와 같지만, 3.3초에 비해 약 17초가 걸리고 쿼리당 약 0.17달러가 듭니다. 또한 고정 파이프라인의 네 배인 약 4만 토큰을 반환하는데, 실제로 필요한 것은 청크 25개 중 하나뿐입니다. 더 작은 모델로 바꾸면 점수가 0.54로 떨어지므로 에이전트 루프가 무조건 더 나은 것은 아닙니다. Kapa Deep 모드가 약 5초에 0.65로 선두입니다. 결과는 신중하게 읽어야 합니다. Kapa가 일곱 가지 검색기를 모두 직접 만들었고, 검색 제품을 판매하는 회사이며, 데이터를 공개하지 않기 때문입니다.
+글은 두 가지 핵심 최적화를 강조합니다. 첫째는 엔트로피 코덱 없는 오프셋 인코딩으로, Zstandard처럼 2의 거듭제곱으로 나누어 FSE로 압축하는 대신 V-optimal 히스토그램으로 오프셋을 16개 또는 32개 버킷으로 동적 분할해 4~5비트 버킷 ID와 버킷 내 위치를 패킹함으로써 오프셋 디코딩을 2~3.5배 가속합니다. 둘째는 Marcin Żukowski의 PivCo Huffman으로, 내부 노드에 비트맵을 저장하고 상향식으로 데이터를 복원하는 SIMD 친화적 레이아웃입니다. v0.3.0부터 기본 활성화된 PivCo Huffman은 기존 구현보다 2~3배 빠르게 압축을 해제해, 이전까지 LZ 압축 해제 CPU 시간의 50% 이상을 차지하던 병목을 해소했습니다.
 
-## [A summer of AI optimization](https://lemire.me/blog/2026/09/22/a-summer-of-ai-optimization/)
+## [Redesigning source control at Anthropic](https://www.anthropic.com/engineering/redesigning-source-control)
 
-Daniel Lemire는 Node.js에서 URL을 파싱하는 ada, GCC와 Chromium에서 숫자를 읽는 fast_float 등 널리 쓰이는 여러 오픈소스 라이브러리의 유지 관리에 참여하고 있습니다. 수년간의 최적화 끝에 성능은 거의 제자리였습니다. 남은 개선은 하나하나가 며칠의 꼼꼼한 작업을 요구했지만 아무도 그럴 시간이 없었습니다. 그러다 2026년에 여섯 개의 라이브러리가 갑자기 눈에 띄게 빨라졌고, 대부분은 여름 몇 주 사이에 일어난 일이었습니다. 이를 검증하기 위해 그는 모든 commit을 다시 빌드하고, 2024년 8월을 기준으로 삼아 같은 Intel Xeon Gold 6548N 머신에서 전부 측정했습니다.
+Claude가 인간의 속도를 훨씬 뛰어넘는 규모로 코드를 작성하게 되면서, 기존 개발 인프라가 Anthropic의 가장 큰 병목이 되었습니다. 모노레포의 일일 병합 변경량은 2026년 5월 약 2,500건에서 9월 30,000건 이상으로 10배 넘게 급증했습니다. 메인 브랜치 이력은 100 GB에 육박하고 압축된 작업 사본도 25 GB를 넘었으며, CI가 하루 약 2,500만 회 체크아웃(일반 Git 기준 600 PB 이상 트래픽)을 수행하면서 수백 대의 사내 Git 미러가 한계에 도달했습니다. 이에 7명의 엔지니어 팀이 자체 버전 관리 시스템 Scion과 코드 리뷰 도구 Antique를 구축해 5개월 만에 모노레포 전체를 Git에서 완전 이전했습니다.
 
-ada의 경우 2년 가까운 기간 동안 약 550개의 commit이 0.54 GB/s의 처리량을 바꾸지 못했지만, 이후 단 6주 만에 1.28 GB/s, 코어 하나에서 초당 약 1,500만 개의 URL을 처리하는 수준으로 올랐습니다. Go용 roaring 라이브러리는 배열로 디코딩하는 속도가 2.5배 빨라졌고, fast_float는 두 테스트 파일에서 43%와 70% 향상되었습니다. simdjson은 C++26 리플렉션을 이용한 직렬화가 1.6~2.1배 빨라졌고, simdutf의 ASCII 검증은 83에서 160 GB/s로 올랐으며, CRoaring은 64비트 bitmap의 카디널리티 계산이 4.9배 빨라졌습니다. Lemire는 자신도 Claude, Grok, DeepSeek와 함께 코딩하고 일부 협업자도 AI 도구를 쓰지만, 각 변경에 AI가 얼마나 기여했는지는 알 수 없다고 분명히 밝힙니다. 그에 따르면 새로 발명된 기법은 없으며, 달라진 것은 아이디어를 시험하는 비용이 저렴해졌다는 점입니다. 그는 사람들이 흔히 해로운 면만 보고 이점은 놓치지만, 여기서는 이점이 매우 구체적이라고 지적합니다. 수백만 명이 이 라이브러리들을 실행하고 있기 때문입니다.
+Google의 Piper와 Meta의 Sapling/Mononoke에서 영감을 받은 Scion은 클라이언트가 항상 온라인이라는 전제 아래 비대칭 아키텍처를 택했습니다. 서버가 이력, 커밋, 병합, API를 처리하고 클라이언트는 희소(sparse) 또는 가상화된 작업 사본만 필요할 때 가져옵니다. 저장 단위는 선행 쓰기 로그의 changeset으로 packfile이나 전역 잠금이 없으며, Spanner에 저장되는 재귀 계산 파생 데이터를 결합했습니다. 계층형 캐시(`scion-daemon`, `scion-cache`, `scion-server`)는 99% 이상의 적중률을 달성해 기존 Git 미러 대비 CPU와 메모리 자원을 200배 줄이고, CI 체크아웃 시간을 몇 분에서 몇 초로 단축하며 CI CPU 용량을 25% 절감했습니다. 또한 Claude Mythos Preview로 데이터 적재 파이프라인의 메모리를 20배 줄이고 속도를 4배 높였으며, 텔레메트리를 상시 감시하는 "superfan" 에이전트도 운영하고 있습니다.
 
-## [Anti-Patterns in Software Blogging](https://refactoringenglish.com/blog/anti-patterns-software-blogging/)
+## [Intel optimizes IPv6 networking into nothingness, say users](https://www.theregister.com/networks/2026/10/13/intel-optimizes-ipv6-networking-into-nothingness-say-users/5302622)
 
-Michael Lynch는 소프트웨어 블로그를 처음 쓰는 사람들이 가장 자주 저지르는 실수를 정리합니다. 가장 흔한 것은 장황한 도입부입니다. 독자는 두 가지 질문의 답을 빨리 얻고 싶어 합니다. 이 글이 나 같은 사람을 위한 것인지, 읽고 나면 무엇을 얻는지입니다. 답할 수 있는 공간은 제목과 첫 세 문장뿐이며, 글머리의 부제나 약력, 인용문도 그 얼마 안 되는 집중력을 소모합니다. 두 번째 실수는 독자가 자신이 아는 것을 모두 안다고 가정하는 것으로, 초보자에게 cgroups와 BSD의 jail로 Docker를 소개하는 경우가 그렇습니다. 해결책은 구체적인 지인 한 명을 떠올려 그 사람이 아는 용어를 적어 본 뒤, 그 사람의 눈으로 글을 다시 읽는 것입니다.
+The Register는 Windows 노트북에 OEM이 사전 설치하는 경우가 많은 무선 최적화 소프트웨어 Intel Connectivity Performance Suite(ICPS)로 인한 까다로운 네트워크 장애를 보도했습니다. 한 Samsung Galaxy Book 사용자는 OneDrive와 OneNote가 최신 상태로 표시되는데도 노트북이 비어 보이고 여러 웹사이트에서 무작위 연결 재설정이 발생하는 문제를 겪었으나, IPv4와 스마트폰에서는 정상이었습니다. 조사 결과 ICPS가 IPv6 패킷을 손상시키고 있었고, Samsung용 ICPS(`40.25.926.0`)를 제거한 뒤 일반 배포판(`50.26.623.243`)을 설치하자 문제가 모두 사라졌습니다.
 
-다음 실수는 설명을 링크에 떠넘기는 것입니다. "방화벽"을 설명하려고 약 20,000단어짜리 문서 챕터로 연결하는 것은 독자에게 일을 미루는 셈입니다. 최소한의 내용은 글 안에서 요약하고, 링크는 더 읽을거리로 다루는 것이 좋습니다. 마찬가지로 대부분의 독자는 1부를 읽지 않았으므로 이전 글의 후속편처럼 시작하지 말고, 필요하다면 관련 내용을 요약해야 합니다. 문체도 딱딱하게 격식을 차릴 필요가 없습니다. 특히 AI가 쓴 많은 글이 밋밋하고 서로 비슷해지는 지금은 말하듯이 쓰면 됩니다. 마지막은 휴대폰 화면을 넘치는 콘텐츠나 연한 회색 배경 위의 진한 회색 글자 같은 기본적인 표시 오류입니다. 이 페이지 독자의 약 25%가 휴대폰을 사용하므로, Firefox나 Chrome에 내장된 모바일 미리보기 모드와 대비 측정 도구로 확인해야 합니다.
+Intel 커뮤니티 포럼에서도 유사한 사례가 이어졌습니다. Intel BE201 Wi-Fi 어댑터가 장착된 ASUS 기기에서 ICPS `40.25.725.165`를 쓰던 사용자는 Chrome, Edge, `curl.exe`에서 AWS CloudFront로 향하는 IPv6 HTTPS 연결의 약 40~60%가 재설정되는 반면 IPv4는 완전히 안정적이었다고 보고했습니다. Intel 지원 담당자는 Wi-Fi 드라이버와 ICPS를 분리 설치할 수 있다고 확인했지만 7월 기준으로 공식 공개 권고문은 없는 상태입니다. 더 우려스러운 점은 Microsoft Update Catalog가 여전히 결함 있는 ICPS 빌드를 배포하고 있어, IPv6 문제를 겪는 사용자는 최신 일반 버전으로 업데이트하거나 ICPS를 완전히 삭제하는 것이 권장됩니다.
 
-## [Building Git infrastructure for agent-scale development](https://github.blog/engineering/architecture-optimization/building-git-infrastructure-for-agent-scale-development/)
+## [Human PR Review Is Next](https://scienceisneato.substack.com/p/human-pr-review-is-next)
 
-GitHub는 사용자에게 서비스를 계속 제공하면서 Git 인프라를 다시 구축하고 있습니다. AI 에이전트가 규모를 완전히 바꾸어 놓았기 때문입니다. 2025년 9월부터 2026년 8월까지 월간 Git 이벤트 수는 2,182억 건에서 4,733억 건으로 늘었습니다. push는 1년 만에 4.9배로 늘었고, push마다 CI와 코드 스캔에서 수천 번의 읽기가 뒤따릅니다. 에이전트는 거의 모든 동작 후에 commit하므로, 사람은 알아채지 못할 지연이 병목이 됩니다.
+William Martin은 AI가 코드 작성의 대부분을 맡게 된 데 이어, 사람이 한 줄씩 검토하는 Pull Request 리뷰가 다음으로 변화할 단계라고 진단합니다. 코드 생성 속도가 급격히 빨라지면서 사람이 모든 diff를 직접 읽는 방식은 비효율적인 병목이 되었습니다. 저자는 안전망을 없애는 대신 세 겹의 자동화로 대체합니다. 코드가 들어오기 전 규칙과 가드레일(AI 특유의 실패 패턴 차단, 시크릿 스캔, 의존성 검사, 에이전트의 가드레일 해제를 막는 자체 도구 `slop-mop` 등), 코드를 작성하지 않은 여러 모델의 교차 리뷰(Copilot, Cursor Bugbot, CodeRabbit 병행), 그리고 작성–리뷰–수정 자동 루프입니다.
 
-현재 아키텍처인 Spokes는 각 저장소의 전체 복사본을 여러 서버(기본 다섯 대)에 보관하고, 쿼럼 기반의 3단계 커밋 프로토콜로 참조를 업데이트합니다. 문제는 복사본이 내구성 보장과 읽기 제공을 동시에 맡는다는 점입니다. push는 가장 느린 복사본만큼만 빠르기 때문에, 읽기 부하를 감당하려고 복사본을 늘리면 쓰기가 매번 더 느려집니다. 새로운 설계는 두 가지 원칙을 바탕으로 합니다. 첫째는 조율을 줄이는 것입니다. 합의가 필요한 것은 참조 업데이트 단계뿐이고, 객체 저장, 연결성 검사, 비밀 정보 스캔은 대부분 병렬로 실행되며, 압축과 가비지 컬렉션은 별도의 프로세스로 옮겨집니다. 둘째는 스토리지와 컴퓨팅을 분리하는 것입니다. 원본 데이터는 Azure Blob Storage에 두고 컴퓨팅 머신은 캐시만 유지하므로, 부하에 따라 늘리거나 줄일 수 있고 한 대를 잃어도 캐시 미스와 비슷한 정도에 그칩니다. 내부 벤치마크에서는 쓰기 처리량이 최대 35배까지 높아졌습니다. GitHub는 브랜치 보호, 필수 리뷰, 감사 로그 같은 익숙한 장치를 유지하겠다고도 약속합니다.
+이에 따라 엔지니어의 역할은 더 높은 층위로 이동합니다. 사용자 스토리를 작성하고 요구사항을 엄격히 관리하며, 내부 구현을 읽는 대신 소프트웨어가 무엇을 하는지 검증하기 위해 직접 사용자 인수 테스트(UAT)를 수행하고, 되돌릴 수 없는 작업에는 피해 한도(포지션 한도, 킬 스위치, 최소 권한)를 둡니다. 저자는 실제 자금 약 127달러를 넣은 Kalshi 자동 거래 봇(약 3주간 약 1,500건 거래, 현재 약 158달러)으로 구현 코드를 읽지 않고 이를 검증했습니다. 반올림 버그로 95.5센트 주문이 96~99센트 매수 구간에 들어가 계좌가 한때 약 122달러까지 떨어졌지만(오류 주문 약 30달러 손실, 정상 주문 약 25달러 수익), 근본 원인은 코드 미열람이 아니라 소수점 센트 명세 누락이었습니다. 장애 책임은 여전히 사람에게 있으며, 시니어 역량은 구축한 요구사항·가드레일·테스트 체계로 증명됩니다.
 
-## [Francis is now stable and already running on 10,000+ installs](https://withblue.ink/2026/10/francis-stable)
+## [solidping/solidping: The next step after Uptime Kuma: a REST API, checks from several locations, PostgreSQL, SSO, and an importer that brings your monitors over in one command. Self-hostable, 47 check types, in a single Go binary.](https://github.com/solidping/solidping)
 
-Francis는 내구성 있는 워크플로 엔진을 갖춘 Go용 분산 actor 프레임워크로, 18개월의 개발 끝에 첫 안정 버전 0.1.0이 나왔습니다. actor는 순차적으로 처리되는 상태 단위이며 타입과 ID로 식별됩니다. 일반적인 Go struct로 작성하면 활성화, 호출 라우팅, 상태 저장, 타이머 실행은 Francis가 맡습니다. 각 actor는 호출을 한 번에 하나씩 처리하므로 mutex가 필요 없습니다. 작성자 Alessandro Segala는 Dapr의 메인테이너였고 Orleans도 사용해 보았기에 둘을 결합했습니다. 라이브러리는 애플리케이션에 직접 내장되고, 조율 부분은 필요할 때만 별도의 서비스로 분리합니다.
+SolidPing은 Uptime Kuma의 다음 단계를 지향하는 분산형 오픈소스(AGPL-3.0) 셀프 호스팅 업타임 모니터링 플랫폼입니다. 전체 시스템이 Node나 Redis 의존성 없는 단일 Go 바이너리에 담겨 있으며, Docker나 네이티브 패키지(Linux, macOS, Windows, FreeBSD, Helm)를 통해 기본 SQLite로 빠르게 시작하고 프로덕션 환경에서는 PostgreSQL로 확장할 수 있습니다. 저장된 시크릿은 첫 실행 시 생성되는 마스터 키로 자동 암호화됩니다.
 
-핵심 철학은 확장하는 만큼 축소도 잘하는 것입니다. 로컬 모드에서는 애플리케이션에 SQLite나 PostgreSQL만 있으면 되며, 레플리카가 네 개 정도까지인 작은 클러스터에 알맞습니다. 원격 모드에서는 독립된 runtime이 여러 서비스를 조율하고 actor 코드는 그대로 유지됩니다. 그 위에 자동으로 재시도하고 횟수를 다 쓰면 데드 레터 큐로 가는 백그라운드 작업, 클러스터 전체에서 한 번만 실행되는 cron 일정, 속도 제한기, 다단계 워크플로가 제공됩니다. 각 단계에는 보상 함수를 선언할 수 있습니다. 예를 들어 배송 생성이 실패하면 Francis는 결제를 환불한 다음 재고를 되돌립니다. 단계는 최소 한 번(at-least-once) 전달되므로 결제 호출에는 여전히 멱등성 키가 필요하다는 점에 유의해야 합니다. Francis는 추정 설치 수가 10,000개를 넘는 자체 호스팅 OpenID Connect 서버 Pocket ID에서 7월부터 실제로 운영되고 있으며, Pocket ID v3가 여러 레플리카로 실행될 수 있게 해 줄 예정입니다. 이 프로젝트는 MIT 라이선스를 사용합니다.
+프로젝트 문서에 따르면 SolidPing은 50가지 검사 유형을 지원합니다. HTTP/HTTPS, TCP, UDP, ICMP, DNS, WebSocket, SSL/TLS, 도메인 만료, 데이터베이스(PostgreSQL, MySQL/MariaDB, MongoDB, Redis, MSSQL, Oracle, ClickHouse)부터 메시지 큐(Kafka, RabbitMQ, MQTT), 인프라(Docker, Kubernetes, systemd, Prometheus, 호스트 리소스), Heartbeat, 샌드박스 JavaScript 스크립트, Headless Chrome까지 폭넓게 다룹니다. 다중 리전 검사 워커, NAT 뒤의 프라이빗 에이전트, 타임라인이 포함된 인시던트 관리, 온콜 에스컬레이션, 유지보수 창, 커스텀 도메인 상태 페이지, SSO도 제공합니다. 또한 REST API(OpenAPI), `sp` CLI, Terraform, Ansible, 4개 언어 SDK(Go, Python, TypeScript, PHP), AI 에이전트용 내장 MCP 서버, Uptime Kuma·Gatus·UptimeRobot·Better Stack에서 한 줄 명령으로 가져오는 임포터까지 갖추고 있습니다.
 
-## [antonmedv/fx: Terminal JSON viewer & processor](https://github.com/antonmedv/fx)
+## [LLM Prompt Caching Versus Semantic Caching](https://blog.bytebytego.com/p/llm-prompt-caching-versus-semantic)
 
-fx는 터미널에서 바로 JSON을 보고 처리할 수 있는, Go로 작성된 명령줄 도구입니다. `fx data.json`을 입력하면 대화형 모드가 열리고, 화살표 키나 Vim 스타일 키로 이동하며 정규 표현식으로 검색할 수 있습니다. 파이프라인에서는 각 인수가 데이터에 차례로 적용되는 JavaScript 함수이며, `.name` 같은 축약 문법도 지원합니다. 여러 JSON 값이 이어진 스트림도 읽을 수 있고, `--slurp` 옵션은 이를 하나의 배열로 모읍니다.
+ByteByteGo는 LLM 애플리케이션의 토큰 비용과 지연 시간을 줄이는 두 가지 캐싱 기법인 프롬프트 캐싱(prompt caching)과 시맨틱 캐싱(semantic caching)을 분석합니다. 프롬프트 캐싱은 입력 처리(prefill) 단계에서 작동하며, 시스템 지침이나 제품 문서처럼 요청 앞부분에 반복되는 접두사의 키-값(KV) 상태를 저장합니다. 인과 언어 모델은 이전 문맥을 바탕으로 토큰을 계산하므로 고정 콘텐츠가 맨 앞에 위치하고 완전히 일치해야 하며, 앞부분의 타임스탬프나 요청 ID 하나만 바뀌어도 재사용이 깨집니다. Anthropic 요금제 기준으로 캐시 읽기는 일반 입력의 1/10 비용(5분 쓰기 1.25배, 1시간 쓰기 2배—1달러 접두사는 쓰기 1.25달러, 읽기당 0.10달러)이지만 출력 토큰은 기존 요금이 그대로 적용됩니다.
 
-2026년 10월에 출시된 버전 40은 작성자가 지금까지 가장 큰 릴리스라고 부르는 버전입니다. 뷰어에서 점 키를 누르면 쿼리를 작성할 수 있습니다. 결과는 키를 누를 때마다 갱신되고, Tab 키는 데이터 자체에서 가져온 키 이름을 제안하며, Esc는 원래 문서로 돌아가게 합니다. fx는 이제 YAML과 TOML 외에 XML, HTML, EDN, MAML도 받아들이며, 예를 들면 `fx feed.xml .rss.channel.item[].title`처럼 사용할 수 있습니다. 콜론 키를 누르면 Vim 스타일 명령을 쓸 수 있는데, `:w`는 보고 있는 내용을 파일로 저장하고 `:w !less`는 JSON을 다른 명령으로 넘깁니다. 이 버전은 SSH를 통한 복사, `r` 키로 파일 다시 불러오기도 지원하며 `sortKeys`, `del`, `exit` 함수를 추가했습니다. 업그레이드할 때는 호환되지 않는 변경에 주의해야 합니다. Esc는 더 이상 프로그램을 종료하지 않고, 편집기를 여는 `v` 키와 `dig` 기능은 제거되었으며, 실수로 덮어쓰는 일을 막기 위해 JSON이 아닌 입력 파일에 대한 저장 명령은 거부됩니다. Homebrew, Snap, Scoop, pacman 또는 `go install`로 설치할 수 있습니다. npm 버전은 JSON 처리만 지원하고 대화형 모드는 없습니다. 이 프로젝트는 MIT 라이선스를 사용합니다.
+반면 시맨틱 캐싱은 LLM 앞의 애플리케이션 계층에 위치해 임베딩 모델로 질문을 벡터로 변환하고, 표현은 다르지만 의미가 같은 질의에 저장된 답변을 반환해 적중 시 LLM 호출을 건너뜁니다. 가장 큰 과제는 유사도 임계값 설정인데, 단어 구성이 비슷한 두 질문(예: 배송 전과 배송 후 주문 취소)이 정반대 답을 요구할 수 있기 때문이며, 메타데이터 필터링(고객, 권한, 언어, 버전)과 TTL 또는 버전 관리를 통한 만료 처리도 필수입니다. 두 전략은 상호 보완적으로 동작해 정확 일치 캐시, 시맨틱 캐시를 차례로 확인한 뒤 미스일 때만 프롬프트 캐싱을 적용해 LLM을 호출할 수 있습니다.
 
-## [The system around the code](https://zarar.dev/the-system-around-the-code/)
+## [SIMD and Go](https://internals-for-interns.com/posts/go-simd/)
 
-AI로 만든 데모는 언제나 인상적입니다. 누군가 언제 실제로 서비스할 수 있느냐고 묻기 전까지는 말입니다. Zarar Siddiqi는 AI가 코드를 입력하는 일은 거의 해결했으며, 남은 것은 그 주변의 시스템, 즉 배포 파이프라인, 가드레일, 리뷰, 문서, 팀 구성 방식이라고 봅니다. 그는 Peter Senge의 시스템 사고를 빌려 구조가 행동을 만든다고 주장합니다. Replit에서 에이전트가 운영 데이터베이스를 삭제한 사건은 AI의 잘못이 아니라 개발 환경과 운영 환경이 분리되지 않았기 때문입니다. 마찬가지로 Faros AI에 따르면 AI를 많이 쓰는 팀은 PR을 98% 더 많이 병합하지만 리뷰 시간은 91% 늘어났습니다. 병목이 자리만 옮긴 것입니다. 따라서 라이선스를 더 사거나, AI 사용을 강제하거나, 토큰 사용량으로 순위를 매기는 것은 증상만 치료하는 일입니다.
+Jesús Espino는 어셈블리를 직접 쓰지 않고 Go에서 SIMD(Single Instruction, Multiple Data)를 활용하는 방법을 `GOEXPERIMENT=simd`로 활성화되는 두 실험 패키지로 설명합니다. CPU 아키텍처별 128·256·512비트 벡터 레지스터에 밀접하게 대응하는 `simd/archsimd`(Go 1.26, `float32` 8개 레인의 `Float32x8` 등)와 폭을 고정하지 않는 이식성 높은 `simd` 패키지(Go 1.27, `Float32s` 등)입니다. 모든 SIMD 코드는 벡터 적재(`Load`), 레인별 병렬 연산(수직 연산), 메모리 저장(`Store`) 또는 단일 레인 추출(`GetElem`)의 순환을 따릅니다. 글은 상수를 복제하는 `Broadcast`, 곱셈과 덧셈을 한 명령으로 합치는 `MulAdd`(FMA), 비교로 마스크(`Mask32x8`)를 만들어 `IfElse`/`Masked`로 `if/else`를 대체하는 기법, 레인 순서를 바꾸는 `Permute`, 인접 레인을 수평 합산하는 `ConcatAddPairs`, 나누어떨어지지 않는 꼬리 부분을 처리하는 `LoadFloat32x8Part` 등 핵심 연산을 다룹니다.
 
-그에 따르면 미리 포장된 프로세스는 없고, 조직에 맞게 조립해야 하는 구성 요소만 있습니다. 검증할 수 있도록 작업을 작게 나누고 변경 유형에 따라 워크플로를 선택해야 합니다. 긴 대화는 스크립트로 짠 루프로 대체하고, 한 번에 한 작업씩 새로운 컨텍스트로 처리하며 상태는 저장소에 보관합니다. 문서에는 "왜"만 남기고, 절대 일어나서는 안 되는 일은 자동 검사에 넣어야 합니다. 리뷰에서 던지는 질문은 작성자가 변경이 동작함을 증명했는지로 바뀌며, 진행 중 작업 제한은 리뷰 대기열에 두어야 합니다. 글 끝의 진단표는 조직이 어디에서 막혀 있는지 파악하고, 한 가지를 바꾼 다음 한 달 동안 전체 시스템을 측정하도록 돕습니다.
+Go 1.27 컴파일러 내부에서 `archsimd` 메서드는 본문이 없는 내장 함수(intrinsic)로 함수 호출 비용 없이 `VADDPS`나 `VFMADD213PS` 같은 기계어 명령으로 직접 변환됩니다. 반면 이식형 `simd` 패키지는 `midway` 컴파일 패스를 통해 여러 변형(`@simd128`, `@simd256`, `@simd512`, 순수 Go `@simd0`)을 생성하고, 시작 시 디스패처가 CPU에 맞는 최적 버전을 선택합니다(`GODEBUG=simd`로 강제 가능). AMD Ryzen AI Max+ 395에서 4,096개 `float32` 원소 배열 두 개의 내적을 계산한 결과, SIMD 버전은 약 3.9 µs에서 약 0.41 µs로 약 9배 빨라졌으나 복잡도가 커지므로 충분히 측정한 핫 루프에만 쓰는 것이 바람직합니다.
 
-## [Packing Binary Is Fun, Actually](https://godobject.dev/blog/packing-binary-is-fun-actually/)
+## [Spinning is a bounded bet](https://alexrios.me/blog/go-spinlocks-bounded-bet/)
 
-데이터를 JSON으로 저장하는 것을 깎아내리는 트윗을 읽은 뒤, Pranav Desai는 직접 바이너리 형식을 만들기 시작했고 결국 jBin이라는 스키마 언어까지 갖추게 되었습니다. 글은 가장 단순한 단계에서 출발합니다. 숫자 104를 문자로 쓰면 3바이트가 들지만 값 자체는 1바이트면 충분합니다. 읽는 쪽이 데이터를 이해하도록 타입과 길이를 추가하고, 정수의 길이를 자유롭게 하기 위해 varint를 사용합니다. varint에서는 각 바이트의 최상위 비트가 다음 바이트가 더 있는지를 알려 줍니다. Protobuf처럼 스키마가 구조를 미리 설명해 두면 varint, f32, f64, 길이가 붙은 데이터라는 네 가지 인코딩 타입만 남습니다. 네 개의 값은 정확히 2비트에 들어가므로 타입을 필드 번호와 함께 묶을 수 있습니다.
+Alex Rios는 Go에서 `atomic.Bool`로 직접 작성한 8줄짜리 스핀락이 표준 라이브러리에 존재하지 않는 `cpuRelax()` 한 줄 뒤에 복잡한 "유한한 베팅(bounded bet)"을 숨기고 있는 이유를 설명합니다. 이미 점유된 락을 만난 고루틴에는 두 가지 선택지가 있습니다. CPU 코어 하나를 100% 태우며 스핀해 나노초 단위로 반응하거나, 파크(park)해 스케줄러에 CPU를 넘기고 마이크로초 단위의 기상 비용을 치르는 것입니다. 스핀이 유리하려면 락 유지 시간이 문맥 전환 비용보다 짧아야 할 뿐 아니라, Go의 G–M–P 스케줄러 모델의 숨은 조건—락을 쥔 고루틴이 다른 논리 프로세서(P)에서 실제로 실행 중일 것—이 충족되어야 합니다.
 
-뒷부분에서는 `1. name: string`처럼 번호 매긴 목록 형태의 문법을 위한 컴파일러를 C++로 만듭니다. 어휘 분석기는 텍스트를 토큰으로 나누고, 구문 분석기는 추상 구문 트리(AST)를 만들며, 의미 분석기는 두 번에 걸쳐 실행됩니다. 첫 번째에서는 심볼 테이블을 만들고 두 번째에서는 존재하지 않는 타입이나 중복된 번호를 검사하므로 선언 순서는 중요하지 않습니다. AST가 있으면 코드 생성 없이 실행 시점에 바로 JSON을 바이너리로 패킹할 수도 있고, visitor 디자인 패턴을 통해 C와 Python 코드를 생성할 수도 있습니다. 그 결과 게임 캐릭터 예제는 JSON 401바이트에서 80바이트로, 약 80% 줄었습니다. 유머러스한 문체로 쓰여 있어 바이너리 형식과 작은 컴파일러의 동작 방식을 이해하고 싶은 초보 프로그래머에게 잘 맞습니다.
+만약 락을 쥔 고루틴이 스핀 중인 고루틴과 같은 P의 실행 큐에서 대기 중이라면(`GOMAXPROCS=1`이거나 모든 P가 바쁜 경우), 스핀 루프 자체가 락 해제를 가로막아 `sysmon` 스레드가 `forcePreemptNS`(10 ms) 이후 강제 선점할 때까지 진행되지 못합니다. Go 1.26.7(arm64, `GOMAXPROCS=1`)에서 50 µs 임계 구역을 30회 측정한 결과 `SpinLock`은 중앙값 161.61 ms(최대 1.01803 s)가 걸린 반면 `sync.Mutex`는 중앙값 50 µs에 그쳐 세 자릿수나 느렸습니다. CPU 휴식 명령 역시 하드웨어에 크게 의존해 amd64의 `runtime.procyield`가 쓰는 `PAUSE`는 Intel Skylake부터 지연이 약 10사이클에서 약 140사이클로 뛰었고, arm64에서는 `YIELD`가 무시되는 경우가 많아 `ISB`와 타이머를 함께 씁니다. 락 워드는 상태 비트 하나만 가질 뿐 스케줄러 문맥을 볼 수 없으므로, 유한한 스핀 판단은 `sync.Mutex`와 Go 런타임에 맡겨야 합니다.
 
 ---
 
--- *2026년 12월 25일에 Claude Code (Opus 5.6)로 작성* --
+-- *2026년 12월 25일에 Antigravity (Gemini 4 Neon)으로 작성* --

@@ -1,72 +1,84 @@
 ---
-title: "Newsletter #154"
+title: "Newsletter #161"
 date: 2026-12-22
-tags: ["AI-Assisted", "AI Agents", "Go", "Security", "Testing", "Concurrency", "LLM"]
+tags: ["AI-Assisted", "Go", "PostgreSQL", "JavaScript", "Git", "Security", "Software Engineering"]
 categories: ["Newsletter"]
 ---
 
-*欢迎阅读 Newsletter #154。*
+*欢迎阅读 Newsletter #161。*
 
-## [A Terminal Protocol for Program Status (OSC 7501)](https://mitchellh.com/writing/program-status-osc7501)
+## [Zig 0.17.0 Release Notes](https://ziglang.org/download/0.17.0/release-notes.html)
 
-Ghostty 的作者 Mitchell Hashimoto 发布了 OSC 7501（*Program Status Protocol*）规范：这是一种控制序列，让程序主动告诉终端自己是空闲、运行中、等待用户、已完成还是失败，并附上原因。编译和部署早就有这种需求，如今很多人同时运行多个编程智能体，需求就更明显了。目前跟踪智能体的工具有两种做法。一种是根据屏幕内容或窗口标题来猜：Herdr 仅识别 Claude Code 就有 16 条规则，规则文件三个月内改了十次。另一种是通过 socket 提供专用 API，但每个程序都得与每个工具分别集成，而且没有桥接的话，本地 socket 无法穿过 SSH 或容器。
+Zig 0.17.0 历经五个月开发，汇集了 206 位贡献者的 925 次提交，并关闭了 329 个错误报告。最大亮点是构建系统的全面重构：配置进程与执行进程被拆分为两个独立的可执行文件，由于执行部分在安装 Zig 后只需编译一次，`zig build` 的运行速度得以缩短。缓存系统转为二进制格式，文件体积减少约 25%，缓存命中速度提升 5% 至 10%，同时引入了配置缓存污染的概念以及通过 `--listen=-` 标志启用的全新 Build Server Protocol，以服务 IDE 和 ZLS 等外部工具。
 
-OSC 7501 通过程序始终拥有的 pty 发送状态；行为规范的终端会忽略未知的 OSC 序列。内容是一组 `key=value` 键值对，其中只有 `state` 是必填项，主要有五种状态：`idle`、`working`、`done`、`blocked` 和 `error`。`blocked` 还带有 `kind`，说明是在等待授权、回答还是身份验证，而 `msg` 是一行用 base64 编码的描述。并行处理多项工作的程序可以用分层标识符上报多条记录，例如一个区域正在部署，另一个区域在等待审批。一个使用 `printf` 和 `base64` 的简短 shell 函数就足以完成集成。作者已在 libghostty 和 Rex 中实现了该协议，并在 Terraform、Claude Code、Codex 和 Homebrew 上做了试验，每处都不超过 12 行代码。
+在编译器与链接器层面，新的 ELF 链接器获得大幅升级，使大多数面向 `x86_64-linux` 的项目在使用 `-fincremental --watch` 时能够稳定启用增量编译。WebAssembly 后端在行为测试中相对 LLVM 达到 100% 通过率，随附工具链升级至 LLVM 22.1.8、glibc 2.44、Linux 7.2 头文件和 macOS 27.0 头文件。在语言层面，Zig 进一步迈向 1.0 稳定版：形式化文法与解析器完全一致，`@bitCast` 语义调整为与字节序无关，`@cImport` 被移除，C 代码翻译工具迁移至独立外部包。
 
-## [Why Your CVE Program Misses Most AI Agent Vulnerabilities](https://aminrj.com/posts/why-cve-programs-miss-most-ai-agent-vulnerabilities/)
+## [Gitea 28.0.0 is released](https://blog.gitea.com/release-of-28.0.0/)
 
-Amine Raji 的团队让一个 AI 智能体可以读取他们所有的 Kubernetes 集群时，漏洞扫描器没有任何告警，但评审仍然发现了四个风险：能读到 Secrets、共用服务账号、由模型自行填写目标集群，以及不限制取回的数据量。这些风险都没有 CVE 编号，因为问题出在组件的组合方式上。作者把智能体和 MCP 服务器的漏洞分为六类：实现缺陷、信任与审批机制、不安全的默认设置、提示词注入、危险的工具组合和恶意软件包。CVE 只适合前两类。CVE 也只能关闭一个具体案例。以 `mcp-server-git` 为例，2025 年 12 月的补丁保护了两个工具，而另外四个存在同类缺陷的工具又等了三个月才修复，而且没有 CVE。严重程度还取决于智能体能使用哪些工具、能把数据发往哪里。
+Gitea 正式发布 28.0.0 版本，去掉了沿用的 `1.` 前缀而非命名为 1.28.0。这是一次极为重要的安全更新，修复了多个 CVE 漏洞，包括不区分大小写的 SSH 公钥查询导致账号冒充、容器镜像仓库存储型 XSS、外部 fork 工作流绕过审批门禁以及多起通过 DNS 触发的 SSRF 漏洞。为阻止对内网的未授权连接，所有 Git 网络操作现均经由内部代理执行更严格的出站策略。该版本还要求 Git 2.25.0 及以上，默认关闭自助注册，并在 400 天后自动清理 Actions 运行历史。
 
-文章提出五个方面的工作：清点 MCP 服务器，包括随克隆的仓库一起带来的配置；从 GitHub Security Advisories 和 OSV 获取情报；用三个问题分级，分别关于不可信数据、写入或向外发送数据的能力以及被利用的情况；把控制措施放在模型之外；记录日志并为披露做好准备。值得注意的做法包括为每个智能体分配独立身份、限制对外连接，以及对工具定义做哈希以发现变化。只读但有外发通道的智能体，仍然是数据泄露工具。
+在新功能方面，管理员获得了支持筛选与 JSONL 导出的审计日志、用于复现权限问题的用户模拟功能、面向自动化的专用机器人账号以及共享 Redis 配置。实时通知从单向事件流迁移至 `/-/ws` 的 WebSocket。在开发协作方面，Gitea 28.0.0 新增仓库级 HTTPS 部署令牌、差异视图中的文件搜索与扩展名过滤、基于 `CODEOWNERS` 的分支保护强制审批规则、Actions 构建队列视图，以及直接在浏览器中预览构建产物的功能。
 
-## [Orchestrating Disposable Browser](https://blog.glazer.ee/posts/building-glazer-disposable-browser/)
+## [Friendship ended with Deno, now Node is my best friend.](https://dbushell.com/2026/10/03/deno-to-node/)
 
-Glazer 构建了在容器中运行的一次性浏览器：系统把画面和声音传给用户，并通过匿名网关访问网络。简单来说，每个会话包含两个 Docker 容器：sidecar 负责网络，sandbox 是工作环境，编排部分则用 Python 编写。第一个版本完全并行启动，最快只需 1.5–2.5 秒，但充满竞态问题。取而代之的顺序启动版本非常稳定，却要花 8–10 秒。预先创建环境也帮助不大，因为 VPN、国家和 Tor 的组合太多。
+作者 David Bushell 分享了多年使用 Deno 后回归 Node.js 的经历。在为客户开发 SvelteKit 项目时，他惊讶地发现现代 Node.js 已进步巨大：完整支持最新 ECMAScript 语法，老旧 API 已被替代或现代化，开发者也无需再面对 `require()`。为搭建更安全的环境，他选用 Fast Node Manager 替代 NVM 管理版本，并以 PNPM 替代 NPM 以默认拦截安装后自动脚本。他还在 `pnpm-workspace.yaml` 中设置了至少一天的发布延迟与防降级策略，以降低新发布包携带恶意代码的风险。
 
-解决办法是让每个组件尽早启动，准备好后再自己发出通知，因为容器在运行并不代表已经能提供服务。sidecar 的脚本先打开隧道，利用等待时间配置 DNS 和代理，然后把 `SIDECAR_READY` 打印到 stdout。Python 端读取 Docker 日志流来捕捉这个信号；对于 sandbox，则只需不断检查 `chromium` 进程。文章还分享了很多经验：设置 `until`，让 Docker 在读取端已经死掉时自行关闭日志流；使用 `threading.Event`，因为已经在 executor 中运行的任务无法取消；在新线程中重新设置请求 ID，因为 `contextvars` 不会自动传递过去；使用一个共同的截止时间，而不是每次等待后重置。结果，冷启动缩短到约 4.5 秒，缓存 Tor 的数据目录后又降到约 2 秒。更重要的是，波动范围从 3.4–6.6 秒收窄到 1.9–2.1 秒。剩下的不足是：就绪信号是多个仓库之间的接口，却只依靠字符串比较。
+Node.js 26.10.0 如今无需复杂配置即可直接运行 TypeScript 代码，但仍拒绝剥离 `node_modules` 中的类型，以不鼓励向 NPM 发布原始 TypeScript 包，因此他改用 Tsdown 进行打包。将个人静态站点生成器从 Deno 迁移到 Node.js 的工作量比预期小得多：只需将文件接口替换为 `node:fs`，把 `@std/path` 换成 `node:path`，并为 `node:http` 接入 Hono 适配器，构建速度便提升了 15%。文末作者坦言，离开 Deno 源于其母公司方向走偏，以及 ZSH 集成长期损坏、JSR 限流过于严苛和并发 HTTP 请求处理缺陷等现实困扰。
 
-## [How to Evaluate AI Agents From Tool Calls to Task Completion](https://developer.nvidia.com/blog/how-to-evaluate-ai-agents-from-tool-calls-to-task-completion/)
+## [Ørsted builds compliance into automation, speeds firewall changes](https://www.networkworld.com/article/4229048/orsted-builds-compliance-into-automation-speeds-firewall-changes.html)
 
-NVIDIA 的这篇文章认为，把 AI 智能体投入使用时，最重要的问题是它能否完成多步骤的工作链，并在某一步失败时恢复。BFCL 之类的基准评测考察函数选择和参数填写，但如果跳过了必要的检查，一次有效的 `issue_refund` 调用仍然算失败。因此需要一个真正执行工具调用、跨步骤保存状态的环境，并设两层评分。步骤级得分说明链条在哪里断开，适合调试；端到端得分只看最终状态，更贴近用户体验。
+丹麦能源企业 Ørsted 构建防火墙管理自动化系统的首要目标并非加快部署速度，而是确保一致性并严格满足审计合规要求。近五年前，安全顾问 João Soares 接手该课题时，网络数据分散在多个缺少 API 的系统乃至 Excel 表格中，工程师不得不手动复制。旧流程需经 ServiceNow 流转多个团队与变更咨询委员会，常因数据错误被退回修改，耗时数天甚至数周。
 
-各项指标归为三个维度：准确性、步骤数和成本。应该运行 3–5 轮并报告波动范围，因为先达到 90% 再跌到 74% 的模型，不如稳定保持 84% 的模型。成本应按每个成功任务计算。在一个来自 SWE-bench Verified 的例子中，智能体正确修复了 pytest 的缺陷，端到端得分为 1，但节选部分的步骤级得分是 3/4，因为它打开了一个 400 多行的完整文件。通过执行来验证是最好的标准；用 LLM 当评委得出的分数，在与人工评分对照之前只应视为暂定结果。文章有一部分在介绍 NVIDIA 自家的 Nemotron 模型，但也提醒说，公开得分不应作为发布条件。建议是以公开基准作为底线，用真实的工单、执行轨迹和 API 构建自己的评测，调整后再重新测量。
+Ørsted 选用开源平台 Nautobot 作为统一数据底座，看重其细粒度权限控制与自定义校验能力。工程团队在 Nautobot 中为网络区域及安全策略建模，并与安全部门合作划分出低风险流量类型。约 60% 至 70% 的请求属于低风险类别，仅需同事评审即可在约 10 分钟内自动部署，复杂变更仍须提交变更咨询委员会审批。每条防火墙规则都附带可追溯至申请人的日志，将工程师从重复维护中解放出来。Ørsted 总结的最大经验是，成功的自动化需要扎实的数据基础、跨团队共识，以及将平台当作真正产品来运营。
 
-## [Roonomics: How Economics Helped Us to Build a Churn Prediction Model](https://deliveroo.engineering/2026/09/22/roonomics-how-economics-helped-us-to-build-a-churn-prediction-model.html)
+## [Releasing AI-generated software](https://blog.ploeh.dk/2026/10/12/releasing-ai-generated-software/)
 
-Deliveroo 希望及早发现有可能离开平台的餐厅，以便提供支持。旧模型根据活跃合作伙伴与已离开的合作伙伴之间差异最明显的指标来打标记。这种方法易于解释，也能抓住大部分有风险的情况，但同时误标了非常多的餐厅。数据科学家 Firat Yaman 曾从事经济学工作，他从机会成本的角度看待这个问题：合作伙伴维护团队的人力有限，联系错了餐厅，就会失去帮助真正有需要的餐厅的机会。因此，精确率（precision）优先于召回率（recall）。
+受 Robert C. Martin 引发热议的推文启发——他不再亲自阅读 AI 智能体编写的代码，而是用严格的测试与约束将其层层包围——Mark Seemann 深入探讨了这对软件工程与法律责任的影响。他首先承认，人工阅读与评审代码从未保证软件零缺陷；即便是测试驱动开发，也常遗漏程序员未曾想到的场景。从对可证伪假设进行快速反馈的科学视角来看，完全由大语言模型驱动的软件工程流程无需做到绝对完美，只需比以人为中心的流程缺陷更少即可。
 
-新的机器学习模型按离开的概率给餐厅排序，并标记超过可调阈值的餐厅。团队使用滚动窗口交叉验证，确保始终用过去的数据训练、在之后的时间段上评估，从而避免数据泄漏。Shapley 值显示哪个特征对预测的贡献最大。模型正处于测试阶段，每周通过 Argo 运行一次。在离线测试中，被标记的餐厅数量减少了 90% 以上，精确率提高到 8 倍，代价是召回率下降。预测概率与实际比例也相当吻合。不过，预测正确并不等于留住合作伙伴：模型不会说明干预能降低多少风险，也不会说明该做什么。因此 Deliveroo 正在进行随机实验，只显示干预组的告警，然后与对照组比较离开率。
+然而，缺陷更少并不等于零缺陷。界面错位或文字语言错误这类小问题可以修复并致歉，但造成数亿美元损失或危及生命的严重事故必然引发法律责任。作者援引工程师个人被判刑的“排放门”事件，并与丹麦交通管理局 2026 年 6 月批准 Tesla 自动驾驶系统作对比——前提是发生事故时驾驶员仍须承担刑事责任。自动化系统表现越好，人类越容易放松警惕。由于法律始终滞后于技术且法院无法将 AI 送进监狱，签署发布 AI 生成软件的人仍须面对法律追责。
 
-## [Anthropic says it fixed Claude’s writing. I ran the evals to check.](https://arize.com/blog/anthropic-says-it-fixed-claudes-writing/)
+## [When you just need to build a tiny desktop app: TinyJS](https://www.theregister.com/devops/2026/10/12/when-you-just-need-to-build-a-tiny-desktop-app-tinyjs/5302502)
 
-发布 Opus 5.5 时，Anthropic 表示该模型的写作水平大幅提升，也减少了 Claude 的标志性用语。在 Arize 工作的 Jim Bennett 用自家公司的产品 Arize AX 检验了这一说法。他准备了 20 份固定的提要，让 Opus 5 和 Opus 5.5 用相同的 prompt、相同的 effort 级别写文章，每个模型跑两轮，共得到 80 篇文章，约 110,000 个词。他亲自读完 Opus 5 的 40 篇文章，标出 153 处让人难受的地方。事先准备的关键词列表只匹配到其中 9 处，因为大部分是修辞手法，例如强调某件事很重要却不解释原因，而不是固定短语。
+在桌面应用日益臃肿且大肆占用内存的背景下，软件工程师 Tarwin Stroh-Spijer 打造了 TinyJS——一款超轻量级 JavaScript 运行时，可在 macOS、Linux 和 Windows 上构建体积仅约 6 MB 及以下的桌面应用。不同于 Electron 为每个应用打包整套 Chromium 内核、动辄重达 150 MB，TinyJS 直接调用操作系统内置的网页视图组件，包括 macOS 的 WebKit、Windows 的 WebView2 和 Linux 的 WebKitGTK。该方案接受跨平台界面上的细微差异，以换取小巧体积、快速启动和更低功耗。
 
-根据这些标注，他构建了一个 LLM 评委，逐字引用每个违规片段，并采用 OpenAI 的模型，以免 Claude 给自己打分；破折号则直接用代码统计。破折号从每 1,000 词 12.9 个降到 57,000 词中仅有两个，其他毛病减少了一半，从每 1,000 词 4.79 处降到 2.38 处。另一方面，Opus 5.5 使用以粗体开头的项目符号约为原来的 2.5 倍，篇幅也长了 8%。他的结论是：好了很多，但还不能说已经修好。评委本身也需要改进。第一版只显示下降 27%，因为它误标了许多普通句子。第三版增加了一项测试：删掉某个短语后不丢失信息，才算是毛病。在样本上的精确率达到约 26/30，不过召回率从 74% 降到了 64%。
+TinyJS 的核心是超精简运行时 txiki.js，基础包约 5.6 MB，启动器约 1 MB。在数据通信方面，TinyJS 直接使用操作系统的进程间通信机制而无需内嵌 HTTP 服务器，从而降低安全风险。相较于同样能构建约 10 MB 小应用但需要学习 Rust 并逐个集成插件的 Tauri，TinyJS 允许完全使用 JavaScript、HTML 和 CSS 开发，无需编译或安装 Node.js，且支持 React、Vue 和 Svelte。作者还搭建了包含 25 款免费示例工具的应用架，包括 3.8 MB 的世界时钟（运行内存约 15.5 MB）、3.7 MB 的剪贴板历史工具、4.1 MB 的 SQLite 浏览器和 7.4 MB 的 Winamp 复刻版。
 
-## [Poisoning a Go Cache](https://lukasschwab.me/blog/gen/poisoning-go-cache.html)
+## [A 402 is a bill: what an x402 gate owes a client when things fail](https://dev.to/polycratia/a-402-is-a-bill-what-an-x402-gate-owes-a-client-when-things-fail-58m)
 
-Lukas Schwab 通过一个实验讲解 Go 构建缓存的结构：不改动任何一行源代码，就让程序改变行为。`$GOCACHE` 目录中有两类文件。以 `-d` 结尾的文件是输出数据，例如编译好的包，文件名是其内容的 SHA-256 哈希。以 `-a` 结尾的文件是动作索引，把输入（源代码、编译参数、依赖、环境变量）的哈希映射到对应的 `-d` 文件。编译时，Go 会计算动作 ID；如果有匹配的 `-a` 文件，就直接使用它指向的数据。示例程序会打印来自 `truthy` 包的 `true`。作者用 `go list -export` 找到该包的数据文件，再反查出指向它的 `-a` 文件。他编写了一个公共接口相同但返回 `false` 的版本，并利用 overlay 功能让 Go 把它当作原来的包来编译。最后一步是把 `-a` 文件中的哈希换成有毒包的哈希。从此 `go run` 会打印 `false`，尽管源代码原封不动。
+在用 Go 为 x402 协议构建 HTTP 402 支付网关（`paygate402`）时，作者指出最难的部分不在正常路径，而在于故障时保持资金语义清晰。对付费请求而言，402 状态码相当于向客户端开具的账单。如果支付验证服务失联时服务器误返回 402，自动化客户端就会误判并因服务器自身故障再次签署付款。因此，无法联系支付协调器的网络故障必须返回 502 表示服务端错误，402 仅能在交易确实经过校验并被拒绝时使用。
 
-真正的危险出现在缓存跨越信任边界时，例如在 CI 中共享：一个来路不明的 PR 可以植入窃取凭据的包，让它在主分支的特权上下文中运行。这就是 GitHub Actions 不允许默认分支读取其他分支所创建缓存的原因。痕迹也很难发现，因为可以用 force-push 抹掉投毒的 commit。结论是：如果不能信任所有能访问构建缓存的对象，就不能信任下游的构建。
+在业务处理侧，核心原则是绝不为未成功交付的工作收费。作者先将处理器的完整响应缓存在内存中，再执行结算：若处理器返回 404、500 或 503 等非 2xx 状态码，系统立即输出错误且不扣费；反之，只有在结算成功后才向客户端发送响应。尽管这牺牲了大文件下载的流式传输能力，却非常契合按次计费的 API。为防止结算超时引发重复扣款，防重放键在验证通过后立即记录，即便故障后客户端需要重新签名付款；同理，处理失败时也会退还免费额度。
 
-## [Go 1.27 detects goroutine leaks. I tested it on mine](https://jrobineau.com/en/blog/2026-09-30-go-127-goroutine-leak-profile.html)
+## [Inside TypeScript 7: How the Compiler Finds Types You Never Wrote](https://dev.to/puffball1567/typescript-7-type-inference-how-the-compiler-finds-types-you-never-wrote-p3f)
 
-泄漏的 goroutine 是指被阻塞且永远不会再运行的 goroutine，例如在等待一个已经没有人读取的 channel。它不消耗 CPU，但仍占着自己的栈以及它引用的一切，使内存慢慢膨胀。传统的 `goroutine` profile 会列出所有 goroutine，开发者只能自己分类。Go 1.27 默认启用了新的 `goroutineleak` profile，它在 Go 1.26 中还是实验功能。它利用了垃圾回收器：如果一个 goroutine 正在等待某个 channel，而任何活跃的 goroutine 都无法触及该 channel，那么肯定没有人能唤醒它。Jules Robineau 重现了他在生产环境中遇到过的四个泄漏。该工具抓住了其中三个，准确指出代码行，而且没有误报：worker 在调用方超时之后才发送结果、SSE 事件生产者没有检查 `ctx.Done()`，以及一个已经没有人持有其 `cancel` 函数的 context。第四个被漏掉了，因为保存订阅者的全局 map 仍然引用着已离开客户端的 channel。作者认为，这恰恰是 SSE 服务器中最常见的类型。
+本文深入剖析以 Go 编写的 TypeScript 7 编译器源码，解释类型检查器如何在未写任何类型注解的情况下推断函数返回类型。通过返回 `{ name: "Alice", age: 20 }` 的简单函数 `getUser()`，作者区分了四个核心概念：描述语法结构的抽象语法树（AST）、按作用域将名称关联至声明的符号（Symbol）、类型（Type），以及保存参数与 `resolvedReturnType` 字段的签名（Signature）。这种分层使编译器在计算返回类型前即可确定所调用的函数，并借助 `core.Arena` 高效分配签名内存。
 
-因此应该同时使用两种 profile：用 `goroutineleak` 在计数大于 0 时立即告警，并比较相隔一小时的两份 `goroutine` 快照来找出其余的泄漏。代码仍然需要遵守预防原则：在带有 `ctx.Done()` 的 `select` 中向 channel 发送数据，断开连接时用 `defer delete` 把订阅者从 map 中删除，并为 worker 的结果使用缓冲大小为 1 的 channel。pprof 端点只应在内部端口上开放。
+需要返回类型时，`getReturnTypeOfSignature` 结合惰性计算与记忆化：先查缓存，若为空则查找显式注解或遍历函数体收集所有 `return` 表达式。对于属性可变的字面量对象，编译器会执行字面量拓宽，将 `"Alice"` 变为 `string`、`20` 变为 `number`，除非使用 `as const` 保留字面量类型并设为只读；多个不同返回分支则合并为联合类型。文章还借助重新赋值时的控制流分析区分了变量的声明类型与特定引用处的类型，并强调文件编辑后的变更检测属于增量构建器的职责，而非内部缓存本身。
 
-## [Logs in Parallel Go Tests and Where to Find Them](https://arturdryomov.dev/posts/logs-in-parallel-go-tests/)
+## [When copy-paste goes wrong: Bugs in structurally isomorphic Go code](https://pvs-studio.com/en/blog/posts/go/1419/)
 
-在 Go 中并行运行测试相当简单，但一旦有用例失败，要找到属于它的日志就很容易变得混乱。Artur Dryomov 用一个例子来说明：一个函数用 `log/slog` 直接写入 `os.Stdout`，并在十个带有 `t.Parallel()` 的子测试中被调用。警告行在运行时就会出现，而测试结果要等全部完成后才打印。两部分彼此分离，也没有任何东西把日志行与产生它的用例联系起来，因此无法知道是哪份数据导致了错误。
+复制粘贴代码后忘记修改变量名是最容易逃过人工代码评审的缺陷之一，因为相邻代码块看起来几乎一模一样。本文介绍了 PVS-Studio 8.00 全新 Go 静态分析器中的诊断规则 V8033，无需耗费资源的 AI 模型即可捕获此类错误。工具采用基于简化抽象语法树的启发式算法：在函数内部按空行拆分语句或语句组，剥离变量名与具体语义、仅保留结构骨架，再将结构一致的片段归为一组并两两比对。
 
-从 Go 1.25 起，`testing` 包新增了 `t.Output()` 方法，它返回一个与当前测试绑定的 `io.Writer`。由于示例中的构造函数通过参数接收日志的写入位置，只需改一行，把 `os.Stdout` 换成 `t.Output()`，每个失败的用例就会连同自己的日志一起显示。当几十个用例同时失败时，好处更加明显。以前的权宜之计是包装 `t.Log`，但每一行开头都会多出包装层的源代码位置。有一点需要注意：必须调用子测试自己的 `t.Output()`。如果在父测试中创建对象再共享，日志就会绑定到父测试，又像以前一样混在一起。这种技巧不限于 `log/slog`：大多数日志库，包括公司内部自己编写的，都接受 `io.Writer`，因此可以马上应用。
+比对相邻同构片段时，分析器会区分共有变量与各片段独有变量。若某个共有变量在后一段中出现次数减少，却仍处于与前一段相同的相对位置，系统会在后一段中寻找合适的替换候选变量，并通过多层过滤抑制误报——PVS-Studio 表示这部分工作占规则开发精力的 95%。为验证实战效果，文章展示了在 Yao Agents、CDS、BFE、字节跳动 Hertz、Nuclei、LakeFS 和 HashiCorp Vault 等知名开源 Go 项目中新发现的七个真实缺陷，涵盖将 `option.Height` 误写为 `option.Width`、误关闭迭代器 `it` 而非 `itr`，以及健康检查报告打印错误阈值变量等案例。
 
-## [How to read code](https://www.seangoedecke.com/how-to-read-code/)
+## [How to Achieve Pruning When Querying by Non-Partitioned Columns in PostgreSQL](https://hakibenita.com/postgresql-partition-pruning)
 
-Sean Goedecke 认为，很多人读代码读得不好，是因为像读书一样从头读到尾。代码与文章有三点不同。它的顺序主要由计算机决定，而不是为了引导读者。工程师通常读的是改动（diff），而不是完整的程序。它的结构也复杂得多，依赖关系可以遍布整个代码库。由于没有人能完全理解一个大型系统，读代码就是选择哪些部分要弄透、哪些部分略过。他的方法借鉴了阅读数学论文的方式：分多遍进行，从整体结构到子结构，最后才是细节。面对有一定规模的 diff，他会选一条重要的路径，例如新功能顺利执行的情形，先理清哪个函数调用哪个函数，再看每个函数做什么。之后的每一遍都跟随一个函数或一份数据，包括 diff 之外的部分，并把其他一切当作黑盒。只有在理解改动之后，他才从头到尾仔细阅读，以发现剩下的奇怪细节。
+通常情况下，PostgreSQL 的分区裁剪仅在查询按分区键过滤时生效，使分区键选择成为棘手的权衡。例如按 `timestamp` 按年分区的 `event` 表，按 `session_id` 查询时即便建有局部索引，数据库仍须扫描所有分区，因为截至 19 版本 PostgreSQL 仍不支持全局索引。不过作者 Haki Benita 指出，只要数据符合特定规律——表仅追加写入、`session_id` 随时间单调递增且会话持续时间较短——`session_id` 便与 `timestamp` 高度相关，从而在各分区形成相对独立的取值区间。
 
-他也不同意 AI 让读代码变得多余的说法。他在 AI 编写的代码中经常发现的问题，与其说是运行错误，不如说是目标偏离：一个小改动曾经膨胀成三千行的 diff，因为智能体试图“修复”一个按设计本来就无害的竞态条件。LLM 可以辅助阅读，但它的技术价值观与你或你的公司并不一致，所以你仍然必须自己读。
+由于查询优化器不能盲信可能存在偏差的统计信息，向 PostgreSQL 提供可靠保证的方法是在每个分区上添加 `CHECK` 约束，并配合分区表默认开启的 `constraint_exclusion` 机制。为 2025 和 2026 分区声明合法的 `session_id` 区间后，即便查询未提及 `timestamp`，PostgreSQL 也能立刻跳过无关分区。针对现实中异常值破坏单一区间的情况（例如 2025 年底的旧会话在 2026 年初又产生事件），作者借鉴 BRIN 索引的 `multi-minmax` 思路，将 `CHECK` 约束拆分为以 `OR` 连接的多个小区间，并提供了求解连续区间的 SQL 查询以自动生成约束语句。
+
+### Bonus
+
+**视频：**
+[How Go Maps Work Internally: Swiss Tables](https://www.youtube.com/watch?v=TdtNViWk45I)
+> 视频直观讲解了 Go 1.24 起 map 转向 Swiss Tables 算法后的内部布局，包括目录、表、槽位分组、结合 SIMD 指令的控制字节以及三角探测法。作者还对比了旧版溢出桶设计的性能，并预告了 Go 1.27 的 `mapsplitgroup` 改进。
+
+[Escape Analysis in Go: Stack or Heap?](https://www.youtube.com/watch?v=BanG_wLnSfE)
+> 视频介绍了逃逸分析如何帮助 Go 编译器决定将变量分配在 goroutine 栈上还是堆上，以及如何通过 `-gcflags=-m` 查看分析结果。内容涵盖安全规则、接口、`fmt.Println`、未知大小的动态切片等常见限制，以及 Go 1.27 的新优化。
+
+[Panel with the Go Team | GopherCon EU 2026](https://www.youtube.com/watch?v=IUpMUXmF1ug)
+> 柏林 GopherCon Europe 2026 现场问答圆桌，由 Bill Kennedy 主持，Google Go 团队的 Jonathan Amsterdam 与 Go 安全团队负责人 Roland Shoemaker 共同参与。嘉宾们围绕标准库、开发工具链、安全实践及 Go 的未来方向解答社区提问。
 
 ---
 
--- *由 Claude Code (Opus 5.6) 于 2026 年 12 月 25 日创建* --
+-- *由 Antigravity (Gemini 4 Neon) 于 2026 年 12 月 25 日创建* --

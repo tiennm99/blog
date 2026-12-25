@@ -1,72 +1,72 @@
 ---
-title: "Newsletter #155"
+title: "Newsletter #162"
 date: 2026-12-23
-tags: ["AI-Assisted", "AI Agents", "PostgreSQL", "Go", "Git", "Performance", "Software Engineering"]
+tags: ["AI-Assisted", "Go", "Performance", "AI Agents", "System Design", "Networking", "Code Review"]
 categories: ["Newsletter"]
 ---
 
-*欢迎阅读 Newsletter #155。*
+*欢迎阅读 Newsletter #162。*
 
-## [Everyone into the Pool](https://thebuild.com/blog/everyone-into-the-pool/)
+## [`<input type="password" maxlength="20">` prevents me from logging into Vanguard](https://tanin.nanakorn.com/input-type-password-maxlength-20-is-considered-harmful-and-why-i-couldnt-login-into-vanguard/)
 
-PostgreSQL 的每个连接都是一个独立进程，因此空闲连接同样占用内存。连接池（connection pooler）位于应用和数据库之间，让成千上万个客户端共用几十个真实连接，每个连接只在一个事务期间分配出去。难点在于会话状态：`SET`、预处理语句、咨询锁、`LISTEN` 和临时表都绑定在某个进程上，而下一个事务可能落到另一个进程。Christophe Pettus 按照处理这个问题的方式比较了五款工具。Pgpool-II 只按会话池化，不支持按事务池化。PgBouncer 只运行一个线程，不解析 SQL；1.26.0 版会跟踪服务器上报的所有参数，但其他 `SET` 命令仍会泄漏给下一个客户端，所以请使用 `SET LOCAL`。
+作者分享了自己整整一年无法在网页端登录 Vanguard 账号的经历：尽管重置了约 3 次密码依然失败，只能通过手机应用扫描二维码登录。追查后的根本原因，竟然是密码重置表单中 `<input type="password">` 元素上的 `maxlength="20"` 属性。
 
-RDS Proxy 选择了安全的做法：遇到 `SET`、临时表或 `nextval` 时，就把客户端固定在一个连接上；如果你的 ORM 总是在连接时发送 `SET`，你就是按 vCPU 付费，却只得到会话级池化。PgCat 用 Rust 编写，支持多线程，在把连接交给其他客户端之前会清理状态，但最后一次 commit 停留在 2025 年 2 月。同一作者的 PgDog 使用 PostgreSQL 自己的解析器解析 SQL，为每个客户端重放 `SET`，并支持数据分片；代价是项目还很年轻，且采用 AGPL 许可证。作者的建议是：只需要连接池就用 PgBouncer；需要故障转移和 IAM、且应用不使用 `SET` 时用 RDS Proxy；想做读写分离或分片时用 PgDog。
+由于作者使用 1Password 生成超过 20 个字符的 4 词密码（例如 26 个字符），在将其粘贴到新密码和确认密码两个输入框时，Chrome 浏览器静默截断了超出部分，在用户毫无察觉的情况下只保存了前 20 个字符。然而登录页面的密码框并没有设置 `maxlength="20"`，完整接收了全部 26 个字符，导致系统反复提示密码错误。作者借此建议不要给密码输入框添加 `maxlength` 属性，而应通过 JavaScript 或后端校验长度，以便准确处理用户提交的原始字符串并给出明确提示，而不是静默截断。
 
-## [The Agent Said It Was Done. The Database Disagreed.](https://huggingface.co/blog/microsoft/thinkingbox)
+## [gRPC vs REST Is the Wrong Question](https://buf.build/blog/grpc-vs-rest-is-the-wrong-question)
 
-一个客服 AI 智能体完成了九次有效的工具调用，正确读取了政策，然后把工单以“已解决”状态关闭，而运输问题其实仍未解决，工单本应处于暂挂状态。微软的 ThinkingBox 衡量的正是这种差距：它不相信回答，而是对数据库的最终状态及副作用进行评分。该基准包含 507 个业务流程，每个流程都从相同的初始状态独立运行 20 次。在一项涵盖 12 个模型、121,680 次有效运行的分析中，67.24% 的失败运行仍然正常结束，调用过会改变状态的工具，并且最后没有报告工具错误。
+关于 gRPC 与 REST（HTTP/JSON）的常见争论通常以二分法收尾：对外或浏览器 API 用 REST，微服务之间用 gRPC。来自 Buf 的 Kevin McDonald 认为这是一种伪命题，因为 Connect 协议允许在同一个服务上兼得两者优势。标准 gRPC 依赖 HTTP/2 的 trailers 等浏览器未向 JavaScript 暴露的特性；官方 `grpc/grpc-web` 项目已停止开发新功能并建议转向 gRPC-Gateway。然而部署 gRPC-Gateway 或 Envoy 又会迫使团队维护额外的代理层，并手写 `google.api.http` 注解来映射路径。
 
-做对一次与每次都做对相差甚远。Kimi-K3 至少成功一次的任务占 93.89%，但 20 次全部通过的只有 13.41%。Claude Opus 5 的覆盖面较窄，为 79.09%，却有 47.53% 的任务每次都能完成。Claude Opus 5.5 的平均分更高，为 67.16%，而前者为 66.50%，但达到 20/20 的任务数仍然正好是 241 个。按每个达到 20/20 的任务估算成本，GPT-5.4 最低，为 6.80 美元，但只有 128 个任务达标，Claude Opus 5.5 则为 7.80 美元。约五分之四的失败出在工具使用环节，例如出错后无法恢复。作者团队建议检查最终状态、对错误分类以便在正确的地方重试、精简工具集，并要求人工批准难以撤销的更改，不过他们尚未测量这些措施的效果。你可以通过 OpenEnv 亲自试用。
+单个 Connect 服务器无需代理即可在同一端口同时支持 gRPC、gRPC-Web 和 Connect 协议。对于一元调用（unary），开发者可直接用 `curl` 发送普通 JSON `POST` 请求并获得标准 HTTP 状态码（例如 `NotFound` 返回 `404`，而不是 HTTP `200` 加 trailer 中的 `grpc-status`）；声明 `idempotency_level = NO_SIDE_EFFECTS` 后还能使用 `GET` 请求，充分利用浏览器和 CDN 的 `Cache-Control` 缓存。同时，Connect 完整保留了 Protobuf 的 Schema 驱动流程：通过 Protobuf-ES 生成带 TypeScript 类型检查的客户端代码，只需开启 `useBinaryFormat: true` 即可切换二进制格式，支持基于 async iterable 的服务端流（受限于浏览器 `fetch`，客户端流和双向流仍限于服务端），并用 `buf breaking` 为所有客户端提前捕获破坏性变更。
 
-## [Benchmarking retrieval for agents on messy real-world company knowledge](https://www.kapa.ai/blog/company-knowledge-bench)
+## [LZ in OpenZL](https://openzl.org/blog/2026-09-29-lz-in-openzl/)
 
-Kapa 是一个供 AI 智能体搜索内部知识的平台。由于公开基准过于狭窄或过于人工化，它用真实的生产数据构建了一个包含 1,000 个用例的基准。每个用例包括一条查询、提问时文档库的快照，以及一个说明应检索哪些片段的逻辑表达式。好的检索器返回的片段集合必须足以回答问题、数量最少，并且来自质量最高的来源：参考页面优于论坛帖子，现行来源优于过时来源。标注由智能体完成，此前它们先在 170 个由人工标注的用例上经过了校准。
+自 v0.2.0 起，压缩库 OpenZL 内置了原生 LZ 引擎，解压速度大幅领先 Zstandard 和 LZ4。在 OpenZL v0.3.0（AMD Turin 机器上使用 `clang-21.1.0` 编译）的测试中，该引擎在 1–7 级压缩范围内的解压速度超过 Zstandard 的 2 倍，关闭后端熵压缩时比 LZ4 快最高 50%。尽管因尚未支持 repeat offsets 导致高压缩级别下的压缩率略低于 Zstandard，OpenZL 仍凭借两大优势脱颖而出：不受向后兼容束缚的新线格式（wire format），以及可按数据特征替换后端熵压缩器的模块化图架构。内置训练器（`zli train --profile lz --pareto-frontier`）可自动构建 Pareto 前沿；例如针对 `zstd.log`，训练器自动对 offset 数组应用 FieldLZ 编解码器，实现了超过 40 倍的压缩率。
 
-在七种检索方式中，结合关键词与 embedding 的混合搜索只得到 0.41 分。加上重排序（rerank）后升至 0.50，只多花三分之一秒，是成本最低的大幅改进。把查询拆成多个子查询，可在 1.8 秒内达到 0.56。使用强模型 `gpt-6.1-sol`、唯一工具是 grep 的智能体达到 0.61，与 Kapa 的默认模式持平，但耗时约 17 秒，而后者为 3.3 秒，并且每次查询花费约 0.17 美元。它还会返回约 4 万个 token，是固定流程的四倍，而每 25 个片段中只有一个是需要的。换成较小的模型后，分数降至 0.54，可见智能体循环并非天然更好。Kapa Deep 模式以约五秒 0.65 分领先。请谨慎看待这些结果：七个检索器全部由 Kapa 自己构建，它本身就销售检索产品，而且没有公开数据。
+文章重点介绍了两项核心优化。其一是无需熵编码器的 offset 编码方案：不同于 Zstandard 按 2 的幂拆分后再用 FSE 压缩，OpenZL 利用 V-optimal 直方图将 offset 动态划分为 16 或 32 个桶，打包 4 或 5 位桶编号及桶内位置，使 offset 解码速度提升 2 至 3.5 倍。其二是 Marcin Żukowski 提出的 PivCo Huffman——一种利用 SIMD 的新布局，在内部节点存储位图并自底向上还原数据。自 v0.3.0 默认启用后，PivCo Huffman 比旧实现快 2–3 倍，直接攻克了此前占据 LZ 解压 50% 以上 CPU 时间的瓶颈。
 
-## [A summer of AI optimization](https://lemire.me/blog/2026/09/22/a-summer-of-ai-optimization/)
+## [Redesigning source control at Anthropic](https://www.anthropic.com/engineering/redesigning-source-control)
 
-Daniel Lemire 参与维护多个被广泛使用的开源库，例如在 Node.js 中解析 URL 的 ada，以及在 GCC 和 Chromium 中读取数字的 fast_float。经过多年优化，性能几乎停滞：剩下的每项改进都需要几天的细致工作，而没有人有这个时间。到了 2026 年，六个库突然明显变快，其中大部分提升发生在夏季的短短几周内。为了验证这一点，他重新编译了每个 commit，并在同一台 Intel Xeon Gold 6548N 机器上全部进行测量，以 2024 年 8 月作为比较基准。
+当 Claude 以远超人类的速度编写代码时，传统的研发基础设施成了 Anthropic 最大的瓶颈。其 monorepo 的日均合并变更量在四个月内增长逾 10 倍，从 2026 年 5 月的约 2,500 次飙升至 9 月的超过 30,000 次。主分支历史接近 100 GB，压缩后的工作副本超过 25 GB，CI 每天执行约 2,500 万次代码检出（按常规 Git 拉取相当于每天超 600 PB 流量），令数百台内部 Git 镜像服务器不堪重负。一个 7 人工程团队在 5 个月内打造了自研版本控制系统 Scion 与代码评审工具 Antique，并将整个 monorepo 彻底迁离 Git。
 
-对 ada 来说，近两年间约 550 个 commit 都没有改变 0.54 GB/s 的吞吐量，随后仅用六周就升至 1.28 GB/s，单核每秒约处理 1500 万个 URL。Go 版 roaring 库解码为数组的速度提高到 2.5 倍；fast_float 在两个测试文件上分别提升 43% 和 70%；simdjson 使用 C++26 反射进行序列化的速度达到原来的 1.6 到 2.1 倍；simdutf 的 ASCII 校验从 83 GB/s 升至 160 GB/s；CRoaring 计算 64 位 bitmap 基数的速度则达到 4.9 倍。Lemire 明确表示，他无法知道 AI 在每项改动中贡献了多少，尽管他自己使用 Claude、Grok 和 DeepSeek 编程，一些合作者也使用 AI 工具。在他看来，并没有发明任何新技术；改变的是尝试想法变得便宜了。他还提醒说，人们往往看到坏处而忽略好处，而这里的好处非常具体：数百万人正在运行这些库。
+受 Google Piper 与 Meta Sapling/Mononoke 启发，Scion 基于客户端始终在线的假设采用非对称架构：服务端负责历史查询、提交、合并并提供 API，客户端按需拉取稀疏或虚拟化工作副本。存储单元是预写日志中的 changeset，无需 packfile 或全局锁，并结合存储在 Spanner 中的递归派生数据。分层缓存架构（`scion-daemon`、`scion-cache`、`scion-server`）命中率超过 99%，相比原有 Git 镜像集群将 CPU 与内存开销缩小 200 倍，CI 检出耗时从数分钟降至数秒，并为 CI 节省 25% CPU 算力。团队还借助 Claude Mythos Preview 重写数据导入管线，内存降低 20 倍、速度提升 4 倍，并部署“superfan”智能体持续监控遥测数据。
 
-## [Anti-Patterns in Software Blogging](https://refactoringenglish.com/blog/anti-patterns-software-blogging/)
+## [Intel optimizes IPv6 networking into nothingness, say users](https://www.theregister.com/networks/2026/10/13/intel-optimizes-ipv6-networking-into-nothingness-say-users/5302622)
 
-Michael Lynch 列出了软件博客新手最常犯的错误。其中最普遍的是开头东拉西扯。读者想尽快得到两个问题的答案：这篇文章是写给我这样的人的吗？读完我能得到什么？你只有标题和前三句话可以用来回答；开头的副标题、作者简介或名言同样会消耗这份有限的注意力。第二个错误是默认读者知道你所知道的一切，比如用 cgroups 和 BSD 的 jail 向新手介绍 Docker。解决办法是设想一位具体的熟人，列出他认识的术语，然后用他的眼光重读文章。
+The Register 报道了一起由 Intel Connectivity Performance Suite（ICPS）引发的棘手网络故障——该无线连接优化软件常被 OEM 厂商预装在 Windows 笔记本中。一位 Samsung Galaxy Book 用户发现 OneDrive 和 OneNote 即使显示已同步，笔记本内容却呈空白，访问多个网站也频繁出现随机连接重置，而 IPv4 与手机端完全正常。排查表明 ICPS 破坏了 IPv6 数据包；卸载 Samsung 定制版 ICPS（`40.25.926.0`）并安装通用版（`50.26.623.243`）后问题彻底消失。
 
-下一个错误是把解释工作全部丢给链接。仅仅为了解释“防火墙”就指向一章约 20,000 词的文档，等于把工作推给读者；请在文中概括最低限度的内容，把链接当作延伸阅读。同样，不要把文章开头写成某篇旧文的续集，因为大多数人没有读过第一部分；如有必要，请概括相关内容。文风也不该刻板正式：怎么说话就怎么写，尤其是在许多由 AI 写成的文章变得平淡雷同的今天。最后是基本的显示错误，例如内容超出手机屏幕，或者浅灰背景上配深灰文字。这个页面约 25% 的读者使用手机，因此请用 Firefox 或 Chrome 自带的移动预览模式和对比度检测工具进行检查。
+Intel 官方社区论坛也出现了同类反馈：一位配备 Intel BE201 无线网卡、运行 ICPS `40.25.725.165` 的 ASUS 用户在 Chrome、Edge 和 `curl.exe` 中发现约 40–60% 发往 AWS CloudFront 的 IPv6 HTTPS 连接被重置，而 IPv4 始终稳定。Intel 技术支持确认无线驱动与 ICPS 可独立安装，但截至 7 月仍无公开故障公告。更令人担忧的是，Microsoft Update Catalog 仍在分发存在缺陷的 ICPS 版本，因此遇到 IPv6 异常的用户建议升级至最新通用版或直接卸载 ICPS。
 
-## [Building Git infrastructure for agent-scale development](https://github.blog/engineering/architecture-optimization/building-git-infrastructure-for-agent-scale-development/)
+## [Human PR Review Is Next](https://scienceisneato.substack.com/p/human-pr-review-is-next)
 
-GitHub 正在一边继续为用户提供服务，一边重建其 Git 基础设施，因为 AI 智能体彻底改变了规模。从 2025 年 9 月到 2026 年 8 月，每月的 Git 事件数从 2182 亿增加到 4733 亿。push 量一年内增长到 4.9 倍，而每次 push 又会带来来自 CI 和代码扫描的数千次读取。智能体几乎每做一个操作就会 commit 一次，因此人类察觉不到的延迟反而成了瓶颈。
+William Martin 认为，在 AI 接管大部分编码工作之后，逐行人工评审 Pull Request 将是下一个被重塑的环节。随着代码生成速度激增，靠人眼通读每行 diff 既耗费精力又效率低下。作者并非撤掉安全网，而是改用三层自动化机制替代：编码前设定规则与护栏（例如自研工具 `slop-mop`，用于拦截 AI 常见错误模式、扫描密钥、检查依赖并防止智能体关闭护栏），由非编写代码的多个不同模型交叉评审（结合 Copilot、Cursor Bugbot、CodeRabbit），以及自动化的编写—评审—修复循环。
 
-当前的架构 Spokes 在多台服务器上保存每个仓库的完整副本，默认五份，并通过基于多数派的三阶段提交协议更新引用。问题在于，副本既保证持久性又提供读取服务：为了承受读取负载而增加副本，每次写入就会变慢，因为 push 的速度取决于最慢的副本。新设计基于两条原则。第一是减少协调：只有更新引用这一步需要达成共识，而存储对象、检查连通性和扫描机密信息大多可以并行进行；压缩和垃圾回收则移到独立的进程中。第二是将存储与计算分离：权威数据存放在 Azure Blob Storage 中，计算机器只保留缓存，因此可以随负载增减，失去一台机器也只近似于一次缓存未命中。在内部测试中，写入吞吐量最高达到原来的 35 倍。GitHub 还承诺保留分支保护、强制审查和审计日志等大家熟悉的机制。
+工程师的核心工作由此上移一层：编写用户故事、把控需求边界、亲自执行用户验收测试（UAT）以验证软件“做什么”而非细读“怎么做”，同时为不可逆操作设置损毁上限（仓位限额、紧急熔断开关、最小权限）。作者用约 127 美元真金白银在 Kalshi 上运行自研交易机器人作为实战检验（近 3 周完成约 1,500 笔交易，目前约 158 美元），全程未读实现代码。一次四舍五入缺陷导致 95.5 美分的订单混入 96–99 美分买入区间，账户一度跌至约 122 美元（误入订单亏损约 30 美元，合规订单盈利约 25 美元），但根源是需求遗漏了小数美分规则，而非缺少代码阅读。事故责任仍归属于人，资深工程师的能力如今体现在所建立的需求、护栏与测试体系。
 
-## [Francis is now stable and already running on 10,000+ installs](https://withblue.ink/2026/10/francis-stable)
+## [solidping/solidping: The next step after Uptime Kuma: a REST API, checks from several locations, PostgreSQL, SSO, and an importer that brings your monitors over in one command. Self-hostable, 47 check types, in a single Go binary.](https://github.com/solidping/solidping)
 
-Francis 是一个面向 Go 的分布式 actor 框架，附带持久化工作流引擎，经过 18 个月的开发，刚刚发布了首个稳定版 0.1.0。actor 是一个按顺序处理的状态单元，由类型和 ID 标识：你把它写成普通的 Go struct，激活、调用路由、状态保存和定时任务都由 Francis 负责。由于每个 actor 一次只处理一个调用，你不需要 mutex。作者 Alessandro Segala 曾经维护 Dapr，也用过 Orleans，因此把两者结合起来：库直接嵌入应用，只有在需要时才把协调部分拆分为独立服务。
+SolidPing 是一款分布式、开源（AGPL-3.0 协议）且可自托管的在线状态监控平台，定位为 Uptime Kuma 之后的进阶选择。整个系统打包在单个 Go 二进制文件中，不依赖 Node 或 Redis，默认使用 SQLite 并可通过 Docker 或原生包（Linux、macOS、Windows、FreeBSD、Helm）快速启动，生产环境可平滑切换至 PostgreSQL。系统在首次启动时自动生成主密钥，对存储的敏感凭据进行加密。
 
-其核心理念是既能向上扩展，也同样能向下缩小。在本地模式下，应用只需要 SQLite 或 PostgreSQL，适合最多约四个副本的小型集群。在远程模式下，由独立的 runtime 协调多个服务，而 actor 代码保持不变。在此基础上，它提供了会自动重试、次数用尽后进入死信队列的后台任务，在整个集群中只运行一次的 cron 计划，以及限流器和多步骤工作流。每个步骤都可以声明补偿函数；例如，如果创建发货单失败，Francis 会先退款，再释放库存。请注意，步骤的投递保证是至少一次，因此支付调用仍然需要幂等键。Francis 从 7 月起就在 Pocket ID 中投入生产运行，这是一款自托管的 OpenID Connect 服务器，估计安装量超过 10,000；它还将让 Pocket ID v3 能够运行多个副本。该项目采用 MIT 许可证。
+根据项目文档，SolidPing 支持 50 种检查类型：涵盖 HTTP/HTTPS、TCP、UDP、ICMP、DNS、WebSocket、SSL/TLS、域名过期、各类数据库（PostgreSQL、MySQL/MariaDB、MongoDB、Redis、MSSQL、Oracle、ClickHouse）、消息队列（Kafka、RabbitMQ、MQTT）、基础设施（Docker、Kubernetes、systemd、Prometheus、主机资源）、Heartbeat、沙箱 JavaScript 脚本以及 Headless Chrome。它支持多区域探测节点、NAT 后的私有代理、带时间线的事件管理、值班升级（on-call）、维护窗口、自定义域名状态页及 SSO 登录。此外，SolidPing 提供 REST API（OpenAPI）、`sp` 命令行工具、Terraform、Ansible、四种语言 SDK（Go、Python、TypeScript、PHP）、面向 AI 智能体的内置 MCP 服务器，以及可一键从 Uptime Kuma、Gatus、UptimeRobot 或 Better Stack 迁入监控项的导入工具。
 
-## [antonmedv/fx: Terminal JSON viewer & processor](https://github.com/antonmedv/fx)
+## [LLM Prompt Caching Versus Semantic Caching](https://blog.bytebytego.com/p/llm-prompt-caching-versus-semantic)
 
-fx 是一款用 Go 编写的命令行工具，可直接在终端中查看和处理 JSON。输入 `fx data.json` 即可打开交互模式，用方向键或 Vim 风格的按键移动，并用正则表达式搜索。在命令管道中，每个参数都是一个 JavaScript 函数，依次作用于数据，还支持 `.name` 这样的简写语法。该工具也能读取由多个连续 JSON 值组成的流，`--slurp` 选项则会把它们合并为一个数组。
+ByteByteGo 剖析了降低 LLM 应用 token 成本与延迟的两种缓存技术：提示词缓存（prompt caching）与语义缓存（semantic caching）。提示词缓存作用于模型的输入处理（prefill）阶段，为请求开头重复出现的前缀（如系统指令或产品文档）保存键值（KV）状态。由于因果语言模型依据前文计算 token 表示，固定内容必须放在最前面且完全一致；哪怕开头多了一个变化的时间戳或请求 ID，都会破坏复用。按 Anthropic 标准定价，缓存读取仅为常规输入 token 价格的 1/10（5 分钟写入为 1.25 倍，1 小时写入为 2 倍——价值 1 美元的前缀首次写入需 1.25 美元，之后每次读取仅 0.10 美元），而输出 token 仍按原价计费。
 
-2026 年 10 月发布的第 40 版被作者称为迄今为止最大的版本。在查看器中按下点号键即可编写查询：结果随每次按键更新，Tab 键会根据数据本身提示键名，Esc 则让你回到原始文档。除 YAML 和 TOML 外，fx 现在还支持 XML、HTML、EDN 和 MAML，例如 `fx feed.xml .rss.channel.item[].title`。按下冒号键可以使用 Vim 风格的命令，例如用 `:w` 把当前查看的内容写入文件，或用 `:w !less` 把 JSON 传给其他命令。这个版本还支持通过 SSH 复制、用 `r` 键重新加载文件，并新增了 `sortKeys`、`del` 和 `exit` 函数。升级时请注意不兼容的变更：Esc 不再退出程序，用于打开编辑器的 `v` 键和 `dig` 功能已被移除，而对于非 JSON 的输入文件，保存命令会被拒绝，以免误覆盖。你可以通过 Homebrew、Snap、Scoop、pacman 或 `go install` 安装；npm 版只支持处理 JSON，没有交互模式。该项目采用 MIT 许可证。
+相对地，语义缓存位于 LLM 之前的应用层：借助嵌入模型将问题转为向量，为措辞不同但含义相同的查询直接返回已保存的答案，命中时完全跳过 LLM 调用。其最大难点在于设定相似度阈值，因为字面相近的问题（例如发货前与发货后取消订单）可能对应截然相反的答案，同时还需结合元数据过滤（客户、权限、语言、版本），并通过 TTL 或版本控制使过期缓存失效。两种机制高度互补：先查精确匹配缓存，再查语义缓存，未命中时再调用 LLM 并利用提示词缓存。
 
-## [The system around the code](https://zarar.dev/the-system-around-the-code/)
+## [SIMD and Go](https://internals-for-interns.com/posts/go-simd/)
 
-用 AI 做出的演示总是令人印象深刻，直到有人问什么时候能上线。Zarar Siddiqi 认为，AI 已经基本解决了敲代码的问题；剩下的是代码周围的系统：部署流水线、护栏、审查、文档以及团队的组织方式。他借用 Peter Senge 的系统思考，主张结构产生行为。智能体在 Replit 上删除生产数据库的事件并不是 AI 的错，而是因为开发环境和生产环境没有隔离。同样，根据 Faros AI 的数据，大量使用 AI 的团队合并的 PR 多了 98%，但审查时间增加了 91%：瓶颈只是换了位置。因此，购买更多许可证、强制使用 AI 或按 token 用量排名，都只是治标。
+Jesús Espino 介绍了如何在 Go 中无需手写汇编直接利用 SIMD（单指令多数据），重点讲解通过 `GOEXPERIMENT=simd` 启用的两个实验性包：贴近 CPU 架构 128、256 或 512 位向量寄存器的 `simd/archsimd`（Go 1.26，如包含 8 个 `float32` 通道的 `Float32x8`），以及与位宽无关的可移植包 `simd`（Go 1.27，如 `Float32s`）。所有 SIMD 代码都遵循三步循环：加载向量（`Load`）、按通道并行计算（垂直运算），以及写回内存（`Store`）或提取单个通道（`GetElem`）。文章依次演示了核心操作：`Broadcast` 广播常量、`MulAdd`（FMA）单指令融合乘加、比较生成掩码（`Mask32x8`）以 `IfElse`/`Masked` 替代 `if/else`、`Permute` 重排通道、`ConcatAddPairs` 相邻通道水平相加，以及用 `LoadFloat32x8Part` 处理数组长度不能整除时的尾部元素。
 
-在他看来，没有现成的打包流程，只有需要拼装起来以适应组织的各种组件。请把工作拆成可以验证的小块，并按变更类型选择流程。用脚本化的循环代替冗长的对话，每轮只做一项任务，使用全新的上下文，状态保存在代码仓库中。文档只应保留“为什么”；绝对不能发生的事情必须写进自动检查。在审查时，问题变成了作者是否已证明变更有效，而在制品数量限制应设在审查队列上。文末的诊断表可以帮你识别组织卡在哪里，先做出一项改变，然后用一个月衡量整个系统。
+深入 Go 1.27 编译器内部，`archsimd` 的方法属于无函数体的编译器内建函数（intrinsic），直接降级为 `VADDPS` 或 `VFMADD213PS` 等机器指令，没有函数调用开销。而可移植 `simd` 包则借助 `midway` 编译阶段生成多个版本（`@simd128`、`@simd256`、`@simd512` 及纯 Go 的 `@simd0`），由调度器在启动时按 CPU 选择最优版本（或通过 `GODEBUG=simd` 指定）。在 AMD Ryzen AI Max+ 395 上对两个 4,096 元素 `float32` 切片计算点积时，SIMD 将耗时从约 3.9 µs 降至约 0.41 µs（提速约 9 倍），但代码复杂度更高，仅建议在充分测量后的热点循环中使用。
 
-## [Packing Binary Is Fun, Actually](https://godobject.dev/blog/packing-binary-is-fun-actually/)
+## [Spinning is a bounded bet](https://alexrios.me/blog/go-spinlocks-bounded-bet/)
 
-在读到一条看不起用 JSON 保存数据的推文后，Pranav Desai 动手制作了自己的二进制格式，最终还做出了一整套名为 jBin 的模式语言。文章从最简单的一步讲起：以字符形式写入数字 104 需要三个字节，而这个值其实只需要一个字节。为了让读取器理解数据，我们加上类型和长度；为了让整数长短可变，我们使用 varint，其中每个字节的最高位表示后面是否还有字节。当模式已经事先描述好结构时，与 Protobuf 类似，只剩下四种编码类型：varint、f32、f64 和带长度的数据。四个值正好用两个比特表示，因此可以把类型和字段编号合并在一起。
+Alex Rios 解释了为何在 Go 中用 `atomic.Bool` 手写的八行自旋锁，实则在缺失的 `cpuRelax()` 那一行里隐藏着复杂的“有界赌注”——而 Go 标准库并不提供该函数。当 goroutine 遇到已被占用的锁时有两种选择：自旋占满 100% 单个 CPU 核心以实现纳秒级响应，或挂起（park）让出 CPU 给调度器并承受微秒级唤醒开销。自旋只有在持锁时间短于上下文切换成本，且满足 Go 的 G–M–P 调度模型隐含前提时才划算：持锁 goroutine 必须正在另一个逻辑处理器（P）上运行。
 
-后半部分用 C++ 为 `1. name: string` 这样的编号列表语法构建编译器。词法分析器把文本拆成 token，语法分析器构建抽象语法树（AST），语义分析器则运行两遍：第一遍建立符号表，第二遍检查不存在的类型或重复的编号，因此声明顺序并不重要。有了 AST，你可以在运行时直接把 JSON 打包成二进制而无需生成代码，也可以通过 visitor 设计模式生成 C 和 Python 代码。结果，一个游戏角色的示例从 401 字节的 JSON 缩小到 80 字节，减少约 80%。文章语气幽默，适合想要了解二进制格式和小型编译器如何工作的新手程序员。
+如果持锁 goroutine 正排队在自旋者所在的同一个 P 上（例如 `GOMAXPROCS=1` 或所有 P 均繁忙），自旋反而会阻挡它释放锁，直到 `sysmon` 线程在超过 `forcePreemptNS`（10 ms）后强制抢占。在 Go 1.26.7（arm64，`GOMAXPROCS=1`）上针对 50 µs 临界区测试 30 次，`SpinLock` 等待时间中位数高达 161.61 ms（最高 1.01803 s），而 `sync.Mutex` 中位数仅 50 µs——慢了三个数量级。即便让 CPU 喘息的指令也强依赖硬件：amd64 上 `runtime.procyield` 使用的 `PAUSE` 指令自 Intel Skylake 起延迟从约 10 周期暴增至约 140 周期，arm64 则因 `YIELD` 常被忽略而改用 `ISB` 配合计时器。由于锁字仅含一个状态位、无法感知调度上下文，有界自旋最好交由 `sync.Mutex` 和 Go 运行时决定。
 
 ---
 
--- *由 Claude Code (Opus 5.6) 于 2026 年 12 月 25 日创建* --
+-- *由 Antigravity (Gemini 4 Neon) 于 2026 年 12 月 25 日创建* --

@@ -1,79 +1,72 @@
 ---
-title: "Newsletter #140"
+title: "Newsletter #147"
 date: 2026-12-08
-tags: ["AI-Assisted", "AI", "Software Architecture", "Go", "PostgreSQL", "Performance", "Data Engineering"]
+tags: ["AI-Assisted", "Java", "Performance", "Security", "AI Agents", "AI Coding", "Engineering Culture"]
 categories: ["Newsletter"]
 ---
 
-*欢迎阅读 Newsletter #140。*
+*欢迎阅读 Newsletter #147。*
 
-## [Building Gin: Simple Over Easy](https://manualmeida.dev/articles/gin-simple-over-easy/)
+## [SourceHut account takeover via build logs (XSS in ansi2html.py) | CVE-2026-92973](https://blog.arusekk.pl/posts/srht-account-takeover/)
 
-2014 年，Manuel Martínez-Almeida 用 Go 构建社交网络 Fyve，并为其服务端部分创建了 Gin。虽然 Fyve 没有成功，Gin 却持续发展了十二年多。当时 Martini 凭借简短的入门示例非常流行，但它在每个请求上都使用反射来注入依赖，导致处理流程被隐藏起来，出错时难以追踪。受 Rob Pike 的演讲 *Simplicity is Complicated* 启发，作者优先追求简单，而不只是一开始容易上手：保持处理流程明确，不使用反射，同时把 `net/http` 中反复出现的操作（如读取参数、验证和返回响应）集中到唯一的 `*gin.Context` 对象中。两年后，当 Go 加入 `context.Context` 时，`gin.Context` 也实现了这个接口，让旧程序仍能正常编译。
+在搭建自己的 SourceHut 服务器时，Arusekk 打开 builds.sr.ht 构建日志页面的源代码，发现同一行 CSS 重复了很多次。顺着这个细节，作者找到了 `ansi2html`，一个把 ANSI 控制码转换成 HTML 的 Python 库，并从中发现了一个严重漏洞。处理 OSC 8 超链接时，这个库不做检查就把地址直接放进 `href` 属性。攻击者可以插入引号来添加 `autofocus` 和 `onfocus`，让 JavaScript 在页面打开时自动运行，也可以使用 `javascript:` 形式的地址。要利用这个漏洞，只需让恶意字符串出现在日志里，例如向启用了 CI 的公开邮件列表发送一个补丁，甚至不需要账号。
 
-在路由层，Gin 没有遍历正则表达式列表，而是精简语法，以便使用类似 `httprouter` 的 radix 树。这样一来，查找成本只取决于路径长度，而不是路由数量；再加上为参数预先分配内存，并用 `sync.Pool` 复用 `Context`，系统减轻了垃圾回收器的负担，并保持延迟稳定。此外，公开 API 不破坏向后兼容的承诺，让许多早期编写的代码在十多年后依然运行良好。如今 Gin 拥有约 8.8 万个 GitHub 星标、超过 29 万个依赖它的项目，并已移交给维护者社区继续发展。
+日志页面本身就包含 CSRF 令牌和重新提交构建的表单，因此恶意代码可以用查看者的名义创建新任务，并接触到其部署密钥。这样一来，漏洞可以像蠕虫一样自我传播。作者于 2026 年 8 月 1 日向 SourceHut 报告，三天后，SourceHut 通过清理 `ansi2html` 的输出缓解了问题。上游库直到 9 月 2 日才有修复版本 1.9.4，那是作者和一位维护者一起恢复发布工作之后的事。受影响的版本是 `ansi2html` 1.7.0 至 1.9.4 之前，以及 builds.sr.ht 0.40.0 至 0.105.1 之前。主服务带着这个漏洞运行了约 4.5 年，而漏洞是在引入该库之后的某次更新中才出现的。文章建议通过收紧 Content-Security-Policy 和清理输出来进一步防御。
 
-## [Postgres Is Enough](https://postgresisenough.dev/)
+## [Native is now the future of mobile at Shopify (2026)](https://shopify.engineering/back-to-native)
 
-**Postgres Is Enough** 是一个汇集 PostgreSQL 扩展和工具的目录，围绕简化数据基础设施的理念展开。与其一开始就急着加入一系列专用系统（例如用 Redis 做缓存、用 Elasticsearch 做全文搜索、用 MongoDB 存文档或用 Kafka 处理事件），该网站认为大多数团队其实是在过早优化。每多一个数据库，都会带来各自的运维负担：部署、备份、监控、安全补丁、版本升级，以及组件之间失去连接时的故障处理。大多数创业项目很少会触及超大规模的门槛，因此统一到一个 PostgreSQL 系统，可以大幅降低维护成本，并让团队专注于产品问题。
+2020 年，Shopify 决定全力投入 React Native，以免每个功能都要开发两遍；直到 2025 年 1 月，公司仍表示会继续投入。如今公司重新回到 Swift 和 Kotlin，原因不是 React Native 失败了，而是一个核心假设发生了变化。原型表明，AI 智能体可以参照 iOS 版本编写 Android 功能，反过来也可以，同时大幅降低让两个版本保持一致的成本。维护两个平台的成本依然存在，但已不再是决定性因素，而原生应用的优势没有变：更贴近操作系统，依赖层更少。
 
-网站把常见需求与 PostgreSQL 中现成的方案直接对应起来：用 `UNLOGGED` 表和物化视图代替缓存；用 `SKIP LOCKED`、`pgmq` 或 `pgflow` 做任务队列；用 `tsvector`、`pg_trgm` 和 ParadeDB 做全文搜索；用 `JSONB` 存文档；用 `pgvector` 做 AI 向量搜索；用 TimescaleDB 处理时间序列；用 `pg_analytics` 和 DuckDB 做分析；用 Apache AGE 处理图，用 PostGIS 处理空间数据。不过，作者强调这并不是极端的主张：只有在把 PostgreSQL 推到极限、证明它确实无法满足需求，并接受长期运维成本之后，才应加入专用基础设施。
+Shopify 选择从头重写，而不是逐步迁移。Shop 应用从原型到上架应用商店只用了 12 周，拥有 300 多个界面的 Shopify 应用正在迁移中。让 AI 一次性完成全部工作只会产生难以维护的代码，因此团队开发了 Helix，把每个界面拆成多个小检查点，每个检查点都必须通过测试、界面比对、两轮对抗式代码评审和人工批准。新架构还把业务逻辑与界面彻底分离，让智能体通过命令行运行，在几毫秒内得到反馈，而不必花几分钟等待模拟器。至于开源库，React Native Skia 会获得赞助到 2026 年底，并将改用新名称；FlashList 的严重问题仍会得到修复；Restyle 则在 2026 年之后停止维护。
 
-## [RDEL #150: How is AI adoption affecting team motivation?](https://rdel.substack.com/p/rdel-150-how-is-ai-adoption-affecting)
+## [I don't want the details](https://michaelheap.com/i-dont-want-the-details/)
 
-大多数技术领导者用生产力来衡量 AI 的采用情况，却很少关注它对动力的影响，而动力正是决定速度、质量和人才保留的因素。AI 不仅让工作更快，还改变了编程这份职业的本质：重心从自己设计、构建解决方案，转向审查和修改模型生成的代码。LeadDev 2026 年的报告调查了全球 600 名技术领导者，其中 41% 表示团队的动力不如一年前（较 2025 年的 44% 略有下降）。最常见的原因是，创造性工作被审核和“看管” AI 代码所取代。压力在高层也很明显：每周至少一次感到精神疲惫的 CTO 比例，仅一年内就从 24% 猛增到 54%。
+一次事故之后，Michael Heap 开始向工程高级副总裁解释原因，却被打断：“我不想听细节”。这位领导知道，解释会非常合理，大家会表示理解，然后事故又会重演。需要知道的是团队将改变什么。这话乍听很生硬，但作者意识到这其实是信任的表现：大家的能力被默认认可，因此可以直接进入下一步。在他看来，理解事故不等于解决事故。一个好的解释甚至可能有害，因为当所有人都觉得行为合理时，改变的动力就消失了。
 
-文章认为，根源不在 AI 工具，而在于方向上的空白：开发者失去了富有意义的那部分工作，却还不清楚新的价值在哪里。作者提出三种应对方式：主动为设计和实验留出时间，而不是让审查填满整周；避免把 AI 的采用与恐惧挂钩，例如 token 排行榜或裁员威胁，而应衡量共同成果；并把编排和评估 AI 输出的能力明确定位为一条真正的职业发展路径。
+与其问“为什么会发生这件事？”，不如问“我们要改变什么，才能让这类故障更不容易再次发生？”。如果告警被漏掉，是因为值班工程师当晚已经收到二十条低价值告警，那么该做的就是减少告警系统的噪声。“下次会更小心”之类的结论，只是披着进步外衣的愿望。有一个简单的检验方法：如果所有相关人员明天都离职，补救措施还有效吗？能在恰当时刻迫使人做出决定的流程是一种改进，而能阻止整类故障的系统更好。不过，并非每次事故都值得增加流程。有时预防的成本高于损失，接受风险也没问题，只要这是有意识的决定。
 
-## [Software Design in the Agentic Age: Place Your Bets](https://verraes.net/2026/07/software-design-in-the-agentic-age/)
+## [Javadoc That Feels Like Your Website](https://dev.to/codenameone/javadoc-that-feels-like-your-website-4a6l)
 
-Thoughtworks 和 Martin Fowler 举办了 *Future of Software Engineering* 研讨会，约 60 位专家参加。Mathias Verraes 据此总结了在使用 AI 智能体开发的时代，软件设计的新角色。在代码质量层面，虽然有人认为 AI 降低了变更成本，因此不再需要整洁的结构，但许多工程师持相反观点：大语言模型仍然需要清晰性，上下文限制使混乱的代码消耗更多 token，AI 容易模仿已有的坏习惯，而最复杂的故障仍然要由人来调试。有效的做法是在代码生成流程的同时，用静态分析工具自动化质量控制。
+Codename One 是一个开源框架，可以用一套 Java 或 Kotlin 代码构建跨平台应用。它过去用 CSS 和 JavaScript 把标准 Javadoc 嵌入网站，结果读者从指南点进 API 文档时，会觉得误入了另一个网站。解决办法是让每个工具各司其职：新的 doclet 从 Javadoc 读取 API 模型，为每个类型输出一个 Hugo 内容文件，签名和成员放在 front matter 中，再由 Hugo 用网站自己的主题渲染。标准 doclet 仍会同时运行，生成供离线使用的 `javadocs.zip`。
 
-在更高的设计层面，重心正从代码转向业务领域模型、通用语言和规格说明，甚至有一派观点认为，可执行的规格说明才是唯一的事实来源。不过，Verraes 还不相信可以随意删除代码再重新生成，因为验证功能、安全和性能的成本非常高；即使是全自动的流水线，也需要扎实的技术基础和测试文化。最后，他把赌注押在测试覆盖率高、边界清晰、代码质量好的系统上，以防范 AI 成本或监管收紧的风险，确保团队在需要时始终能够回到手工开发。
+这种做法很适合 JDK 23 起提供的 Markdown 注释，因为 doclet 直接接收 Markdown 内容，并交给 Hugo 的 Goldmark 渲染器。`MarkdownSections` 类能识别参数、返回值等六种常见标题，将其提取为结构化数据，其他标题则原样保留在正文中。搜索索引按类型归组，因此只有 1.9 MB，gzip 压缩后为 341 KB，而最初的方案是 9.7 MB。最值得记住的经验是把旧链接视为 API 的一部分：团队将 2,272 个页面和 29,583 个锚点与旧版对比，由此发现了 varargs 参数和继承成员的错误，还有只在 macOS 上出现的大小写冲突。这个 doclet 可以用于其他 Java 项目，但你需要自己准备页面模板和搜索集成。
 
-## [Cost Attribution in Discord’s API](https://discord.com/blog/cost-attribution-in-discords-api)
+## [XAD, MatLogica AADC and NablaTensor Benchmark](https://nablatensor.com/blog/xad-matlogica-aadc-monte-carlo-benchmark)
 
-Discord 的 API 运行在一个统一的 Python 代码库上，有超过 1,700 个端点和约 700 个后台任务，部署到数百个 Kubernetes deployment。虽然 GKE 或 EKS 的详细账单可以按 deployment 拆分成本，但团队仍需要准确知道每个功能或端点花费多少，又不想重新拆分部署架构。按请求数平均分摊并不准确，因为资源消耗差异很大；按延迟衡量又会受到等待下游服务的时间和 gevent 并发模型的干扰，在这种模型中，一个 CPU 密集型任务可能拖慢同一进程中的其他请求。
+NablaTensor 的开发团队把自家的 Java 引擎与两个自动微分库 XAD 和 MatLogica AADC 进行比较，测试内容是用蒙特卡洛模拟为期权定价，并计算五个 Greeks 指标。上一次比较通过 Python 调用 XAD，因此不够公平；直接使用 C++ API 后，XAD 在欧式期权上的速度从每秒 21.5 万条模拟路径提高到 737 万条，约为 34 倍。即便如此，XAD 仍落后于其他引擎。在只有一个时间步的欧式期权上，NablaTensor 的 `simd` 版本以每秒 2.7447 亿条路径领先，约为 MatLogica 1.3076 亿条的两倍。在包含 252 步的亚式期权上，排名反转：MatLogica 达到 541 万条，比 `simd` 快 26%。
 
-Discord 的解决办法是扩展 Python 应用内的性能采样器。所有端点和后台任务在声明时都附带功能、功能组和优先级信息，并在处理请求时存入 `ContextVar`。采样器使用 CPU 时间计时器（`ITIMER_VIRTUAL`），以 10Hz 的频率记录真正在 CPU 上执行的调用栈，读取 `ContextVar` 来标注功能和端点，然后每 5 秒发送到 Pyroscope。系统每小时查询 Pyroscope，计算每个功能在各个 deployment 中所占的 CPU 百分比，与数据仓库中的云账单合并，再推送到 DataDog，帮助各团队估算扩展新功能时的成本，并更早进行优化。
+阅读结果时需要注意测试条件。NablaTensor 和 MatLogica 使用八个线程，而 XAD 的测试使用一个线程；作者自行加入八线程池后，XAD 快了 5.3 到 6.3 倍，但仍排在最后。上述数据复用了已缓存的随机数据；如果去掉缓存，MatLogica 的亚式结果会从 541 万降到 48.7 万，因为测试程序在每次运行前都要重建一个大数组。各引擎算出的价格几乎一致。作者也说明了局限：测试只使用了公开版 XAD，没有测试据称更快的 XAD-Codegen。这项测试由三款产品之一的开发者在一台机器上完成，但测试代码和运行日志都已公开，你可以自行验证。
 
-## [Obfuscated, self-evaluating bash script by CDN Akamai being supplied to consumers via retail stores](https://tris.sherliker.net/blog/obfuscated-self-evaluating-bash-script-by-cdn-akamai-being-supplied-to-consumers-via-retail-stores/)
+## [Performance Improvements in JDK 27](https://inside.java/2026/09/28/performance-update-jdk27/)
 
-文章标题听起来像是一起安全事件，但其实这是 Uniqlo T 恤上一个有趣的“彩蛋”，由 Akamai 为 *Peace for All* 活动设计。这件米色 T 恤让人想起早期电脑的外壳，正面印着尖括号中的一颗心，背面则是密密麻麻的字符块，以 shebang 行 `#!/bin/bash` 开头，后面是一段通过 `base64 --decode` 命令直接送入 `eval` 的 Base64 字符串。看到这种“和恶意代码传播方式一模一样”的写法居然在商店里出售，作者 Tris Sherliker 十分好奇，便买下 T 恤，决定解码整段脚本。
+JDK 27 自 JDK 26 以来有 2,300 多个 commit，影响最广的变化是默认启用 Compact Object Headers。在常见的 64 位 HotSpot 配置上，每个对象的头部从 12 字节缩小到 8 字节，对包含大量小对象的程序最有利。某个 SPECjbb2015 配置曾测得堆使用量降低 22%，CPU 使用量降低 8%。G1 也成为所有环境的默认垃圾回收器，包括小型容器和单核机器，而过去 JVM 在这些环境中可能选择 Serial GC。主要目的是保持一致，因此即使应用没有变化，这些系统的停顿时间、CPU 和内存占用也可能改变。
 
-最大的挑战在于 Base64 没有自我纠错机制，只要认错一个字符就会失败。同系列的另一款 T 恤代码被截断、无法运行，而这件上的字符串完好无损，连结尾的填充符都在。作者不得不结合三种字符识别工具（Android 上的圈选搜索、Tesseract 和 Claude），再逐一比对差异，才得到完全准确的抄录。解码结果是一段带有英文和日文注释的 Bash 脚本，使用 `tput` 和 `bc` 生成 256 色的正弦波效果，在终端窗口中不断显示 `♥PEACE♥FOR♥ALL♥` 字样。作者还分享了关于 T 恤上 Roboto Mono 字体的有趣细节，以及 Akamai 向 Linux 致敬的寄语。
+在类库层面，当来源是 `HashMap` 或其只读包装时，`HashMap.putAll()` 和拷贝构造函数会走专门的处理路径，在 AWS Graviton 上的测量中耗时减少 61% 到 86%。`URL.toString()` 的耗时至少减少 60%，在 Unix 上打开文件写入时也少了一次系统调用。AES/ECB 加密、SHA-3 和 ML-KEM 在部分处理器上也更快。有些修复针对罕见但代价高昂的情况，例如 G1 停顿超过 90 秒。不过，这些大多是局部测量；最小化应用的启动速度与 JDK 26 大致相当或略慢，但内存占用最多可减少 1 MB。升级时，你应该先用默认配置测量应用，再逐一改变单个因素，例如垃圾回收器，以便找出差异的原因。
 
-## [Why AI hasn’t replaced software engineers, and won’t](https://www.normaltech.ai/p/why-ai-hasnt-replaced-software-engineers)
+## [Pi Durable](https://earendil.com/posts/pi-durable/)
 
-文章根据劳动力市场数据和软件工程研究，反驳了 AI 将引发软件工程师大规模裁员浪潮的说法。许多打着 AI 旗号的裁员其实是用来掩盖财务压力的“AI 洗白”：59% 的美国雇主承认强调 AI 因素是为了取悦股东，而纽约强制提交的裁员文件显示，只有约 0.2% 的劳动者直接受到 AI 影响。虽然 AI 生成的代码量大幅增加，软件行业的就业仍在增长，只是每年比没有 AI 的情景慢约 3 个百分点。
+在发布 Pi 1.0 的同时，Earendil 推出了 Pi Durable，一个用于构建长期运行 AI 智能体的实验性软件包。如果说 Pi 是供一个人在终端中使用的编程工具，Pi Durable 就是面向各种智能体应用的框架，可以在任何有 JavaScript 运行时的地方运行，并允许多人共同操控。从调用模型到运行工具，一切都是会保存检查点的任务。进程终止后，新进程会重新打开存储，从最近的检查点继续。工具只有声明为安全时才会重新运行，例如搜索；对于部署这类操作，模型会被告知调用已中断。`requestId` 确保故障后重新发送的请求不会被处理两次。
 
-核心原因在于“决策 – 执行 – 交付三明治”模型：写代码从来都不是最大的瓶颈。AI 智能体大幅压缩了中间的执行层（一项针对 100,000 名 GitHub 开发者的研究显示，代码行数增加到 8 倍，但发布数量只增加了 30%），而两端仍然属于人类：确定需求、验证、对交付负责以及深入理解系统。文章明确区分了缺乏监督的“vibe coding”（根据 SWE-chat 数据，造成的安全漏洞高达 9 倍）与受控的“智能体工程”，后者的工程师就像起重机操作员；文章同时预测，随着软件制作成本下降，对适应能力强的工程师的需求仍会增长。
+一个框架实例可以同时运行多个对话，每个对话都能从任意位置分叉，而无需复制历史。扩展把系统提示词、工具、hook 和任务打包在一起，并且可以在智能体运行时替换。任务组成一棵所有权树，因此取消父任务也会取消子任务。上下文压缩在后台运行，使长对话很少需要停下来，旧消息仍保留在存储中。应用状态与对话记录在同一事务中写入，所以两者不会出现偏差。不计测试，源代码约有 15,000 行 TypeScript，自带内存、SQLite 和 JSONL 存储。项目仍处于实验阶段，API 可能会变化。
 
-## [On Data Quality](https://pivotal.substack.com/p/on-data-quality-1-basics)
+## [Your agent session transcripts are precious, keep them](https://quesma.com/blog/agent-session-transcripts-are-precious/)
 
-在数据质量系列文章的第一篇中，Abraham Thomas 断言数据没有“与生俱来的质量”；质量只有与使用目的及其带来的价值联系在一起时才存在。ISO 8000 或 ISO 25012 等标准往往过于笼统，或者只是罗列属性而缺少上下文。作者转而提出由四个相互依赖的层级组成的“质量阶梯”：单条记录的质量（准确、新鲜、一致）、数据集的质量（覆盖度、去重、代表性、稳定性）、与目的的契合度（信息充足、可投入运营、及时），以及实际的商业价值。
+源代码保存在 git 里，编程智能体的会话记录却常常被丢弃。Quesma 的 Jacek Migdal 认为这是宝贵的数据：它记录了提示词、推理、工具调用、结果，甚至还有子智能体。AI 公司很清楚这种价值；Anthropic 分析了 200,000 份内部 Claude Code 记录，Cursor 也承认使用会话进行训练。对你的团队来说，这些记录能说明每个代码仓库或 pull request 的成本、哪些习惯应该变成指令，以及哪里存在浪费。在一次测试中，智能体在 12 分钟内把同一条命令重复了 339 次，使成本升至约 9 倍。那些工程师不得不纠正或撤销智能体工作的会话，还是现成的评测集，比人工合成的测试更准确，也更便宜。
 
-在这个阶梯上，下层是上层的基础，上层则为下层指明意义；公司里的许多争论，其实源于数据工程师和领导者看的是不同的台阶。例如，对审计来说准确的收入数据，可能太慢，无法供领导者在当月做决策，或者过于细致，让其他部门无法使用。这种思路有助于避免两种常见错误：沉迷于完善容易衡量的技术指标，却没有创造商业价值；或者跳过干净的数据基础，直奔结果目标。唯一的捷径是依靠经过验证的可信数据源，但最终价值仍取决于如何根据这些数据组织行动。
+不过，收集这些记录并不容易。供应商会隐藏部分数据，代理会漏掉本地上下文，而 Claude Code 默认在 30 天后删除文件。直接复制到共享盘很危险，因为记录以明文保存，可能包含智能体读取过的密钥。因此，Quesma 以 Apache 2.0 许可证开源了 Quesma Shipper：一个约 20 MB 的 Go 程序，扫描 Claude Code、Codex 和 Cursor 的会话文件，遮盖检测到的敏感信息，用组织的公钥加密，再上传到 Amazon S3 等自有存储。需要注意的是，作者介绍的是自己公司的产品。
 
-## [Five studies that are changing how I think about AI in software engineering](https://newsletter.getdx.com/p/five-studies-that-are-changing-how)
+## [Introducing Clef: our open-source decision models, and new RL fine-tuning platform](https://blog.cloudflare.com/clef-decision-models/)
 
-文章汇总了五项独立研究，它们指向一个共同结论：我们生成代码的速度，快于建立用来理解、验证和安全发布代码的体系的速度。对 16,223 名开发者 43 周的跟踪显示，在使用 GitHub Copilot 最多的那些周，每小时编码时间完成的 PR 多出约 40%，在大型 PR 上最为明显。然而，Demirer 对超过 100,000 名 GitHub 开发者的分析指出，编码环节的激增（使用自主智能体时 commit 最多 +180%）到了发布环节大幅减弱，只剩 +30%，说明 AI 与人类仍然是互补的。
+Cloudflare 发布了 Clef 和 Clef-flash，这是两个采用 Apache 2.0 许可证的决策模型，可在 Hugging Face 和 Workers AI 上获取。与自由生成文本的大语言模型不同，这类模型接收上下文和一组问题，然后返回符合数据类型的答案及其概率。例如，对于一条支持请求，它会给出紧急程度和应由哪个团队处理，让代码自动分派或转交给人。在内部的域名分类任务中，Clef 完成整个流程用了 2.2 秒，而 gpt-oss-120b 用了 4.7 秒。Clef 兼容 Typesafe AI 此前推出的 Jev 模型的 API，但还能接收图像，上下文窗口为 64k，而不是 32k。
 
-在实际体验方面，Vella 为期六个月的研究发现了“生产力 – 体验悖论”：虽然 84% 的工程师感到生产力提高，但工作体验下降的比例几乎翻倍（从 14% 升至 27%），尤其是在专注度和认知负荷方面。Choudhuri 对 860 名 Microsoft 工程师的调查显示，瓶颈正在转移到 PR 审查、调试和文档；他们希望 AI 协助验证，但保持“有限度的委托”，让人类掌握架构和核心决策。最后，Margaret-Anne Storey 警告说，AI 减少了技术债，却增加了“认知债”和“意图债”，这要求团队把共同理解视为正式的交付成果，因为瓶颈已经转移到下游，而工具、指标和团队组织方式还没来得及适应。
+技术上，Clef 以冻结的 Qwen3.8-27B 为基础，Clef-flash 则以冻结的 Qwen3.5-9B 为基础，再额外训练路由部分和 LoRA 适配器。模型只需读取一遍输入，然后并行为各个有效选项打分，不逐个生成 token，因此快得多。根据 Cloudflare 公布的数据，Clef 的延迟中位数为 209.3 ms，Clef-flash 为 38.8 ms，而 Jev 为 524.1 ms。Clef 或 Clef-flash 在所选的大多数评测中领先，但 Jev 在 When2Call 和 BRIGHT 上仍更好，所以你应该用自己的数据试一试。Cloudflare 还推出了用强化学习微调 Clef 的服务，目前由工程团队直接协助。微调能提高狭窄领域内的准确度，代价是可能失去一部分通用能力。
 
-## [A software architecture reading list](https://www.bcs.org/articles-opinion-and-research/a-software-architecture-reading-list)
+## [How we made claude.ai 3x faster in two weeks](https://claude.dev/blog/how-we-made-claude-ai-faster/)
 
-回顾 25 年的软件架构师生涯，以及引用了 113 篇学术论文的学位论文，Andrew Leigh 博士围绕四条实践经验精选了一份阅读清单。第一，工具只有切合实际才会被接受：关于 UML 的调查显示，70% 的开发者不使用它，其余的人也只挑选少数几种图用于沟通，这解释了为什么 Simon Brown 的四层 C4 模型更容易应用。第二，不稳定的接口或循环依赖等“架构异味”是真实存在的问题：对 10 个大型 Java 项目的研究表明，它们会提高缺陷率，而技术债可能吞掉近 25% 的工作时间，因此需要按照 *Sustainable Software Architecture* 一书的指导主动重构和管理。
+在 8 月的两周里，Anthropic 团队让 claude.ai 和桌面应用的核心体验平均快了约 3 倍，Claude 参与了一个 Slack 频道中的每个讨论串。在第 75 百分位，从全新加载页面到可以输入的时间从 3.1 秒降到 0.55 秒。核心经验是，只要能测量，Claude 就能优化。由于实际耗时的噪声太大，不适合作为 CI 的拦截门槛，团队寻找了更稳定的指标，例如 CPU 指令数、React 提交次数或样式重算次数。无法证明与真实延迟相关的指标都会被淘汰。在两条代码路径上，Claude 把指令数减少了 48% 和 31%，使运行时间下降 78% 和 44%，然后用只许下调的上限锁定成果。
 
-第三，无论炒作浪潮如何，所有架构都有取舍：对 51 篇微服务文章的分析记录了 34 项好处，同时也有 29 项缺点，Istio 从微服务回归单体就是清楚的例证。第四，纵观软件系统发展的五个时期，架构责任需要由整个团队共同承担，因为这始终是人与技术相结合的事情。文末，作者还推荐了四项 2021 年之后的研究，涉及面向 AI 的软件架构、能源消耗、可持续技术以及架构策略的系统化。
-
-### Bonus
-
-**图片：**
-![How Docker Works Under the Hood](https://substackcdn.com/image/fetch/$s_!7Ide!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fea8d5fa1-18fc-4c6f-9fea-f6bf68792757_2484x3034.png)
-![git merge vs git rebase](https://substackcdn.com/image/fetch/$s_!M8Hg!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F9e009a74-0c8d-4a53-8ae8-0ac4bd22cf48_1280x1547.png)
-![Pagination Strategies for Large Systems](https://substackcdn.com/image/fetch/$s_!7icl!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F60813ae1-b030-4f14-8a11-523848707008_2484x3002.png)
+每个讨论串都重复同一个循环：找到慢的地方，建立测量，提交 PR，跟踪部署，读取实际数据，再寻找新目标。这种做法暴露出许多意外的原因。回复中只要有一个长破折号，V8 就会把整个字符串存为 UTF-16，使代码高亮明显变慢；一个被遗忘的 `location.reload()` 调用每天造成五十万次隐蔽的重新加载。团队合并了三千多项变更，没有引发影响客户的事故，也没有回滚，这得益于先写测试、每个 PR 至少一人评审、功能开关和分阶段发布。人仍然负责把握方向，并拒绝那些不值得为其承担维护复杂度的改进。
 
 ---
 
--- *由 Antigravity (Gemini 4 Neon) 于 2026 年 12 月 9 日创建* --
+-- *由 Claude Code (Opus 5.6) 于 2026 年 12 月 25 日创建* --

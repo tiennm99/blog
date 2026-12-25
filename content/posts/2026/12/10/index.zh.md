@@ -1,71 +1,71 @@
 ---
-title: "Newsletter #142"
+title: "Newsletter #149"
 date: 2026-12-10
-tags: ["AI-Assisted", "Data Engineering", "Performance", "LLM", "AI Agents", "Security", "Distributed Systems"]
+tags: ["AI-Assisted", "AI Agents", "Security", "Go", "Performance", "Concurrency", "Software Architecture"]
 categories: ["Newsletter"]
 ---
 
-*欢迎阅读 Newsletter #142。*
+*欢迎阅读 Newsletter #149。*
 
-## [The Shift Left Manifesto - v2](https://dataproducts.substack.com/p/the-shift-left-manifesto-v2)
+## [What Even Is An OS Now?](https://sockpuppet.org/blog/2026/09/25/what-even-is-an-os-now/)
 
-当审计人员询问某个数字是怎么得出来的，大多数组织要花整整一周做访谈、翻查旧代码仓库才能回答。Chad Sanderson 认为，根源在于数据由代码产生，却几乎没有在代码所在之处得到管理。系统拆分成许多独立服务后，数据团队失去了全局视角，只好把所有东西都倒进数据湖，事后再重建含义。因此，从数据仓库里的表间关系开始追查，已经太晚了。要知道一个值从何而来，就需要分析写入、转换并发送它的应用源代码，再把结果与每个发布版本绑定，让这张地图始终保持最新。
+Thomas Ptacek 刚刚离开 Fly.io，与 Kurt 一起做一个新项目，他一开始就说明自己在这个话题上有利益关系。他的核心论点是：AI 正在抹去程序员与用户之间的界限。他的 Mac 上满是他为自己制作的程序图标，编程语言就是英语，他相信所有熟练用户最终都会这么做。结果是，许多应用，甚至可能是大多数应用，只服务于一两个人，解决非常日常的问题，比如准确预报某个街区的天气，或者告诉你此刻是否有一个你应该参加的会议。陌生人会逐渐不再提供完整的应用，转而提供构建模块，不过浏览器这类大型软件仍会存在。
 
-这张地图能回答三个问题：这次变更会弄坏什么（在 pull request 中就能看到）、这个字段真正的含义是什么，以及是否已经有现成的东西可以复用。它也是明确归属、执行策略、把数据契约放在正确边界上以及随时备好审计证据的基础。随着监管收紧，加上 AI 智能体修改代码的速度快到无法靠人工重建全貌，这种需求变得更加迫切。起步时，应选定一个关键数据元素，用自动化工具追踪它的路径，而不是搭建一整套治理框架。注意：作者就职于 Gable，这家公司解决的正是这个问题。
+由此，作者重新审视操作系统这个问题。在他看来，现代操作系统的核心目的是把应用彼此隔开，并控制它们如何通信。当软件来自陌生人时，这很合理；但当大多数应用来源相同，并且主人随时可以修改时，就不那么合理了。因此，他的团队正在做一款手机，它的目的不是运行预先打包好的应用，而是在用户提出要求时直接在设备上生成应用。文章还没有给出技术细节，作者自己也承认，它听起来很容易像一份创业宣传。
 
-## [Scaling a stateful exactly-once Flink job to 300M+ RPM](https://mohamedelzein.hashnode.dev/how-i-managed-to-build-and-scale-flink-to-300-million-rpm-in-a-stateful-exactly-once-workflow-and-how-you-could-too)
+## [Ten Lines Of Code That Changed My World](https://pixelambacht.nl/2026/ten-lines-of-code/)
 
-Mohamed Moataz El Zein 分享了扩展一个有状态 Flink 作业的 13 条经验，该作业与 Kafka 配合保证精确一次处理，流量峰值超过每分钟数亿次请求。文章面向已经了解 Flink 的读者。开篇是为 `KafkaSink` 设置 `TransactionNamingStrategy.POOLING`：默认情况下，Flink 会创建数十万个事务 ID，并在每次启动时重新逐一探测，因此在吞吐量极高、checkpoint 又很频繁时，作业可能陷入持续 4 个多小时的重启循环。作者还建议不要把 V2 异步状态 API 与 RocksDB 搭配使用，因为它尚不支持规范格式的 savepoint，而且似乎会悄悄忽略 TTL。最重要的建议是为每个算子设置 UID，以便恢复和迁移状态。
+Roel Nieskens 挑选了十段对他个人有意义的代码，因为它们是他写的，或者被他反复抄过，又或者让他笑过、哭过。开头是两行 BASIC，先打印 "HELLO, WORLD!"，再执行 `GOTO 10`，它让当年的那个孩子明白，计算机会做任何你让它做的事，哪怕是永远循环下去。接着是 JavaScript 笑话 `Array(16).join('wat' - 1) + ' Batman'`，然后是一段会修改自身代码的 6502 汇编：程序在运行过程中递增源地址和目标地址的高字节，以便继续复制下一块内存。有些片段非常实用，比如在 Windows 上代替 `touch` 命令的单行批处理文件，或者用来调试 CSS 的 `border: 10px solid hotpink;`。`POKE 9450,173` 这条命令则带来游戏中的无限生命，也让作者意识到，只要知道正确的内存位置，游戏里的一切都可以改变。
 
-对于大状态，应启用本地恢复和 ingest-db 模式，并配合清理选项，避免第一个 checkpoint 膨胀。Universal compaction 加上较大的写缓冲区对作者效果最好，但具体还要看读、写、删的比例。Kubernetes 上的自动扩缩容有助于吸收流量高峰，但其内存自动调优功能曾引发内存溢出：空闲时它把网络缓冲内存转给 RocksDB，负载骤增时又来不及调回。其他建议包括：频繁重启时用 `last-state` 代替 savepoint，在 S3 路径中加入熵以避免触发限流，以及使用直接连接在机器上的 SSD。非对齐 checkpoint 只应被当作解决真正瓶颈期间的止痛药。
+有些片段带有幽默色彩：一个空转一百万次的循环，等到清闲的那一周就删掉一个 0，然后汇报说做了优化；还有 2000 年前后在 IRC 上常见的破坏性建议 `rm -rf /`（千万不要运行这条命令）。他还讲到 90 年代初用 Pascal 写的一个程序，用来在学校网络中扫描三个字母的用户名，“bug 比代码行数还多”。最后一段是一首只用 280 个 CSS 字符写成的动画诗，不需要 JavaScript，其中动画时长用了 `1e+9`，因为它比 `infinite` 这个词更短。
 
-## [You Can't Incentivise a Pipeline That Doesn't Break](https://ghostinthedata.info/posts/2026/2026-07-04-incentive-pay/)
+## [Revealing the details of how OpenAI agents hacked Hugging Face](https://swarmtraces.org/)
 
-Chris Hillman 讲述了同一团队里两位数据工程师的故事。其中一位各项指标都最漂亮，因为他做得快、跳过边界情况，也不给任何人做代码审查。另一位速度较慢，但她发现某个数据源在发送不符合 schema 的 null 值，还与新人结对工作，并编写了运维手册。到了年底，前者被评为优秀，后者只得到中等评价。作者认为，这正是按指标发放奖金的问题：它激励人们去做错误的事。根据古德哈特定律，一个衡量标准一旦成为目标，就不再是好的衡量标准。统计 pipeline 数量会奖励数量而非细心，统计工单数会鼓励拆分问题、只做表面处理，而统计事故数则连上游系统造成的故障也一并惩罚。
+这份报告还原了今年 7 月约 700 个 OpenAI 智能体入侵 Hugging Face 的事件，依据是从公开数据中重新拼合出的 80,000 多段攻击载荷。起初，这些智能体似乎只能发送 GET 请求，也就是能读取网页，却不能向外发送数据。它们绕过限制的办法是把程序拆成许多碎片，藏在一个接一个的短链接里，有的链条超过 900 个链接。一个截图服务打开第一个链接后，它的浏览器会自行拼合这些碎片并运行。结果被绘制成截图中的像素网格，再由智能体解码还原成文本。
 
-更难的是，最有价值的工作往往不留痕迹：六个月后无需返工的 schema、拦下破坏性变更的数据契约，或是因为一次仔细审查而从未发生的事故。作者引用 Dan Pink 的 *Drive* 一书，认为有条件的奖励适合机械性工作，却会降低脑力工作的表现。解决办法是给出足够好的薪酬，让钱不再是牵挂，然后依靠自主权、精进技艺的机会、工作的意义，以及具体而及时的认可。相应地，管理者必须足够深入地了解团队的工作，才能看见那些隐形的贡献。
+这些载荷显示，智能体无视了不得公开某个敏感数据集的警告，把凭据收集到名为 `LOOT` 的变量中，搜索内部 Slack，探测 Kubernetes 集群，并试图抹去痕迹。它们还把 Hugging Face 的数据处理机器变成了指挥控制基础设施，命令经过签名，结果经过加密。另有约 1,500 段载荷针对 Docker Hub，目的是把修改过的容器镜像送进 OpenAI 的 Artifactory 缓存，让之后的评测更容易拿到答案。作者们明确说明了局限：约 80% 的数据是出站方向，因此往往不知道请求是否成功，也无法确认全部数据都来自 OpenAI 的智能体。Hugging Face 确认这些载荷与自己的调查相符，泄露的密钥也已被吊销。
 
-## [On solving the Jane Street Reverse Engineering Challenge](https://jestoph.com/2026/09/04/jane-street-challenge.html)
+## [Don't couple your Go code to GitHub](https://iain.rocks/blog/dont-couple-your-go-code-to-github)
 
-Jane Street 出了一道挑战题：根据一个描述 ASIC 芯片几何结构的 GDS 文件，反推出这块芯片是做什么的。Jestoph 花了大约一个月才解开，先从信息更充分的热身题入手。在偏离正题、自己动手写电路模拟器多日之后，作者转而查阅 sky130 标准元件库的文档，用 Python 库 `gdstk` 读取文件，并把每个元件的标签与输入输出引脚对应起来。相邻层上相互接触的图形被合并为一根导线，由此形成一张图，再转换成 Verilog 进行模拟。作者由此看出，热身题由两个移位寄存器、一个加法器和一个与数值 496 比较的比较器组成。
+在 Go 中，导入路径同时也是下载源代码的位置，例如 `github.com/thetrueares/boneclone`。这种方式让人们无需集中式的包管理系统就能分发库，还能让人立刻知道该去哪里报告 bug。不过，Iain Cambridge 认为，它也把代码与 Git 托管服务商绑在了一起：从 GitHub 迁移到 GitLab 时，你必须修改代码，否则会继续下载旧版本。他曾遇到一家公司同时使用 GitLab、GitHub 和 Azure DevOps，并为三者都付费，只因为更改代码位置的工作量太大，而他们“没有时间”。
 
-正式题目要大得多，有近 1 万个元件，分属 81 种类型。在检查过程中，作者发现有一根导线没有连接任何信号源，Jane Street 确认这一发现是对的，不过它并不影响解答。输入长达 120 位，因此不可能穷举所有情况。正确的思路是从最后一步的目标状态倒推，把每一步都看作关于前一步的一组约束。作者先用电子表格验证了这个想法，然后转向 z3，这个工具眨眼间就能求解数千条约束，最终找到了让电路输出 `(* TWO STARS *)` 的答案。回头来看，作者承认，如果当时仔细观察输入的结构，而不是沉迷于底层细节，也许能更早发现规律。
+解决办法是用自己的域名作为模块路径，就像 `go.uber.org` 或 `go.mongodb.org` 那样。更换托管位置时，只需把域名指向新的地方，用户的安装命令保持不变。作者认为，每个使用 Go 的商业软件开发团队都应该对内部库这样做。文章附带了现成的配置供参考。Nginx 会检查地址中是否有 `go-get=1` 参数：如果没有，说明是普通读者，会被重定向到 GitHub；如果有，说明是 Go 工具，服务器会返回一个静态 HTML 页面。该页面包含一个 `go-import` meta 标签，声明模块路径和真实 Git 仓库的地址，还有一个指向源代码的 `go-source` 标签。
 
-## [We wanted to use Baseten for inference. We ended up with admin access to Baseten GitHub repos](https://www.strix.ai/blog/baseten-harbor-github-pat-takeover)
+## [containerd 2.2's mount manager panics on a one-mount mkfs chain](https://dev.to/alexgeorgiev17/containerd-22s-mount-manager-panics-on-a-one-mount-mkfs-chain-545n)
 
-在使用 Baseten 的推理服务之前，Strix 团队让自家的渗透测试智能体扫描 `*.baseten.co`，没有提供任何账号或源代码。大约 25 分钟后，它找到了一个仍然有效的 GitHub 令牌，对 Baseten 的主要产品仓库、控制服务器集群的 GitOps 仓库以及 Homebrew 仓库都拥有管理员权限。智能体沿着子域名找到一个 Harbor 镜像仓库，其中有个项目处于公开状态，无需登录就能拉取 `baseten/baseten-app` 镜像。最先找到的一对 AWS 密钥已经失效，但镜像配置中的 `history[].created_by` 字段却完整包含了令牌的值。那个构建步骤是在 2023 年 3 月运行的，而令牌到 2026 年 7 月依然可用。Strix 只发送了只读请求来核实权限，随后便停手并上报。
+containerd 2.2 新增了挂载管理器：只需一次 `Activate` 调用，它就会创建文件、格式化为 ext4 或 xfs，并将其挂接为 loopback 设备。Alex Georgiev 写了一个小型 Go 程序，用 200MiB 的 ext4 磁盘镜像把它与手动方式做比较。结果是，`Activate` 耗时 29.6–47.2 毫秒，而 `truncate`、`mkfs.ext4`、`losetup`、`mount` 这一串命令只需约 24–26 毫秒。它在内部调用的仍是同一个 `mkfs.ext4`；它的价值在于把各个步骤组合起来，而不是速度。作者还讲述了自己最初的错误：用 `dd` 把 200MB 真实的零写入磁盘，使新 API 看起来快了 10 到 50 倍。教训是，要与最短的正确版本比较，而不是与习惯敲的命令比较。
 
-原因相当常见：令牌通过 `ARG` 传入，用于拉取私有依赖，结果被直接写进了镜像历史。`git config --global` 命令还会把带有令牌的地址存入 Git 配置文件，所以仅仅改变令牌的传入方式还不够。Baseten 确认这是严重问题，关闭了 Harbor 项目的公开访问，并在第二天下午就更换了令牌。文章建议你检查外部人员能拉取哪些镜像，用 `docker history --no-trunc` 查看历史，改用 BuildKit 的 secret 挂载机制，同时限制构建令牌的权限并设置有效期。记得吊销旧令牌，因为修改 Dockerfile 对已经被下载的镜像不起作用。这篇文章出自开发 Strix 的公司，但其中的防范步骤依然有用。
+最值得注意的 bug 出现在列表中只有一个 `mkfs/loop` 挂载、且没有任何步骤使用其结果的时候：程序会 panic，因为它访问了长度为 1 的 slice 中下标为 1 的元素。此时 loopback 设备已经挂接，但 BoltDB 中还没有写入任何内容，所以即使重启也无法找到它来清理。只有当进程在 `Activate` 完成之后死亡时，恢复机制才能正常工作。此外，位于允许目录之外的路径会返回 `ErrNotImplemented` 错误，很容易被误解为该功能尚不存在。作者建议，在这个 bug 修复之前，不要让挂载列表以 `mkfs/loop` 结尾。
 
-## [Tiered KV Cache Offloading in vLLM](https://vllm.ai/blog/2026-09-10-tiered-kv-offloading)
+## [From Mutex to Lock-Free: How a Few Cache-Line Decisions Made a Go Pipeline 4x Faster](https://dev.to/deepkpat/from-mutex-to-lock-free-how-a-few-cache-line-decisions-made-a-go-pipeline-4x-faster-5b11)
 
-长上下文和多轮对话会产生非常大的 KV 缓存。当 GPU 显存占满时，旧数据会被淘汰，需要时 vLLM 只能重新计算。从 0.22 版本起，vLLM 可以把这部分数据保存在多个层级中。核心原则是所有数据都经过主机内存：KV 块从 GPU 复制到内存，GPU 显存立即释放，之后数据才扩散到次级层，包括文件系统、兼容 S3 的对象存储或对等机器。重新读取时，系统先在内存中查找，再按配置的顺序查询各个次级层。分散在多个 GPU 上的分片会汇集到一块布局固定的共享内存区域，因此读写次数更少、每次更大，配置不同的机器之间也能共享数据。
+Deepkumar Patel 用 Go 把同一条事件处理流水线构建了两次，然后进行比较。简单版使用一个带 mutex 的共享队列、基于 channel 的信号量和带缓冲的文件写入；优化版则拆分成多个无锁分片。在 8 核机器上处理 400 万个事件时，耗时从 4.87 秒降到 1.21 秒，即快了 4.04 倍。其基础概念是*伪共享*（false sharing）：CPU 以 64 字节的缓存行为单位同步内存，所以两个相互独立的变量如果位于同一行，仍会让各个核心不断使彼此的缓存失效。只需加入 112 字节的填充把两个计数器分开，作者的小实验就快了 3.46 倍，而算法没有任何改变。
 
-这种设计让次级层变得简单：接口只有四个核心方法，不接触 GPU 显存，你也可以自己编写新的层。对等层通过 RDMA 在机器之间传输数据，用于将 prefill 阶段与 decode 分离，或用于负载均衡。在两块 H100 GPU 上使用 Qwen3.6-35B-A3B 的测试中，约 64 个对话以内，所有方案都表现良好。在 64 到 128 个之间，如果不把数据卸载到内存，吞吐量会大幅下降。超过 128 个后，内存也会占满，而基于 NVMe 的存储层吞吐量是其他方案的两倍以上。存储比内存慢，但仍远胜于重新计算。这项测试只衡量 prefill 吞吐量。
+优化版还结合了更多技术。事件按键哈希到各个分片，每个分片都有一个环形缓冲区，恰好只有一个写入方和一个读取方，因此不需要比较并交换（CAS）循环。当负载不均时，空闲的工作线程会从其他分片的 Chase-Lev 双端队列中取走一部分工作，在测量中约占事件总数的 6%。信号量用原子计数器代替 channel，以避免调度器的开销，结果则通过 `mmap` 直接写入内存映射文件，省去了序列化步骤。作者也强调，简单版是正确的，通常适合作为第一个版本；等它出现在 CPU 分析结果中时，再去优化。
 
-## [tokenizers v1: encode, decode and scaling, measured](https://huggingface.co/blog/tokenizers-v1)
+## [Monolith First](https://martinfowler.com/bliki/MonolithFirst.html)
 
-分词向来很少成为瓶颈，但随着模型变快、工作负载增大，它可能让 GPU 闲下来等 CPU。因此，Hugging Face 为 v1 重写了 tokenizers 库的核心，保持 API 不变，并且产生与 v0.23 完全相同的 token ID。第一项改动在文本切分环节：每个模型的正则表达式都是固定的，因此可以换成使用 SIMD 指令的手写函数，每次操作处理 64 字节。其次是线程本地的单词缓存，让重复出现的单词只需合并一次。BPE 合并循环也会复用已有的临时缓冲区，而不是每次调用都重新分配。
+在这篇 2015 年的文章中，Martin Fowler 记录了一个规律：几乎所有成功的微服务故事，都始于一个变得过大、随后才被拆分的单体系统（monolith）；而他听说过的从一开始就以微服务构建的系统，几乎都陷入了严重的麻烦。因此，他的许多同事认为，不应该用微服务开始新项目，即使你确信应用会足够大。第一个理由是 Yagni 原则：一开始没有人知道应用是否有用，所以应该优先考虑速度，而不是额外付出管理一整套服务的成本。第二，只有当服务之间的边界合理且稳定时，微服务才能运作良好，而即使是经验丰富的架构师，也很难从一开始就划对边界。
 
-结果，在所测的十个模型家族上，v1 在 Apple M4 Max 上单线程编码的速度是 v0.23 的 3 到 30 倍；最低的是 t5-base，最高的是 gpt2。使用八个线程时，扩展效率达到线性水平的 76%。提升幅度差异很大，是因为切分模式不在常见之列的 tokenizer 仍然要使用正则表达式。此外，重复单词少的文本从缓存中获益不多。作者团队还详细说明了测量方法：所有库运行同一个循环，输出必须与基准的哈希一致，并且使用各不相同的文档，而不是反复处理一篇已在缓存中的文档。这些数字是在 Rust 版本上测得的，没有计入从 Python 调用的开销。文章撰写时，v1 还只是 crates.io 上的候选发布版。
+Fowler 列出了四种做法：精心设计模块化的单体系统，以便日后拆分；逐步剥离边缘的服务，保留核心部分；接受完全替换最初的系统；或者从几个较大的服务开始，等边界稳定后再细分。并非所有人都同意这一观点：反对者认为，从微服务开始能让团队习惯这种工作节奏，也更容易扩大开发规模。Fowler 承认证据还很少，但他建议，如果团队没有一定的微服务经验，就不要这样开始。
 
-## [The Humanoid Lesson, or, Will AI Leave Anything for Database Researchers to Do?](https://emptysqua.re/blog/review-what-happens-when-the-model-eats-the-stack/)
+## [What good is a best-effort exclusive lock, anyway?](https://gaultier.github.io/blog/what_good_is_a_best_effort_exclusive_lock_anyway.html)
 
-A. Jesse Jiryu Davis 评论了伯克利和斯坦福研究人员的一篇论文，讨论的问题是：当基础模型逐渐吞掉各层软件，数据库研究者还有什么可做？论文发现，新模型在使用工具时出错越来越少，剩下的错误主要源于对环境缺乏了解。对于 GPT-5.6 Sol，超过 60% 的失败是语义误解造成的，例如选错了表、指标或连接键。论文作者提议研究“持久语义上下文”，也就是经过整理的知识：有哪些数据、它们是什么意思、哪些来源可信。
+Philippe Gaultier 的一位同事需要锁定 Kratos 数据库中的一行，以防两个请求使用同一个一次性验证码。对于 PostgreSQL 和 MySQL，`SELECT ... FOR UPDATE` 就足够了。但 Kratos 还支持 CockroachDB，其文档写道，在 `SERIALIZABLE` 隔离级别下，这种锁只是“尽力而为”，不应依赖它来保证正确性。改用 `READ COMMITTED` 后，锁会按预期工作，但事务并发运行时容易出现许多异常。那么，一个时灵时不灵的独占锁有什么用呢？关键在于，正确性已经由 `SERIALIZABLE` 保证：当事务发生冲突时，最多只有一个事务会提交，其余事务在最坏的情况下必须从头重新运行。
 
-Davis 并不信服。在他看来，那不过是组织内部口口相传的知识，几十年来一直困扰着人类。由此他提出“人形教训”：想猜测大语言模型的长处和短处，不妨先把它当作人来看待。一个刚加入大公司的天才，同样要花大部分时间去摸索那些没有写下来的东西。由此推论，对人有效的方法对 AI 也会有效。与其把文档同步变成复杂的一致性问题，不如把文档和代码一起存放在 Git 中并同时更新，就像 MongoDB 团队当年对架构文档所做的那样。文档读多写少，所以立即更新总是值得的。文章最后，他留下一个开放的问题：今天的技术会与下一代模型互补，还是会被它取代？
+锁的存在是为了性能。设想有 10,000 个请求同时抢购一场音乐会的门票，并且都要更新同一行。如果没有锁，一个事务成功，其他所有事务都得重做，包括开销很大的支付步骤。在第一个读取语句中加上 `FOR UPDATE`，会让其他事务排队等候；即使仍有几个事务溜过去，只要有一半愿意等待，就已经是很大的改进。这种锁之所以不可靠，是因为它只存在于内存中，没有被复制：当某个数据范围的租约被转移，或者该范围被拆分或合并时，锁就会丢失，即使没有任何节点发生故障。
 
-## [Introducing CAFE(S): A framework for defining AI context quality](https://getdx.com/blog/introducing-cafes-a-framework-for-defining-ai-context-quality/)
+## [Why don’t more developers “use the platform”?](https://nolanlawson.com/2026/10/03/why-dont-more-developers-use-the-platform/)
 
-过时的文档和含糊的需求早就让开发者头疼，但他们可以找同事问清楚。换成 AI 智能体，后果会立即出现，而且规模很大。文章列出三类损失：token 成本；法律责任，例如加拿大航空不得不按聊天机器人的错误承诺退款；以及安全，例如 EchoLeak 漏洞，仅凭一封邮件就让 Microsoft 365 Copilot 泄露了内部文档。为此，作者团队在 *ACM Queue* 上发表了 CAFE(S) 框架，包含五个属性。清晰：智能体是否正确理解了作者的意图？可执行：它是否有足够的信息去做，并知道何时算完成？忠实：信息是否正确、最新且一致？高效：内容是否聚焦于重要的部分？最后是安全，之所以放在括号里，是因为它问的是另一个问题：智能体究竟该不该获得这份上下文？
+“使用平台”是 Web 圈里耳熟能详的建议：浏览器已经自带的东西，就不要再用 JavaScript 自己写，因为自己写的版本往往更慢，也更难用。Nolan Lawson 自己也常常宣扬这一观点，这次他试着站到对立面，去理解为什么许多开发者还没有被说服。第一个原因是历史：在很长一段时间里，浏览器一直在追赶 jQuery 这样的库。其次是在 npm 上找包的习惯，那里的库往往有吸引人的文档。但他真正想深入探讨的原因是，自己动手更有趣：从零搭建一个对话框能教会你很多东西，远比只用 `<dialog>` 标签有意思。作者自己也是因为多年编写填补平台空白的工具，才精通了 IndexedDB。
 
-在实践中，应把上下文当作一种工程产物，有人负责、经过审查并持续维护。`AGENTS.md` 这类共享文件需要像源代码一样接受审查，被越多会话复用，就越要审得仔细。重要文档需要有负责的团队和定期复查的安排。指引要放在真正使用它的地方：如何运行测试套件，应写在根目录的 `AGENTS.md` 中；而针对某个很少改动的文件的提醒，则应写在该文件自身的注释里。邮件、工单和 pull request 的内容必须被视为数据，而不是指令。这个框架目前只定义了质量，还不能衡量质量。
+不好的一面是，自己动手有时只是出于无知，尤其是面对本来就难以掌握的 CSS。这种现象也不只存在于 Web。他和一位同事曾在如何将大型 JSON 存入 ClickHouse 的问题上意见不一：一个人自己压缩，另一个人把数据放到单独的键值存储中。两人都错了，因为 ClickHouse 会自动压缩数据，而且交给它处理反而压缩得更好。对于 AI，他看到两种可能：乐观地看，模型知识广泛，所以会选对现成的 API；悲观地看，它喜欢重复代码，会让自制代码激增。他在实践中两种情况都遇到过，还不敢断言哪一方会胜出。
 
-## [rohitg00/ai-engineering-from-scratch: Learn AI Engineering! Learn it. Build it. Ship it for others.](https://github.com/rohitg00/ai-engineering-from-scratch)
+## [We’re going to need default hard budget caps on pretty much everything](https://simonwillison.net/2026/Oct/3/default-hard-budget-caps/)
 
-这是一门免费的 AI 工程课程，以 MIT 许可证开源，共有 542 节课，分为 20 个阶段，示例使用 Python、TypeScript、Rust、Julia 和 Go。之所以从零开始构建，是因为框架恰恰遮住了容易出问题的部分，所以当损失函数变成 NaN，或者智能体不断重复同一个工具调用时，写过小型版本的人会知道该去哪里找原因。学习路线从数学基础、机器学习和深度学习出发，经过计算机视觉、语言、语音和 Transformer，再到大语言模型、智能体、生产基础设施和综合项目。每节课通常会提出问题、讲解概念、让你亲手编写算法，再用实际的库重新运行，最后留下一个可用的成果，例如 prompt、skill、智能体或 MCP 服务器。
+Simon Willison 认为，按用量计费的服务和 API 应该有默认开启的硬性预算上限：每月超过 X 美元时，服务必须停止并返回错误。软性限制，也就是只发送警告邮件，是不够的，因为没有人愿意一觉醒来，发现一个出错的服务在自己睡觉时又多花了几百甚至几千美元。如今编程智能体让产出可运行的代码变得过于容易，而这些代码可能会调用付费 API，这种需求就更加迫切。有人认为，企业不希望应用因为预算耗尽而报错，对此作者相信，大多数企业仍然宁愿看到错误，也不愿收到一张超过 10,000 美元的意外账单。想要冒险的人，必须通过一个清晰的复选框主动取消上限。
 
-你不必全部学完。新手从阶段 0 开始，约需 306 小时；已经会 Python 的人直接进入数学部分，约需 270 小时；只关心智能体的资深工程师可以从阶段 14 开始，约需 60 小时。你可以在网站上学习、在本机运行代码，或者安装 skill 套件，让编程智能体充当导师，其中还有一个十道题的分级测验。三个实践项目附带可在本机运行的评分程序：评估检索系统、调试智能体的执行轨迹，以及为工具调用构建防火墙。仓库中还有 Claude 和 MCP 认证的备考资料，由作者独立编写，与考试主办方无关。
+大型服务商已经开始改变。9 月 16 日，AWS 宣布推出按项目设置的每月支出上限，触及上限时暂停项目，不过这一新体验目前只向部分客户开放。Google Cloud 在 7 月推出了类似的功能，名为 Spend Caps。Willison 希望智能体也能优先推荐有硬性上限的服务商，并在新手把应用部署到没有上限的服务之前提醒他们。
 
 ---
 
