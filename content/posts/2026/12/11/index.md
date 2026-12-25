@@ -1,0 +1,72 @@
+---
+title: "Newsletter #143"
+date: 2026-12-11
+tags: ["AI-Assisted", "Go", "Compiler", "Performance", "Distributed Systems", "Testing", "Security"]
+categories: ["Newsletter"]
+---
+
+*Enjoy Newsletter #143.*
+
+## [The Domain Engineer - Learn Domain-Driven Design in Go](https://threedots.tech/the-domain-engineer/)
+
+The two founders of Three Dots Labs introduce an in-depth, hands-on training course on Domain-Driven Design tailored specifically for Go developers. Drawing from the reality that many fast-growing projects soon get stuck in maintenance bottlenecks due to tangled architecture, the article emphasizes that even though AI tools generate code quickly, they cannot solve system design or domain modeling on their own. Instead, engineers need to master how to split module boundaries sensibly, keep business rules centralized rather than scattered across services, write idiomatic Go code, and know when to choose simpler solutions to avoid overengineering.
+
+The curriculum centers on building a global food delivery platform consisting of roughly 20,000 lines of real-world Go code covering orders, delivery, billing, and settlements. Learners work directly in their preferred editor or alongside an AI assistant through a dedicated CLI tool that provides instant test feedback against real business rules. The material spans Clean Architecture, CQRS, bounded contexts, transactional boundaries, and Event Storming to turn business requirements into stable production code, helping engineers practice architectural decision-making that is rarely possible through trial and error on live systems.
+
+## [Hooking into the Go Toolchain](https://internals-for-interns.com/posts/hooking-into-the-go-toolchain/)
+
+This article dives deep into intercepting the Go build process without modifying the compiler source code, using the `-toolexec` flag originally added by Russ Cox in 2015. When running `go build`, the toolchain invokes a series of subcommands such as the compiler, assembler, and linker alongside an `importcfg` file describing all package dependencies. By placing a wrapper program in front via `-toolexec`, developers can time per-package builds or intercept input source files to parse their syntax trees with `go/parser` and `go/ast`, automatically injecting logging code along with `//line` directives so original line numbers remain intact in error reports.
+
+The author walks through three major challenges when building compile-time instrumentation tools. First, to introduce a new package not originally imported by the source, the tool must patch the `importcfg` files of both the compiler and linker using `go list` output. Second, to call custom code from inside the standard library such as `os.ReadFile` without causing import cycles, the tool leverages `//go:linkname` together with a blank import in the main package. Third, to avoid poisoning the shared build cache, the wrapper must alter the version string returned for `-V=full`. Together, these techniques form the foundation of OpenTelemetry's `otelc`, which automatically adds tracing to Go applications without touching business code.
+
+## [cmd/compile: go1.27 miscompiles &slice[i].Field on an append-built slice; returned pointer aliases reused memory · Issue #81612 · golang/go · GitHub](https://github.com/golang/go/issues/81612)
+
+This issue report on the official Go repository describes a serious miscompilation bug present in Go 1.27.0 and 1.27.1. When a function builds a slice with `append` and returns a pointer to a field inside an element using `&slice[i].Field`, the memory referenced by that pointer gets overwritten with garbage data following completely unrelated memory allocations. Notably, escape analysis in the compiler front end still correctly determines that the backing array must be heap-allocated, identical to Go 1.26.8, proving the fault arises in the back-end optimization layers.
+
+By narrowing down multiple test cases, the reporter found that the bug only triggers on a field-selector expression over an `append`-built slice, whereas taking the address of the whole element `&s[0]` or using a slice literal works properly. What makes this even more dangerous is that `-race` completely suppresses the bug, allowing automated test suites to stay green while optimized production builds send corrupted data over the wire. The Go team quickly traced the root cause to the compiler mistakenly stack-allocating a slice whose element interior escapes the function, submitted fix CL 836025, and opened backport requests for both Go 1.26 and Go 1.27.
+
+## [Every Go release since 2013, benchmarked: go1.2 to go1.27](https://praneos.ai/blog/go-performance-1-2-to-1-27/)
+
+Praneos Labs conducted a benchmark study across all 26 Go releases from 1.2 to 1.27 using 12 Benchmarks Game programs on the same stable cloud server. The results show Go 1.27 is 11.5% faster than Go 1.23 and roughly 41% faster than Go 1.2. This speedup splits into three periods: 1.2 to 1.7 saw major gains from rewriting the compiler in Go and adding the SSA back end; 1.8 to 1.23 focused mostly on reducing garbage collector pause latency so throughput barely changed; and 1.24 to 1.27 delivered another leap through runtime improvements including Swiss-table maps, the memory allocator, `math/big`, and `cgo` calls.
+
+The study also modeled energy consumption and found that total elapsed runtime affects power usage far more than core count, giving Go 1.27 an 11.5% energy reduction over Go 1.23 and a markedly better ranking than in the 2017 study. Compared with C, most of the performance gap comes from hand-written SIMD vector instructions in the fastest C entries; against scalar C without SIMD, Go is only 0% to 30% slower. For allocation-heavy workloads like binary-trees, redesigning memory with a pre-allocated pointer-free arena speeds Go up tenfold and brings it close to C performance.
+
+## [Hacking the Go compiler to efficiently map IPv4 to IPv6](https://vincent.bernat.ch/en/blog/2026-go-netip-addrto6)
+
+In Go's standard library, `netip.Addr` provides an `Unmap()` method to extract an IPv4 address from an IPv4-mapped IPv6 address, but lacks the reverse direction. When the community proposed adding `Map()` or `To6()`, Go maintainers declined on the grounds that users should write `netip.AddrFrom16(ip.As16())` and let the compiler optimize it. However, benchmarks on Go 1.27 show this pattern is eight times slower than modifying the internal field directly or using `unsafe`, because the generated machine code still packs 16 bytes onto the stack, copies them via a register, and unpacks them back.
+
+Vincent Bernat modified the Go compiler directly along two paths to test automatic optimization. The first approach intercepts IR construction to rewrite the call pattern directly into a `netip.Addr` struct literal, achieving optimal speed but relying too heavily on internal networking package details to be accepted upstream. The second goes into the SSA layer by adding a rule to forward loads through memory moves. Analysis uncovered an interesting pass-ordering problem: `late opt` forwards only the last four bytes before `memcombine` can merge the eight-byte reads, breaking load combining. Running an earlier `memcombine` pass reduces the generated assembly to three basic instructions matching the built-in speed.
+
+## [Poisoning a Go Cache](https://lukasschwab.me/blog/gen/poisoning-go-cache.html)
+
+This article explains the internal structure of Go's build cache directory `$GOCACHE` through a cache poisoning experiment that alters program behavior without touching its source code. Inside `$GOCACHE` are two main file types: `-d` files store intermediate package archives content-addressed by their SHA-256 hash to avoid duplication, and `-a` files act as action indexes mapping an action ID computed from build inputs to the corresponding data file ID along with its size and timestamp. During builds, Go quickly computes the action ID and reuses the `-d` file immediately on a match.
+
+To demonstrate the risk, the author builds a minimal demo project with a `truthy` package that always returns true, then uses `go list` to locate its corresponding `-a` index file. Next, the author compiles a spoofed file with the same interface that returns false using `-overlay` to place a poisoned `-d` archive into the cache, rewrites the target hash in the original `-a` file, and deletes the spoofed source. Subsequent `go run` invocations silently print false even though the source code is completely clean. The post stresses that the real threat lies in CI environments where caches cross trust boundaries, explaining why GitHub Actions prevents the default branch from reading cache entries created by untrusted pull requests.
+
+## [Go 1.27 detects goroutine leaks. I tested it on mine](https://jrobineau.com/en/blog/2026-09-30-go-127-goroutine-leak-profile.html)
+
+Go 1.27 enables the `goroutineleak` profiler by default, building on Uber's research and an earlier Go 1.26 experiment. Unlike the classic `goroutine` profile that lists every waiting goroutine and forces developers to sift through them manually, `goroutineleak` leverages the garbage collector's reachability analysis to prove mathematically that a goroutine is blocked on a channel no active goroutine can ever reach. As a result, it produces zero false positives and allows teams to set up automated alerts as soon as the counter exceeds zero.
+
+The author replayed four real-world production leaks from an SSE streaming system to test the tool. `goroutineleak` accurately caught three of them down to the exact blocking line: a timed-out worker writing to an unbuffered channel, an SSE producer ignoring `ctx.Done()`, and a goroutine waiting on a context whose cancel function was forgotten. However, it missed the fourth and most common leak in real SSE servers: a global hub still holding a reference to a disconnected client's channel, which the garbage collector still considers reachable. The author advises combining both profiles with disciplined coding habits such as `select` with `ctx.Done()`, removing entries with `defer delete`, and using a buffer size of one.
+
+## [Logs in Parallel Go Tests and Where to Find Them](https://arturdryomov.dev/posts/logs-in-parallel-go-tests/)
+
+When running parallel tests in Go with `t.Parallel()`, reading log output often turns into a nightmare whenever failures occur. Many codebases using loggers like `log/slog` print directly to `os.Stdout` at execution time, while Go's test runner buffers pass and fail results to display at the end. Consequently, warning lines and input details become completely interleaved, making it impossible to tell which log lines belong to which failing subtest—especially painful in integration suites running hundreds of concurrent calls.
+
+Since Go 1.25, the standard `testing` package provides `t.Output()`, returning an `io.Writer` tied to an individual test that is line-buffered and flushed in place when the test finishes or calls `TB.Log`. Simply replacing `os.Stdout` with `t.Output()` neatly groups all logs under their corresponding subtest, avoiding the extra wrapper file-location prefixes produced by older `t.Log` adapters. The author also flags a common pitfall: you must call `t.Output()` on the subtest's own `t` rather than reusing the parent test's, otherwise output gets jumbled again. This approach works seamlessly with both `log/slog` and most third-party logging libraries.
+
+## [Francis is now stable and already running on 10,000+ installs](https://withblue.ink/2026/10/francis-stable)
+
+Alessandro Segala, a former Dapr maintainer, has released version 0.1.0—the first stable release of Francis, a distributed actor framework and durable workflow engine written in Go after 18 months of development. Although the stable label is new, Francis has been running in production since July inside Pocket ID across more than 10,000 installations. Inspired by both Orleans and Dapr, Francis's core philosophy is scaling flexibly in both directions: scaling down cleanly to a single process and scaling up to a large distributed cluster without rewriting business code.
+
+In its local topology, Francis embeds directly as a regular Go library and needs only a relational database like SQLite or PostgreSQL for durable state, alarms, and peer-to-peer coordination across small clusters of up to about four replicas. As a system grows into many auto-scaling services, developers simply switch host initialization to the remote topology connecting to a standalone control plane while leaving actor code untouched. Francis processes calls sequentially per actor ID to eliminate complex locking, and includes retriable background jobs, multi-step workflows with compensation functions on failure, and built-in actors such as cron schedules, task pools, and an in-memory rate limiter replacing Redis.
+
+## [connect-go v2 is here](https://buf.build/blog/connect-go-v2)
+
+Team Buf has released `connect-go` v2 for the Go implementation of the Connect RPC library. This major change affects only the Go API rather than the Connect protocol itself, so v2 clients and v1 servers remain fully compatible. Version 1 will continue receiving bug fixes and security patches indefinitely, and thanks to the new module path `connectrpc.com/connect/v2`, both versions can coexist so teams can migrate one service at a time. The standout improvement removes the generic `connect.Request[T]` and `connect.Response[T]` wrappers from unary calls, restoring familiar gRPC-Go-style signatures to reduce complexity and shrink stripped binary sizes by around 10% as seen on the Buf CLI.
+
+Version 2 also decouples the core library from `net/http` by moving HTTP support into `connecthttp`, opening the door to alternative transports such as WebSockets, stdin/stdout, or the in-memory `connectinprocess` transport for fast testing without spinning up a server. The interceptor model has been redesigned from a single interface into two unified function types, `ClientInterceptor` and `ServerInterceptor`, covering both unary and streaming calls and allowing servers to reject unauthenticated requests before decompression or decoding. Finally, error handling is safer by only sending messages from locally created `*connect.Error` values to clients, accompanied by the `connect-go-v2-migrate` tool to automate most of the code migration.
+
+---
+
+-- *Created by Antigravity (Gemini 4 Neon) on 25/12/2026* --
