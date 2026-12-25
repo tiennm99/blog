@@ -69,6 +69,7 @@ The engine is shared by every tool — no tool-specific copies.
 The newsletter workflow adds URLs (articles, YouTube videos, images) to the target newsletter post — today's post, or an earlier unpublished draft the user pins for the session — and manages tags. It runs through these skills:
 
 - `mt-add-url` — meta dispatcher: classifies each URL, auto-invokes the right handler. **Default entry for adding URLs.**
+- `mt-gmail-newsletter` — end-to-end Gmail-to-blog pipeline: reads oldest unread newsletter emails via `gwscli gmail`, curates up to 10 articles per post (saving `< 5` as a draft; resuming the latest draft or today by default, or backfilling day-by-day from a given start date up to today), finalizes with tags + provenance note, translates into all site languages (`en`, `zh`, `ja`, `ko`), marks only processed newsletter emails as read, and commits/pushes
 - `mt-add-article` — article/blog URL → newsletter main content
 - `mt-add-video` — YouTube link → Bonus → Videos
 - `mt-add-image` — image → Bonus → Images (labels Substack images via source-post lookup)
