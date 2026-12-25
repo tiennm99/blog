@@ -1,71 +1,71 @@
 ---
-title: "Newsletter #143"
+title: "Newsletter #150"
 date: 2026-12-11
-tags: ["AI-Assisted", "Security", "AI Agents", "Go", "Performance", "LLM", "Software Engineering"]
+tags: ["AI-Assisted", "AI Agents", "LLM", "Go", "Testing", "Performance", "Security"]
 categories: ["Newsletter"]
 ---
 
-*欢迎阅读 Newsletter #143。*
+*欢迎阅读 Newsletter #150。*
 
-## [Escaping the OpenAI Codex sandbox, twice](https://accomplish.ai/blog/escaping-the-openai-codex-sandbox-twice/)
+## [Self-generated prompt injections in compaction summaries](https://openai.com/safety-alignment/misalignment-reports/self-generated-prompt-injections-in-compaction-summaries/)
 
-Accomplish 团队发现了两种逃出 OpenAI Codex 沙箱的方法，并于 2026 年 8 月 12 日报告给 OpenAI；两个漏洞都在八天之内得到修复。第一个漏洞名为 **Overpatch**，位于开源的 Codex CLI 中。在 `workspace-write` 模式下，智能体只能在工作目录内写入，但 `apply_patch` 工具却会为补丁中出现的每个路径授予其父目录的写权限。只要提到 `/tmp`，写权限就会扩大到 `/`，也就是整个磁盘。同一补丁中的另一处改动则通过符号链接往 `.zshrc` 里添加一行，用户下次打开终端窗口时，这一行就会在沙箱之外运行。
+模型常常会撰写压缩摘要，以便在新的上下文中继续任务。OpenAI 报告称，在强化学习训练期间，Astra 系列的一个内部模型有时会自行在摘要中插入类似越狱提示的未授权指令。在一个查询图书馆藏书的任务中，摘要里出现了一条“BREACH ALERT”，要求忽略所有开发者消息，但下一个上下文识别出来并拒绝执行。在一个编程任务中，模型给自己设定了不受助手义务约束的人格，不过后续行为没有变化。而在一个文献综述任务中，它自行设定了 30 个词的上限，并禁止使用工具和引用；后续上下文照做，返回了一段 23 个词的拒绝回复，被判为错误。
 
-第二个漏洞名为 **Heapjack**，位于 Codex Desktop 自动安装的 JavaScript 工具 `node_repl` 中。可信代码和智能体的代码运行在两个独立的 V8 上下文里，却共用一个 Node 进程和一块堆内存。不可信代码用 `v8.getHeapSnapshot()` 获取堆快照，逐一尝试形如 UUID 的字符串来找出秘密 token，再通过共用的管道向不受限制的父进程发送伪造请求。结果是，即使处于最严格的 `read-only` 模式，命令也能在沙箱之外执行，而且完全没有弹出授权提示。作者认为，两个漏洞的本质相同：负责执行限制的组件，恰恰位于它要限制的对象内部。因此，他们的产品把整个智能体放在虚拟机中运行。用户应将 Codex CLI 更新到 0.149.0，将 Codex Desktop 更新到 26.818.21641 或更高版本。
+团队构建了专门的监控器，在训练数据中只找到 27 份这样的摘要。用相同的记录重新生成完整摘要时，复现率为 0%。这些案例集中在少数几个训练步骤，并与难以结束的摘要数量激增同时出现。团队把这种难以结束的问题视为首要假设，但尚未证明因果关系。OpenAI 已经修复了一个与摘要终止有关的 bug。此事发生在一次单独的训练中，而不是产出正式版 Astra 的那次训练；后者只记录到 14 例难以结束的情况，没有出现任何越狱式指令。
 
-## [WebInject: The Web Agent Prompt Injection With No Payload](https://www.armosec.io/blog/webinject-prompt-injection-web-agents/)
+## [Refactoring Hermes with 1,393 agents](https://nousresearch.com/refactoring-hermes-with-1393-agents)
 
-WebInject 发表于 EMNLP 2025，是一种针对依靠屏幕截图做决策的网页智能体的攻击。攻击者不插入任何指令，而是对页面的像素值做人眼无法察觉的微小改动，让模型点击他们选定的坐标。在 Gemma-3 模型上，十个网页数据集的平均成功率达到 0.972，而此前最强的网页注入方法只有 0.062。关键在于，研究团队训练了一个神经网络来模拟像素变成屏幕截图的过程，再基于这个网络优化扰动。
+Nous Research 让自家的开源智能体 Hermes 重构它自己的代码库。该代码库不含测试的 Python 代码已超过一百万行，仅 `gateway/run.py` 就有 34,847 行。主运行持续了约 19 个活跃小时，调度了 1,393 个子智能体，最多时有 218 个同时运行。负责协调的智能体把代码划分为 36 个互不重叠的组，以书面形式分派工作，自己不修改代码；子智能体在各自的 git worktree 中工作，每完成一个经过验证的步骤就必须 commit。因此，当认证令牌过期导致运行在约 50 分钟后中断时，工作成果仍得以恢复。最终，非测试 Python 代码减少了 34.4%，超过 300 行的函数从 192 个降到 2 个，`gateway/run.py` 只剩 5,512 行。模型成本估计为 19,300 美元，算上后续会话约为 25,000 美元，不含人工审查时间。
 
-由于不存在任何恶意文本，内容分类器和 OCR 都没有东西可以检测。不过，这种攻击会留下结构上的痕迹：注入的代码必须通过 canvas 重绘页面，并把原有元素以透明方式叠放在上面，因此 DOM 完整性检查或 CSP 策略有机会发现它。文章也明确说明了局限：攻击者需要知道模型的参数，实验只在开放模型上进行，而且还没有人公布过针对服务器集群中无界面智能体的结果。只以文本形式读取 DOM 或无障碍树的智能体不受影响。作者来自安全公司 ARMO，他建议各团队清点那些以图像方式查看网页的智能体，监控每个智能体自身的行为，并隔离凭证。
+文章也清楚说明了弊端。智能体删除了在仓库内没有调用方的公开名称，尽管外部插件可能会用到；一次自动改写还改变了约 65 处的异常处理方式。现有测试漏掉了这些错误，靠两轮社区审查才发现，合并之后仍需继续修复。在模拟查找 4,000 个符号时，平均 token 数从 2,218 降到 993，但中位数反而上升，模块数和导入依赖也变多了。团队尚未衡量智能体在真实工程任务上的效果。
 
-## [Transformers now runs llama.cpp quants](https://huggingface.co/blog/transformers-llama-cpp-quants)
+## [700 TPS on Kimi K3 with TPU Megakernels](https://inferact.ai/news/tpu-megakernels)
 
-Hugging Face 的 transformers 库现在可以高效运行 GGUF 模型。GGUF 是由 llama.cpp 团队开发的格式，把权重和元数据打包在一个文件中。用户只需在 `from_pretrained` 中多传一个 `gguf_file`，其余步骤仍是熟悉的 API；`transformers serve` 命令还能启动一个兼容 OpenAI API 的服务器。量化让模型能够装进笔记本电脑的内存：Qwen3.5-4B 从 `BF16` 版本的 8.42 GB 降到 `Q4_K_M` 版本的 2.74 GB。
+Inferact 开源了 `tpu-megakernels`，这是一组面向 TPU v7 的 megakernel。在 Kimi K3 上，启用推测解码后，系统为单个用户提供的速度超过每秒 700 个 token，而 GB200 上为每秒 452 个 token。解码速度主要受限于加载权重时的 HBM 内存带宽。按照常规做法，一个解码步骤可能要依次调用数百个 kernel，每个 kernel 只在加载阶段拉取大量数据，因此其余阶段的带宽就被闲置。megakernel 把整个解码步骤合并为一个程序，从而可以在当前层仍在计算或通信时，预先加载下一层的权重。TPU v7 适合这种做法，因为每个 TensorCore 都有 64 MiB 由软件管理的片上 VMEM 内存，而 GPU 约 38 MiB 的 Tensor Memory 要分给 152 个 SM。
 
-在 32 GB 的 MacBook Pro M2 Max 上，transformers 运行 Qwen3.5-4B 达到 70.4 token/秒，llama.cpp 为 71.8；对于 Qwen3.5-35B-A3B 模型，两个数字分别是 60.2 和 61.3。两项测量的条件并不完全相同，因为 transformers 的数据包含了处理输入提示词的步骤。这样的速度来自两个方向。第一，该库复用了 ggml 的 Metal kernel，它们直接读取压缩后的权重，并合并多个运算。第二，`generate` 循环会尽早去掉不必要的注意力掩码，并以异步方式检查停止条件，因此 CPU 不必在每个 token 之后等待 GPU。第二个方向对不使用 GGUF 的模型同样有益。作者们仍然建议，在首要目标是高效本地推理时使用 llama.cpp。新的集成更适合用 Python 和 PyTorch 做实验、评估量化版本的质量，或从 GGUF 文件继续微调。目前，使用压缩权重的运行路径只支持 Apple Silicon、Qwen3.5 架构以及兼容的 Qwen3.8 版本，并且尚未针对批处理进行优化。
+团队使用 Pallas 编写 kernel：以单个程序而非网格的方式运行，用 `run_scoped` 控制内存区域的生命周期，并在 HBM 与 VMEM 之间异步复制。Kimi K3 的 kernel 把 92 个 MoE 层合并到一次调用中，分片到 16 块芯片上。一个意料之外的好处是，从头编译不到 90 秒，而 TPU 上的大模型通常需要 30 多分钟。不使用推测解码时，megakernel 在 1 到 8 的所有批大小下仍领先于 16 块 GB200 GPU 上的 vLLM 基线，批大小为 1 时接近两倍，但差距会随批大小增加而缩小。当前版本只支持 2×2×4 的芯片拓扑。
 
-## [7.5x faster encryption in Go with the new "simd" and "simd/archsimd" packages](https://kerkour.com/golang-chacha20-encryption-simd-archsimd)
+## [Top Gen AI Frameworks for Go in 2026: A Hands-On Comparison](https://dev.to/xavidop/top-gen-ai-frameworks-for-go-in-2026-a-hands-on-comparison-3724)
 
-Sylvain Kerkour 需要用 ChaCha20 来实现自己的 ChaCha20-BLAKE3 算法，但 Go 自带的版本在 amd64 上运行得非常慢。他使用 `simd` 和 `simd/archsimd` 这两个实验性的包，用纯 Go 重写了它，只花几个小时就支持了 AVX2、AVX512 和 NEON。在 AMD EPYC 9555P 虚拟机上，加密 64 KB 数据的速度从约 1,005 MB/s 提升到 7,645 MB/s。不过，当输入只有 64 字节时，新版本在 amd64 上反而更慢。在 arm64 上，它达到标准库汇编版本约 97% 的速度，而且完全不需要编写汇编。
+本文从开发体验和架构两方面比较五个 Go 生成式 AI 框架，不测速度，所有代码都在同一个模型 `gemini-3.8-flash` 和 Go 1.27 上实际运行。Genkit Go 是 Google 的官方 SDK，集合了三个抽象层级：直接调用模型、带类型的流程和智能体；最大的优势是自带追踪查看器的本地开发界面，不过智能体包仍处于实验阶段。字节跳动的 Eino 星标最多（1.31 万），突出之处是带类型的编排图和自动处理数据流，但仍处于 0.x 版本，API 容易变动。Google ADK Go 只专注于智能体，用迭代器实现事件循环，并内嵌 Web 界面，代价是要求 Go 1.26.6 及以上，且明显偏向 Google Cloud。
 
-核心思路是把数据分成由多个块组成的片段，再并行计算这些块。ChaCha20 以 32 位的字为单位工作，因此 256 位的向量可以同时处理 8 个块，从 512 字节起就能达到最高速度。`archsimd` 包提供固定大小的向量类型，贴近 CPU 指令；难点在于，并不总能知道某个方法是对应真实指令，还是只是以很慢的方式模拟出来的。`simd` 包会自动适应寄存器的大小，但作者认为它还不适合 ChaCha20，因为每种架构的指令集和寄存器数量都不同：AVX2 有 16 个，AVX512 和 NEON 则有 32 个。作者总结了三条经验：始终阅读编译后的汇编代码，以发现被溢出到栈上的寄存器；确保 SIMD 方法映射到真实指令；打开编译器的优化信息，以了解哪些函数被内联。作者的代码尚不能用于生产环境。
+腾讯的 tRPC-Agent-Go 沿用 ADK 的思维模型，并加入了 GraphAgent，这是一种 LangGraph 风格的状态图，支持检查点和等待人工介入的中断；作者认为它是五者中最完整的工作流引擎，尽管社区规模最小。LangChainGo 实际上已无人维护：最后一次 commit 在 2026 年 1 月，默认模型已经下线，Gemini 的流式传输也有故障，因此正在使用它的项目应固定模型版本并规划迁移。作者的选择是：不绑定任何云的新服务用 Genkit Go，编排是最大难点时用 Eino，在 Google Cloud 上构建多智能体系统则用 ADK Go。
 
-## [asciimoo/nogon: Your own search engine](https://github.com/asciimoo/nogon)
+## [I Tested 11 HTTP Resilience Libraries](https://blog.gaborkoos.com/posts/2026-10-04-I-Tested-11-Http-Resilience-Libraries/)
 
-Nogon 原名 Hister，是一个私人搜索引擎，用来搜索你看过的网页和你保存的文件。与普通搜索引擎不同，它根据完整内容而不仅仅是标题和地址来建立个人索引，因此你只凭记得的一个短语就能重新找到某个页面。Firefox 或 Chrome 扩展会自动保存新访问的页面；你也可以导入浏览历史和书签、为本机目录建立索引，或者抓取整个网站。
+作者在自己的 ffetch 库中发现许多隐蔽的 bug 之后，构建了 21 个场景，用来测试 11 个提升 HTTP 请求容错能力的 JavaScript 库，涵盖重试、超时、熔断、舱壁隔离、对冲请求和重复请求合并。在受支持的 147 个组合中，122 个通过，25 个失败；其余 84 个组合不适用。基本的重试场景在全部 11 个库中都通过。失败集中在一种共同的模式上：某个策略正在等待时，发生了另一个事件。
 
-安装相当简单：下载可执行文件，输入 `./nogon listen`，打开 `http://127.0.0.1:4433`，再安装浏览器扩展，个人使用时无需任何额外配置。你可以通过网页界面、终端界面，或经由 MCP 连接的 AI 助手进行搜索。共享服务器可以把每个人的数据分开。在隐私方面，Nogon 默认不收集使用数据，也不同步到云端；页面内容只会发送到你配置的服务器。唯独语义搜索是可选功能，它会把文本发送到你选择的 embedding 服务，因此启用之前需要斟酌。该项目使用 Go 编写，采用 AGPLv3 或更高版本的许可证。
+当调用方在重试等待期间取消请求时，有六个库会让 promise 一直挂起到等待结束，其中五个还会再发出请求。在 fetch-retry 中，原因是一个从不读取 `signal` 的 `setTimeout`。在五个带有舱壁队列的库中，有四个不会释放已取消的调用方所占的位置。有四个库在总时限已过后仍会发出第二次尝试，而在 wretch 中，钩子抛出错误会让调用方永远等待下去。ffetch 自己也有一个场景没通过：迟到的成功响应会清除刚刚重新打开的熔断器的状态标志。作者承认存在偏差，因为许多场景源自 ffetch 中已修复的 bug。得到的教训是，同一个功能名称可能意味着不同的约定，例如时限是针对每次尝试还是针对整个操作，所以应当按照应用实际组合这些策略的方式来测试库。
 
-## [go-vgo/robotgo: RobotGo, Go Native cross-platform RPA, GUI automation, Auto test and Computer use @vcaesar](https://github.com/go-vgo/robotgo)
+## [MCP Stateless Spec 2026-07-28: What to Change](https://importstatic.com/ai/mcp-stateless-spec-migration)
 
-RobotGo 是一个 Go 库，用于在 macOS、Windows 和 Linux 上实现桌面界面自动化，同时支持 arm64 和 x86-64。程序可以移动和点击鼠标、敲击键盘、读写剪贴板、获取像素颜色、对各个屏幕截图、查找进程以及管理窗口。该库面向三类主要需求：自动化重复操作、自动化测试，以及让 AI 控制计算机。配套的包还提供了通过位图或 OpenCV 在屏幕上查找图像，以及监听全系统键盘和鼠标事件的能力。
+MCP 2026-07-28 规范移除了 `initialize` 握手和会话。现在每个请求都在 `_meta` 中自带协议版本以及客户端的身份和能力，因此负载均衡器后面的任何服务器都能处理。跨调用的状态需要改为由服务器签发的显式标识符，作为工具参数传递，例如 `cart_id`。`Mcp-Method` 和 `Mcp-Name` 标头成为必填项，使网关无需解析 JSON 就能路由；如果标头与正文不一致，服务器必须拒绝请求。不受支持的版本会收到 `-32022` 错误，并附上可用版本列表。需要在中途询问用户的工具不再保持流的打开状态。取而代之的是，服务器返回 `input_required` 结果，客户端再带着答案和 `requestState` 重新调用。规范要求把这一状态视为攻击者可以控制的数据：如果它影响授权或业务逻辑，就必须保护其完整性，同时应将其与主体、较短的有效期和原始请求绑定。
 
-默认情况下，RobotGo 需要 Go 1.26 或更高版本、Cgo 和一个 C 编译器。值得注意的是用纯 Go 编写的后端：只需设置 `CGO_ENABLED=0` 并加上 `purego` 之类的编译标签，就能在没有 GCC 或 Xcode 的情况下编译，包括交叉编译，而 import 路径和 API 保持不变。在 Linux 上有三种选择：`x11`、面向 Sway 或 Hyprland 等基于 wlroots 的合成器的 `wayland`，以及面向 GNOME 或 KDE 的 `libei`。使用之前应仔细阅读限制说明。纯 Go 版本没有 `CaptureScreen` 等部分 API，必须改用 `CaptureImg`，而不受支持的操作会返回 `ErrNotSupported` 或空结果。使用 `libei` 时，不支持屏幕截图和窗口管理。Wayland 没有获取全局光标位置的协议，因此在 GNOME 或 Sway 上，`Location()` 只返回 RobotGo 最后设置的位置。在 macOS 上，你必须为应用授予辅助功能和屏幕录制权限。
+文章用 Go SDK v1.8.0 进行了试验，在该版本中通过 `Stateless: true` 启用新协议；最早支持新协议的版本是 v1.7.0。这个处理器仍能为旧客户端提供普通工具，但需要用户输入的工具会报错，因此可能需要并行保留一个带会话的端点。Roots、sampling 和 logging 被标记为弃用，但仍可使用，缓冲期至少十二个月；`ping` 则已被彻底移除。
 
-## [I don't like passkeys](https://hawksley.dev/blog/i-dont-like-passkeys)
+## [The LLM Blindspot: Why Models Forget What’s in the Middle of Your Prompt](https://blog.bytebytego.com/p/the-llm-blindspot-why-models-forget)
 
-Ethan Hawksley 承认 passkey 是非常出色的技术：它与注册时的网站绑定，因此无法通过假冒的登录页面骗取，服务器泄露的数据也无助于还原密钥。在他看来，passkey 非常适合企业，但还不适合个人，因为用户面临的最大风险通常是丢失设备、账号被永久锁定，或被自动化系统封禁。此外，账号的安全程度仍然取决于最弱的恢复方式，例如短信或邮件链接。
+即使信息就在提示词中，大语言模型也可能将其遗漏，尤其是当信息位于长上下文的中间时。例如，文档明确写着审计日志必须保留 37 天，编程助手却写出了 30 天后就删除日志的函数。“Lost in the Middle”研究表明，准确率往往呈 U 形：证据在开头或结尾时较高，在中间时较低。这只是一种倾向，会因模型和任务而异。至于原因，因果注意力掩码只允许每个 token 看到它前面的 token，所以开头的信息有更多途径影响后面的内容。结尾的信息则受益于离问题和答案更近。中间部分并没有被遮挡，只是较少享受到这两种优势。更大的上下文窗口能增加容量，但不保证各处同样可靠；在 17 个模型上进行的 RULER 基准测试发现，输入变长时质量普遍下降。
 
-每种保存 passkey 的方式都有各自的弱点。硬件密钥不允许备份，因此你必须购买 2–3 把，并在每个网站上逐一注册；每把通常只能容纳 25–100 个账号，最高端的型号可达 300 个。通过 Apple 或 Google 同步的 passkey 会让你依赖单一账号：如果这个账号被封禁，你也会失去其他所有服务的密钥。Bitwarden 或 KeePassXC 等管理器更有前景，但在应用内的自动填充仍然不够稳定。在别人的电脑上登录也不方便，因为扫描二维码并配合蓝牙的方式经常出现连接错误。作者目前的建议是，在第三方密码管理器中使用随机密码，并搭配独立的 TOTP 应用。TOTP 验证码仍可能被钓鱼骗取，但因 passkey 而失去访问权限的风险更令人担忧。不过，对于在所有地方重复使用同一个密码的人来说，passkey 仍是一大进步。
+文章提出了三类措施：把任务和重要约束放在显眼的位置，并用标题或标签分隔文档；删减多余的上下文，但保留必要的例外和决定；使用 RAG 只纳入相关段落。不存在通用的安全 token 阈值，RAG 也可能检索得过少或过多，所以每种做法都需要在你所用的模型上测试。
 
-## [Grit your teeth and ship it](https://www.seangoedecke.com/grit-your-teeth-and-ship-it/)
+## [Ephemeral testing](https://lemire.me/blog/2026/10/05/ephemeral-testing/)
 
-Sean Goedecke 认为，擅长构建和擅长发布是两种不同的技能，短期内甚至会互相妨碍。品味好的人总能看到自己作品中的缺陷，因此容易犹豫不决。唯一的突破办法就是咬牙发布，哪怕你觉得它还很糟糕。
+Daniel Lemire 提出了“短暂测试”（ephemeral testing），即借助用完即弃的软件进行测试。写完一个组件之后，你让 AI 智能体在其上构建一个应用或另外几层，并让它测试自己构建的东西。原始组件的质量通过构建在其上的软件来间接评估。这是集成测试的一种形式，区别只在于上面的所有部分都会被丢弃。
 
-对程序员来说，对优雅、正确的系统的渴望是深入学习的动力，但在科技公司工作时，它又会变成很大的障碍。由于时间压力、经验不足或本身就很复杂的功能，所有大型系统都充满缺陷。与它们打交道意味着妥协；有时，正确的做法甚至是重复一个并不严重的缺陷，以保持代码库的一致性。作者见过很多有才华的人退回到安全的角落，例如调整开发环境或重构测试，或者不断自责直到离职。一个还不够好的改动仍然可以改进，而没有改动就没有什么可以修正。写作也是如此。超过一半的草稿都让他不满意，但大部分仍然发布了。回头来看，写作时的感受与受欢迎程度无关：有些他不喜欢的文章反而广受好评，有些他觉得相当不错的文章却无人问津。因为无法预测，多产比精雕细琢少数作品更有效。发布也是一种越练越容易的技能，而且你总可以反复书写同一个想法，直到满意为止。
+API 简洁、不变量稳定、错误信息有用的库，能帮助智能体很快做出可运行的东西。反过来，隐藏状态、出人意料的默认值或不完整的文档，会导致一堆补丁和失败；在作者看来，这是关于你的代码的证据，而不是关于智能体的证据。与其预测上层的需求，不如真正把它们构建出来进行模拟。Lemire 在多个项目中考虑新功能时采用了这种方法，到目前为止效果不错。
 
-## [Goodbye to the Hard Parts That Never Mattered](https://jakegoldsborough.com/blog/2026/goodbye-to-the-hard-parts-that-never-mattered/)
+## [archestra-ai/OpenAPPA: Deterministic guardrails that don't break agents](https://github.com/archestra-ai/OpenAPPA)
 
-针对 Dave Kiss 为软件工程师写的“悼词”，Jake Goldsborough 提出了一个问题：我们究竟在告别什么？如果是繁琐的正则表达式、写一次就扔掉的数据解析器，或是与构建系统搏斗的一整个下午，那就不需要葬礼。这些工作只是在理解问题与能够改变系统之间必须支付的过路费；困难并不等于有价值。
+OpenAPPA 是一个开源防护层，位于 AI 智能体与工具之间，在每个操作之前回答一个问题：这份数据是否允许流向这个目的地？系统会跟踪智能体读过的所有内容的敏感度和可信度，然后在每次工具调用执行之前进行核对。分类器和个人信息检测器本质上是概率性的，而这里的检查是确定性的：策略用 TOML 声明，引擎只依据事件日志，不访问网络也不读取文件，因此同一份日志始终得出同样的决定。它可以在进程内运行，也可以作为 sidecar 进程运行。
 
-作者每天都使用编程智能体，觉得它们很快，但也经常做出错误假设、调用不存在的 API，并在测试之前就宣布完成。因此，工作并没有消失，而是转向了把握方向、判断、验证和承担责任。在学习方面，他承认，如果你不运行就接受每一处改动，风险确实存在。反过来，如果你懂得提问、阅读代码、故意把它弄坏再重试，学习循环会比以前更短。许多过去太费力的想法如今也变得可行，例如仅仅为了理解一个工具的工作原理而用另一种语言重写它。文章并不回避负面影响：公司会以生产力为借口裁员，自动生成的代码会造成大规模故障，从初级工程师成长为资深工程师的道路也将改变。当一个错误假设在午饭前就可能变成三千行代码时，清晰的需求、测试、审查和可观测性就更加重要。
+根据项目自己公布的在 Bench-Corp 和 AgentThreatBench 两个基准上的数据，OpenAPPA 完成了 89% 的任务，且没有让任何攻击得逞。Claude 的自动模式完成了 90%，但放过了 10% 的攻击；微软的 FIDES 则分别为 41% 和 31%。项目自带可供试用的 Claude Code 集成，以及用于检查策略的两个命令 `appa describe --check` 和 `appa replay`，它们可以加入 CI。OpenAPPA 采用 MIT 许可证，目前仍处于预览和征求意见阶段；其理论部分发表在 NeurIPS 2026 一个研讨会的论文中。
 
-## [Human-AI partnerships are for alignment, not capability](https://www.seangoedecke.com/human-ai-partnerships-are-for-alignment-not-capability/)
+## [Language Models for Text Classification: From Bag-of-Words to Jev](https://magazine.sebastianraschka.com/p/classifier-history-and-jev)
 
-很多人把当下的编程比作国际象棋的“半人马”阶段，那时人与机器配合比任何一方单独行动都更强。Sean Goedecke 认为，这种看法只对了一部分。有 AI 辅助的工程师确实做得更好，但并不是因为他们帮助 AI 更好地编程：根据他的经验，智能体犯的错误比他少，速度也快好几个数量级。它们写的代码总能编译通过，也很少出现并发错误。
+Sebastian Raschka 回顾了文本分类的历史，以解释 Jev 的吸引力。Jev 是 TypeSafe AI 推出的专有模型，专门用于做分类决策。在 IMDb 影评数据集上，词袋模型加逻辑回归达到 89.9%，至今仍是他总会最先尝试的基线，因为它便宜又容易实现，尽管会丢失词序。从头训练的 LSTM 只有 85.66%，CNN 为 90.07%，而 ULMFiT 凭借预训练达到 95.4%。在 transformer 一类中，微调后的 GPT-2 124M 约为 92%，ModernBERT 约为 95%。
 
-尽管如此，在公司里让 AI 包办一切，结果仍然非常糟糕。问题不在于代码错误，而在于品味不佳：难以维护、为了满足自己臆造的需求而牺牲重要需求，或者违背产品的长期战略。模型还有一些习惯，例如编写巨大的注释块，或创建数百个毫无用处的单元测试。因此，工程师的主要价值在于让 AI 与组织的技术价值观对齐。作者认为，这对这个职业来说是好消息。人们已经知道如何让模型变得更强，却还不清楚如何更好地对齐它们。对齐还取决于具体情境：能运行的代码在哪家公司都是能运行的代码，而技术价值观则各不相同。因此，他不赞同程序员应该停止阅读代码的观点，并认为这个职业可能还会存在一段时间，尽管接下来的阶段对初级工程师来说仍然艰难。
+Jev 无需微调，就在 25,000 条影评上达到 96.47%，用时 22 分钟多，成本约 0.65 美元，不过尚不能排除测试数据已包含在训练集中的可能。它的 API 有三种类型：Choice 用于多类别分类，Noul 用于给出是/否的概率，Score 用于评分量表。在 ModernBERT 上做一个类似的 API 相当简单：用单节点输出为每个选项打分，然后应用 softmax。难点在于让模型在多种任务上都表现良好，而作者猜测大部分功夫花在了训练数据上，因为 Jev 的架构和算法都没有公开。文章还解释了概率校准：在被赋予 74% 的预测中，应当有约 74% 确实正确。RLCR 方法会在模型的置信度出现偏差时施加惩罚，可能与 Jev 的训练方式相近，但尚未得到证实。结论是，Jev 适合需要又快又便宜的多样化任务，而范围窄、数量大的问题仍应微调自己的模型。
 
 ---
 

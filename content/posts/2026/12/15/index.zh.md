@@ -1,71 +1,71 @@
 ---
-title: "Newsletter #147"
+title: "Newsletter #154"
 date: 2026-12-15
-tags: ["AI-Assisted", "Java", "Performance", "Security", "AI Agents", "AI Coding", "Engineering Culture"]
+tags: ["AI-Assisted", "AI Agents", "Go", "Security", "Testing", "Concurrency", "LLM"]
 categories: ["Newsletter"]
 ---
 
-*欢迎阅读 Newsletter #147。*
+*欢迎阅读 Newsletter #154。*
 
-## [SourceHut account takeover via build logs (XSS in ansi2html.py) | CVE-2026-92973](https://blog.arusekk.pl/posts/srht-account-takeover/)
+## [A Terminal Protocol for Program Status (OSC 7501)](https://mitchellh.com/writing/program-status-osc7501)
 
-在搭建自己的 SourceHut 服务器时，Arusekk 打开 builds.sr.ht 构建日志页面的源代码，发现同一行 CSS 重复了很多次。顺着这个细节，作者找到了 `ansi2html`，一个把 ANSI 控制码转换成 HTML 的 Python 库，并从中发现了一个严重漏洞。处理 OSC 8 超链接时，这个库不做检查就把地址直接放进 `href` 属性。攻击者可以插入引号来添加 `autofocus` 和 `onfocus`，让 JavaScript 在页面打开时自动运行，也可以使用 `javascript:` 形式的地址。要利用这个漏洞，只需让恶意字符串出现在日志里，例如向启用了 CI 的公开邮件列表发送一个补丁，甚至不需要账号。
+Ghostty 的作者 Mitchell Hashimoto 发布了 OSC 7501（*Program Status Protocol*）规范：这是一种控制序列，让程序主动告诉终端自己是空闲、运行中、等待用户、已完成还是失败，并附上原因。编译和部署早就有这种需求，如今很多人同时运行多个编程智能体，需求就更明显了。目前跟踪智能体的工具有两种做法。一种是根据屏幕内容或窗口标题来猜：Herdr 仅识别 Claude Code 就有 16 条规则，规则文件三个月内改了十次。另一种是通过 socket 提供专用 API，但每个程序都得与每个工具分别集成，而且没有桥接的话，本地 socket 无法穿过 SSH 或容器。
 
-日志页面本身就包含 CSRF 令牌和重新提交构建的表单，因此恶意代码可以用查看者的名义创建新任务，并接触到其部署密钥。这样一来，漏洞可以像蠕虫一样自我传播。作者于 2026 年 8 月 1 日向 SourceHut 报告，三天后，SourceHut 通过清理 `ansi2html` 的输出缓解了问题。上游库直到 9 月 2 日才有修复版本 1.9.4，那是作者和一位维护者一起恢复发布工作之后的事。受影响的版本是 `ansi2html` 1.7.0 至 1.9.4 之前，以及 builds.sr.ht 0.40.0 至 0.105.1 之前。主服务带着这个漏洞运行了约 4.5 年，而漏洞是在引入该库之后的某次更新中才出现的。文章建议通过收紧 Content-Security-Policy 和清理输出来进一步防御。
+OSC 7501 通过程序始终拥有的 pty 发送状态；行为规范的终端会忽略未知的 OSC 序列。内容是一组 `key=value` 键值对，其中只有 `state` 是必填项，主要有五种状态：`idle`、`working`、`done`、`blocked` 和 `error`。`blocked` 还带有 `kind`，说明是在等待授权、回答还是身份验证，而 `msg` 是一行用 base64 编码的描述。并行处理多项工作的程序可以用分层标识符上报多条记录，例如一个区域正在部署，另一个区域在等待审批。一个使用 `printf` 和 `base64` 的简短 shell 函数就足以完成集成。作者已在 libghostty 和 Rex 中实现了该协议，并在 Terraform、Claude Code、Codex 和 Homebrew 上做了试验，每处都不超过 12 行代码。
 
-## [Native is now the future of mobile at Shopify (2026)](https://shopify.engineering/back-to-native)
+## [Why Your CVE Program Misses Most AI Agent Vulnerabilities](https://aminrj.com/posts/why-cve-programs-miss-most-ai-agent-vulnerabilities/)
 
-2020 年，Shopify 决定全力投入 React Native，以免每个功能都要开发两遍；直到 2025 年 1 月，公司仍表示会继续投入。如今公司重新回到 Swift 和 Kotlin，原因不是 React Native 失败了，而是一个核心假设发生了变化。原型表明，AI 智能体可以参照 iOS 版本编写 Android 功能，反过来也可以，同时大幅降低让两个版本保持一致的成本。维护两个平台的成本依然存在，但已不再是决定性因素，而原生应用的优势没有变：更贴近操作系统，依赖层更少。
+Amine Raji 的团队让一个 AI 智能体可以读取他们所有的 Kubernetes 集群时，漏洞扫描器没有任何告警，但评审仍然发现了四个风险：能读到 Secrets、共用服务账号、由模型自行填写目标集群，以及不限制取回的数据量。这些风险都没有 CVE 编号，因为问题出在组件的组合方式上。作者把智能体和 MCP 服务器的漏洞分为六类：实现缺陷、信任与审批机制、不安全的默认设置、提示词注入、危险的工具组合和恶意软件包。CVE 只适合前两类。CVE 也只能关闭一个具体案例。以 `mcp-server-git` 为例，2025 年 12 月的补丁保护了两个工具，而另外四个存在同类缺陷的工具又等了三个月才修复，而且没有 CVE。严重程度还取决于智能体能使用哪些工具、能把数据发往哪里。
 
-Shopify 选择从头重写，而不是逐步迁移。Shop 应用从原型到上架应用商店只用了 12 周，拥有 300 多个界面的 Shopify 应用正在迁移中。让 AI 一次性完成全部工作只会产生难以维护的代码，因此团队开发了 Helix，把每个界面拆成多个小检查点，每个检查点都必须通过测试、界面比对、两轮对抗式代码评审和人工批准。新架构还把业务逻辑与界面彻底分离，让智能体通过命令行运行，在几毫秒内得到反馈，而不必花几分钟等待模拟器。至于开源库，React Native Skia 会获得赞助到 2026 年底，并将改用新名称；FlashList 的严重问题仍会得到修复；Restyle 则在 2026 年之后停止维护。
+文章提出五个方面的工作：清点 MCP 服务器，包括随克隆的仓库一起带来的配置；从 GitHub Security Advisories 和 OSV 获取情报；用三个问题分级，分别关于不可信数据、写入或向外发送数据的能力以及被利用的情况；把控制措施放在模型之外；记录日志并为披露做好准备。值得注意的做法包括为每个智能体分配独立身份、限制对外连接，以及对工具定义做哈希以发现变化。只读但有外发通道的智能体，仍然是数据泄露工具。
 
-## [I don't want the details](https://michaelheap.com/i-dont-want-the-details/)
+## [Orchestrating Disposable Browser](https://blog.glazer.ee/posts/building-glazer-disposable-browser/)
 
-一次事故之后，Michael Heap 开始向工程高级副总裁解释原因，却被打断：“我不想听细节”。这位领导知道，解释会非常合理，大家会表示理解，然后事故又会重演。需要知道的是团队将改变什么。这话乍听很生硬，但作者意识到这其实是信任的表现：大家的能力被默认认可，因此可以直接进入下一步。在他看来，理解事故不等于解决事故。一个好的解释甚至可能有害，因为当所有人都觉得行为合理时，改变的动力就消失了。
+Glazer 构建了在容器中运行的一次性浏览器：系统把画面和声音传给用户，并通过匿名网关访问网络。简单来说，每个会话包含两个 Docker 容器：sidecar 负责网络，sandbox 是工作环境，编排部分则用 Python 编写。第一个版本完全并行启动，最快只需 1.5–2.5 秒，但充满竞态问题。取而代之的顺序启动版本非常稳定，却要花 8–10 秒。预先创建环境也帮助不大，因为 VPN、国家和 Tor 的组合太多。
 
-与其问“为什么会发生这件事？”，不如问“我们要改变什么，才能让这类故障更不容易再次发生？”。如果告警被漏掉，是因为值班工程师当晚已经收到二十条低价值告警，那么该做的就是减少告警系统的噪声。“下次会更小心”之类的结论，只是披着进步外衣的愿望。有一个简单的检验方法：如果所有相关人员明天都离职，补救措施还有效吗？能在恰当时刻迫使人做出决定的流程是一种改进，而能阻止整类故障的系统更好。不过，并非每次事故都值得增加流程。有时预防的成本高于损失，接受风险也没问题，只要这是有意识的决定。
+解决办法是让每个组件尽早启动，准备好后再自己发出通知，因为容器在运行并不代表已经能提供服务。sidecar 的脚本先打开隧道，利用等待时间配置 DNS 和代理，然后把 `SIDECAR_READY` 打印到 stdout。Python 端读取 Docker 日志流来捕捉这个信号；对于 sandbox，则只需不断检查 `chromium` 进程。文章还分享了很多经验：设置 `until`，让 Docker 在读取端已经死掉时自行关闭日志流；使用 `threading.Event`，因为已经在 executor 中运行的任务无法取消；在新线程中重新设置请求 ID，因为 `contextvars` 不会自动传递过去；使用一个共同的截止时间，而不是每次等待后重置。结果，冷启动缩短到约 4.5 秒，缓存 Tor 的数据目录后又降到约 2 秒。更重要的是，波动范围从 3.4–6.6 秒收窄到 1.9–2.1 秒。剩下的不足是：就绪信号是多个仓库之间的接口，却只依靠字符串比较。
 
-## [Javadoc That Feels Like Your Website](https://dev.to/codenameone/javadoc-that-feels-like-your-website-4a6l)
+## [How to Evaluate AI Agents From Tool Calls to Task Completion](https://developer.nvidia.com/blog/how-to-evaluate-ai-agents-from-tool-calls-to-task-completion/)
 
-Codename One 是一个开源框架，可以用一套 Java 或 Kotlin 代码构建跨平台应用。它过去用 CSS 和 JavaScript 把标准 Javadoc 嵌入网站，结果读者从指南点进 API 文档时，会觉得误入了另一个网站。解决办法是让每个工具各司其职：新的 doclet 从 Javadoc 读取 API 模型，为每个类型输出一个 Hugo 内容文件，签名和成员放在 front matter 中，再由 Hugo 用网站自己的主题渲染。标准 doclet 仍会同时运行，生成供离线使用的 `javadocs.zip`。
+NVIDIA 的这篇文章认为，把 AI 智能体投入使用时，最重要的问题是它能否完成多步骤的工作链，并在某一步失败时恢复。BFCL 之类的基准评测考察函数选择和参数填写，但如果跳过了必要的检查，一次有效的 `issue_refund` 调用仍然算失败。因此需要一个真正执行工具调用、跨步骤保存状态的环境，并设两层评分。步骤级得分说明链条在哪里断开，适合调试；端到端得分只看最终状态，更贴近用户体验。
 
-这种做法很适合 JDK 23 起提供的 Markdown 注释，因为 doclet 直接接收 Markdown 内容，并交给 Hugo 的 Goldmark 渲染器。`MarkdownSections` 类能识别参数、返回值等六种常见标题，将其提取为结构化数据，其他标题则原样保留在正文中。搜索索引按类型归组，因此只有 1.9 MB，gzip 压缩后为 341 KB，而最初的方案是 9.7 MB。最值得记住的经验是把旧链接视为 API 的一部分：团队将 2,272 个页面和 29,583 个锚点与旧版对比，由此发现了 varargs 参数和继承成员的错误，还有只在 macOS 上出现的大小写冲突。这个 doclet 可以用于其他 Java 项目，但你需要自己准备页面模板和搜索集成。
+各项指标归为三个维度：准确性、步骤数和成本。应该运行 3–5 轮并报告波动范围，因为先达到 90% 再跌到 74% 的模型，不如稳定保持 84% 的模型。成本应按每个成功任务计算。在一个来自 SWE-bench Verified 的例子中，智能体正确修复了 pytest 的缺陷，端到端得分为 1，但节选部分的步骤级得分是 3/4，因为它打开了一个 400 多行的完整文件。通过执行来验证是最好的标准；用 LLM 当评委得出的分数，在与人工评分对照之前只应视为暂定结果。文章有一部分在介绍 NVIDIA 自家的 Nemotron 模型，但也提醒说，公开得分不应作为发布条件。建议是以公开基准作为底线，用真实的工单、执行轨迹和 API 构建自己的评测，调整后再重新测量。
 
-## [XAD, MatLogica AADC and NablaTensor Benchmark](https://nablatensor.com/blog/xad-matlogica-aadc-monte-carlo-benchmark)
+## [Roonomics: How Economics Helped Us to Build a Churn Prediction Model](https://deliveroo.engineering/2026/09/22/roonomics-how-economics-helped-us-to-build-a-churn-prediction-model.html)
 
-NablaTensor 的开发团队把自家的 Java 引擎与两个自动微分库 XAD 和 MatLogica AADC 进行比较，测试内容是用蒙特卡洛模拟为期权定价，并计算五个 Greeks 指标。上一次比较通过 Python 调用 XAD，因此不够公平；直接使用 C++ API 后，XAD 在欧式期权上的速度从每秒 21.5 万条模拟路径提高到 737 万条，约为 34 倍。即便如此，XAD 仍落后于其他引擎。在只有一个时间步的欧式期权上，NablaTensor 的 `simd` 版本以每秒 2.7447 亿条路径领先，约为 MatLogica 1.3076 亿条的两倍。在包含 252 步的亚式期权上，排名反转：MatLogica 达到 541 万条，比 `simd` 快 26%。
+Deliveroo 希望及早发现有可能离开平台的餐厅，以便提供支持。旧模型根据活跃合作伙伴与已离开的合作伙伴之间差异最明显的指标来打标记。这种方法易于解释，也能抓住大部分有风险的情况，但同时误标了非常多的餐厅。数据科学家 Firat Yaman 曾从事经济学工作，他从机会成本的角度看待这个问题：合作伙伴维护团队的人力有限，联系错了餐厅，就会失去帮助真正有需要的餐厅的机会。因此，精确率（precision）优先于召回率（recall）。
 
-阅读结果时需要注意测试条件。NablaTensor 和 MatLogica 使用八个线程，而 XAD 的测试使用一个线程；作者自行加入八线程池后，XAD 快了 5.3 到 6.3 倍，但仍排在最后。上述数据复用了已缓存的随机数据；如果去掉缓存，MatLogica 的亚式结果会从 541 万降到 48.7 万，因为测试程序在每次运行前都要重建一个大数组。各引擎算出的价格几乎一致。作者也说明了局限：测试只使用了公开版 XAD，没有测试据称更快的 XAD-Codegen。这项测试由三款产品之一的开发者在一台机器上完成，但测试代码和运行日志都已公开，你可以自行验证。
+新的机器学习模型按离开的概率给餐厅排序，并标记超过可调阈值的餐厅。团队使用滚动窗口交叉验证，确保始终用过去的数据训练、在之后的时间段上评估，从而避免数据泄漏。Shapley 值显示哪个特征对预测的贡献最大。模型正处于测试阶段，每周通过 Argo 运行一次。在离线测试中，被标记的餐厅数量减少了 90% 以上，精确率提高到 8 倍，代价是召回率下降。预测概率与实际比例也相当吻合。不过，预测正确并不等于留住合作伙伴：模型不会说明干预能降低多少风险，也不会说明该做什么。因此 Deliveroo 正在进行随机实验，只显示干预组的告警，然后与对照组比较离开率。
 
-## [Performance Improvements in JDK 27](https://inside.java/2026/09/28/performance-update-jdk27/)
+## [Anthropic says it fixed Claude’s writing. I ran the evals to check.](https://arize.com/blog/anthropic-says-it-fixed-claudes-writing/)
 
-JDK 27 自 JDK 26 以来有 2,300 多个 commit，影响最广的变化是默认启用 Compact Object Headers。在常见的 64 位 HotSpot 配置上，每个对象的头部从 12 字节缩小到 8 字节，对包含大量小对象的程序最有利。某个 SPECjbb2015 配置曾测得堆使用量降低 22%，CPU 使用量降低 8%。G1 也成为所有环境的默认垃圾回收器，包括小型容器和单核机器，而过去 JVM 在这些环境中可能选择 Serial GC。主要目的是保持一致，因此即使应用没有变化，这些系统的停顿时间、CPU 和内存占用也可能改变。
+发布 Opus 5.5 时，Anthropic 表示该模型的写作水平大幅提升，也减少了 Claude 的标志性用语。在 Arize 工作的 Jim Bennett 用自家公司的产品 Arize AX 检验了这一说法。他准备了 20 份固定的提要，让 Opus 5 和 Opus 5.5 用相同的 prompt、相同的 effort 级别写文章，每个模型跑两轮，共得到 80 篇文章，约 110,000 个词。他亲自读完 Opus 5 的 40 篇文章，标出 153 处让人难受的地方。事先准备的关键词列表只匹配到其中 9 处，因为大部分是修辞手法，例如强调某件事很重要却不解释原因，而不是固定短语。
 
-在类库层面，当来源是 `HashMap` 或其只读包装时，`HashMap.putAll()` 和拷贝构造函数会走专门的处理路径，在 AWS Graviton 上的测量中耗时减少 61% 到 86%。`URL.toString()` 的耗时至少减少 60%，在 Unix 上打开文件写入时也少了一次系统调用。AES/ECB 加密、SHA-3 和 ML-KEM 在部分处理器上也更快。有些修复针对罕见但代价高昂的情况，例如 G1 停顿超过 90 秒。不过，这些大多是局部测量；最小化应用的启动速度与 JDK 26 大致相当或略慢，但内存占用最多可减少 1 MB。升级时，你应该先用默认配置测量应用，再逐一改变单个因素，例如垃圾回收器，以便找出差异的原因。
+根据这些标注，他构建了一个 LLM 评委，逐字引用每个违规片段，并采用 OpenAI 的模型，以免 Claude 给自己打分；破折号则直接用代码统计。破折号从每 1,000 词 12.9 个降到 57,000 词中仅有两个，其他毛病减少了一半，从每 1,000 词 4.79 处降到 2.38 处。另一方面，Opus 5.5 使用以粗体开头的项目符号约为原来的 2.5 倍，篇幅也长了 8%。他的结论是：好了很多，但还不能说已经修好。评委本身也需要改进。第一版只显示下降 27%，因为它误标了许多普通句子。第三版增加了一项测试：删掉某个短语后不丢失信息，才算是毛病。在样本上的精确率达到约 26/30，不过召回率从 74% 降到了 64%。
 
-## [Pi Durable](https://earendil.com/posts/pi-durable/)
+## [Poisoning a Go Cache](https://lukasschwab.me/blog/gen/poisoning-go-cache.html)
 
-在发布 Pi 1.0 的同时，Earendil 推出了 Pi Durable，一个用于构建长期运行 AI 智能体的实验性软件包。如果说 Pi 是供一个人在终端中使用的编程工具，Pi Durable 就是面向各种智能体应用的框架，可以在任何有 JavaScript 运行时的地方运行，并允许多人共同操控。从调用模型到运行工具，一切都是会保存检查点的任务。进程终止后，新进程会重新打开存储，从最近的检查点继续。工具只有声明为安全时才会重新运行，例如搜索；对于部署这类操作，模型会被告知调用已中断。`requestId` 确保故障后重新发送的请求不会被处理两次。
+Lukas Schwab 通过一个实验讲解 Go 构建缓存的结构：不改动任何一行源代码，就让程序改变行为。`$GOCACHE` 目录中有两类文件。以 `-d` 结尾的文件是输出数据，例如编译好的包，文件名是其内容的 SHA-256 哈希。以 `-a` 结尾的文件是动作索引，把输入（源代码、编译参数、依赖、环境变量）的哈希映射到对应的 `-d` 文件。编译时，Go 会计算动作 ID；如果有匹配的 `-a` 文件，就直接使用它指向的数据。示例程序会打印来自 `truthy` 包的 `true`。作者用 `go list -export` 找到该包的数据文件，再反查出指向它的 `-a` 文件。他编写了一个公共接口相同但返回 `false` 的版本，并利用 overlay 功能让 Go 把它当作原来的包来编译。最后一步是把 `-a` 文件中的哈希换成有毒包的哈希。从此 `go run` 会打印 `false`，尽管源代码原封不动。
 
-一个框架实例可以同时运行多个对话，每个对话都能从任意位置分叉，而无需复制历史。扩展把系统提示词、工具、hook 和任务打包在一起，并且可以在智能体运行时替换。任务组成一棵所有权树，因此取消父任务也会取消子任务。上下文压缩在后台运行，使长对话很少需要停下来，旧消息仍保留在存储中。应用状态与对话记录在同一事务中写入，所以两者不会出现偏差。不计测试，源代码约有 15,000 行 TypeScript，自带内存、SQLite 和 JSONL 存储。项目仍处于实验阶段，API 可能会变化。
+真正的危险出现在缓存跨越信任边界时，例如在 CI 中共享：一个来路不明的 PR 可以植入窃取凭据的包，让它在主分支的特权上下文中运行。这就是 GitHub Actions 不允许默认分支读取其他分支所创建缓存的原因。痕迹也很难发现，因为可以用 force-push 抹掉投毒的 commit。结论是：如果不能信任所有能访问构建缓存的对象，就不能信任下游的构建。
 
-## [Your agent session transcripts are precious, keep them](https://quesma.com/blog/agent-session-transcripts-are-precious/)
+## [Go 1.27 detects goroutine leaks. I tested it on mine](https://jrobineau.com/en/blog/2026-09-30-go-127-goroutine-leak-profile.html)
 
-源代码保存在 git 里，编程智能体的会话记录却常常被丢弃。Quesma 的 Jacek Migdal 认为这是宝贵的数据：它记录了提示词、推理、工具调用、结果，甚至还有子智能体。AI 公司很清楚这种价值；Anthropic 分析了 200,000 份内部 Claude Code 记录，Cursor 也承认使用会话进行训练。对你的团队来说，这些记录能说明每个代码仓库或 pull request 的成本、哪些习惯应该变成指令，以及哪里存在浪费。在一次测试中，智能体在 12 分钟内把同一条命令重复了 339 次，使成本升至约 9 倍。那些工程师不得不纠正或撤销智能体工作的会话，还是现成的评测集，比人工合成的测试更准确，也更便宜。
+泄漏的 goroutine 是指被阻塞且永远不会再运行的 goroutine，例如在等待一个已经没有人读取的 channel。它不消耗 CPU，但仍占着自己的栈以及它引用的一切，使内存慢慢膨胀。传统的 `goroutine` profile 会列出所有 goroutine，开发者只能自己分类。Go 1.27 默认启用了新的 `goroutineleak` profile，它在 Go 1.26 中还是实验功能。它利用了垃圾回收器：如果一个 goroutine 正在等待某个 channel，而任何活跃的 goroutine 都无法触及该 channel，那么肯定没有人能唤醒它。Jules Robineau 重现了他在生产环境中遇到过的四个泄漏。该工具抓住了其中三个，准确指出代码行，而且没有误报：worker 在调用方超时之后才发送结果、SSE 事件生产者没有检查 `ctx.Done()`，以及一个已经没有人持有其 `cancel` 函数的 context。第四个被漏掉了，因为保存订阅者的全局 map 仍然引用着已离开客户端的 channel。作者认为，这恰恰是 SSE 服务器中最常见的类型。
 
-不过，收集这些记录并不容易。供应商会隐藏部分数据，代理会漏掉本地上下文，而 Claude Code 默认在 30 天后删除文件。直接复制到共享盘很危险，因为记录以明文保存，可能包含智能体读取过的密钥。因此，Quesma 以 Apache 2.0 许可证开源了 Quesma Shipper：一个约 20 MB 的 Go 程序，扫描 Claude Code、Codex 和 Cursor 的会话文件，遮盖检测到的敏感信息，用组织的公钥加密，再上传到 Amazon S3 等自有存储。需要注意的是，作者介绍的是自己公司的产品。
+因此应该同时使用两种 profile：用 `goroutineleak` 在计数大于 0 时立即告警，并比较相隔一小时的两份 `goroutine` 快照来找出其余的泄漏。代码仍然需要遵守预防原则：在带有 `ctx.Done()` 的 `select` 中向 channel 发送数据，断开连接时用 `defer delete` 把订阅者从 map 中删除，并为 worker 的结果使用缓冲大小为 1 的 channel。pprof 端点只应在内部端口上开放。
 
-## [Introducing Clef: our open-source decision models, and new RL fine-tuning platform](https://blog.cloudflare.com/clef-decision-models/)
+## [Logs in Parallel Go Tests and Where to Find Them](https://arturdryomov.dev/posts/logs-in-parallel-go-tests/)
 
-Cloudflare 发布了 Clef 和 Clef-flash，这是两个采用 Apache 2.0 许可证的决策模型，可在 Hugging Face 和 Workers AI 上获取。与自由生成文本的大语言模型不同，这类模型接收上下文和一组问题，然后返回符合数据类型的答案及其概率。例如，对于一条支持请求，它会给出紧急程度和应由哪个团队处理，让代码自动分派或转交给人。在内部的域名分类任务中，Clef 完成整个流程用了 2.2 秒，而 gpt-oss-120b 用了 4.7 秒。Clef 兼容 Typesafe AI 此前推出的 Jev 模型的 API，但还能接收图像，上下文窗口为 64k，而不是 32k。
+在 Go 中并行运行测试相当简单，但一旦有用例失败，要找到属于它的日志就很容易变得混乱。Artur Dryomov 用一个例子来说明：一个函数用 `log/slog` 直接写入 `os.Stdout`，并在十个带有 `t.Parallel()` 的子测试中被调用。警告行在运行时就会出现，而测试结果要等全部完成后才打印。两部分彼此分离，也没有任何东西把日志行与产生它的用例联系起来，因此无法知道是哪份数据导致了错误。
 
-技术上，Clef 以冻结的 Qwen3.8-27B 为基础，Clef-flash 则以冻结的 Qwen3.5-9B 为基础，再额外训练路由部分和 LoRA 适配器。模型只需读取一遍输入，然后并行为各个有效选项打分，不逐个生成 token，因此快得多。根据 Cloudflare 公布的数据，Clef 的延迟中位数为 209.3 ms，Clef-flash 为 38.8 ms，而 Jev 为 524.1 ms。Clef 或 Clef-flash 在所选的大多数评测中领先，但 Jev 在 When2Call 和 BRIGHT 上仍更好，所以你应该用自己的数据试一试。Cloudflare 还推出了用强化学习微调 Clef 的服务，目前由工程团队直接协助。微调能提高狭窄领域内的准确度，代价是可能失去一部分通用能力。
+从 Go 1.25 起，`testing` 包新增了 `t.Output()` 方法，它返回一个与当前测试绑定的 `io.Writer`。由于示例中的构造函数通过参数接收日志的写入位置，只需改一行，把 `os.Stdout` 换成 `t.Output()`，每个失败的用例就会连同自己的日志一起显示。当几十个用例同时失败时，好处更加明显。以前的权宜之计是包装 `t.Log`，但每一行开头都会多出包装层的源代码位置。有一点需要注意：必须调用子测试自己的 `t.Output()`。如果在父测试中创建对象再共享，日志就会绑定到父测试，又像以前一样混在一起。这种技巧不限于 `log/slog`：大多数日志库，包括公司内部自己编写的，都接受 `io.Writer`，因此可以马上应用。
 
-## [How we made claude.ai 3x faster in two weeks](https://claude.dev/blog/how-we-made-claude-ai-faster/)
+## [How to read code](https://www.seangoedecke.com/how-to-read-code/)
 
-在 8 月的两周里，Anthropic 团队让 claude.ai 和桌面应用的核心体验平均快了约 3 倍，Claude 参与了一个 Slack 频道中的每个讨论串。在第 75 百分位，从全新加载页面到可以输入的时间从 3.1 秒降到 0.55 秒。核心经验是，只要能测量，Claude 就能优化。由于实际耗时的噪声太大，不适合作为 CI 的拦截门槛，团队寻找了更稳定的指标，例如 CPU 指令数、React 提交次数或样式重算次数。无法证明与真实延迟相关的指标都会被淘汰。在两条代码路径上，Claude 把指令数减少了 48% 和 31%，使运行时间下降 78% 和 44%，然后用只许下调的上限锁定成果。
+Sean Goedecke 认为，很多人读代码读得不好，是因为像读书一样从头读到尾。代码与文章有三点不同。它的顺序主要由计算机决定，而不是为了引导读者。工程师通常读的是改动（diff），而不是完整的程序。它的结构也复杂得多，依赖关系可以遍布整个代码库。由于没有人能完全理解一个大型系统，读代码就是选择哪些部分要弄透、哪些部分略过。他的方法借鉴了阅读数学论文的方式：分多遍进行，从整体结构到子结构，最后才是细节。面对有一定规模的 diff，他会选一条重要的路径，例如新功能顺利执行的情形，先理清哪个函数调用哪个函数，再看每个函数做什么。之后的每一遍都跟随一个函数或一份数据，包括 diff 之外的部分，并把其他一切当作黑盒。只有在理解改动之后，他才从头到尾仔细阅读，以发现剩下的奇怪细节。
 
-每个讨论串都重复同一个循环：找到慢的地方，建立测量，提交 PR，跟踪部署，读取实际数据，再寻找新目标。这种做法暴露出许多意外的原因。回复中只要有一个长破折号，V8 就会把整个字符串存为 UTF-16，使代码高亮明显变慢；一个被遗忘的 `location.reload()` 调用每天造成五十万次隐蔽的重新加载。团队合并了三千多项变更，没有引发影响客户的事故，也没有回滚，这得益于先写测试、每个 PR 至少一人评审、功能开关和分阶段发布。人仍然负责把握方向，并拒绝那些不值得为其承担维护复杂度的改进。
+他也不同意 AI 让读代码变得多余的说法。他在 AI 编写的代码中经常发现的问题，与其说是运行错误，不如说是目标偏离：一个小改动曾经膨胀成三千行的 diff，因为智能体试图“修复”一个按设计本来就无害的竞态条件。LLM 可以辅助阅读，但它的技术价值观与你或你的公司并不一致，所以你仍然必须自己读。
 
 ---
 

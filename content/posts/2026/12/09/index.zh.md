@@ -1,79 +1,79 @@
 ---
-title: "Newsletter #141"
+title: "Newsletter #148"
 date: 2026-12-09
-tags: ["AI-Assisted", "Go", "Distributed Systems", "AI Agents", "Security", "CI/CD", "LLM"]
+tags: ["AI-Assisted", "Java", "Security", "Linux", "Performance", "Algorithms", "MCP"]
 categories: ["Newsletter"]
 ---
 
-*欢迎阅读 Newsletter #141。*
+*欢迎阅读 Newsletter #148。*
 
-## [Platform-independent SIMD in Go](https://go.dev/blog/simd-experiment)
+## [“They had no concept of a duty of care to their users.”](https://unsung.aresluna.org/they-had-no-concept-of-a-duty-of-care-to-their-users/)
 
-Go 1.26 和 1.27 新增了 SIMD（Single Instruction Multiple Data）的实验性 API——这项 CPU 硬件特性允许单条指令同时处理多个数据元素，从而显著加速密码学、数据处理和 AI 计算。此前，Go 开发者若想使用 SIMD 必须编写汇编代码，导致许多软件浪费了 CPU 算力。继面向 amd64、arm64 和 wasm 的架构相关包 `archsimd` 之后，Go 1.27 推出了完全可移植的 `simd` 包（通过 `GOEXPERIMENT=simd` 启用），其灵感来自 C++ 的 Highway 库，目标是一次编写即可在支持硬件的平台上获得接近汇编的性能，并在其他平台上自动回退到模拟实现。
+Marcin Wichary 引用了计算机科学家 David Chisnall 在 Mastodon 上的一篇帖子，后者从 2000 年左右就开始使用 vim。他最喜欢的功能是持久化撤销：编辑历史会保存成文件，因此即使机器崩溃，或者六个月后才重新打开文档，你仍然可以退回到之前的状态。Vim 让这项功能持续正常工作了大约 20 年。在 NeoVim 项目还很新的时候，他试用了一下，发现撤销不起作用，而用 vim 重新打开文件时，撤销也没了。NeoVim 更改了撤销文件的格式，却既没有升级旧文件，也没有改用其他文件名，而是直接删除了 vim 的文件，换成一个 vim 无法读取的文件。
 
-跨平台 SIMD 最大的难点在于不同架构之间的巨大差异：向量长度既可能是固定的（128 到 512 位），也可能在运行时可变（如 arm64 的 SVE、riscv64 的 RVV），条件掩码机制与支持的指令集也各不相同。`simd` 包通过将固定长度从类型系统中移除来隐藏这些差异——采用复数形式的类型如 `simd.Float32s` 或 `simd.Uint8s`——并提供各平台的公共运算交集及高效模拟实现。部分运算如 `ReduceSum` 将在后续版本加入。当确实需要使用特定 CPU 指令时，开发者可通过 `ToArch()` 与 `<Type>FromArch` 在 `simd` 和 `archsimd` 之间转换，编译器会进行特化以消除类型转换开销。
+他报告这个问题时，得到的答复是：该格式尚不稳定，用户不应指望数据会被保留，而且它可能还会再变。Chisnall 可以原谅一个 bug，但无法接受这种轻视用户数据的态度，于是放弃了 NeoVim。Wichary 由此总结道，用户总会记得软件让自己的心血付诸东流的那些时刻。他还重提了 Jef Raskin 在 *The Humane Interface*（2000）一书中提出的三条定律：计算机不得损害你的工作成果，也不得因不作为而使其受损；不得浪费你的时间，或让你做超出严格必要的工作；人性化的界面必须响应人的需求，同时体谅人的弱点。
 
-## [Worker Backpressure (Part 1)](https://www.canva.dev/blog/engineering/worker-backpressure-part-1-how-we-taught-our-queue-workers-to-slow-down/)
+## [I Missed One TLB Shootdown and Somehow Ended Up Controlling a Page Table](https://blog.himanshuanand.com/2026/09/i-missed-one-tlb-shootdown/)
 
-在 Canva，图像处理、发送邮件、导出设计等大量耗时任务都会推入异步队列，由后台工作进程（worker）持续拉取处理。这种“贪婪”设计在系统健康时能够将延迟降到最低，但一旦下游依赖服务或数据库出现故障就会演变成灾难：worker 仍全速拉取消息，继续向脆弱的依赖施压、浪费资源，并将数千条失败消息塞进死信队列（DLQ），迫使值班工程师手动介入。固定限流、熔断器或单条消息重试退避等传统手段都缺乏根据实时健康度平滑调节的能力。
+作者讲述了自己如何利用一个已公开的 Linux 内核漏洞（CVE-2025-37964，版本 `lts-6.12.96`），在 Google 的 kernelCTF 项目中拿到一个 flag。TLB 是一种缓存，帮助每个 CPU 核心记住虚拟地址对应哪个物理页。当一个映射被移除时，内核必须通知其他核心忘掉旧记录，这称为 TLB shootdown。漏洞出在 `arch/x86/mm/tlb.c` 中的操作顺序：CPU1 移除映射时，CPU0 恰好正在切换进程，因此 CPU1 没有看到需要通知的 CPU0，而 CPU0 已经读取了旧的代数，以为自己仍是最新状态。结果，CPU0 继续通过过时的路径访问该物理页。如果 Linux 把该页重新用作页表，一个没有特权的进程就能修改系统自身的内存映射。
 
-Canva 的解法是在共享队列库中内置 **Worker Backpressure** 机制。这是一个由三部分组成的本地反馈回路：每条消息处理完后记录成功或失败信号；控制器将错误率与可接受阈值（默认 5%）对比，动态维护从 `0.0` 到 `1.0` 的退避系数；许可机制在每次拉取前限制并发处理的消息数。全部计算均在本地完成，无需外部协调服务。在两次真实线上事故中——一次持续 4 小时的云服务故障和一次长达 32.5 小时的配额过载——该机制自动减速并在恢复后重新加速，使 DLQ 仅分别增加了 1 条和 22 条消息（而非估算的约 16,000 条），全程无需呼叫值班工程师。
+最值得学习的是作者如何用证据逐一排除障碍。数百万次随机尝试都失败了，直到作者用 futex 精确安排上下文切换的时机。仅仅读到旧数据还不够，因为那可能只是普通的缺页异常，所以他又对照了 `/proc/self/pagemap`。内存页迟迟没有被重新使用，tracefs 指出原因是 `mlock_fbatch` 中的一个隐藏引用，而不是分配得不够多。第一次提交的版本在首次尝试之前就退出了，因为它要求一个被 Google 的 CPU 隐藏的 TSC 特性标志；解决办法是直接测量两个 CPU 之间的时钟偏移。对于新手，作者建议从 `strace`、`mmap()` 和一台隔离的 QEMU 虚拟机入手。
 
-## [How Notion handles concurrent editing with CRDTs](https://www.notion.com/blog/how-notion-handles-concurrent-editing-with-crdts)
+## [Would You Kindly... Search Without an Index?](https://boyter.org/posts/would-you-kindly-search-without-index/)
 
-在 2025 年之前，尽管 Notion 页面由多个独立块组成，多人同时编辑同一个块时依然采用“后写覆盖”（Last Write Wins）策略，导致先前的修改被直接覆盖——离线模式上线后这一风险更加突出。Notion 因此基于 CRDT（Conflict-free Replicated Data Type）重构了文本编辑模型，采用了 Replicated Growable Array（RGA）树的变体。每段连续字符都拥有由会话 ID 和 Lamport 时钟组成的唯一标识；删除操作仅标记为“墓碑”以保留并发编辑的锚点；粗体、链接等富文本格式则基于 Peritext 算法，通过起止锚点区分格式在继续输入时是否自动延展。
+Ben Boyter 介绍了 codespelunker（`cs`）的 3.2.0 版本，这是一款无需预先建立索引、并按相关性排序的代码搜索工具。在 MacBook Air M1 上从 Linux 内核源码中搜索“nvidia”时，实际耗时从 3.594 秒降到 2.765 秒，用户态 CPU 时间则从约 9.5 秒降到 2.6 秒。在一台使用 9950x3D 的机器上，新版本只需 196 毫秒，而旧版本需要 376.8 毫秒，即快了约 1.92 倍。
 
-最具挑战性的场景是并发拆块：当一位用户在段落中间按 Enter 拆分块的同时，另一位用户正在原块末尾追加内容。工程团队引入了文本切片（text slice）、文本切片树和文本实例（text instance）的概念，以便文本被拆分并迁移到新块后仍能持续追踪。但如果一个块被拆分几十次，服务器就不得不加载所有相关块才能定位目标片段。为此，每个文本切片在映射表中附带了一个二进制前缀搜索标签（`L`/`R`，采用紧凑度提升五倍的编码），从而仅查询目标块。该系统已于 2025 年 7 月正式上线，每分钟处理数百万次 CRDT 操作，为离线模式与 AI 协作奠定了基础。
+一部分改进来自文件遍历库 `gocodewalker`：把正则表达式的编译移出循环，并去掉重复的检查。作者承认，这类改进通常只是在修正自己以前的错误。更有意思的部分在 `go-string`，这是一个不区分大小写的字符串搜索库。在让 LLM 探索 `fzf` 仓库中有趣的算法时，作者发现了一种同时查找两个字符的 SIMD 算法。他把它与来自 ripgrep 的思路结合起来：根据预先计算好的频率表选出关键词中最罕见的字符，用 SIMD 跳到该字符出现的位置，然后才检查整个词是否匹配。这张表特意不包含字母 `s` 和 `k`，因为它们有 Unicode 变体，即 ſ（长 s）和开尔文符号。如果关键词只由这类字符组成，该库会退回到较慢的旧方法：列出所有变体，再去搜索它们。内存复用也做出了不小的贡献。
 
-## [SAML: A fractal of bad design](https://blog.trailofbits.com/2026/09/21/saml-a-fractal-of-bad-design/)
+## [On programming, statistics, and Java](https://waytoounoriginal.github.io/programming/stats/optimizations/2026/09/26/on-programming-stats-and-java.html)
 
-Trail of Bits 的 Matt Schwager 分析了为何 SAML 认证协议——这项在过去 25 年间催生了单点登录（SSO）行业的基础协议——应该退役并让位于 OpenID Connect（OIDC）。SAML 由委员会预先拼合四种 XML 协议设计而成，属于典型的“大杂烩”式设计，导致大多数实际部署只用到约 10% 的规范，却不得不承担其余 90% 带来的安全风险。XML 本身就饱受 XXE、实体扩展等经典漏洞困扰，加之许多库需要封装复杂的 `libxmlsec`，致使 XML 签名包装（XSW）攻击十余年来屡禁不止。
+一名实习生讲述了自己如何运用概率统计，为一个用 Java 编写的数据存储服务降低内存占用，目标是每次能摄取 1TB 数据。瓶颈在于一个保存所有已处理值的 `HashSet<String>`，内存因此随数据增长。起初，作者以为这些值是 64 字节长的 SHA-256 哈希字符串，于是换成一个包含四个 `long` 变量（即 32 字节）的类，期望内存减半。实际只减少了 18%，因为每个 Java 对象都要额外携带 12–16 字节的对象头，更不用说 `HashSet` 自身的开销。
 
-文章总结了 SAML 的五大核心缺陷：建立在远比 JSON 复杂的 XML 格式之上；XML 规范化（Canonicalization）极易诱发不同解析器之间的行为差异，这正是近期多起 SSO 认证绕过漏洞的根源；签名直接嵌入被签名数据内部（enveloped signature），而非像 JWT 那样分离；大而全的设计违背了只做必要功能的原则；以及架构僵化，未能跟上 HTTPS、移动应用、SPA 和零信任架构的时代。相比之下，OIDC 通过 PKCE、DPoP 等小而专注的标准渐进演进，并利用身份提供方与服务方之间的直接后端通道通信。作者建议新服务只支持 OIDC，旧系统则应尽早制定迁移路线图。
+下一个方向是 fastutil 库，它的原始类型集合几乎没有额外开销，但只支持 8 字节的键。缩短哈希会提高误报的风险，因此导师要求先计算概率。以每次摄取 5 亿行计算，单个 8 字节集合只需运行约 10 次，至少出现一次误判的概率就达到 50%。不过，如果用两个集合分别保存两段不同的 8 字节，并且只有两者都匹配才算重复，这个数字就会上升到约 194 万次运行，前提是假设两个概率相互独立。测量结果显示，内存如预期减少了 75%，不计容器最初分配的 2.3GB。在更新部分，作者还考虑了 Bloom Filter：在相同的概率水平下，它需要约 5.9GB，略少一些，但要用到多达 70 个哈希函数，而且尚未实测。经验教训是：Java 不适合保存大量小对象，而数学有时非常有用。
 
-## [Agentic coding is straining CI. Here’s how we scaled test impact analysis at Anthropic](https://claude.com/resources/articles/agentic-coding-is-straining-ci-heres-how-we-scaled-test-impact-analysis-at-anthropic)
+## [Decapsulation: Breaking Java Strong Encapsulation](https://wouter.coekaerts.be/2026/decapsulation)
 
-随着 Anthropic 工程师的代码交付量增至过去的 8 倍（其中 80% 由 Claude 编写）且测试数量增长 10 倍，CI 任务总量在六个月内暴涨了 25 倍。当编写代码与代码评审不再是瓶颈时，CI 基础设施迅速承压——尤其是负责为每个 PR 精准挑选待运行测试的测试影响分析服务（test impact analysis）。该服务由记录 CI 结果的监听器和读取历史记录的选择器组成；由于最初以单进程内存状态运行，监听器只要滞后 20 分钟就会积压数万条未更新结果，导致回归故障或不稳定测试大面积阻塞合并。
+经过许多版本，Java 逐渐封闭了 JDK 的内部实现，以免外部库破坏平台的完整性。Wouter Coekaerts 扮演一名“毫无自制力”的库作者，想方设法获取拥有完全权限的 `Lookup` 对象，它可以访问所有私有成员，甚至能修改不可变的 `String`。他在 JDK 11 到 27 上尝试了 11 种方法。反射从 JDK 16 起已被封锁。`Unsafe` 和 JNI 仍然可用，但从 JDK 24 起会打印警告，而动态加载 Java agent 则从 JDK 21 起就会警告。四种使用 FFM（从 JDK 22 起）的方法也伴随警告，例如完全从 Java 调用 JNI、扫描堆内存以调换对象类型，或者在校验器检查通过之后修补内存中的字节码。
 
-运维团队先后尝试了三次临时修补：将 CPU 核心数翻倍（撑了 70 天）、按代码包对状态分片（撑了 29 天），以及在内存耗尽时每日重启（不到一天就失效）。最终他们用三周时间彻底重构：将状态剥离到作为事件日志的内存数据存储中。监听器进程由此变为无状态，可以轻松水平扩展，再由一个小型汇总进程定期将日志归并成单测试历史供选择器快速查询。给采用 AI 团队的经验教训是：尽早按两个季度内负载增长 10–25 倍来设计架构，避免有状态单点进程，并做好可观测性以便人类与 agent 协同快速优化。
+其余三种方法在所有测试过的版本上都能悄无声息地运行。第一种借助操作系统修改进程内存，在 Linux 上通过 `/proc/self/mem`，在 Windows 上通过 PowerShell。第二种临时修补磁盘上 JDK 的 `lib/modules` 文件，然后再恢复。最令人意外的是 `ReflectionFactory.newConstructorForSerialization`，它本来用于序列化，却能解锁 `Lookup` 的私有构造函数。作者强调这不是安全漏洞，因为 JDK 的封装并不是安全边界。在不可变容器中以最小权限运行应用，可以挡住其中大部分招数，但更重要的是社区能容忍库走到哪一步。文章发布后，JDK 28 已经处理了最后一种方法：双参数的方法被标记为将移除，并且默认抛出 `UnsupportedOperationException`。
 
-## [The Code Nobody Reads](https://addyo.substack.com/p/the-code-nobody-reads)
+## [A Sorter Example in Lava](https://raintown.org/lava/sorter/)
 
-Addy Osmani 回顾了自己两年前的建议——“逐行审阅 AI 生成的每一行代码”——并坦言在代码产量倍增的今天，这已不再现实。但停止逐行阅读并不意味着放弃评审：每次变更依然需要一个人为发布决策负责。真正的危险在于某些团队取消了读代码环节，却没有建立替代验证体系，把工程师推入“道德缓冲区”——在没时间理解代码的情况下签字放行，出事后却由他们背锅。
+Satnam Singh 介绍了如何用 Lava 构建硬件排序电路，Lava 是一种基于 Haskell 的电路描述语言。核心思想是递归：把输入分成两半，分别排序，将上半部分的结果反转，然后再合并。反转这一步是必需的，因为 Batcher 的双调合并器要求序列的一半递增、另一半递减。合并器本身是一个蝶形网络，由只对两个数排序的小电路拼接而成。
 
-作者认为，向新模式过渡的速度取决于两项成本：验证未读代码的成本，以及故障流入生产后回滚修复的成本。由于 AI 输出不具确定性，信任必须来自独立校验手段，例如人类编写的规格说明、独立于代码生成模型的测试套件、灰度发布与快速回滚。行之有效的做法是由 AI agent 完成首轮缺陷排查，人类则聚焦影响面大的敏感模块，坚守“只有能解释改动做了什么以及为何安全才批准合并”的原则。管理者需要让权限与责任匹配，衡量交付质量而非代码行数，主动培养初级工程师，并将文档与变更控制在人类能够评估的规模内。
+作者定义了几个电路组合子，然后把它们组装起来。`riffle` 将列表的两半交错排列，`unriffle` 则相反。`two` 放置同一电路的两个副本，各处理一半输入。`ilv` 让一个副本处理偶数位置，另一个处理奇数位置。`evens` 对每一对相邻输入应用同一个电路。由此，蝶形网络只需两行递归代码，整个排序器也只多出几行。对两个数排序的电路以参数形式传入，因此可以换成其他比较器。特别之处在于，Lava 的组合子不仅携带连接信息，还携带布局信息。因此，生成的电路会整齐地落在 FPGA 上的一块矩形区域内。据作者介绍，其中一个版本每个时钟周期可对 32 个 16 位数排序，在 XC2V3000 芯片上以 165MHz 运行，延迟为 14 个周期。对于更大的数据集，可以把数字存入 BlockRAM，然后反复执行排序和合并步骤。
 
-## [S3 Is the Future, S3 Is the Past](https://btrblocks.com/blog/s3_is_the_future_and_the_past/)
+## [Vulnerability Discovery and Exploitation Trends in the AI Era](https://cloud.google.com/blog/topics/threat-intelligence/vulnerability-discovery-and-exploitation-trends-in-the-ai-era)
 
-Amazon S3 及同类对象存储已成为现代云数据架构的默认基石——从 Iceberg/Parquet 数据湖、WarpStream 消息队列到 Turbopuffer 向量存储——凭借近乎无限的容量、高持久性和低成本，让计算层得以保持近乎无状态。但文章指出了一个讽刺现象：以 S3 为中心的架构正在成为行业标准，而 20 年前催生它的硬件假设却已过时。本质上，S3 依然像 HTTP API 背后的一百万块机械硬盘，延迟高达数十毫秒且单流带宽偏低。
+Google 威胁情报团队（GTIG）分析了 2025 年 1 月至 2026 年 8 月期间披露的漏洞，以评估 AI 的影响。每月披露的漏洞数量增加了一倍多，从 2026 年 1 月的 5,045 个增至 8 月的 10,740 个。与 2025 年相比，平均每月被利用的漏洞数量也从 10.5 个增至 18 个，而零日漏洞仅从 8 个小幅增至 11 个。该团队认为，增长主要来自对已公开漏洞的快速武器化，这可能得益于 LLM 分析补丁。不过，原始数据容易造成误解：仅 Linux 内核就占了约 5,000 个 CVE，却没有记录到任何被利用的零日漏洞，而 2026 年披露的漏洞中只有 0.23% 真正遭到攻击。
 
-机械硬盘的物理限制迫使所有基于 S3 的系统背上沉重的“架构税”：需要增加缓存层掩盖延迟、将小写入合并成大对象以摊薄请求开销、另建 DynamoDB 或 FoundationDB 等元数据存储来支持随机查询，并且无法原地更新而只能重写整个对象。与此同时，SSD 与机械硬盘的价差已缩小到约 3 倍；SSD 延迟约 100 微秒、拥有数百万 IOPS，数据中心网络也已超过 100 Gbit。Amazon 的 S3 Express One Zone 仍局限于单一可用区，延迟仍有数毫秒且价格昂贵，无法取代标准 S3。作者认为如今的障碍是云厂商的商业惯性而非技术，工程界应主动构建基于 SSD 的存算分离基础设施。
+由 AI 发现的漏洞特征截然不同：58% 属于中等风险，其余漏洞的这一比例为 28%；50% 会导致远程代码执行，而整个生态系统为 26%。报告指出，这很可能反映了研究人员有意让 AI 针对关键基础设施。反过来，AI 工具本身也成了目标，共记录到 2,076 个 CVE。Langflow、Flowise 等智能体编排框架在 2026 年约占其中一半，不过目前实际被利用的漏洞还很少。GTIG 建议根据威胁情报确定修补的优先级，而不是大批量修补；隔离自主智能体；并在发布前用 AI 审查源代码。
 
-## [Data is the application](https://ma.ttias.be/data-is-the-application/)
+## [MCP Beyond the Spec: Inside Codex and Claude Code](https://www.outflank.nl/blog/2026/09/30/mcp-design/)
 
-Mattias Geniar 分享了与 AI agent 协作编程时的一条重要体悟：如今应用程序的几乎每个部分都有极其廉价的“撤销按钮”。界面布局欠佳、翻译有误、交互流程别扭或功能跑偏，几分钟内就能修改并重新部署——甚至在手机上就能完成。套用 Jeff Bezos 的分类法，agent 编程把绝大多数开发决策变成了可轻松回头的“双向门”。然而最大的风险正源于这种速度：习惯性地以双向门的速度冲进“单向门”。
+MCP 规范规定了客户端与服务器如何通信，但模型实际能看到什么，则由客户端自行决定。Outflank 分析了 Codex 0.157.1 和 Claude Code 2.1.283，指出了 MCP Inspector 不会显示的内容。两者默认都会延迟加载工具，以节省上下文。Claude Code 始终能看到工具名称和服务器说明，再通过关键词查找定义；而在运行 GPT-5.6 及以上模型的 Codex 中，模型一开始看不到任何 MCP 信息，必须编写 JavaScript 来筛选列表。在审批方面，Codex 的默认模式会在工具缺少注解时要求确认，而 Claude Code 将 `readOnlyHint` 用于计划模式，并据此决定是否并行执行。
 
-数据层正是那扇单向门。任何涉及表结构、数据迁移（migration）以及决定存储哪些信息与采用何种格式的操作，都无法靠一次重新部署简单撤销。软删除、迁移里的 `down()` 方法或昨晚的备份只能恢复代码或旧快照，无法找回已经丢失的用户数据；即便采用 Event Sourcing，也只是把单向门转移到了事件日志上，并让涉及隐私的账号删除更加棘手。即便整个前端界面、服务器和基础设施全部丢失，AI 也能帮我们迅速重建；但一旦丢失用户数据，应用就只剩一个空壳。因此作者选择在界面上全速迭代，而每次触及数据时都一定会坐回书桌前慢慢思考。
+对于以 Agent Plugins 形式安装的服务器，Codex 会截断超过 1,000 字节的描述，同时还会丢弃 `default`、`minimum`、`pattern` 等 schema 关键字，因此约束应当写进描述里。Claude Code 会截断超过 2,048 个字符的描述。当成功结果包含 `structuredContent` 时，Claude Code 会丢弃 `content` 中的文本，但在报错时只显示 `content`。对于较长的结果，Codex 会切掉中间部分，保留约 40,000 字节，而 Claude Code 会把超过 50,000 个字符的文本写入文件，只让模型预览前 2,000 个字符。文章还提到了“code mode”：提供 API 让模型编写代码，而不是逐个调用工具。Anthropic 曾用这种方法在一个工作流中减少了超过 98% 的 token。请用你的用户偏好的客户端进行测试，因为行为可能随版本而变。
 
-## [Stop burning tokens on code review](https://swizec.com/blog/stop-burning-tokens-on-code-review)
+## [Making your own dithered QR codes](https://www.andrewt.net/dithered-qr-codes/wtf/)
 
-每个季度面对近 2,900 个 PR，Swizec Teller 的团队很快陷入代码评审过载，便尝试借助 AI 工具缓解压力。他们启用了 Cursor 的 BugBot，每周花费约 1,000 美元，但该工具往往纠结于无关紧要的边缘情况，不了解团队特有的架构约定，反而让评审者多了一项审查机器人评论的负担。随后团队自建了 Claude 代码评审技能并在 GitHub Actions 中自动运行，结果更糟：冗长嘈杂的评论铺天盖地，一天就烧掉 1,000 美元，不得不紧急叫停。
+这篇文章解释了如何把图片嵌入二维码，同时手机仍能扫描。二维码由两部分组成：功能图案帮助扫描器定位，必须非常清晰；数据模块存放信息，可以有更多变化。由于扫描器只看每个方格的中心，我们可以把每个方格划分成 3×3 的网格，用中间的点存储数据，把周围八个点留给图片。为了让只有两种颜色的图片仍能表现明暗层次，作者使用了 Floyd–Steinberg 算法。每个像素被取整为黑色或白色，然后把误差扩散到尚未处理的相邻像素。例如，一个亮度为 70% 的像素变成白色后，会使周围的像素总共变暗 30%。这样，每个区域的平均亮度都接近原图，不规则的纹理也有助于掩盖噪点。
 
-出人意料的最佳平衡点来自一项老技术：**custom linter**（自定义代码检查器）。借助 AI 直接将 `DESIGN.md` 等既有规范文档转化为检查规则，团队迅速打造出一批贴合自身习惯的规则：禁止硬编码颜色、强制结构化日志、禁止吞掉异常、校验服务层与展示层的依赖方向、规范测试命名，甚至用 Vale 清理注释和文档里的 AI 废话。与耗时 10–30 分钟且反馈不稳定的 AI 机器人不同，custom linter 几十秒就能跑完全量检查，在编辑器中实时提示，并在 pre-commit 阶段拦截违规代码，让人类和 agent 在推送到 GitHub 之前就自行修复。
+关键技巧是分两遍扩散。数据点的颜色事先已经固定，因此第一遍只把它们自身的误差扩散到周围八个点，之后再处理图片的其余部分。这里的误差可能高达 95%，因此进行补偿能让图片干净得多。配套工具还允许旋转二维码，或者牺牲二维码的一部分纠错能力，但后一种做法几乎不会让图片更好看，反而使二维码更难扫描。实际使用时，请在二维码周围留出边距，用 CSS 关闭放大时的模糊处理，并记住：在你的设备上能扫出来的二维码，在别人的设备上未必能扫出来。
 
-## [Why your local LLM feels dumber than it is](https://forum.level1techs.com/t/why-your-local-llm-feels-dumber-than-it-is/253917)
+## [Railway-Oriented Programming](https://kciter.so/posts/railway-oriented-programming/en/)
 
-许多人把开源权重的大模型下载到本地运行后，常会觉得它比官方托管版本“笨”得多，即便两者使用的是完全相同的权重。作者在 Qwen3.6-27B 上开展了一系列严谨实验，采用来自真实工作流、包含大量工具调用（tool calling）的近 100,000 token 长上下文——且完全未出现在公开基准测试中——借此追踪 token 翻转（top-1 token flip）的根源，即下一个 token 的概率发生足够偏移，导致模型走向错误分支。
+铁路导向编程（ROP）是 Scott Wlaschin 提出的一种错误处理方法，其中每个函数都会分岔到成功或失败的轨道。Lee Sun-Hyoup 首先回顾了两种流派：先检查条件再执行（LBYL），例如放在函数开头的卫语句；以及先执行、之后再处理异常（EAFP），例如 try-catch。对于服务器这类不允许停止的程序，try-catch 很有用，但它会让执行流程跳来跳去、难以阅读，而且调用者必须事先知道函数可能抛出哪些错误。
 
-实验表明，即便 BF16 权重、GPU 和 vLLM 软件完全一致，仅仅在 Triton、FlashAttention 2 和 FlashInfer 之间切换注意力后端（attention backend），就足以产生确定性的数值差异，导致模型在 Cisco 路由器上选错网络接口并引发连锁错误调用。在长上下文中，KV cache 量化带来的破坏更严重：INT4 版本在工具调用出错后彻底无法恢复。对比五种权重量化方案，INT8（W8A16）保真度最高，甚至超过官方 FP8 版本；而 NVFP4 与 AWQ INT4 均破坏了工具调用语法，其中 NVFP4 在 88,000 token 处的 token 翻转率高达约 50%。就连张量并行配置（TP1、TP2、TP4）也会因 NCCL 路径差异影响输出。本地 LLM 的表现深度依赖整个硬件、kernel 与量化链路，务必在真实长上下文任务上实测，而不能只看表面指标。
+文章用 Kotlin 解释了函子（functor）和单子（monad）。函子就像一个盒子：取出值，应用函数，再放回盒子，这对应于 `map`。如果函数本身也返回一个盒子，就会出现盒子套盒子的情况；单子用 `flatMap` 解决这个问题。因此，拥有 `Success` 和 `Failure` 两种状态的 `Result` 类型就成了 ROP 的基础，它有三条原则：函数按顺序运行，每个函数都分为成功或失败，程序绝不能崩溃。此外还有恢复轨道，用 `recover` 把一个错误带回成功轨道。结合 `sealed class`，编译器可以检查每一种错误是否都已得到处理。ROP 也有局限。当后面的步骤需要前面步骤的值时，如果语言缺少像 Scala 的 `for ~ yield` 这样的语法，代码仍然会嵌套。组合多个单子还需要高阶类型，而支持它的语言很少。作者建议只在真正需要的函数中使用 `Result`。
 
 ### Bonus
 
 **图片：**
-![Top 9 Places to Use Jev](https://substackcdn.com/image/fetch/$s_!HL1C!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F9845db07-115f-4cd6-aaaa-76b90bc9ec7d_1280x1546.jpeg)
-![LLM, RAG, AI Agent & Agentic AI](https://substackcdn.com/image/fetch/$s_!u_CK!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fab087dc9-2995-4014-a440-7106dab4fa8b_2484x3002.png)
-![MCP vs Function calling](https://substackcdn.com/image/fetch/$s_!v7j_!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F56cc1c6a-9dfe-46c0-8cc3-7b5fd291b591_2484x3002.png)
+![How SSH Works](https://substack-post-media.s3.amazonaws.com/public/images/b82e3306-362f-49f6-b2ad-eef6c7c36340_2484x3002.png)
+![Top 6 Techniques to Make Your AI System Efficient](https://substack-post-media.s3.amazonaws.com/public/images/11e2ea11-7a54-4e06-b5c2-de141a0b64fb_2484x3002.png)
+![How do you know if your AI app actually works?](https://substack-post-media.s3.amazonaws.com/public/images/45b8fa27-b1f7-4edb-8e55-25f097d5f285_2484x3002.png)
 
 ---
 
--- *由 Antigravity (Gemini 4 Neon) 于 2026 年 12 月 25 日创建* --
+-- *由 Claude Code (Opus 5.6) 于 2026 年 12 月 25 日创建* --

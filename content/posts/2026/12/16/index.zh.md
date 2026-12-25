@@ -1,78 +1,71 @@
 ---
-title: "Newsletter #148"
+title: "Newsletter #155"
 date: 2026-12-16
-tags: ["AI-Assisted", "Java", "Security", "Linux", "Performance", "Algorithms", "MCP"]
+tags: ["AI-Assisted", "AI Agents", "PostgreSQL", "Go", "Git", "Performance", "Software Engineering"]
 categories: ["Newsletter"]
 ---
 
-*欢迎阅读 Newsletter #148。*
+*欢迎阅读 Newsletter #155。*
 
-## [“They had no concept of a duty of care to their users.”](https://unsung.aresluna.org/they-had-no-concept-of-a-duty-of-care-to-their-users/)
+## [Everyone into the Pool](https://thebuild.com/blog/everyone-into-the-pool/)
 
-Marcin Wichary 引用了计算机科学家 David Chisnall 在 Mastodon 上的一篇帖子，后者从 2000 年左右就开始使用 vim。他最喜欢的功能是持久化撤销：编辑历史会保存成文件，因此即使机器崩溃，或者六个月后才重新打开文档，你仍然可以退回到之前的状态。Vim 让这项功能持续正常工作了大约 20 年。在 NeoVim 项目还很新的时候，他试用了一下，发现撤销不起作用，而用 vim 重新打开文件时，撤销也没了。NeoVim 更改了撤销文件的格式，却既没有升级旧文件，也没有改用其他文件名，而是直接删除了 vim 的文件，换成一个 vim 无法读取的文件。
+PostgreSQL 的每个连接都是一个独立进程，因此空闲连接同样占用内存。连接池（connection pooler）位于应用和数据库之间，让成千上万个客户端共用几十个真实连接，每个连接只在一个事务期间分配出去。难点在于会话状态：`SET`、预处理语句、咨询锁、`LISTEN` 和临时表都绑定在某个进程上，而下一个事务可能落到另一个进程。Christophe Pettus 按照处理这个问题的方式比较了五款工具。Pgpool-II 只按会话池化，不支持按事务池化。PgBouncer 只运行一个线程，不解析 SQL；1.26.0 版会跟踪服务器上报的所有参数，但其他 `SET` 命令仍会泄漏给下一个客户端，所以请使用 `SET LOCAL`。
 
-他报告这个问题时，得到的答复是：该格式尚不稳定，用户不应指望数据会被保留，而且它可能还会再变。Chisnall 可以原谅一个 bug，但无法接受这种轻视用户数据的态度，于是放弃了 NeoVim。Wichary 由此总结道，用户总会记得软件让自己的心血付诸东流的那些时刻。他还重提了 Jef Raskin 在 *The Humane Interface*（2000）一书中提出的三条定律：计算机不得损害你的工作成果，也不得因不作为而使其受损；不得浪费你的时间，或让你做超出严格必要的工作；人性化的界面必须响应人的需求，同时体谅人的弱点。
+RDS Proxy 选择了安全的做法：遇到 `SET`、临时表或 `nextval` 时，就把客户端固定在一个连接上；如果你的 ORM 总是在连接时发送 `SET`，你就是按 vCPU 付费，却只得到会话级池化。PgCat 用 Rust 编写，支持多线程，在把连接交给其他客户端之前会清理状态，但最后一次 commit 停留在 2025 年 2 月。同一作者的 PgDog 使用 PostgreSQL 自己的解析器解析 SQL，为每个客户端重放 `SET`，并支持数据分片；代价是项目还很年轻，且采用 AGPL 许可证。作者的建议是：只需要连接池就用 PgBouncer；需要故障转移和 IAM、且应用不使用 `SET` 时用 RDS Proxy；想做读写分离或分片时用 PgDog。
 
-## [I Missed One TLB Shootdown and Somehow Ended Up Controlling a Page Table](https://blog.himanshuanand.com/2026/09/i-missed-one-tlb-shootdown/)
+## [The Agent Said It Was Done. The Database Disagreed.](https://huggingface.co/blog/microsoft/thinkingbox)
 
-作者讲述了自己如何利用一个已公开的 Linux 内核漏洞（CVE-2025-37964，版本 `lts-6.12.96`），在 Google 的 kernelCTF 项目中拿到一个 flag。TLB 是一种缓存，帮助每个 CPU 核心记住虚拟地址对应哪个物理页。当一个映射被移除时，内核必须通知其他核心忘掉旧记录，这称为 TLB shootdown。漏洞出在 `arch/x86/mm/tlb.c` 中的操作顺序：CPU1 移除映射时，CPU0 恰好正在切换进程，因此 CPU1 没有看到需要通知的 CPU0，而 CPU0 已经读取了旧的代数，以为自己仍是最新状态。结果，CPU0 继续通过过时的路径访问该物理页。如果 Linux 把该页重新用作页表，一个没有特权的进程就能修改系统自身的内存映射。
+一个客服 AI 智能体完成了九次有效的工具调用，正确读取了政策，然后把工单以“已解决”状态关闭，而运输问题其实仍未解决，工单本应处于暂挂状态。微软的 ThinkingBox 衡量的正是这种差距：它不相信回答，而是对数据库的最终状态及副作用进行评分。该基准包含 507 个业务流程，每个流程都从相同的初始状态独立运行 20 次。在一项涵盖 12 个模型、121,680 次有效运行的分析中，67.24% 的失败运行仍然正常结束，调用过会改变状态的工具，并且最后没有报告工具错误。
 
-最值得学习的是作者如何用证据逐一排除障碍。数百万次随机尝试都失败了，直到作者用 futex 精确安排上下文切换的时机。仅仅读到旧数据还不够，因为那可能只是普通的缺页异常，所以他又对照了 `/proc/self/pagemap`。内存页迟迟没有被重新使用，tracefs 指出原因是 `mlock_fbatch` 中的一个隐藏引用，而不是分配得不够多。第一次提交的版本在首次尝试之前就退出了，因为它要求一个被 Google 的 CPU 隐藏的 TSC 特性标志；解决办法是直接测量两个 CPU 之间的时钟偏移。对于新手，作者建议从 `strace`、`mmap()` 和一台隔离的 QEMU 虚拟机入手。
+做对一次与每次都做对相差甚远。Kimi-K3 至少成功一次的任务占 93.89%，但 20 次全部通过的只有 13.41%。Claude Opus 5 的覆盖面较窄，为 79.09%，却有 47.53% 的任务每次都能完成。Claude Opus 5.5 的平均分更高，为 67.16%，而前者为 66.50%，但达到 20/20 的任务数仍然正好是 241 个。按每个达到 20/20 的任务估算成本，GPT-5.4 最低，为 6.80 美元，但只有 128 个任务达标，Claude Opus 5.5 则为 7.80 美元。约五分之四的失败出在工具使用环节，例如出错后无法恢复。作者团队建议检查最终状态、对错误分类以便在正确的地方重试、精简工具集，并要求人工批准难以撤销的更改，不过他们尚未测量这些措施的效果。你可以通过 OpenEnv 亲自试用。
 
-## [Would You Kindly... Search Without an Index?](https://boyter.org/posts/would-you-kindly-search-without-index/)
+## [Benchmarking retrieval for agents on messy real-world company knowledge](https://www.kapa.ai/blog/company-knowledge-bench)
 
-Ben Boyter 介绍了 codespelunker（`cs`）的 3.2.0 版本，这是一款无需预先建立索引、并按相关性排序的代码搜索工具。在 MacBook Air M1 上从 Linux 内核源码中搜索“nvidia”时，实际耗时从 3.594 秒降到 2.765 秒，用户态 CPU 时间则从约 9.5 秒降到 2.6 秒。在一台使用 9950x3D 的机器上，新版本只需 196 毫秒，而旧版本需要 376.8 毫秒，即快了约 1.92 倍。
+Kapa 是一个供 AI 智能体搜索内部知识的平台。由于公开基准过于狭窄或过于人工化，它用真实的生产数据构建了一个包含 1,000 个用例的基准。每个用例包括一条查询、提问时文档库的快照，以及一个说明应检索哪些片段的逻辑表达式。好的检索器返回的片段集合必须足以回答问题、数量最少，并且来自质量最高的来源：参考页面优于论坛帖子，现行来源优于过时来源。标注由智能体完成，此前它们先在 170 个由人工标注的用例上经过了校准。
 
-一部分改进来自文件遍历库 `gocodewalker`：把正则表达式的编译移出循环，并去掉重复的检查。作者承认，这类改进通常只是在修正自己以前的错误。更有意思的部分在 `go-string`，这是一个不区分大小写的字符串搜索库。在让 LLM 探索 `fzf` 仓库中有趣的算法时，作者发现了一种同时查找两个字符的 SIMD 算法。他把它与来自 ripgrep 的思路结合起来：根据预先计算好的频率表选出关键词中最罕见的字符，用 SIMD 跳到该字符出现的位置，然后才检查整个词是否匹配。这张表特意不包含字母 `s` 和 `k`，因为它们有 Unicode 变体，即 ſ（长 s）和开尔文符号。如果关键词只由这类字符组成，该库会退回到较慢的旧方法：列出所有变体，再去搜索它们。内存复用也做出了不小的贡献。
+在七种检索方式中，结合关键词与 embedding 的混合搜索只得到 0.41 分。加上重排序（rerank）后升至 0.50，只多花三分之一秒，是成本最低的大幅改进。把查询拆成多个子查询，可在 1.8 秒内达到 0.56。使用强模型 `gpt-6.1-sol`、唯一工具是 grep 的智能体达到 0.61，与 Kapa 的默认模式持平，但耗时约 17 秒，而后者为 3.3 秒，并且每次查询花费约 0.17 美元。它还会返回约 4 万个 token，是固定流程的四倍，而每 25 个片段中只有一个是需要的。换成较小的模型后，分数降至 0.54，可见智能体循环并非天然更好。Kapa Deep 模式以约五秒 0.65 分领先。请谨慎看待这些结果：七个检索器全部由 Kapa 自己构建，它本身就销售检索产品，而且没有公开数据。
 
-## [On programming, statistics, and Java](https://waytoounoriginal.github.io/programming/stats/optimizations/2026/09/26/on-programming-stats-and-java.html)
+## [A summer of AI optimization](https://lemire.me/blog/2026/09/22/a-summer-of-ai-optimization/)
 
-一名实习生讲述了自己如何运用概率统计，为一个用 Java 编写的数据存储服务降低内存占用，目标是每次能摄取 1TB 数据。瓶颈在于一个保存所有已处理值的 `HashSet<String>`，内存因此随数据增长。起初，作者以为这些值是 64 字节长的 SHA-256 哈希字符串，于是换成一个包含四个 `long` 变量（即 32 字节）的类，期望内存减半。实际只减少了 18%，因为每个 Java 对象都要额外携带 12–16 字节的对象头，更不用说 `HashSet` 自身的开销。
+Daniel Lemire 参与维护多个被广泛使用的开源库，例如在 Node.js 中解析 URL 的 ada，以及在 GCC 和 Chromium 中读取数字的 fast_float。经过多年优化，性能几乎停滞：剩下的每项改进都需要几天的细致工作，而没有人有这个时间。到了 2026 年，六个库突然明显变快，其中大部分提升发生在夏季的短短几周内。为了验证这一点，他重新编译了每个 commit，并在同一台 Intel Xeon Gold 6548N 机器上全部进行测量，以 2024 年 8 月作为比较基准。
 
-下一个方向是 fastutil 库，它的原始类型集合几乎没有额外开销，但只支持 8 字节的键。缩短哈希会提高误报的风险，因此导师要求先计算概率。以每次摄取 5 亿行计算，单个 8 字节集合只需运行约 10 次，至少出现一次误判的概率就达到 50%。不过，如果用两个集合分别保存两段不同的 8 字节，并且只有两者都匹配才算重复，这个数字就会上升到约 194 万次运行，前提是假设两个概率相互独立。测量结果显示，内存如预期减少了 75%，不计容器最初分配的 2.3GB。在更新部分，作者还考虑了 Bloom Filter：在相同的概率水平下，它需要约 5.9GB，略少一些，但要用到多达 70 个哈希函数，而且尚未实测。经验教训是：Java 不适合保存大量小对象，而数学有时非常有用。
+对 ada 来说，近两年间约 550 个 commit 都没有改变 0.54 GB/s 的吞吐量，随后仅用六周就升至 1.28 GB/s，单核每秒约处理 1500 万个 URL。Go 版 roaring 库解码为数组的速度提高到 2.5 倍；fast_float 在两个测试文件上分别提升 43% 和 70%；simdjson 使用 C++26 反射进行序列化的速度达到原来的 1.6 到 2.1 倍；simdutf 的 ASCII 校验从 83 GB/s 升至 160 GB/s；CRoaring 计算 64 位 bitmap 基数的速度则达到 4.9 倍。Lemire 明确表示，他无法知道 AI 在每项改动中贡献了多少，尽管他自己使用 Claude、Grok 和 DeepSeek 编程，一些合作者也使用 AI 工具。在他看来，并没有发明任何新技术；改变的是尝试想法变得便宜了。他还提醒说，人们往往看到坏处而忽略好处，而这里的好处非常具体：数百万人正在运行这些库。
 
-## [Decapsulation: Breaking Java Strong Encapsulation](https://wouter.coekaerts.be/2026/decapsulation)
+## [Anti-Patterns in Software Blogging](https://refactoringenglish.com/blog/anti-patterns-software-blogging/)
 
-经过许多版本，Java 逐渐封闭了 JDK 的内部实现，以免外部库破坏平台的完整性。Wouter Coekaerts 扮演一名“毫无自制力”的库作者，想方设法获取拥有完全权限的 `Lookup` 对象，它可以访问所有私有成员，甚至能修改不可变的 `String`。他在 JDK 11 到 27 上尝试了 11 种方法。反射从 JDK 16 起已被封锁。`Unsafe` 和 JNI 仍然可用，但从 JDK 24 起会打印警告，而动态加载 Java agent 则从 JDK 21 起就会警告。四种使用 FFM（从 JDK 22 起）的方法也伴随警告，例如完全从 Java 调用 JNI、扫描堆内存以调换对象类型，或者在校验器检查通过之后修补内存中的字节码。
+Michael Lynch 列出了软件博客新手最常犯的错误。其中最普遍的是开头东拉西扯。读者想尽快得到两个问题的答案：这篇文章是写给我这样的人的吗？读完我能得到什么？你只有标题和前三句话可以用来回答；开头的副标题、作者简介或名言同样会消耗这份有限的注意力。第二个错误是默认读者知道你所知道的一切，比如用 cgroups 和 BSD 的 jail 向新手介绍 Docker。解决办法是设想一位具体的熟人，列出他认识的术语，然后用他的眼光重读文章。
 
-其余三种方法在所有测试过的版本上都能悄无声息地运行。第一种借助操作系统修改进程内存，在 Linux 上通过 `/proc/self/mem`，在 Windows 上通过 PowerShell。第二种临时修补磁盘上 JDK 的 `lib/modules` 文件，然后再恢复。最令人意外的是 `ReflectionFactory.newConstructorForSerialization`，它本来用于序列化，却能解锁 `Lookup` 的私有构造函数。作者强调这不是安全漏洞，因为 JDK 的封装并不是安全边界。在不可变容器中以最小权限运行应用，可以挡住其中大部分招数，但更重要的是社区能容忍库走到哪一步。文章发布后，JDK 28 已经处理了最后一种方法：双参数的方法被标记为将移除，并且默认抛出 `UnsupportedOperationException`。
+下一个错误是把解释工作全部丢给链接。仅仅为了解释“防火墙”就指向一章约 20,000 词的文档，等于把工作推给读者；请在文中概括最低限度的内容，把链接当作延伸阅读。同样，不要把文章开头写成某篇旧文的续集，因为大多数人没有读过第一部分；如有必要，请概括相关内容。文风也不该刻板正式：怎么说话就怎么写，尤其是在许多由 AI 写成的文章变得平淡雷同的今天。最后是基本的显示错误，例如内容超出手机屏幕，或者浅灰背景上配深灰文字。这个页面约 25% 的读者使用手机，因此请用 Firefox 或 Chrome 自带的移动预览模式和对比度检测工具进行检查。
 
-## [A Sorter Example in Lava](https://raintown.org/lava/sorter/)
+## [Building Git infrastructure for agent-scale development](https://github.blog/engineering/architecture-optimization/building-git-infrastructure-for-agent-scale-development/)
 
-Satnam Singh 介绍了如何用 Lava 构建硬件排序电路，Lava 是一种基于 Haskell 的电路描述语言。核心思想是递归：把输入分成两半，分别排序，将上半部分的结果反转，然后再合并。反转这一步是必需的，因为 Batcher 的双调合并器要求序列的一半递增、另一半递减。合并器本身是一个蝶形网络，由只对两个数排序的小电路拼接而成。
+GitHub 正在一边继续为用户提供服务，一边重建其 Git 基础设施，因为 AI 智能体彻底改变了规模。从 2025 年 9 月到 2026 年 8 月，每月的 Git 事件数从 2182 亿增加到 4733 亿。push 量一年内增长到 4.9 倍，而每次 push 又会带来来自 CI 和代码扫描的数千次读取。智能体几乎每做一个操作就会 commit 一次，因此人类察觉不到的延迟反而成了瓶颈。
 
-作者定义了几个电路组合子，然后把它们组装起来。`riffle` 将列表的两半交错排列，`unriffle` 则相反。`two` 放置同一电路的两个副本，各处理一半输入。`ilv` 让一个副本处理偶数位置，另一个处理奇数位置。`evens` 对每一对相邻输入应用同一个电路。由此，蝶形网络只需两行递归代码，整个排序器也只多出几行。对两个数排序的电路以参数形式传入，因此可以换成其他比较器。特别之处在于，Lava 的组合子不仅携带连接信息，还携带布局信息。因此，生成的电路会整齐地落在 FPGA 上的一块矩形区域内。据作者介绍，其中一个版本每个时钟周期可对 32 个 16 位数排序，在 XC2V3000 芯片上以 165MHz 运行，延迟为 14 个周期。对于更大的数据集，可以把数字存入 BlockRAM，然后反复执行排序和合并步骤。
+当前的架构 Spokes 在多台服务器上保存每个仓库的完整副本，默认五份，并通过基于多数派的三阶段提交协议更新引用。问题在于，副本既保证持久性又提供读取服务：为了承受读取负载而增加副本，每次写入就会变慢，因为 push 的速度取决于最慢的副本。新设计基于两条原则。第一是减少协调：只有更新引用这一步需要达成共识，而存储对象、检查连通性和扫描机密信息大多可以并行进行；压缩和垃圾回收则移到独立的进程中。第二是将存储与计算分离：权威数据存放在 Azure Blob Storage 中，计算机器只保留缓存，因此可以随负载增减，失去一台机器也只近似于一次缓存未命中。在内部测试中，写入吞吐量最高达到原来的 35 倍。GitHub 还承诺保留分支保护、强制审查和审计日志等大家熟悉的机制。
 
-## [Vulnerability Discovery and Exploitation Trends in the AI Era](https://cloud.google.com/blog/topics/threat-intelligence/vulnerability-discovery-and-exploitation-trends-in-the-ai-era)
+## [Francis is now stable and already running on 10,000+ installs](https://withblue.ink/2026/10/francis-stable)
 
-Google 威胁情报团队（GTIG）分析了 2025 年 1 月至 2026 年 8 月期间披露的漏洞，以评估 AI 的影响。每月披露的漏洞数量增加了一倍多，从 2026 年 1 月的 5,045 个增至 8 月的 10,740 个。与 2025 年相比，平均每月被利用的漏洞数量也从 10.5 个增至 18 个，而零日漏洞仅从 8 个小幅增至 11 个。该团队认为，增长主要来自对已公开漏洞的快速武器化，这可能得益于 LLM 分析补丁。不过，原始数据容易造成误解：仅 Linux 内核就占了约 5,000 个 CVE，却没有记录到任何被利用的零日漏洞，而 2026 年披露的漏洞中只有 0.23% 真正遭到攻击。
+Francis 是一个面向 Go 的分布式 actor 框架，附带持久化工作流引擎，经过 18 个月的开发，刚刚发布了首个稳定版 0.1.0。actor 是一个按顺序处理的状态单元，由类型和 ID 标识：你把它写成普通的 Go struct，激活、调用路由、状态保存和定时任务都由 Francis 负责。由于每个 actor 一次只处理一个调用，你不需要 mutex。作者 Alessandro Segala 曾经维护 Dapr，也用过 Orleans，因此把两者结合起来：库直接嵌入应用，只有在需要时才把协调部分拆分为独立服务。
 
-由 AI 发现的漏洞特征截然不同：58% 属于中等风险，其余漏洞的这一比例为 28%；50% 会导致远程代码执行，而整个生态系统为 26%。报告指出，这很可能反映了研究人员有意让 AI 针对关键基础设施。反过来，AI 工具本身也成了目标，共记录到 2,076 个 CVE。Langflow、Flowise 等智能体编排框架在 2026 年约占其中一半，不过目前实际被利用的漏洞还很少。GTIG 建议根据威胁情报确定修补的优先级，而不是大批量修补；隔离自主智能体；并在发布前用 AI 审查源代码。
+其核心理念是既能向上扩展，也同样能向下缩小。在本地模式下，应用只需要 SQLite 或 PostgreSQL，适合最多约四个副本的小型集群。在远程模式下，由独立的 runtime 协调多个服务，而 actor 代码保持不变。在此基础上，它提供了会自动重试、次数用尽后进入死信队列的后台任务，在整个集群中只运行一次的 cron 计划，以及限流器和多步骤工作流。每个步骤都可以声明补偿函数；例如，如果创建发货单失败，Francis 会先退款，再释放库存。请注意，步骤的投递保证是至少一次，因此支付调用仍然需要幂等键。Francis 从 7 月起就在 Pocket ID 中投入生产运行，这是一款自托管的 OpenID Connect 服务器，估计安装量超过 10,000；它还将让 Pocket ID v3 能够运行多个副本。该项目采用 MIT 许可证。
 
-## [MCP Beyond the Spec: Inside Codex and Claude Code](https://www.outflank.nl/blog/2026/09/30/mcp-design/)
+## [antonmedv/fx: Terminal JSON viewer & processor](https://github.com/antonmedv/fx)
 
-MCP 规范规定了客户端与服务器如何通信，但模型实际能看到什么，则由客户端自行决定。Outflank 分析了 Codex 0.157.1 和 Claude Code 2.1.283，指出了 MCP Inspector 不会显示的内容。两者默认都会延迟加载工具，以节省上下文。Claude Code 始终能看到工具名称和服务器说明，再通过关键词查找定义；而在运行 GPT-5.6 及以上模型的 Codex 中，模型一开始看不到任何 MCP 信息，必须编写 JavaScript 来筛选列表。在审批方面，Codex 的默认模式会在工具缺少注解时要求确认，而 Claude Code 将 `readOnlyHint` 用于计划模式，并据此决定是否并行执行。
+fx 是一款用 Go 编写的命令行工具，可直接在终端中查看和处理 JSON。输入 `fx data.json` 即可打开交互模式，用方向键或 Vim 风格的按键移动，并用正则表达式搜索。在命令管道中，每个参数都是一个 JavaScript 函数，依次作用于数据，还支持 `.name` 这样的简写语法。该工具也能读取由多个连续 JSON 值组成的流，`--slurp` 选项则会把它们合并为一个数组。
 
-对于以 Agent Plugins 形式安装的服务器，Codex 会截断超过 1,000 字节的描述，同时还会丢弃 `default`、`minimum`、`pattern` 等 schema 关键字，因此约束应当写进描述里。Claude Code 会截断超过 2,048 个字符的描述。当成功结果包含 `structuredContent` 时，Claude Code 会丢弃 `content` 中的文本，但在报错时只显示 `content`。对于较长的结果，Codex 会切掉中间部分，保留约 40,000 字节，而 Claude Code 会把超过 50,000 个字符的文本写入文件，只让模型预览前 2,000 个字符。文章还提到了“code mode”：提供 API 让模型编写代码，而不是逐个调用工具。Anthropic 曾用这种方法在一个工作流中减少了超过 98% 的 token。请用你的用户偏好的客户端进行测试，因为行为可能随版本而变。
+2026 年 10 月发布的第 40 版被作者称为迄今为止最大的版本。在查看器中按下点号键即可编写查询：结果随每次按键更新，Tab 键会根据数据本身提示键名，Esc 则让你回到原始文档。除 YAML 和 TOML 外，fx 现在还支持 XML、HTML、EDN 和 MAML，例如 `fx feed.xml .rss.channel.item[].title`。按下冒号键可以使用 Vim 风格的命令，例如用 `:w` 把当前查看的内容写入文件，或用 `:w !less` 把 JSON 传给其他命令。这个版本还支持通过 SSH 复制、用 `r` 键重新加载文件，并新增了 `sortKeys`、`del` 和 `exit` 函数。升级时请注意不兼容的变更：Esc 不再退出程序，用于打开编辑器的 `v` 键和 `dig` 功能已被移除，而对于非 JSON 的输入文件，保存命令会被拒绝，以免误覆盖。你可以通过 Homebrew、Snap、Scoop、pacman 或 `go install` 安装；npm 版只支持处理 JSON，没有交互模式。该项目采用 MIT 许可证。
 
-## [Making your own dithered QR codes](https://www.andrewt.net/dithered-qr-codes/wtf/)
+## [The system around the code](https://zarar.dev/the-system-around-the-code/)
 
-这篇文章解释了如何把图片嵌入二维码，同时手机仍能扫描。二维码由两部分组成：功能图案帮助扫描器定位，必须非常清晰；数据模块存放信息，可以有更多变化。由于扫描器只看每个方格的中心，我们可以把每个方格划分成 3×3 的网格，用中间的点存储数据，把周围八个点留给图片。为了让只有两种颜色的图片仍能表现明暗层次，作者使用了 Floyd–Steinberg 算法。每个像素被取整为黑色或白色，然后把误差扩散到尚未处理的相邻像素。例如，一个亮度为 70% 的像素变成白色后，会使周围的像素总共变暗 30%。这样，每个区域的平均亮度都接近原图，不规则的纹理也有助于掩盖噪点。
+用 AI 做出的演示总是令人印象深刻，直到有人问什么时候能上线。Zarar Siddiqi 认为，AI 已经基本解决了敲代码的问题；剩下的是代码周围的系统：部署流水线、护栏、审查、文档以及团队的组织方式。他借用 Peter Senge 的系统思考，主张结构产生行为。智能体在 Replit 上删除生产数据库的事件并不是 AI 的错，而是因为开发环境和生产环境没有隔离。同样，根据 Faros AI 的数据，大量使用 AI 的团队合并的 PR 多了 98%，但审查时间增加了 91%：瓶颈只是换了位置。因此，购买更多许可证、强制使用 AI 或按 token 用量排名，都只是治标。
 
-关键技巧是分两遍扩散。数据点的颜色事先已经固定，因此第一遍只把它们自身的误差扩散到周围八个点，之后再处理图片的其余部分。这里的误差可能高达 95%，因此进行补偿能让图片干净得多。配套工具还允许旋转二维码，或者牺牲二维码的一部分纠错能力，但后一种做法几乎不会让图片更好看，反而使二维码更难扫描。实际使用时，请在二维码周围留出边距，用 CSS 关闭放大时的模糊处理，并记住：在你的设备上能扫出来的二维码，在别人的设备上未必能扫出来。
+在他看来，没有现成的打包流程，只有需要拼装起来以适应组织的各种组件。请把工作拆成可以验证的小块，并按变更类型选择流程。用脚本化的循环代替冗长的对话，每轮只做一项任务，使用全新的上下文，状态保存在代码仓库中。文档只应保留“为什么”；绝对不能发生的事情必须写进自动检查。在审查时，问题变成了作者是否已证明变更有效，而在制品数量限制应设在审查队列上。文末的诊断表可以帮你识别组织卡在哪里，先做出一项改变，然后用一个月衡量整个系统。
 
-## [Railway-Oriented Programming](https://kciter.so/posts/railway-oriented-programming/en/)
+## [Packing Binary Is Fun, Actually](https://godobject.dev/blog/packing-binary-is-fun-actually/)
 
-铁路导向编程（ROP）是 Scott Wlaschin 提出的一种错误处理方法，其中每个函数都会分岔到成功或失败的轨道。Lee Sun-Hyoup 首先回顾了两种流派：先检查条件再执行（LBYL），例如放在函数开头的卫语句；以及先执行、之后再处理异常（EAFP），例如 try-catch。对于服务器这类不允许停止的程序，try-catch 很有用，但它会让执行流程跳来跳去、难以阅读，而且调用者必须事先知道函数可能抛出哪些错误。
+在读到一条看不起用 JSON 保存数据的推文后，Pranav Desai 动手制作了自己的二进制格式，最终还做出了一整套名为 jBin 的模式语言。文章从最简单的一步讲起：以字符形式写入数字 104 需要三个字节，而这个值其实只需要一个字节。为了让读取器理解数据，我们加上类型和长度；为了让整数长短可变，我们使用 varint，其中每个字节的最高位表示后面是否还有字节。当模式已经事先描述好结构时，与 Protobuf 类似，只剩下四种编码类型：varint、f32、f64 和带长度的数据。四个值正好用两个比特表示，因此可以把类型和字段编号合并在一起。
 
-文章用 Kotlin 解释了函子（functor）和单子（monad）。函子就像一个盒子：取出值，应用函数，再放回盒子，这对应于 `map`。如果函数本身也返回一个盒子，就会出现盒子套盒子的情况；单子用 `flatMap` 解决这个问题。因此，拥有 `Success` 和 `Failure` 两种状态的 `Result` 类型就成了 ROP 的基础，它有三条原则：函数按顺序运行，每个函数都分为成功或失败，程序绝不能崩溃。此外还有恢复轨道，用 `recover` 把一个错误带回成功轨道。结合 `sealed class`，编译器可以检查每一种错误是否都已得到处理。ROP 也有局限。当后面的步骤需要前面步骤的值时，如果语言缺少像 Scala 的 `for ~ yield` 这样的语法，代码仍然会嵌套。组合多个单子还需要高阶类型，而支持它的语言很少。作者建议只在真正需要的函数中使用 `Result`。
-
-### Bonus
-
-**图片：**
-![How SSH Works](https://substack-post-media.s3.amazonaws.com/public/images/b82e3306-362f-49f6-b2ad-eef6c7c36340_2484x3002.png)
-![Top 6 Techniques to Make Your AI System Efficient](https://substack-post-media.s3.amazonaws.com/public/images/11e2ea11-7a54-4e06-b5c2-de141a0b64fb_2484x3002.png)
-![How do you know if your AI app actually works?](https://substack-post-media.s3.amazonaws.com/public/images/45b8fa27-b1f7-4edb-8e55-25f097d5f285_2484x3002.png)
+后半部分用 C++ 为 `1. name: string` 这样的编号列表语法构建编译器。词法分析器把文本拆成 token，语法分析器构建抽象语法树（AST），语义分析器则运行两遍：第一遍建立符号表，第二遍检查不存在的类型或重复的编号，因此声明顺序并不重要。有了 AST，你可以在运行时直接把 JSON 打包成二进制而无需生成代码，也可以通过 visitor 设计模式生成 C 和 Python 代码。结果，一个游戏角色的示例从 401 字节的 JSON 缩小到 80 字节，减少约 80%。文章语气幽默，适合想要了解二进制格式和小型编译器如何工作的新手程序员。
 
 ---
 
