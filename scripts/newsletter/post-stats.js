@@ -5,7 +5,7 @@
 
 import { readFileSync } from "node:fs";
 import { printJson } from "./json-out.js";
-import { NEWSLETTER_NUM_RE } from "./find-newsletter-number.js";
+import { newsletterNumber } from "./find-newsletter-number.js";
 
 // Entry shapes, per the Bonus format in the shared post mechanics:
 //
@@ -81,10 +81,9 @@ export async function runPostStats(args) {
     process.exit(1);
   }
   const counted = countPostEntries(content);
-  const m = NEWSLETTER_NUM_RE.exec(content);
   printJson({
     post: path,
-    newsletter: m === null ? 0 : Number.parseInt(m[1], 10),
+    newsletter: newsletterNumber(content),
     articles: counted.articles,
     images: counted.images,
     videos: counted.videos,

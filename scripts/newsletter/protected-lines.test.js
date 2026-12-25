@@ -5,7 +5,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { classifyPost, findMissing } from "./protected-lines.js";
+import { classifyPost, countNotes, findMissing } from "./protected-lines.js";
 
 const POST = `---
 title: "Newsletter #7"
@@ -126,4 +126,21 @@ test("classifyPost treats the creation note as a replaceable provenance note", (
   const { note, lines } = classifyPost(post);
   assert.match(note, /được tạo bởi Claude Code với Opus 5\.5/);
   assert.ok(!lines.some((l) => l.text.includes("được tạo bởi")), "the creation note is not a handwritten line");
+});
+
+test("classifyPost recognises the short provenance note, with and without later credits", () => {
+  const old = "*Bài viết đã được review và cập nhật bởi Claude Code với Opus 4.7 (1M context).*";
+  for (const short of [
+    "-- *Tạo bởi Antigravity (Gemini 4 Neon) vào 09/12/2026* --",
+    "-- *Tạo bởi Antigravity (Gemini 4 Neon) vào 09/12/2026; Viết lại bởi Claude Code (Opus 5.6) vào 25/12/2026* --",
+  ]) {
+    const { note, lines } = classifyPost(POST.replace(old, short));
+    assert.equal(note, short);
+    assert.ok(!lines.some((l) => l.text === short), "the note is replaced, not kept");
+  }
+});
+
+test("countNotes sees a second provenance note in either form", () => {
+  assert.equal(countNotes(POST), 1);
+  assert.equal(countNotes(POST + "\n-- *Tạo bởi Codex (X) vào 09/12/2026* --\n"), 2);
 });

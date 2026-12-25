@@ -62,6 +62,16 @@ Classifies and deduplicates one URL — the single entry point per URL.
 - For `youtube`, `clean_url` is the canonical `https://www.youtube.com/watch?v=ID`
   and `title` / `author` come from oEmbed. Both keys are absent for every other
   route, and absent when oEmbed fails.
+- Newsletter click-tracking links (TLDR, beehiiv, MailerLite, Buttondown, Amazon
+  SES, FAUN, LibHunt, Golang Weekly, Programming Digest, Substack and others; the
+  list is `TRACKING_LINK_RES` in `url-utils.js`) are resolved first, so
+  `clean_url`, `duplicate` and `route` describe the real page. When a tracker
+  refuses the request (beehiiv often answers 403), the output has
+  `"unresolved_tracking": true` and `clean_url` is still the tracking link: find
+  the page another way and never store that link.
+- `"action_link": true` marks an unsubscribe or subscription-settings link.
+  Opening one can change the subscription, so the engine does not request it and
+  callers must skip it.
 - `duplicate` is boundary-aware: a URL that is merely a *prefix* of one already
   stored is not a duplicate. Substack images dedupe on their image uuid, so
   transform and size variants collapse onto one identity. It is a boolean and
@@ -77,8 +87,8 @@ Classifies and deduplicates one URL — the single entry point per URL.
 ### `find-newsletter-number`
 
 Prints the next newsletter number (plain text). Scans `content/posts/YYYY/MM/DD/`
-newest-year-first and stops at the first year that holds a `Newsletter #N`
-heading, so a stale higher number in an older year does not win. An empty tree
+newest-year-first, reads the number from each post's `title` only, and stops at
+the first year that holds a `Newsletter #N` title, so a stale higher number in an older year does not win. An empty tree
 yields `1`.
 
 ### `list-existing-tags`
@@ -165,7 +175,7 @@ Counts what a post already holds, so a handler can report a running tally.
 }
 ```
 
-`newsletter` is `0` when the post carries no `Newsletter #N` heading.
+`newsletter` is `0` when the post's `title` is not `Newsletter #N`.
 
 ### `protected-lines <path/to/index.vi.md> [--against <snapshot.json>]`
 
@@ -175,7 +185,7 @@ opened by `<i>`/`<em>`/`<div>`/`<p>`/`<blockquote>`, `**Đánh giá:** *…*` au
 notes (kind `author-note`), whole-line italic notes, `~~struck~~` lines, fenced code blocks, and
 asset links / Bonus subsection labels. Paragraphs mentioning `mình`
 or `MiTi` come back as `candidates` for a human-style judgement; the machine
-provenance note (`*Bài viết đã được … bởi …*`) comes back as `note` and is not
+provenance note (`-- *Tạo bởi …* --`, or the older `*Bài viết đã được … bởi …*`) comes back as `note` and is not
 protected.
 
 ```json
@@ -192,7 +202,8 @@ protected.
 `newsletter_post` is `true` only when the frontmatter `categories` names
 `Newsletter`. With `--against` (a snapshot saved from the first form), it checks
 the post still contains every snapshot line, in order, and prints
-`{ post, ok, missing }`; exit 1 when anything is missing.
+`{ post, ok, missing, notes }`; exit 1 when anything is missing or when `notes`,
+the number of provenance notes in the post, is above 1.
 
 ### `translation-status [--lang en] [--category <name>] [path...]`
 

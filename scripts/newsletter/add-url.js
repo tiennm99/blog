@@ -1,7 +1,8 @@
 // Meta URL router for the mt-add-url skill — the single entry per URL.
 // Usage: node scripts/newsletter add-url "<url>"
 // Outputs: JSON { original_url, clean_url, http_status, accessible,
-//                 duplicate, route, title?, author? }
+//                 duplicate, route, action_link?, unresolved_tracking?,
+//                 title?, author? }
 //
 // route ∈ youtube | image | video | document | article
 
@@ -13,7 +14,10 @@ import {
   cleanUrl,
   contentDir,
   fetchTextOk,
+  isActionLink,
   isSubstackImage,
+  isTrackingLink,
+  unwrapTrackingLink,
 } from "./url-utils.js";
 
 const YT_HOSTS = new Set(["youtube.com", "www.youtube.com", "m.youtube.com"]);
@@ -90,7 +94,9 @@ export async function runAddUrl(args) {
   }
   const target = args[0];
 
-  const cleaned = cleanUrl(target);
+  // Dedup needs the real page, so newsletter trackers are resolved first.
+  const resolved = await unwrapTrackingLink(target);
+  const cleaned = cleanUrl(resolved);
   const { isYouTube, videoId } = detectYouTube(cleaned);
 
   // For YouTube, dedup/store against the canonical watch URL so youtu.be and
@@ -105,7 +111,9 @@ export async function runAddUrl(args) {
   else if (isSubstackImage(cleaned)) route = "image";
   else route = classifyType(cleaned);
 
-  const httpStatus = await checkAccessibility(cleaned);
+  // Opening an unsubscribe link acts on the subscription, so it is not probed.
+  const actionLink = isActionLink(cleaned);
+  const httpStatus = actionLink ? "000" : await checkAccessibility(cleaned);
 
   // title/author are omitted entirely when empty, not emitted as "": the
   // handlers treat a present key as "metadata was resolved".
@@ -118,6 +126,8 @@ export async function runAddUrl(args) {
     duplicate: checkDuplicate(effectiveUrl, contentDir()),
     route,
   };
+  if (actionLink) out.action_link = true;
+  if (isTrackingLink(resolved)) out.unresolved_tracking = true;
   if (route === "youtube") {
     const { title, author } = await fetchYouTubeMeta(effectiveUrl);
     if (title !== "") out.title = title;
