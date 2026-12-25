@@ -11,25 +11,35 @@ The shared engine lives in `scripts/newsletter/` — see [engine-commands.md](en
 
 ## 1. Find / create the target post
 
-The target defaults to today's date but the user can pin a different one.
+Every newsletter skill resolves the target post the same way. Use the first that applies:
 
-**Target date resolution:**
-- Default: current date in `YYYY-MM-DD` (UTC+7).
+1. **Named or pinned:** the post or date the user named (below).
+2. **Open draft newsletter:** the newest newsletter with `draft: true`. Finish it before starting a new post, and tell the user which post is being filled:
+   ```bash
+   grep -rl --include=index.vi.md '^draft: true' content/posts | xargs -r grep -lE '^categories:.*Newsletter' | sort | tail -n 1
+   ```
+3. **Today:** the current date in `YYYY-MM-DD` (UTC+7).
+
 - **Pinned target:** when the user names a post or date to keep working on — typically an unpublished draft started on an earlier day ("keep adding to the 7/9 post") — that post is the target for the rest of the session, including across a date rollover mid-session. Do not silently start a new post for the new day; if a pin might have lapsed, ask before creating one.
 - **Backfill:** when the user names a past date for a **new** newsletter ("the day after #134"), that date is the target. Create `content/posts/<YYYY>/<MM>/<DD>/index.vi.md` with `date: <that date>` — never today's date — and treat it as pinned for the rest of the session, exactly like a pinned draft. Commits still happen at real time.
 
 Check `content/posts/YYYY/MM/DD/index.vi.md` for the resolved target date:
-- **Exists** → update this file.
+- **Exists and is a newsletter** (`post-stats` reports `newsletter` above 0) → update this file.
+- **Exists but is not a newsletter** → a handwritten post owns that date. Never add entries to it; stop and ask the user which date to use.
 - **Missing** → create it (new newsletter number; template below). Create directories as needed.
 
-The newsletter number always comes from the target post, not from today's date.
+The newsletter number always comes from the target post, not from today's date. A draft keeps its original date and folder when it is released.
+
+## 1a. At most 10 articles
+
+A newsletter holds at most 10 articles; Bonus items do not count. When the user pastes a URL and the target already has 10, say so and ask whether to add it anyway or start the next post. `mt-gmail-newsletter` never goes over 10.
 
 ## 2. Newsletter number
 
 ```bash
 node scripts/newsletter find-newsletter-number
 ```
-Returns 1 + the highest `Newsletter #N` in the newest year directory that has one. It ignores today's date and the target date, and future-dated posts count (details: [engine-commands.md](engine-commands.md)). When backfilling a date earlier than an existing newsletter, check that the number fits between the neighbouring posts, and ask the user if it does not. Create backfilled posts in date order so numbers stay chronological. Only needed when **creating** a new post — when the target post already exists, read its number from its own `title`.
+Returns 1 + the highest `Newsletter #N` title in the newest year directory that has one. It ignores today's date and the target date, and future-dated posts count (details: [engine-commands.md](engine-commands.md)). When backfilling a date earlier than an existing newsletter, check that the number fits between the neighbouring posts, and ask the user if it does not. Create backfilled posts in date order so numbers stay chronological. Only needed when **creating** a new post — when the target post already exists, read its number from its own `title`.
 
 ## 2a. Terminology
 
@@ -47,6 +57,8 @@ categories: ["Newsletter"]
 
 *Mời bạn thưởng thức Newsletter #[number].*
 ```
+A post that is not ready to publish also carries `draft: true`; releasing it means deleting that line in every language file.
+
 (Handlers then append their own content block — article body, or Bonus entry.)
 
 ## 4. Section insertion (no clobbering)
@@ -60,7 +72,9 @@ Article headings must use the original source title. Do not translate/localize a
 1. Use the first that exists: `og:title`, then fetcher frontmatter `title`, then `<title>`.
 2. Strip a leading `GitHub - `, so github.com repos become `<owner>/<repo>: <description>`, which matches existing posts.
 3. Strip a trailing site/brand suffix after ` | `, ` – `, ` — ` or ` - ` when it names the site or publication rather than the article (e.g. ` | Crunchy Data Blog`, ` – site.com`).
-4. Otherwise keep the wording, capitalization and punctuation verbatim; never translate.
+4. Strip GitHub's page tail (` · Issue #N · owner/repo · GitHub`, ` · owner/repo · GitHub`).
+5. When what is left does not name the article (`Home Page`, `Release v1.0.0`, broken markup), use the page's H1, then the newsletter's link text; for a release, put the project name first (`Crush v1.0.0`).
+6. Otherwise keep the wording, capitalization and punctuation verbatim; never translate.
 
 Summaries stay Vietnamese and are prose paragraphs only — no key-points bullet list.
 
@@ -133,9 +147,9 @@ These rules apply only to text written into `content/posts/**/index.vi.md`. Keep
 
 **Summary length:** article summaries are 1–2 prose paragraphs of at most 300 words, aiming for 280–298. A word is a whitespace-separated token, so each Vietnamese syllable counts as one. Check after inserting with an exact heading match:
 ```bash
-awk -v h='## [Title](url)' '$0==h{f=1;next} /^##/{f=0} f{n+=NF} END{print n}' content/posts/YYYY/MM/DD/index.vi.md
+awk -v h='## [Title](url)' '$0==h{f=1;next} /^(##|---$)/{f=0} f{n+=NF} END{print n}' content/posts/YYYY/MM/DD/index.vi.md
 ```
-or before inserting with `printf '%s\n' "$SUMMARY" | awk '{n+=NF} END{print n}'`. Over 300 → trim and recount. Video blockquote summaries are 1–2 sentences.
+or before inserting with `printf '%s\n' "$SUMMARY" | awk '{n+=NF} END{print n}'`. Over 300 → trim and recount. When the source has fewer than about 600 words, write a shorter summary: never pad, and never write more than the source says. Video blockquote summaries are 1–2 sentences.
 
 **Markdown only:** write emphasis and code with Markdown (`*…*`, backticks), never raw HTML such as `<i>` or `<code>`: the renderer drops raw HTML. Put a literal tag name like `<div>` in a code span. A multi-line italic intro wraps every line in its own `*…*`, so `protected-lines` keeps each line.
 
@@ -153,6 +167,6 @@ This table owns the skip rules; handlers defer to it.
 | Extraction fails | Skip and report only after WebFetch and every `mt-fetch-url` tier fail |
 | Directory missing | Create directories |
 
-## 7. English translation
+## 7. Translations
 
-The site's default language is English (at `/`), and every newsletter keeps an English sibling `index.md` next to the Vietnamese source (under `/vi/`). Chinese, Japanese and Korean translations are made only on request, so the handlers mirror entries into English alone. After each successful insertion into `index.vi.md`, mirror that one entry into English by invoking the **`mt-translate-post`** skill in `entry` mode with the post path and the new entry's heading or URL. It creates `index.md` when the post has none yet and verifies the pair with `translation-check`. Report the English file next to the Vietnamese one.
+The site's default language is English (at `/`), and every newsletter keeps an English sibling `index.md` next to the Vietnamese source (under `/vi/`). The handlers mirror entries into English alone; `mt-finalize` creates and syncs Chinese, Japanese and Korean when the newsletter is released. After each successful insertion into `index.vi.md`, mirror that one entry into English by invoking the **`mt-translate-post`** skill in `entry` mode with the post path and the new entry's heading or URL. It creates `index.md` when the post has none yet and verifies the pair with `translation-check`. Report the English file next to the Vietnamese one.

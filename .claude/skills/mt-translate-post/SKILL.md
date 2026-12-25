@@ -7,7 +7,7 @@ description: 'Translate Hugo blog posts from Vietnamese (index.vi.md) into Engli
 
 The site languages are in `config/_default/languages.yml`: English, the default, at `/`, and Vietnamese, Simplified Chinese (`zh`), Japanese (`ja`) and Korean (`ko`) under `/<lang>/`. The Vietnamese source is `index.vi.md` (or `_index.vi.md`). Its English version is the sibling `index.md` (or `_index.md`); any other language is `index.<lang>.md` (or `_index.<lang>.md`) in the same bundle. Every language is translated from the Vietnamese source, never from the English file. This skill creates and syncs those files. It never edits the Vietnamese source.
 
-English is kept in sync with every post change. Chinese, Japanese and Korean are translated only when the user asks; the `mt-add-*` handlers, `mt-rewrite-newsletter` and the pre-commit check stay English-only.
+English is kept in sync with every post change. A released newsletter has every site language: `mt-finalize` creates them. Any other post is translated into Chinese, Japanese and Korean only when the user asks. A translation that exists is kept in sync, whatever its language: `mt-rewrite-newsletter`, `mt-finalize` and the pre-commit check cover all of them. The `mt-add-*` handlers mirror each new entry into English only and leave the other languages to `mt-finalize`.
 
 Shared engine: `scripts/newsletter/` — `translation-status` and `translation-check` are documented in [engine-commands.md](../../../docs/newsletter/engine-commands.md).
 
@@ -20,7 +20,7 @@ Shared engine: `scripts/newsletter/` — `translation-status` and `translation-c
 - **`--lang`** — target language: `en` (default), `zh`, `ja` or `ko`; the same key names the file suffix and the engine's `--lang`. For `zh`, `ja` and `ko`, also open and follow `mt-translate-post-<lang>`, which adds that language's fixed forms and style.
 - **All languages** — "translate to other languages", "translate to all languages" or similar means every language key in `config/_default/languages.yml` except `vi`. Read the keys from that file rather than assuming the list, and run the workflow once per language.
 
-For `zh`, `ja` and `ko`, `pending` covers only `stale` entries: their `missing` list is nearly the whole archive. Translate a missing post into those languages only when the user names it (a path, date, newsletter number or range).
+For `zh`, `ja` and `ko`, `pending` covers only `stale` entries: their `missing` list holds posts nobody asked to translate. Create a missing one only when `mt-finalize` calls for it on a newsletter, or when the user names the post (a path, date, newsletter number or range).
 
 ## Workflow
 
@@ -94,7 +94,7 @@ Name the language in the report when it is not English (`✅ Translated 3 posts 
 | `*Mời bạn thưởng thức Newsletter #N.*` | `*Enjoy Newsletter #N.*` |
 | `**Hình ảnh:**` | `**Images:**` (and `**Videos:**`, `**Documents:**`, `**Articles:**` likewise) |
 | `**Đánh giá:** *…*` | `**Verdict:** *…*` |
-| `-- *Tạo bởi <Tool> (<Model>) vào DD/MM/YYYY* --` | `-- *Created by <Tool> (<Model>) on DD/MM/YYYY* --` (append `; Edited by <Tool> (<Model>) on DD/MM/YYYY` for each `; Chỉnh sửa bởi … vào …`) |
+| `-- *Tạo bởi <Tool> (<Model>) vào DD/MM/YYYY* --` | `-- *Created by <Tool> (<Model>) on DD/MM/YYYY* --` (append `; Edited by <Tool> (<Model>) on DD/MM/YYYY` for each `; Chỉnh sửa bởi … vào …`, and `; Rewritten by <Tool> (<Model>) on DD/MM/YYYY` for `; Viết lại bởi … vào …`; a line that starts with `Viết lại bởi` becomes `-- *Rewritten by … on …* --`) |
 | `*Bài viết đã được tạo bởi <Tool> với <Model> vào ngày DD/MM/YYYY.*` | `*This post was created by <Tool> with <Model> on DD/MM/YYYY.*` |
 | `*Bài viết đã được viết lại bởi <Tool> với <Model> vào ngày DD/MM/YYYY.*` | `*This post was rewritten by <Tool> with <Model> on DD/MM/YYYY.*` |
 | `*Bài viết đã được review và cập nhật bởi <Tool> với <Model> …*` | `*This post was reviewed and updated by <Tool> with <Model> …*` |

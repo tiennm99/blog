@@ -22,7 +22,7 @@ For every URL the user provides:
 ```bash
 node scripts/newsletter add-url "<url>"
 ```
-Output (JSON): `{ original_url, clean_url, http_status, accessible, duplicate, route, title?, author? }`.
+Output (JSON): `{ original_url, clean_url, http_status, accessible, duplicate, route, action_link?, unresolved_tracking?, title?, author? }`.
 
 - `route` ∈ `youtube | image | video | document | article`
 - For `youtube`, `clean_url` is the canonical `https://www.youtube.com/watch?v=ID` and `title`/`author` come from oEmbed.
@@ -31,6 +31,8 @@ Output (JSON): `{ original_url, clean_url, http_status, accessible, duplicate, r
 
 - `duplicate: true` → skip and report where it already is, per `docs/newsletter/post-mechanics.md` §6.
 - `accessible: false` → **not an automatic skip** (HEAD probe; bot-blocked hosts read false). Dispatch on `route` as normal and follow post-mechanics §6.
+- `action_link: true` → an unsubscribe or subscription link: skip and never open it.
+- `unresolved_tracking: true` → a newsletter tracking link the engine could not resolve: ask the user for the real URL.
 
 ### 3. Dispatch on route
 
@@ -44,6 +46,8 @@ Output (JSON): `{ original_url, clean_url, http_status, accessible, duplicate, r
 Dispatch by calling the Skill tool for the chosen handler with `clean_url` as the argument. The handler completes the write end-to-end.
 
 **Multiple URLs:** dispatch **sequentially** (one handler finishes before the next starts) — handlers edit the same daily `index.vi.md`, so concurrent edits would clobber each other. Process every URL (articles, videos, images) one at a time.
+
+**Open draft or full post:** resolve the target post once per batch, per post-mechanics §1, and say which post is used when it is not today's. Before adding an article to a post that already has 10, follow post-mechanics §1a.
 
 ### 4. Fallback for unsupported types
 
