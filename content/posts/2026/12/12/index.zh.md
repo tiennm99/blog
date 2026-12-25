@@ -1,79 +1,72 @@
 ---
 title: "Newsletter #144"
 date: 2026-12-12
-tags: ["AI-Assisted", "AI", "AI-Agents", "Security", "Networking", "MCP", "Architecture"]
+tags: ["AI-Assisted", "Go", "Rust", "Concurrency", "AI Agents", "Performance", "Cloudflare"]
 categories: ["Newsletter"]
 ---
 
 *欢迎阅读 Newsletter #144。*
 
-## [500+ Billion Tokens Later: Letting AI Agents Decompile A First-Person Shooter](https://heumann.dev/posts/2026-10-09-game-decompilation/)
+## [Kimi K3 Performance Optimizations in vLLM: The Road to 2.8× Throughput](https://vllm.ai/blog/2026-09-13-kimi-k3-performance-optimization)
 
-在三个月的时间里，Maurice Heumann 与社区成员消耗了 6000 亿至 7000 亿个 token，编排 AI 智能体将一款第一人称射击游戏完整反编译为 C++。最初，团队通过 Claude Code CLI 和 Codex CLI 运行四个智能体，借助 GitHub Issues、Discord 和 Hex-Rays 的 ida-mcp 协作。尽管第一个月游戏就能启动、显示菜单并加载地图，但实际源代码在语义上存在严重偏差：智能体自行杜撰逻辑、弄错函数签名，甚至把全局变量改成了开销高昂的哈希表。由于缺乏客观的正确性标准，负责审查的智能体也漏掉了架构错误，而代码中的注释还无意间诱导审查者接受了这些偏离。
+在发布当天就让 Kimi K3 在 vLLM 上跑起来只是第一步；要高效地提供服务，开发团队必须重新梳理整个系统，从调度器一直到 GPU 上的计算内核。测试在一台 B300 服务器上进行，输入 8K、输出 1K token，并启用推测解码。与 v0.27.1 相比，9 月 13 日的主分支在 1、4 和 16 个并发请求下，吞吐量达到原来的 2.2–2.8 倍，平均延迟降低 56–60%，首 token 等待时间降低 72–85%。两次测试都关闭了前缀缓存，因为旧版本在这方面有 bug。
 
-转折点出现在团队改用游戏原始编译器进行逐字节比对之后。自动化脚本会将新编译的目标文件与原始可执行文件对比，排除重定位区域但依然验证符号与偏移量是否一致。有了清晰的通过或失败信号后，团队撤掉了审查智能体，并将规模扩展到 14 个低成本的 Luna 智能体与 2 个 Opus 5.5 智能体。近两个月后，99% 的函数得以重建，其中 83% 实现逐字节精确匹配，游戏运行流畅。文章总结了宝贵经验：必须依赖客观的自动化校验、每小时重新注入指令以防止上下文漂移、在 CI 中对校验脚本做哈希校验以防止作弊，并随时准备好丢弃劣质代码重头再来。
+有四项改动比较有代表性。第一，旧调度器总是按最大请求数预留 token 预算，因此请求较少时，一段长输入会被拆到多次前向计算中；新做法按实际请求数分配预算。第二，KDA 的循环状态直接在一次输入处理过程中保存检查点，避免为很短的尾段再跑一遍模型。第三，混合了推测与非推测请求的批次改用连续切片，不再复制张量，在并发数为 4 和 16 时吞吐量提升 5.2–7.7%。第四，MXFP4 的收尾步骤被合并到后面的内核中，延迟降低约 5%。此外，ReplaySSM 根据最近的输入重建状态，而不是在每个草稿位置都保存一份；而沿序列维度切分 KV 缓存，则在一项 12 万 token 的测试中把容量从 193 万提高到 1975 万 token。
 
-## [Meta launches Muse Wonder and Wonder Full for AI agents](https://www.testingcatalog.com/meta-launches-muse-wonder-and-wonder-full-for-ai-agents/)
+## [Toward Recursive Self-Improvement: How GLM Built Its Own Inference Infrastructure](https://z.ai/blog/glm-built-its-inference-infrastructure)
 
-Meta 正式推出了面向个人 AI 智能体与专业工作的前沿模型组合 Muse Wonder 和 Muse Wonder Full。目前 Muse Wonder 已上线 Meta Model API 和 Muse Code，Muse Wonder Full 则向 Muse Code 订阅用户开放。两款模型均在吉瓦级 Prometheus 数据中心训练完成，结合了两项核心能力：Active Memory 可在跨会话间保留个人上下文并在需要时检索相关细节；Active Focus 则让模型在面对复杂目标时保持专注，通过尝试多种路径、处理阻碍、适应新信息、在模糊时主动追问以及在重要操作前请求确认来持续推进任务。
+Z.ai 讲述了他们如何把 GLM-5.3-Flash 部署到由超过 100,000 个中国产 AI 加速器组成的集群上，其中很多工作由一个运行在 GLM-5.3 之上的基础设施智能体完成。从模型适配到具备生产条件用了不到两周，端到端吞吐量提升到最初基线的三倍。主要的经验是：仅有模型的编码能力还不够，因为像“吞吐量下降 20%”这样的指标，并不能告诉智能体问题出在哪一层。因此，他们打造了“密集反馈”，即与某个具体改动或计算内核挂钩、获取成本低且速度快、并且可以客观验证的反馈。
 
-在性能表现方面，Muse Wonder Full 在 Artificial Analysis Index 上位列第二，仅落后 Claude Opus 5.5 两分，并在 DeepSWE 上创下 79 分的新纪录。与六周前发布、在 Artificial Analysis Intelligence Index v4.3 上获得 48 分的 Muse Spark 1.3 相比，Muse Wonder 和 Muse Wonder Full 在最高推理强度下分别提升至 52 分和 56 分。依托更大的基础模型，Muse Wonder Full 在增加推理计算量时能很好地泛化到陌生任务，覆盖从小型应用到长期软件项目的开发需求。这是 Meta 历经 14 个月重构 AI 技术栈、迈向个人超级智能的重要里程碑，同时加强了针对网络安全风险与隐私数据滥用的防护层。
+在正确性方面，对比切分上下文与不切分上下文两条执行路径的结果，暴露出 KDA 内核中的累积误差，原因是矩阵乘法默认使用 TF32 精度；修复已合并到 Flash Linear Attention 项目。在系统行为方面，智能体发现 KV 缓存传输从不与 DeepEP 调用重叠执行，随后找到了原因：C++ 一直持有 Python 的 GIL 锁。在合适的时机释放锁之后，传输 KV 时的性能损失从 20% 以上降到 1% 以下。在性能方面，智能体把现有内核中的技巧提炼成“优化骨架”，借此消除了重复计算，使一个解码内核的速度达到上一个版本的 1.71 倍。团队承认这还不是递归自我改进：选择目标、划定边界和评估风险的仍然是人。
 
-## [Why WebMCP matters](https://blog.yoav.ws/posts/why_webmcp_matters/)
+## [Migrating the GitHub Copilot runtime to Rust, using Copilot](https://blog.github.com/ai-and-ml/generative-ai/migrating-the-github-copilot-runtime-to-rust-using-copilot/)
 
-Yoav Weiss 分享了他为何花费数月为 Shopify 线上商店完善 WebMCP 并参与推动这一通用标准。在 AI 智能体时代，智能体与 Web 服务交互主要有三种方式：像 MCP 服务器那样直接调用后端 API、将部分网页界面嵌入聊天窗口，以及智能体直接在用户浏览器会话中操作的协同浏览模式。作者认为，协同浏览是唯一能让开发者与用户同时掌控体验、并允许人类随时接管的路径。然而，早期依赖解析 DOM 树或截图的实验往往速度慢、操作笨拙且不够稳定。
+Stephen Toub 讲述了把 GitHub Copilot 的智能体运行时从 TypeScript 重写为超过 800,000 行 Rust 的过程。这个运行时支撑着许多产品，但 SDK 必须单独启动一个 Node.js 和 V8 进程，既占内存又拖慢启动。团队没有一次性替换，而是直接在主分支上通过 128 个 PR 逐个迁移组件：每个 PR 加入 Rust 代码，同时删除对应的 TypeScript 版本，因此产品始终可以发布。大部分代码由 AI 智能体编写，主要由一名工程师统筹，token 花费约 120,000 美元，人力估计约三周。在一项排除了推理延迟的测试中，以进程内嵌入方式运行时，每秒完成的会话数从 7.55 提高到 120，而十个客户端带来的内存增量从 1,383 MB 降到 126 MB。
 
-WebMCP 通过让网站直接注册带有明确输入模式和清晰描述的 JavaScript 工具来解决这一难题，使智能体能够立即调用。作者将 WebMCP 比作面向 AI 智能体的 Web 性能优化。nekuda.ai 的测试表明，WebMCP 比其他直接交互方式快 2.5 至 7.5 倍，成本最多降低 47 倍；Shopify 结账团队也测得速度提升 2.7 倍、成本降低 58%，且成功率达到 60/60。针对 WebKit 对内容割裂和歧视的担忧，作者认为仅靠 HTML 语义或声明式 WebMCP 不足以支撑多步骤流程，因此需要将命令式工具与 Web Bot Auth 等认证机制结合起来。
+文章没有回避过程中出现的 bug：尽管代码全部编译通过，仍有数十个回归问题被发现并修复。例如，整数字段被声明成浮点数，导致 Go 和 C# 的 SDK 拒绝接收数据；又如 JavaScript 的 `||` 运算符在处理空字符串时被错误翻译。所有权和借用错误只占编译器诊断的 1.7%，因此作者认为，智能体的主要收益来自静态类型本身，而不是 Rust 独有的特性。他总结了几条原则：把目标说得非常清楚，在迁移之前先投入端到端测试，不允许智能体擅自修改测试，先翻译再重新设计，以及优化编译–测试循环。
 
-## [Celebrating the brilliant pragmatism of TCP/IP, the wiring of the world](https://www.theregister.com/columnists/2026/10/12/celebrating-the-brilliant-pragmatism-of-tcp/ip-the-wiring-of-the-world/5302202)
+## [AI Agents Can Think. Now They Can Pay.](https://blog.bytebytego.com/p/ai-agents-can-think-now-they-can)
 
-The Register 专栏作者 Rupert Goodwins 回顾了连接数字世界的基石——TCP/IP 协议族近 40 年充满务实精神的发展历程。文章从 1988 年东伦敦一名年轻程序员的记忆讲起：当时他正与 DOS、NetBIOS 和 OSI 七层模型搏斗以搭建低成本局域网。作者指出，尽管硬件已从软盘演进到 TB 级存储、从拨号调制解调器跃升至千兆光纤，TCP/IP 依然是所有设备的通用语言。其经久不衰的秘诀在于将其拆分为两个独立层次的决定：IP 只负责尽力投递数据包而不保证顺序，TCP 则运行其上以提供可靠字节流并重传丢失数据。正因如此，Homa 等新协议才能在 IP 之上与之并行运行。
+互联网上的付款流程一直假定买家是人：打开页面、查看价格、填写银行卡，然后点击按钮。ByteByteGo 介绍了 Machine Payments Protocol（MPP），这是由 Stripe 和 Tempo 共同撰写、于 2026 年 3 月 18 日推出的协议，让 AI 智能体可以自行为服务付费。当智能体调用 API 时，服务器返回 HTTP 402，并附上一个“质询”，写明金额、币种、收款方和有效期。智能体将其与签名密钥上预先绑定的限额进行核对，带上付款证明重新发送同一个请求，然后收到结果和收据。所有信息都放在 HTTP 头中，便于软件解析。对于尚未付款的请求，服务器不得产生副作用，而且每份证明只能使用一次。
 
-正是这种开放精神与技术共识，让 TCP/IP 击败了 IBM 的 SNA 和电信行业的 ATM 等专有对手，其标志性节点便是 1983 年 1 月 1 日 ARPANET 从 NCP 全面切换至 TCP/IP。当互联网随 HTTP 和 Web 爆发式增长时，Van Jacobson 与 Mike Karels 于 1988 年提出的拥塞控制机制化解了网络崩溃的危机。当 IPv4 的 32 位地址空间耗尽且难以在全球同步切换至 IPv6 时，尽管 NAT 被诟病为权宜之计，它仍让大量设备得以共享同一个公网地址。作者认为 TCP/IP 是一项杰出的技术成就，值得在每年的 1 月 1 日加以纪念。
+对于非常小的金额，手续费可能比付款本身还高，因此 MPP 引入了会话的概念：智能体先存入押金，每个请求附带一张签名欠条，到会话结束时服务器才通过一笔交易收取总额。不过，省去注册账户也让卖家失去了很多：他们只能看到一个公钥，不知道背后是谁，难以处理滥用或争议。MPP 也还没有定义退款流程，身份识别则作为单独的一层来构建。文章建议为每个部署分配单独的密钥，并设置限额、到期日和收款方名单，同时始终检查已签名数据中的金额，而不是相信描述文字。截至 2026 年 8 月，交易量只有约 30,000 笔。
 
-## [Why Your CVE Program Misses Most AI Agent Vulnerabilities](https://aminrj.com/posts/why-cve-programs-miss-most-ai-agent-vulnerabilities/)
+## [Preventing Case-Mismatch Bugs with Go’s Type System](https://endisukaj.dev/blog/preventing-case-mismatch-bugs.html)
 
-OWASP Agentic Top 10 与 MCP Top 10 工作组成员 Amine Raji 指出，基于 CVE 的传统安全体系漏掉了 AI 智能体和 MCP 服务器面临的大多数实际风险。当团队为一个智能体授予 Kubernetes 集群的只读权限时，扫描器报告完全正常，但人工审查却发现了四个重大隐患：读取范围触及 Secrets、共用服务账号导致无法溯源、模型自行填写目标集群名称引发混淆代理人漏洞，以及缺乏数据提取上限。在智能体漏洞的六大类别中，CVE 只擅长描述代码缺陷和宿主审批逻辑错误，而最常见的四类风险位于不安全的默认配置、提示词注入、导致数据泄露的工具组合以及恶意软件包。
+Endi Sukaj 在构建产品索引流程时遇到了一个恼人的 bug：搜索服务明明返回了结果，大部分产品却没有得到数据补充。他把 map 的键和返回的名称打印到日志里，立刻看到了原因：键是 "Product One"，而结果是 "product one"。名称在某个环节被转成了小写，因此不再匹配。调用 `strings.ToLower` 就足以修复，但作者希望借助 Go 的类型系统防止这个 bug 再次出现。
 
-此外，单个 CVE 往往只修补报告中的具体实例而非整类漏洞，例如 MCP git 服务器在事后又花了三个月才为另外四个工具补上参数注入防护，且并未产生新的 CVE。CVSS 评分也失去了参考价值，因为实际风险取决于具体部署中的工具权限、身份和外发路径，而 NVD 流程本身也已严重超载。作者提出五项行动方向：盘点开发者电脑上隐藏的 MCP 配置（包括随克隆仓库带来的配置）、同时关注 GitHub Security Advisories、OSV.dev 和 KEV、依据不可信输入与数据外发能力划分优先级、落地双要素规则与跨会话工具定义哈希校验，并在智能体主机之外集中记录日志，同时提前准备欧盟 CRA 法规的披露流程。
+最初的想法是声明 `type NormalizedProductName string`。这样可以避免一部分混淆，但任何人仍然可以把未经规范化的字符串直接转换成该类型。更好的方案是使用一个包含未导出字段 `value` 的 struct，再配上构造函数 `NewNormalizedProductName`，由它去除空白并转为小写。其他包中的代码无法自行给 `value` 赋值，因此必须通过这个函数来创建规范化的名称。只包含一个字符串的 struct 仍然可以比较，所以能照常用作 map 的键。当 map 的键和搜索结果都使用新类型时，两边必定采用同一种规范化方式。规范化仍然在运行时进行，但编译器会阻止把原始名称用作键，让旧错误更难重演。
 
-## [Redesigning source control at Anthropic](https://www.anthropic.com/research/redesigning-source-control)
+## [Go concurrency distilled](https://antonz.org/go-concurrency-distilled/)
 
-在 Anthropic，随着 Claude 以极高速度自动化研究循环并构建服务，编写代码已不再是瓶颈。每日合并的代码变更量从 2026 年 5 月的约 2500 次飙升至 9 月的 30000 次以上。当单一代码库的主分支历史接近 100 GB、压缩工作副本超过 25 GB 且 CI 每天需要 2500 万次检出时，即便公司运行了数百台内部镜像服务器，Git 面向离线场景的分布式架构也开始不堪重负。意识到如今绝大多数客户端都是始终在线的 AI 智能体后，一支七人工程师团队在五个月内自研了源码管理系统 Scion 及代码审查工具 Antique，并完成了全面迁移。
+Anton Zhiyanov 把 Go 并发编程的各个主题浓缩成一本小书，示例可以直接在页面上修改和运行，另有 PDF 版本。作者提醒，这是一份快速复习资料，不适合初学者。前半部分从 goroutine、通道和 `select` 讲到如何把它们组合成处理流水线的模式：返回结果通道的函数、完成通道、取消通道，以及三种错误处理方式。书中重温了许多容易忘记的细节：重复关闭通道或向已关闭的通道写入会引发 panic，读写 nil 通道会永远阻塞，而且只有当读取方需要知道数据已经结束时才有必要关闭通道。对于 `context`，父子之间较短的超时总是优先生效。
 
-Scion 借鉴了 Google 的 Piper 与 Meta 的 Sapling，围绕客户端始终在线及客户端-服务器不对称原则重新设计。其工作单元是直接写入服务器预写日志的变更集，指向云存储中不可变的内容块，而文件历史等衍生数据则递归计算并存于 Spanner。由 scion-daemon、scion-cache 和 scion-server 构成的三层缓存体系实现了超过 99% 的命中率，将 CPU 与内存占用较旧 Git 集群降低了 200 倍，CI 检出耗时从数分钟缩短至数秒，并释放了 25% 的 CI CPU 算力。尽管 Claude 甚至自行重写了数据导入流水线并将内存占用降低了 20 倍，工程师依然在架构设计、系统约束把控以及审查变更意图方面发挥核心作用。
+接下来的部分区分了两个常被混淆的概念。当多个 goroutine 访问同一份数据，且至少有一方在写入时，就会发生数据竞争；`-race` 标志可以帮助检测。而由执行顺序引起的错误，例如两次取款都通过了余额检查，即使每个单独的操作都是安全的，也可能逃过这个工具；通常必须用互斥锁把整组操作包起来。同样，把多个原子操作组合在一起，并不会成为一个原子操作。书中还介绍了信号量、`sync.Cond`、`sync.Once`、`sync.Pool`，以及带有假时钟的 `synctest` 包，它让依赖时间的代码几乎可以瞬间完成测试。最后讲解调度器如何把 goroutine 分配到操作系统线程上，以及用于在生产环境中诊断问题的指标、性能剖析和跟踪。
 
-## [Claude, don’t touch my lump](https://www.experimental-history.com/p/claude-dont-touch-my-lump)
+## [Rethinking Classical Concurrency Patterns — the Bil Edition](https://bil-lang.org/blog/rethinking-classical-concurrency-patterns-bil-edition/)
 
-心理学家 Adam Mastroianni 提出了一个大家都很熟悉的问题：AI 真的会抢走人类的所有工作吗？尽管 71% 的美国成年人认为 AI 会在未来 20 年减少就业岗位，但经历数个世纪的自动化之后，如今的失业率仍与 80 年前大体相当。作者用“固定劳动总量谬误”来解释这一现象，即误以为社会需要完成的工作清单是有限且不断缩减的。借用儿童绘本 *If You Give a Mouse a Cookie*，他指出人类的欲望无穷无尽且具有条件性：每当一个需求得到满足，一连串新需求就会立刻涌现。正是这种享乐跑步机效应，让今天大多数人从事着 1940 年根本不存在的职业，也使人类难以被彻底取代。
+文章重新审视了 Bryan C. Mills 在 GopherCon 2018 上关于经典并发模式的演讲，逐一对比每种模式在 Go 和 Bil 中的写法。Bil 是构建在 Go 工具链之上的扩展，去掉了 `go` 关键字和带缓冲的通道，代之以 occam 语言风格的 `par`、`seq`、`alt` 块。演讲中的两条建议，“只在有并发工作时才启动 goroutine”和“通过通信来共享”，在这里由编译器强制执行。`par` 块总是等所有分支完成后才交还控制权，因此异步回调的写法根本无法表达，而固定大小的工作池也不需要 `WaitGroup`。Future 以及一方发送、一方接收的队列几乎可以原样迁移。
 
-当前的劳动力市场数据也尚未显现预测中的大规模裁员浪潮：放射科医生的薪资创下新高，印度科技公司的人员规模并未如担忧般下滑，即便有了自动取款机和智能手机，美国依然有超过 32.9 万名银行柜员。作者认为，我们之所以总相信“这一次会截然不同”，是因为人类大脑进化成了一台不断向模糊未来投射的想象机器，却忽略了计算机已经能对话和预订行程的当下。由于我们仍未真正理解人类心理，人类自身的狡黠与不可预测性早已一次次击碎所有关于彻底替代的预言。
+值得一读的是，文章对取舍讲得相当坦率。用一个缓冲进程取代条件变量，可以消除虚假唤醒和信号丢失，但如果不主动使用 `pri alt`，饥饿问题依然存在。Go 中的信号量只是一个带缓冲的通道，而在 Bil 中必须专门写一个进程，并为每个客户端准备一个通道。用 `close` 向多方广播没有直接对应的写法：每个通道最多只能在一个 `par` 分支中读取，因此必须事先知道等待方的数量，并分别向每一方发送。出于类似的原因，`errgroup` 式的批量取消也需要额外的工作。作为回报，通信结构可以得到静态检查，而不共享内存的进程可以安全地放置在相互独立的处理器上。
 
-## [Intel optimizes IPv6 networking into nothingness, say users](https://www.theregister.com/networks/2026/10/13/intel-optimizes-ipv6-networking-into-nothingness-say-users/5302622)
+## [We're building multiplayer AI. Here's what we've learned so far](https://newsletter.posthog.com/p/were-building-multiplayer-ai-heres)
 
-The Register 的一篇报道披露了与 Intel Connectivity Performance Suite（ICPS）相关的离奇网络故障，该软件常被电脑厂商预装以优化无线连接。一名 Samsung Galaxy Book 用户发现，尽管应用显示已同步，OneDrive 和 OneNote 却反复显示空白笔记本，同时多个网站随机出现连接重置错误。让排查变得异常棘手——甚至连 Microsoft 技术支持也束手无策——的原因在于，IPv4 连接完全正常，因此网页版和手机端丝毫不受影响。深入排查网络层后，用户发现正是厂商预装的 ICPS 版本破坏了 IPv6 数据包，卸载 40.25.926.0 版本并改用通用版 50.26.623.243 后问题立即消失。
+当多人一起使用 AI 工作时，常见的做法是在 Slack 里呼叫一个机器人。PostHog 认为这会造成瓶颈，因为来自众多应用的丰富信息被压缩成了扁平的文本。他们在 PostHog Desktop 中尝试了另一个方向，即“Space”，也就是容纳人、智能体和工作成果的房间。第一条经验是必须有共享的上下文，否则两个人之间的细微差异可能会被智能体放大。让用户自己编写 `CONTEXT.md` 文件的做法失败了：90 天内只有 64 人创建过，14 人编辑过。团队转而采用每晚运行的任务，把当天发生的事情记录到有版本管理的 Markdown wiki 中，并且只依据已经发布、已经合并或已经决定的工作，以避免错误推断。
 
-该故障并非三星设备独有，Intel 社区论坛上也有多名用户证实了相同遭遇。一名配备 Intel BE201 无线网卡的华硕用户提交报告称，在使用 ICPS 40.25.725.165 时，Chrome、Edge 及 Windows curl 访问 AWS CloudFront 的 IPv6 HTTPS 连接约有 40% 至 60% 被重置，而 IPv4 则完全稳定。Intel 技术支持人员确认无线驱动与 ICPS 属于两个独立安装包，卸载 ICPS 不会影响基础联网功能。令人担忧的是，存在缺陷的版本仍在通过 Microsoft Update Catalog 分发，而 Intel 尚未发布正式公告。文章建议遇到 IPv6 不稳定问题的 Windows 用户尝试更新至最新通用版 ICPS，或直接将其卸载以排查故障。
+第二条经验是，大部分协作发生在写代码之前和之后。早期数据显示，大家主要是独自写代码，也许是因为不愿让别人改变智能体的方向，而讨论仍然集中在 GitHub 的审查环节。最明显的机会在于规划、调研和交接，在这些环节中，由智能体生成的交互式页面可以帮助分享成果，而无需重新打开原来的会话。最后一条经验是，协作范围是人的问题：PostHog 的员工按团队创建 Space，也按产品领域、事故或工作类型创建，而且与预期相反，他们更喜欢先在私密模式下开始。团队正在尝试在创建 Space 时就询问目标。
 
-## [Broadcom Introduces VMware HyperArmor, Expanding Hypervisor Security and Protections for VMware Cloud Foundation](https://investors.broadcom.com/news-releases/news-release-details/broadcom-introduces-vmware-hyperarmor-expanding-hypervisor)
+## [Introducing Forge: the open source pipeline for generating SDKs, CLIs, docs, and more](https://blog.cloudflare.com/forge-open-source-generation-pipeline/)
 
-Broadcom 正式推出 VMware HyperArmor，用于强化 VMware Cloud Foundation（VCF）中 VMware ESX 虚拟机监控程序的主动安全防护。随着 AI 辅助的网络攻击在规模、速度和复杂程度方面迅猛升级，传统的被动检测与补丁修复已难以招架。绝大多数针对虚拟化层的入侵源自根管理员凭据泄露以及未及时修补的漏洞。HyperArmor 支持 VMware ESX 8.x 及更高版本，能够在无需重启主机、无需紧急升级软件、也无需在客户虚拟机内安装代理的前提下直击这两大风险。
+Cloudflare 的 API 有超过 3,500 个操作，由数百个用多种语言编写的服务提供。使用以前的托管代码生成工具时，一个团队可能无意中破坏生成流程，直到发布时才被另一个团队发现，而且有些服务甚至已经彻底关停。因此，Cloudflare 自己构建了 Forge，这是一套采用 Apache 2.0 许可证的开源流程，用于从 API 定义生成 SDK、命令行工具和文档。Forge 在每个团队自己仓库的 CI 中运行：对每次改动进行规则检查，然后生成 CLI、文档和 SDK 的预览版本，可在合并之前安装试用。这个工具还很新，但已经在为 `cf` 命令生成输出。
 
-该方案围绕三大技术支柱展开。第一是在 ESX 主机层提供虚拟补丁，在漏洞被利用前检测并拦截攻击行为，与 VMware vDefend 的网络层虚拟补丁形成互补，使运维团队得以在不中断业务的情况下测试官方补丁。第二是正向主机安全护栏：鉴于 ESX 主机仅运行固定集合的进程，HyperArmor 会自动盘点合法的可执行文件与脚本，并以极低的性能开销拦截任何未经管理员批准的未知文件。第三是在 SSH 登录路径中直接集成多因素认证，通过基于时间的一次性密码使泄露的根密码失效。结合数据加密、vSphere 热补丁、vDefend 与 Avi Load Balancer，HyperArmor 为私有云补齐了纵深防御体系。
+它的不同之处在于转换器可以插拔，也可以串联。目前 Forge 接受 OpenAPI 输入，并且在设计上允许将来支持 AsyncAPI、GraphQL 或 Protobuf。一个步骤的输出可以作为另一个步骤的输入：由 OpenAPI 生成 TypeScript SDK，再由该 SDK 生成 CLI 和 Cap'n Web 的规范，后者是 Cloudflare 的远程过程调用系统。许多其他工具也支持串联，例如从 Go SDK 生成 CLI，但不允许用户自行决定顺序。Cloudflare 还在增加一种方式，把 `cf dev` 这类手写命令放回文档中，因为它们并非源自任何 API。从长远来看，团队希望借助 Forge 发布新的 API 大版本，同时不破坏旧客户端，毕竟 10 年来只有 v4 这一个大版本。
 
-## [Can we change an AI model’s architecture without retraining it from scratch?](https://www.amazon.science/blog/can-we-change-an-ai-models-architecture-without-retraining-it-from-scratch)
+## [The road to the agentic browser: A Kitesurf update](https://blog.cloudflare.com/kitesurf-update/)
 
-Amazon Web Services 研究团队发布了名为“priming”的技术，无需从零重新训练即可将预训练 Transformer 转换为更高效的混合架构。随着 AI 智能体的会话越来越长、推理链越来越深，纯 Transformer 的 KV 缓存会随 token 数量线性膨胀。结合注意力层与状态空间模型（SSM）的混合架构能很好地平衡内存与速度，但以往测试每种变体都需要消耗数万亿 token 和数十万 GPU 小时。利用注意力层与 SSM 共享混合矩阵这一特性，priming 分三步复用原 Transformer 的投影权重：筛选仅处理局部信息的层、迁移权重并辅以短时间蒸馏，随后对整个模型进行微调。整套流程仅消耗不到 0.5% 的原始 token 预算，成本降低超过 99%，并适用于 Qwen、Llama 和 Mistral 等模型家族。
+Kitesurf 是面向 AI 智能体的浏览器，完全运行在 Cloudflare Workers 上，于 8 月推出。这次更新加入了 WebMCP，这项标准允许网站公开 `searchFlights()` 之类的函数，供智能体直接调用，而不必模拟既慢又容易出错的点击操作。Kitesurf 还新增了对 CSS 布局、CSSOM、自定义元素、JSON 模块和 import map 的支持，同时改进了 iframe。团队使用开源测试套件 Web Platform Tests，在快速开发的同时保持质量：目前已通过超过 730,000 个子测试，比推出时多 500,000 个。
 
-在对比三种 SSM 架构时，Gated KalmaNet（GKA）表现居首，其次为 Gated DeltaNet 和 Mamba-2；所有 SSM 均优于滑动窗口注意力，即便后者获得双倍内存预算。GKA 还支持在推理阶段无需重训即可调节迭代次数：从 30 次降至 10 次可让解码提速 10%，而准确率仅下降约 1%。在 320 亿参数规模和 128,000 token 上下文下，GKA 混合模型在 AIME 2025 上保持同等质量的同时实现吞吐量翻倍、KV 内存减半，并可通过状态组合扩展至 256,000 token。AWS 已基于 Apache 2.0 协议开源了 8B 和 32B 模型、训练代码、Triton 内核及 vLLM 插件。
-
-### Bonus
-
-**图片：**
-![8 Chunking strategies for RAG-based agents](https://substackcdn.com/image/fetch/$s_!9-Hk!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F88462ca4-b0a1-4441-9537-59dae9d5ef65_2484x3002.png)
-![Google Translate: The Ideas Behind Neural Translation](https://substackcdn.com/image/fetch/$s_!PWTF!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc83631a3-ecd6-41ea-94a0-541f02b8908f_2484x3002.png)
-![Agent Skills, Clearly Explained](https://substackcdn.com/image/fetch/$s_!YWY0!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F7f3431f7-a501-473e-9ad0-5dfd0861d3c3_2360x2960.png)
+对智能体来说，重要的是整个循环的延迟，而不仅仅是页面加载速度。因此，`getAttribute` 或 `parentNode` 等常见的读取操作，现在直接在用 Wasm 实现的 DOM 内部得到响应，不必在 JavaScript 引擎 Boa 与 DOM 之间多次往返；字体也只在需要时才加载。因此，尽管支持了更多标准，运行时间和 CPU 用量与推出时相比几乎没有变化。Kitesurf 现已支持 Browser Run 的全部 API，可以配合 CDP、Playwright、Puppeteer 或 MCP 使用。把运行页面代码与绘制图像分开的架构，还允许将绘制环节移到外部：团队已经做出了一个版本，通过 Kitty 图形协议直接在终端窗口中显示网页，也可以用纯 ANSI 文本显示。Kitesurf 在测试阶段免费，每个账户设有限额，Cloudflare 仍然承诺会将其开源。
 
 ---
 
--- *由 Antigravity (Gemini 4 Neon) 于 2026 年 12 月 25 日创建* --
+-- *由 Claude Code (Opus 5.6) 于 2026 年 12 月 25 日创建* --
