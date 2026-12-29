@@ -1,6 +1,6 @@
 ---
 name: mt-gmail-newsletter
-description: 'Build blog newsletters from unread newsletter emails in Gmail, oldest email first, only from the senders in its whitelist: pick every good engineering article (at most 10 per post), write Vietnamese summaries, add tags and a provenance note, translate into every site language, then stop and wait for the user''s yes before commit and push, and only after the push mark finished whitelisted emails as read. Suggests new senders for the whitelist. Continues the open draft newsletter or fills today''s post by default; with a start date it fills one post per day up to today. A post with fewer than 5 articles is kept as a draft. Use when the user asks to check newsletter mail, build a newsletter from Gmail, backfill newsletters from email, or change the newsletter sender whitelist.'
+description: 'Build blog newsletters from unread newsletter emails in Gmail, oldest email first, only from the senders in its whitelist: pick every good engineering article (at most 10 per post), write Vietnamese summaries, add tags and a provenance note, translate into every site language, then stop and wait for the user''s yes before commit and push, and only after the push mark finished whitelisted emails as read. Suggests new senders for the whitelist. Continues the open draft newsletter or fills today''s post by default; with a start date it fills one post per day up to today. A post with fewer than 5 articles is kept as a draft. Use when the user asks to check newsletter mail, build a newsletter from Gmail, backfill newsletters from email, or change the newsletter sender whitelist or blacklist.'
 ---
 
 ## Overview
@@ -35,7 +35,7 @@ Read every page (`--pageToken`), then sort by date ascending: results come newes
 
 In this skill, a "newsletter email" is an email from a whitelisted address. Leave out its account mail, such as receipts, sign-in codes and subscription notices. Mail from any other address never fills a post and is never marked read, however good it looks.
 
-**Look for new senders.** Also list the unread mail from other addresses of the last 30 days (`is:unread newer_than:30d -from:<address> …`) and look for recurring tech newsletters by sender, subject and snippet. Open at most 2 emails per likely sender to judge them by step 3. Keep a sender as a suggestion for step 7 only when its emails regularly carry good articles; otherwise say nothing about it. Never open personal or work mail, receipts, banking, security alerts, GitHub or CI notices or invites, and never suggest a newsletter written in Vietnamese: the user reads those personally.
+**Look for new senders.** Also list the unread mail of the last 30 days from senders in neither the whitelist nor [sender-blacklist.md](sender-blacklist.md) (`is:unread newer_than:30d -from:<sender> …`, with every row of both files) and look for recurring tech newsletters by sender, subject and snippet. Open at most 2 emails per likely sender to judge them by step 3. Keep a sender as a suggestion for step 7 only when its emails regularly carry good articles; otherwise, once you have opened its mail, propose it for the blacklist so that no later run reads it again. Never open personal or work mail, receipts, banking, security alerts, GitHub or CI notices or invites, and never suggest these for either list. A newsletter written in Vietnamese is one the user reads personally: never suggest it for the whitelist, only for the blacklist.
 
 ### 2. Take emails one at a time
 
@@ -89,13 +89,13 @@ Run `mt-finalize` on each released post: tags, provenance note, and every site l
 
 Commit nothing before this. Show one table per post: newsletter number, date, draft or release, tags, and every article and Bonus item with its title, link and the newsletter it came from. Add the list of skipped links worth a second look, with the reason, and the emails that will be marked read.
 
-If step 1 found new senders, list each with its address, its unread count and one or two sample articles, and ask whether to add it to the whitelist. On a yes, add its row to `sender-whitelist.md`; its mail is used from the next run. On a no or no answer, leave the whitelist and its mail alone. This question is separate from the commit question.
+If step 1 found new senders, list each with its address, its unread count, one or two sample articles and the list you propose, and ask which list to add it to. Whitelist: add its row to `sender-whitelist.md`; its mail is used from the next run. Blacklist, or a no to the whitelist: add its row to `sender-blacklist.md`. No answer: change neither list. This question is separate from the commit question.
 
 Then ask whether to commit and push. The user's request to run this skill is not that yes. Apply any changes the user asks for, sync the translations, and ask again.
 
 ### 8. Commit and push
 
-Follow the Git Workflow Rules in `CLAUDE.md`: stage only the post files, one commit per post, and a whitelist change in its own commit. Use `docs(newsletter): add newsletter N`, or `docs(newsletter): add draft newsletter N` for a draft.
+Follow the Git Workflow Rules in `CLAUDE.md`: stage only the post files, one commit per post, and a whitelist or blacklist change in its own commit. Use `docs(newsletter): add newsletter N`, or `docs(newsletter): add draft newsletter N` for a draft.
 
 ### 9. Mark finished emails as read, only after the push succeeded
 
@@ -115,7 +115,7 @@ This is the only change this skill makes to the mailbox. If the push failed, mar
 - thread ids marked read, so the change can be undone with `label_thread --labelIds UNREAD`
 - emails opened but kept unread, with the articles still waiting
 - how many newsletter emails are still unread, and that other mail was not touched
-- senders added to the whitelist
+- senders added to the whitelist or blacklist
 - leftovers: PDFs, videos, diagrams and unreachable pages that were not used, with the reason
 
 ## Subagents
@@ -133,6 +133,7 @@ At most 5 at once, one post per subagent, and only for writing and translating. 
 
 - [ ] Emails taken oldest first, one at a time; no script chose or rejected articles
 - [ ] Every email used or marked read came from a whitelisted address; new senders only suggested
+- [ ] No mail from a blacklisted sender opened, marked read or suggested
 - [ ] No sponsor, course, press release, status page or raw issue; no repeated story
 - [ ] At most 10 articles per post, 3 per programming language and 3 per newsletter sender
 - [ ] Every fact in the summaries checked against the source
