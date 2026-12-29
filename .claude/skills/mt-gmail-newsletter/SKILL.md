@@ -1,6 +1,6 @@
 ---
 name: mt-gmail-newsletter
-description: 'Build blog newsletters from unread newsletter emails in Gmail, oldest email first: pick every good engineering article (at most 10 per post), write Vietnamese summaries, add tags and a provenance note, translate into every site language, then stop and wait for the user''s yes before commit and push, and only after the push mark finished emails as read. Continues the open draft newsletter or fills today''s post by default; with a start date it fills one post per day up to today. A post with fewer than 5 articles is kept as a draft. Use when the user asks to check newsletter mail, build a newsletter from Gmail, or backfill newsletters from email.'
+description: 'Build blog newsletters from unread newsletter emails in Gmail, oldest email first, skipping emails written in Vietnamese: pick every good engineering article (at most 10 per post), write Vietnamese summaries, add tags and a provenance note, translate into every site language, then stop and wait for the user''s yes before commit and push, and only after the push mark finished emails as read. Continues the open draft newsletter or fills today''s post by default; with a start date it fills one post per day up to today. A post with fewer than 5 articles is kept as a draft. Use when the user asks to check newsletter mail, build a newsletter from Gmail, or backfill newsletters from email.'
 ---
 
 ## Overview
@@ -32,6 +32,8 @@ gwscli gmail search_threads --query "is:unread [before:/after: filter]" --pageSi
 Read every page (`--pageToken`), then sort by date ascending: results come newest first.
 
 Keep only newsletters: recurring tech digests and tech Substacks. Personal and work mail, receipts, banking, security alerts, GitHub or CI notices and invites are not newsletters. Leave them unread and do not open them. When unsure, treat an email as not a newsletter and list its sender in the report.
+
+Skip every newsletter written in Vietnamese, most of which are personal Substacks, even when it covers engineering. Judge the language by the snippet as well as the subject, because some have an English subject; if both are unclear, open the email and skip it as soon as the body turns out to be Vietnamese. Take no links from it, leave it unread, and do not count it as a newsletter email anywhere else in this skill.
 
 ### 2. Take emails one at a time
 
@@ -109,6 +111,7 @@ This is the only change this skill makes to the mailbox. If the push failed, mar
 - thread ids marked read, so the change can be undone with `label_thread --labelIds UNREAD`
 - emails opened but kept unread, with the articles still waiting
 - how many newsletter emails are still unread, and that other mail was not touched
+- how many Vietnamese newsletters were skipped, by sender
 - leftovers: PDFs, videos, diagrams and unreachable pages that were not used, with the reason
 
 ## Subagents
@@ -125,6 +128,7 @@ At most 5 at once, one post per subagent, and only for writing and translating. 
 ## Checklist
 
 - [ ] Emails taken oldest first, one at a time; no script chose or rejected articles
+- [ ] No email written in Vietnamese used or marked read
 - [ ] No sponsor, course, press release, status page or raw issue; no repeated story
 - [ ] At most 10 articles per post, 3 per programming language and 3 per newsletter sender
 - [ ] Every fact in the summaries checked against the source
