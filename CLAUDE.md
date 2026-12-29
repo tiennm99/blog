@@ -70,7 +70,7 @@ The engine is shared by every tool — no tool-specific copies.
 The newsletter workflow adds URLs (articles, YouTube videos, images) to the target newsletter post — the post the user names, else the open draft newsletter, else today's post (post-mechanics §1) — and manages tags. It runs through these skills:
 
 - `mt-add-url` — meta dispatcher: classifies each URL, auto-invokes the right handler. **Default entry for adding URLs.**
-- `mt-gmail-newsletter` — builds newsletters from unread newsletter emails, oldest first: every good engineering article, at most 10 per post, fewer than 5 kept as a draft. Continues the open draft or today's post by default, or fills day by day from a start date. Stops for the user's yes before commit and push, and marks finished emails read only after the push
+- `mt-gmail-newsletter` — builds newsletters from unread emails of whitelisted senders (`sender-whitelist.md` in the skill), oldest first: every good engineering article, at most 10 per post, fewer than 5 kept as a draft. Continues the open draft or today's post by default, or fills day by day from a start date. Stops for the user's yes before commit and push, marks finished emails read only after the push, and suggests new senders for the whitelist, except those in `sender-blacklist.md`
 - `mt-add-article` — article/blog URL → newsletter main content
 - `mt-add-video` — YouTube link → Bonus → Videos
 - `mt-add-image` — image → Bonus → Images (labels Substack images via source-post lookup)

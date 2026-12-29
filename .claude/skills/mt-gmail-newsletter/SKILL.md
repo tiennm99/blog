@@ -1,6 +1,6 @@
 ---
 name: mt-gmail-newsletter
-description: 'Build blog newsletters from unread newsletter emails in Gmail, oldest email first: pick every good engineering article (at most 10 per post), write Vietnamese summaries, add tags and a provenance note, translate into every site language, then stop and wait for the user''s yes before commit and push, and only after the push mark finished emails as read. Continues the open draft newsletter or fills today''s post by default; with a start date it fills one post per day up to today. A post with fewer than 5 articles is kept as a draft. Use when the user asks to check newsletter mail, build a newsletter from Gmail, or backfill newsletters from email.'
+description: 'Build blog newsletters from unread newsletter emails in Gmail, oldest email first, only from the senders in its whitelist: pick every good engineering article (at most 10 per post), write Vietnamese summaries, add tags and a provenance note, translate into every site language, then stop and wait for the user''s yes before commit and push, and only after the push mark finished whitelisted emails as read. Suggests new senders for the whitelist. Continues the open draft newsletter or fills today''s post by default; with a start date it fills one post per day up to today. A post with fewer than 5 articles is kept as a draft. Use when the user asks to check newsletter mail, build a newsletter from Gmail, backfill newsletters from email, or change the newsletter sender whitelist or blacklist.'
 ---
 
 ## Overview
@@ -19,19 +19,23 @@ If a step cannot be done as written, stop and tell the user. Never replace it wi
 - **From a date** (`from 2026-12-10`, `from the day after the last post`): first fill an open draft newsletter, then one post per day from the start date, up to today. Never create a future-dated post.
 - **Mail filter** (`before 2026-10-01`, `after …`): add it to the Gmail query.
 
-A run ends when the last allowed post has 10 articles or the unread newsletter emails run out. Mail left over is normal: it stays unread for the next run. Never spread, sample or compress the backlog to make it fit the days available.
+A run ends when the last allowed post has 10 articles or the unread whitelisted emails run out. Mail left over is normal: it stays unread for the next run. Never spread, sample or compress the backlog to make it fit the days available.
 
 ## Workflow
 
 ### 1. List unread mail, oldest first
 
+Take the addresses from [sender-whitelist.md](sender-whitelist.md); the braces mean OR.
+
 ```bash
-gwscli gmail search_threads --query "is:unread [before:/after: filter]" --pageSize 50 --view THREAD_VIEW_SUMMARY
+gwscli gmail search_threads --query "is:unread {from:<address> from:<address> …} [before:/after: filter]" --pageSize 50 --view THREAD_VIEW_SUMMARY
 ```
 
 Read every page (`--pageToken`), then sort by date ascending: results come newest first.
 
-Keep only newsletters: recurring tech digests and tech Substacks. Personal and work mail, receipts, banking, security alerts, GitHub or CI notices and invites are not newsletters. Leave them unread and do not open them. When unsure, treat an email as not a newsletter and list its sender in the report.
+In this skill, a "newsletter email" is an email from a whitelisted address. Leave out its account mail, such as receipts, sign-in codes and subscription notices. Mail from any other address never fills a post and is never marked read, however good it looks.
+
+**Look for new senders.** Also list the unread mail of the last 30 days from senders in neither the whitelist nor [sender-blacklist.md](sender-blacklist.md) (`is:unread newer_than:30d -from:<sender> …`, with every row of both files) and look for recurring tech newsletters by sender, subject and snippet. Open at most 2 emails per likely sender to judge them by step 3. Keep a sender as a suggestion for step 7 only when its emails regularly carry good articles; otherwise, once you have opened its mail, propose it for the blacklist so that no later run reads it again. Never open personal or work mail, receipts, banking, security alerts, GitHub or CI notices or invites, and never suggest these for either list. A newsletter written in Vietnamese is one the user reads personally: never suggest it for the whitelist, only for the blacklist.
 
 ### 2. Take emails one at a time
 
@@ -85,15 +89,17 @@ Run `mt-finalize` on each released post: tags, provenance note, and every site l
 
 Commit nothing before this. Show one table per post: newsletter number, date, draft or release, tags, and every article and Bonus item with its title, link and the newsletter it came from. Add the list of skipped links worth a second look, with the reason, and the emails that will be marked read.
 
+If step 1 found new senders, list each with its address, its unread count, one or two sample articles and the list you propose, and ask which list to add it to. Whitelist: add its row to `sender-whitelist.md`; its mail is used from the next run. Blacklist, or a no to the whitelist: add its row to `sender-blacklist.md`. No answer: change neither list. This question is separate from the commit question.
+
 Then ask whether to commit and push. The user's request to run this skill is not that yes. Apply any changes the user asks for, sync the translations, and ask again.
 
 ### 8. Commit and push
 
-Follow the Git Workflow Rules in `CLAUDE.md`: stage only the post files, one commit per post. Use `docs(newsletter): add newsletter N`, or `docs(newsletter): add draft newsletter N` for a draft.
+Follow the Git Workflow Rules in `CLAUDE.md`: stage only the post files, one commit per post, and a whitelist or blacklist change in its own commit. Use `docs(newsletter): add newsletter N`, or `docs(newsletter): add draft newsletter N` for a draft.
 
 ### 9. Mark finished emails as read, only after the push succeeded
 
-An email is **finished** when every good article in it is in a pushed post or already on the blog. Emails that hold only promotions are finished too. So is an email whose only leftovers are PDFs, unused diagrams or pages that cannot be opened: list those leftovers in the report.
+Only an email from a whitelisted address may be marked read. It is **finished** when every good article in it is in a pushed post or already on the blog. Emails that hold only promotions are finished too. So is an email whose only leftovers are PDFs, unused diagrams or pages that cannot be opened: list those leftovers in the report.
 
 An email is **not** finished, and stays unread, when a good article is left over or held back by a limit, when the user rejected its article for a reason that may change, when you are unsure, or when it was not opened in this run.
 
@@ -109,6 +115,7 @@ This is the only change this skill makes to the mailbox. If the push failed, mar
 - thread ids marked read, so the change can be undone with `label_thread --labelIds UNREAD`
 - emails opened but kept unread, with the articles still waiting
 - how many newsletter emails are still unread, and that other mail was not touched
+- senders added to the whitelist or blacklist
 - leftovers: PDFs, videos, diagrams and unreachable pages that were not used, with the reason
 
 ## Subagents
@@ -125,10 +132,12 @@ At most 5 at once, one post per subagent, and only for writing and translating. 
 ## Checklist
 
 - [ ] Emails taken oldest first, one at a time; no script chose or rejected articles
+- [ ] Every email used or marked read came from a whitelisted address; new senders only suggested
+- [ ] No mail from a blacklisted sender opened, marked read or suggested
 - [ ] No sponsor, course, press release, status page or raw issue; no repeated story
 - [ ] At most 10 articles per post, 3 per programming language and 3 per newsletter sender
 - [ ] Every fact in the summaries checked against the source
 - [ ] Fewer than 5 articles: still `draft: true`; 5 or more: no `draft` line in any language
 - [ ] Released posts have tags, one note, and `translation-check` ok in every site language
 - [ ] The user said yes to the table before the commit and push
-- [ ] Only finished emails marked read, after the push; their thread ids are in the report
+- [ ] Only finished whitelisted emails marked read, after the push; their thread ids are in the report
