@@ -14,3 +14,4 @@ Only mail from these addresses fills newsletter posts and may be marked read. Ad
 | `mail@news.appliedgo.net` | Applied Go Weekly |
 | `arslan@designgurus.org` | Design Gurus |
 | `vinh@betterdev.link` | BetterDev |
+| `agam@unzip.dev` | Unzip.dev |
