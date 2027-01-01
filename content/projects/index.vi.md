@@ -1,8 +1,6 @@
 ---
 title: Dự án
 description: Các dự án mình xây dựng và những dự án mã nguồn mở mình từng đóng góp.
-aliases:
-  - pages
 menu:
   main:
     weight: -40

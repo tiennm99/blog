@@ -1,8 +1,6 @@
 ---
 title: Projects
 description: Projects I’ve built and open-source projects I’ve contributed to.
-aliases:
-  - pages
 menu:
   main:
     weight: -40

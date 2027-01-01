@@ -1,9 +1,6 @@
 ---
 title: 소개
 description: 저와 이 블로그를 쓰는 이유를 간단히 소개합니다.
-aliases:
-  - about-me
-  - contact
 menu:
   main:
     weight: -90

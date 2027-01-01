@@ -1,8 +1,6 @@
 ---
 title: プロジェクト
 description: 私が開発したプロジェクトと、貢献したオープンソースプロジェクトです。
-aliases:
-  - pages
 menu:
   main:
     weight: -40

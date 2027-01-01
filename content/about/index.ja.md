@@ -1,9 +1,6 @@
 ---
 title: このブログについて
 description: 私のことと、ブログを書く理由を少し紹介します。
-aliases:
-  - about-me
-  - contact
 menu:
   main:
     weight: -90

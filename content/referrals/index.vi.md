@@ -2,9 +2,6 @@
 title: Ưu đãi giới thiệu
 description: Liên kết giới thiệu cho công cụ AI, dịch vụ triển khai, cơ sở dữ liệu và lưu trữ đám mây.
 tags: ["Referral", "AI Tools", "AI Gateway", "LLM API", "OrcaRouter", "Hermes Agent", "Claude Code", "Cloud Storage", "Cloud Computing", "Alibaba Cloud", "Database", "Aiven", "NanoGPT", "Lovable", "Bolt", "Tripo", "Railway", "Fly.io", "DigitalOcean", "Runpod", "Kilo Code"]
-aliases:
-  - invite
-  - referral
 menu:
   main:
     weight: -30

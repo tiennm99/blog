@@ -1,8 +1,6 @@
 ---
 title: 프로젝트
 description: 제가 만든 프로젝트와 기여한 오픈 소스 프로젝트입니다.
-aliases:
-  - pages
 menu:
   main:
     weight: -40
