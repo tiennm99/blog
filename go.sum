@@ -22,3 +22,5 @@ github.com/tiennm99/nocturne v0.0.0-20261204094429-33cb56f63d3b h1:gCEQ2qbTlvDe4
 github.com/tiennm99/nocturne v0.0.0-20261204094429-33cb56f63d3b/go.mod h1:lOs0qt5mGhIQ8ozcFGaqyOiejunbPgWoNOti/hMuR6g=
 github.com/tiennm99/nocturne v0.0.0-20270101050509-c9fa3e7244f3 h1:R+3JbB+vMprv6WKygYtWqo/PgcklzMmr0S3zsR8LpmU=
 github.com/tiennm99/nocturne v0.0.0-20270101050509-c9fa3e7244f3/go.mod h1:lOs0qt5mGhIQ8ozcFGaqyOiejunbPgWoNOti/hMuR6g=
+github.com/tiennm99/nocturne v0.0.0-20270101065526-8a4a1f303a4d h1:sCAevu+1dVReFwnKK4xH3Dl1qEyRKahtSqM8wLxGVPA=
+github.com/tiennm99/nocturne v0.0.0-20270101065526-8a4a1f303a4d/go.mod h1:lOs0qt5mGhIQ8ozcFGaqyOiejunbPgWoNOti/hMuR6g=
