@@ -198,3 +198,21 @@
 
 - id: categoriesDescription
   translation: "{{ .Site }} のすべてのカテゴリー。"
+
+- id: viewMarkdown
+  translation: "Markdown 版を見る"
+
+- id: markdownLinks
+  translation: "このファイル内のサイト内リンクは各ページの Markdown 版を開きます。引用には、ファイル冒頭のメタデータにある `url` を使ってください。"
+
+- id: markdownYears
+  translation: "各年のリンク先は、記事の説明付きの一覧です。"
+
+- id: allPosts
+  translation: "すべての記事"
+
+- id: allPostsNote
+  translation: "全記事のタイトルと日付の一覧"
+
+- id: pages
+  translation: "ページ"

@@ -198,3 +198,21 @@
 
 - id: categoriesDescription
   translation: "{{ .Site }}의 모든 카테고리."
+
+- id: viewMarkdown
+  translation: "Markdown 버전 보기"
+
+- id: markdownLinks
+  translation: "이 파일에 있는 이 사이트의 링크는 각 페이지의 Markdown 버전을 엽니다. 인용할 때는 파일 상단 메타데이터의 `url`을 사용하세요."
+
+- id: markdownYears
+  translation: "각 연도는 글 설명이 포함된 목록으로 연결됩니다."
+
+- id: allPosts
+  translation: "모든 글"
+
+- id: allPostsNote
+  translation: "모든 제목과 날짜를 담은 목록"
+
+- id: pages
+  translation: "페이지"

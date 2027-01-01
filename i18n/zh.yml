@@ -198,3 +198,21 @@
 
 - id: categoriesDescription
   translation: "{{ .Site }} 上的所有分类。"
+
+- id: viewMarkdown
+  translation: "查看 Markdown 版本"
+
+- id: markdownLinks
+  translation: "本文件中的站内链接均指向各页面的 Markdown 版本。引用时请使用文件开头元数据中的 `url`。"
+
+- id: markdownYears
+  translation: "每个年份链接到一份附有文章简介的列表。"
+
+- id: allPosts
+  translation: "所有文章"
+
+- id: allPostsNote
+  translation: "包含全部标题和日期的列表"
+
+- id: pages
+  translation: "页面"

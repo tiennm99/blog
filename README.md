@@ -39,6 +39,7 @@ Site config lives in `config/_default/` (Hugo config directory split):
 - `hugo.yml`, `markup.yml` — site and Markdown settings
 - `data/profile.yaml`, `data/projects.yaml` — homepage profile and featured projects, with each language's copy (`vi:`, `zh:`, `ja:`, `ko:` blocks) selected by `layouts/_partials/compat/data.html`
 - `i18n/` — UI strings for Chinese, Japanese and Korean; the theme ships English and Vietnamese.
+- Markdown for agents — every post and standalone page is also published as `index.md` beside its HTML (`/posts/YYYY/MM/DD/index.md`), and `/llms.txt` and `/posts/<year>.md` index them, in each language. `outputs` in `hugo.yml` turns this on. Newsletter descriptions in those indexes come from the post's `## [title](url)` headings.
 - `content/projects/` — project directory in all five site languages. The [refresh workflow](.github/workflows/update-projects.yml) updates the marked tables in each language using the descriptions supplied by GitHub.
 - `layouts/` — template overrides; `layouts/_partials/head/custom.html` holds the analytics tags
 

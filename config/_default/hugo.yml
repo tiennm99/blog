@@ -22,5 +22,10 @@ outputFormats:
     mediaType: text/redirects
     isPlainText: true
     notAlternative: true
+# `markdown` writes each page as index.md beside its index.html, for agents.
+# Tag and category lists have none: llms.txt and /posts/ already reach every
+# post, and Cloudflare Pages caps a deployment at 20,000 files.
 outputs:
-  home: [html, rss, redirects, llmtxt]
+  home: [html, rss, redirects, llmtxt, markdown]
+  section: [html, rss, markdown]
+  page: [html, markdown]
