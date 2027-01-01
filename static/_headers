@@ -13,3 +13,11 @@
   Cache-Control: public, max-age=31536000, immutable
 /pagefind/index/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Markdown versions of pages (index.md beside each index.html) name the HTML
+# page as the canonical one, so search engines treat them as its duplicates.
+# /*/index.md does not match the root file, which has its own rule.
+/index.md
+  Link: <https://miti99.com/>; rel="canonical"
+/*/index.md
+  Link: <https://miti99.com/:splat/>; rel="canonical"
