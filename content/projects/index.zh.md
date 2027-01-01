@@ -1,8 +1,6 @@
 ---
 title: 项目
 description: 我开发过的项目，以及我参与贡献的开源项目。
-aliases:
-  - pages
 menu:
   main:
     weight: -40

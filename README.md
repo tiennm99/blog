@@ -4,6 +4,8 @@ Source of [miti99.com](https://miti99.com) — personal blog (VN/EN) built with 
 
 ## Quick start
 
+Needs Hugo 0.158 or newer (extended), [Go](https://go.dev/doc/install) for the theme module, and Node.js 24.
+
 ```bash
 npm ci
 hugo server -D
@@ -43,7 +45,7 @@ Site config lives in `config/_default/` (Hugo config directory split):
 - `content/projects/` — project directory in all five site languages. The [refresh workflow](.github/workflows/update-projects.yml) updates the marked tables in each language using the descriptions supplied by GitHub.
 - `layouts/` — template overrides; `layouts/_partials/head/custom.html` holds the analytics tags
 
-The theme lives in its own repo, [`tiennm99/nocturne`](https://github.com/tiennm99/nocturne), with its docs and CHANGELOG; make theme changes there. The blog imports it as a Hugo Module (needs [Go](https://go.dev/doc/install)), pinned to a commit in `go.mod`. To pull the latest theme `main`, run `hugo mod get -u github.com/tiennm99/nocturne` and commit `go.mod` and `go.sum`. To try local theme edits against the blog, run `HUGO_MODULE_REPLACEMENTS="github.com/tiennm99/nocturne -> ../../nocturne" hugo server` with the theme cloned next to this repo; Hugo resolves the path from `themes/`, hence `../../`. Posts are served at their content-path URLs (`/posts/YYYY/MM/DD/`); the old `/post/` URLs 301 there through `layouts/home.redirects`.
+The theme lives in its own repo, [`tiennm99/nocturne`](https://github.com/tiennm99/nocturne), with its docs and CHANGELOG; make theme changes there. The blog imports it as a Hugo Module (needs [Go](https://go.dev/doc/install)), pinned to a commit in `go.mod`. To pull the latest theme `main`, run `hugo mod get -u github.com/tiennm99/nocturne` and commit `go.mod` and `go.sum`. To try local theme edits against the blog, run `HUGO_MODULE_REPLACEMENTS="github.com/tiennm99/nocturne -> ../../nocturne" hugo server` with the theme cloned next to this repo; Hugo resolves the path from `themes/`, hence `../../`. Posts are served at their content-path URLs (`/posts/YYYY/MM/DD/`).
 
 ## Working with AI tools
 

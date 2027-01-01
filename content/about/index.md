@@ -1,9 +1,6 @@
 ---
 title: About
 description: A little about me and why I write this blog.
-aliases:
-  - about-me
-  - contact
 menu:
   main:
     weight: -90

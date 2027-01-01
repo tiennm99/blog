@@ -1,9 +1,6 @@
 ---
 title: Giới thiệu
 description: Vài dòng về mình và lý do mình viết blog.
-aliases:
-  - about-me
-  - contact
 menu:
   main:
     weight: -90

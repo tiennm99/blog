@@ -1,9 +1,6 @@
 ---
 title: 关于
 description: 聊聊我自己，以及为什么写这个博客。
-aliases:
-  - about-me
-  - contact
 menu:
   main:
     weight: -90
